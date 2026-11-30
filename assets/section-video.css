@@ -1,0 +1,8 @@
+/* Section: video (sections/video.liquid). The video itself is the public
+   video block (blocks/video.liquid); gap and alignment come from
+   .layout-stack (base.css). */
+@layer sections {
+  .video-section__content {
+    text-align: var(--stack-text-align, center);
+  }
+}

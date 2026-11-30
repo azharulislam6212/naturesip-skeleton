@@ -314,7 +314,8 @@
     "columns": "Columns",
     "decoration": "Decoration",
     "card": "Card",
-    "table": "Table"
+    "table": "Table",
+    "frame": "Frame"
   },
   "options": {
     "alignment": {
@@ -548,7 +549,9 @@
       "square": "Square",
       "wide": "Wide (16:9)",
       "theme": "Theme default",
-      "tall": "Tall (3:4)"
+      "tall": "Tall (3:4)",
+      "landscape_16_10": "Landscape (16:10)",
+      "classic": "Classic (4:3)"
     },
     "sale_badge": {
       "percent": "Percentage saved",
@@ -752,6 +755,13 @@
       "outer": "Outer",
       "inner": "Inner",
       "both": "Outer and inner"
+    },
+    "video_scroll": {
+      "none": "None",
+      "grow": "Grow",
+      "rise": "Rise",
+      "tilt": "Tilt up",
+      "zoom": "Zoom in"
     }
   },
   "sections": {
@@ -974,6 +984,9 @@
     },
     "image_with_text": {
       "name": "Image with text"
+    },
+    "video": {
+      "name": "Video"
     }
   },
   "settings": {
@@ -1289,7 +1302,15 @@
     "pattern_fade": "Fade towards the top",
     "wave_top": "Top wave",
     "wave_bottom": "Bottom wave",
-    "wave_layer_info": "Outer cuts the section edge with a wave. Inner draws soft wave bands inside the background."
+    "wave_layer_info": "Outer cuts the section edge with a wave. Inner draws soft wave bands inside the background.",
+    "video_upload_info": "Plays first when set. Otherwise the MP4 link, then the YouTube or Vimeo link.",
+    "video_mp4": "MP4 link",
+    "video_mp4_info": "Link to an .mp4 file, for example from Content > Files.",
+    "video_url_info": "A YouTube video is set by default.",
+    "video_cover_info": "Shown until the video plays. Defaults to the video preview or the YouTube thumbnail.",
+    "hard_shadow": "Shadow",
+    "play_button_size": "Play button size",
+    "scroll_effect": "Scroll effect"
   },
   "settings_schema": {
     "animations": {

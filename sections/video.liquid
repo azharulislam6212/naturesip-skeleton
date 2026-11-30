@@ -1,0 +1,392 @@
+{%- comment -%}
+  Video: a framed video (public `video` block) that grows into place as the
+  page scrolls. Headings, text and buttons can sit above or below it; the
+  blocks stack in the order set in the editor.
+{%- endcomment -%}
+
+{{ 'section-video.css' | asset_url | stylesheet_tag }}
+
+{%- assign s = section.settings -%}
+
+<section
+  class="section section-surface video-section color-{{ s.color_scheme.id }} spacing-style"
+  style="{%- render 'spacing-style', settings: s -%}"
+  {% render 'shape-attributes', settings: s %}
+>
+  {% render 'background', settings: s %}
+
+  <div
+    class="layout-stack video-section__content"
+    style="--gap: {{ s.gap }}px; --gap-mobile: {{ s.gap_mobile }}px; --align: {{ s.alignment }}; --stack-text-align: {% case s.alignment %}{% when 'center' %}center{% when 'flex-end' %}end{% else %}start{% endcase %};"
+  >
+    {% content_for 'blocks' %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.video.name",
+  "class": "section-wrapper",
+  "blocks": [
+    {
+      "type": "video"
+    },
+    {
+      "type": "heading"
+    },
+    {
+      "type": "text"
+    },
+    {
+      "type": "button"
+    },
+    {
+      "type": "@app"
+    }
+  ],
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:headers.layout"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "t:settings.alignment",
+      "options": [
+        {
+          "value": "flex-start",
+          "label": "t:options.alignment.flex_start"
+        },
+        {
+          "value": "center",
+          "label": "t:options.alignment.center"
+        },
+        {
+          "value": "flex-end",
+          "label": "t:options.alignment.flex_end"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "t:settings.gap",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "gap_mobile",
+      "label": "t:settings.gap_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "t:headers.appearance"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:settings.color_scheme",
+      "default": "scheme-4"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "t:settings.background_image"
+    },
+    {
+      "type": "range",
+      "id": "background_image_opacity",
+      "label": "t:settings.background_image_opacity",
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 100,
+      "visible_if": "{{ section.settings.background_image != blank }}"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_pattern",
+      "label": "t:settings.pattern_image",
+      "info": "t:settings.pattern_image_info"
+    },
+    {
+      "visible_if": "{{ section.settings.background_pattern != blank }}",
+      "type": "range",
+      "id": "background_pattern_size",
+      "label": "t:settings.pattern_size",
+      "min": 100,
+      "max": 2000,
+      "step": 20,
+      "unit": "px",
+      "default": 760
+    },
+    {
+      "visible_if": "{{ section.settings.background_pattern != blank }}",
+      "type": "select",
+      "id": "background_pattern_blend",
+      "label": "t:settings.pattern_blend",
+      "options": [
+        {
+          "value": "normal",
+          "label": "t:options.blend.normal"
+        },
+        {
+          "value": "multiply",
+          "label": "t:options.blend.multiply"
+        },
+        {
+          "value": "color-burn",
+          "label": "t:options.blend.color_burn"
+        },
+        {
+          "value": "luminosity",
+          "label": "t:options.blend.luminosity"
+        },
+        {
+          "value": "overlay",
+          "label": "t:options.blend.overlay"
+        },
+        {
+          "value": "soft-light",
+          "label": "t:options.blend.soft_light"
+        }
+      ],
+      "default": "color-burn"
+    },
+    {
+      "visible_if": "{{ section.settings.background_pattern != blank }}",
+      "type": "range",
+      "id": "background_pattern_opacity",
+      "label": "t:settings.pattern_opacity",
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 100
+    },
+    {
+      "visible_if": "{{ section.settings.background_pattern != blank }}",
+      "type": "checkbox",
+      "id": "background_pattern_fade",
+      "label": "t:settings.pattern_fade",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "wave_top",
+      "label": "t:settings.wave_top",
+      "info": "t:settings.wave_layer_info",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:options.wave_layer.none"
+        },
+        {
+          "value": "outer",
+          "label": "t:options.wave_layer.outer"
+        },
+        {
+          "value": "inner",
+          "label": "t:options.wave_layer.inner"
+        },
+        {
+          "value": "both",
+          "label": "t:options.wave_layer.both"
+        }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "select",
+      "id": "wave_bottom",
+      "label": "t:settings.wave_bottom",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:options.wave_layer.none"
+        },
+        {
+          "value": "outer",
+          "label": "t:options.wave_layer.outer"
+        },
+        {
+          "value": "inner",
+          "label": "t:options.wave_layer.inner"
+        },
+        {
+          "value": "both",
+          "label": "t:options.wave_layer.both"
+        }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "select",
+      "id": "shape_size",
+      "label": "t:settings.shape_size",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:options.shape_size.small"
+        },
+        {
+          "value": "medium",
+          "label": "t:options.shape_size.medium"
+        },
+        {
+          "value": "large",
+          "label": "t:options.shape_size.large"
+        }
+      ],
+      "default": "medium",
+      "visible_if": "{{ section.settings.wave_top == 'outer' or section.settings.wave_top == 'both' or section.settings.wave_bottom == 'outer' or section.settings.wave_bottom == 'both' }}"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.section_width.header"
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "t:sections.all.section_width.label",
+      "default": "inherit",
+      "options": [
+        {
+          "value": "inherit",
+          "label": "t:sections.all.section_width.options__1.label"
+        },
+        {
+          "value": "full",
+          "label": "t:sections.all.section_width.options__2.label"
+        },
+        {
+          "value": "wide",
+          "label": "t:sections.all.section_width.options__3.label"
+        },
+        {
+          "value": "standard",
+          "label": "t:sections.all.section_width.options__4.label"
+        },
+        {
+          "value": "narrow",
+          "label": "t:sections.all.section_width.options__5.label"
+        },
+        {
+          "value": "custom",
+          "label": "t:sections.all.section_width.options__6.label"
+        }
+      ]
+    },
+    {
+      "visible_if": "{{ section.settings.section_width == 'custom' }}",
+      "type": "range",
+      "id": "section_custom_width",
+      "label": "t:sections.all.section_width.custom.label",
+      "min": 600,
+      "max": 2000,
+      "step": 20,
+      "unit": "px",
+      "default": 1280
+    },
+    {
+      "type": "header",
+      "content": "t:headers.padding"
+    },
+    {
+      "type": "select",
+      "id": "padding_device",
+      "label": "t:settings.device",
+      "options": [
+        {
+          "value": "desktop",
+          "label": "t:options.device.desktop"
+        },
+        {
+          "value": "mobile",
+          "label": "t:options.device.mobile"
+        }
+      ],
+      "default": "desktop"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:settings.padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 120,
+      "visible_if": "{{ section.settings.padding_device == 'desktop' }}"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:settings.padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 120,
+      "visible_if": "{{ section.settings.padding_device == 'desktop' }}"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "t:settings.padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 56,
+      "visible_if": "{{ section.settings.padding_device == 'mobile' }}"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "t:settings.padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 56,
+      "visible_if": "{{ section.settings.padding_device == 'mobile' }}"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.video.name",
+      "category": "t:categories.sections.storytelling",
+      "blocks": {
+        "video": {
+          "type": "video",
+          "settings": {
+            "ratio": "landscape",
+            "radius": 40,
+            "border_width": 2,
+            "shadow": true,
+            "play_size": 100,
+            "scroll_effect": "grow",
+            "animation": "none"
+          }
+        }
+      },
+      "block_order": [
+        "video"
+      ]
+    }
+  ]
+}
+{% endschema %}

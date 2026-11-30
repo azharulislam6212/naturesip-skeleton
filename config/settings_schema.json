@@ -1854,6 +1854,17 @@
         "default": "fit"
       },
       {
+        "type": "range",
+        "id": "card_image_radius",
+        "min": 0,
+        "max": 40,
+        "step": 2,
+        "unit": "px",
+        "default": 0,
+        "label": "t:settings_schema.cards.image_radius",
+        "visible_if": "{{ settings.card_style == 'default' and settings.card_image_fit == 'fit' }}"
+      },
+      {
         "type": "checkbox",
         "id": "card_show_second_image",
         "label": "t:settings_schema.cards.second_image",

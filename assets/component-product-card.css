@@ -336,13 +336,24 @@
      corner so nothing pokes into the curve. Fill: edge to edge, cropped; the
      media's own rounded top corners clip it in line with the card. */
   .product-card--default .product-card__media[data-fit='fit'] > :is(img, video) {
-    inset: 4% 4% 0;
+    inset: 4% 4% 4%;
     width: 92%;
-    height: 96%;
+    height: 92%;
     padding: 0;
     object-fit: contain;
     object-position: center bottom;
-    border-radius: calc(var(--pc-radius) * 0.6) calc(var(--pc-radius) * 0.6) 0 0;
+    border-radius: var(--card-image-radius, 0);
+  }
+
+  /* Images: the box shrinks to the picture itself (auto size, capped by the
+     inset area, centred, sitting just above the divider), so all four rounded corners
+     land on the picture rather than on empty space around it. */
+  .product-card--default .product-card__media[data-fit='fit'] > img {
+    width: auto;
+    height: auto;
+    max-width: 92%;
+    max-height: 92%;
+    margin: auto auto 0;
   }
 
   .product-card--default .product-card__media[data-fit='fill'] > :is(img, video) {

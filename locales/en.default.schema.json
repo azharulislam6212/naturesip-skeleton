@@ -1373,7 +1373,8 @@
       "default_accent": "Accent",
       "default_accent_info": "Price, review count and quick view button.",
       "default_button": "Quick add button",
-      "default_star": "Rating stars"
+      "default_star": "Rating stars",
+      "image_radius": "Image corner radius"
     },
     "cart": {
       "name": "Cart",

@@ -169,6 +169,7 @@
       --card-title-size: {{ settings.card_title_size | divided_by: 16.0 }}rem;
       --card-title-case: {{ settings.card_title_case }};
       --card-shadow-offset: {{ settings.card_shadow_offset }}px;
+      --card-image-radius: {{ settings.card_image_radius | default: 0 }}px;
 
       {%- comment -%} Default product card (assets/component-product-card.css); `theme.*` product metafields override per card. {%- endcomment -%}
       {%- if settings.card_default_background != blank %}--pc-background: {{ settings.card_default_background }};{% endif -%}

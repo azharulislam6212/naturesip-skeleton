@@ -14,6 +14,10 @@
     theme.card_border            Color / text   card border (colour or CSS gradient)
     theme.card_shadow            Color          card shadow
     theme.card_divider           Color          wavy line under the image
+    theme.card_hover_background_image  File (image)  art that fades in behind the product on hover
+    theme.card_hover_background        Color / text  colour or CSS gradient that fades in on hover
+  Each product can have its own hover art/colour; without them the hover
+  defaults from Theme settings > Product card are used (or nothing).
 
   Media: the first image, the second image on hover (animated), and the first
   Shopify-hosted video autoplays (muted, looped) in place of the hover image.
@@ -90,6 +94,9 @@
   # on :root (snippets/theme-styles); product metafields override them here.
   assign card_vars = '--card-ratio: ' | append: ratio | append: ';'
   assign bg_image = nil
+  assign hover_image = nil
+  assign hover_image_url = nil
+  assign has_hover_bg = false
   if is_default
     assign mf = product.metafields.theme
     assign bg_image = mf.card_background_image.value | default: settings.card_default_bg_image
@@ -101,6 +108,25 @@
     assign border = mf.card_border.value
     assign shadow = mf.card_shadow.value
     assign divider = mf.card_divider.value
+
+    # Hover backdrop: art and/or colour that fade in over the panel.
+    assign hover_image = mf.card_hover_background_image.value | default: settings.card_default_hover_bg_image
+    if hover_image.preview_image
+      assign hover_image = hover_image.preview_image
+    endif
+    if hover_image != blank and hover_image.width == blank
+      # Generic file (e.g. an SVG not processed as an image): use its URL as is.
+      assign hover_image_url = hover_image.url
+      assign hover_image = nil
+    endif
+
+    assign hover_bg = mf.card_hover_background.value
+    if hover_bg != blank
+      assign card_vars = card_vars | append: '--pc-hover-background: ' | append: hover_bg | append: ';'
+    endif
+    if hover_bg != blank or settings.card_default_hover_background != blank or hover_image != blank or hover_image_url != blank
+      assign has_hover_bg = true
+    endif
 
     if bg != blank
       assign card_vars = card_vars | append: '--pc-background: ' | append: bg | append: ';'
@@ -142,6 +168,15 @@
       <div class="product-card__backdrop" aria-hidden="true">
         {%- if bg_image != blank -%}
           {{ bg_image | image_url: width: 900 | image_tag: loading: 'lazy', sizes: sizes, widths: '300, 450, 600, 900', alt: '', class: 'product-card__backdrop-image' }}
+        {%- endif -%}
+        {%- if has_hover_bg -%}
+          <div class="product-card__backdrop-hover">
+            {%- if hover_image != blank -%}
+              {{ hover_image | image_url: width: 900 | image_tag: loading: 'lazy', sizes: sizes, widths: '300, 450, 600, 900', alt: '', class: 'product-card__backdrop-image' }}
+            {%- elsif hover_image_url != blank -%}
+              <img src="{{ hover_image_url }}" alt="" width="421" height="297" loading="lazy" class="product-card__backdrop-image">
+            {%- endif -%}
+          </div>
         {%- endif -%}
       </div>
     {%- endif -%}

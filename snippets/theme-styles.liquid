@@ -173,6 +173,7 @@
 
       {%- comment -%} Default product card (assets/component-product-card.css); `theme.*` product metafields override per card. {%- endcomment -%}
       {%- if settings.card_default_background != blank %}--pc-background: {{ settings.card_default_background }};{% endif -%}
+      {%- if settings.card_default_hover_background != blank %}--pc-hover-background: {{ settings.card_default_hover_background }};{% endif -%}
       {%- if settings.card_default_border != blank %}--pc-border: {{ settings.card_default_border }};{% endif -%}
       {%- if settings.card_default_divider != blank %}--pc-divider: {{ settings.card_default_divider }};{% endif -%}
       {%- if settings.card_default_surface != blank %}--pc-surface: {{ settings.card_default_surface }};{% endif -%}

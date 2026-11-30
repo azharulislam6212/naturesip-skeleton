@@ -2014,6 +2014,21 @@
       },
       {
         "type": "color_background",
+        "id": "card_default_hover_background",
+        "label": "t:settings_schema.cards.default_hover_background",
+        "default": "linear-gradient(110deg, rgba(58, 45, 91, 1) 0%, rgba(76, 53, 81, 1) 50%, rgba(104, 67, 67, 1) 100%)",
+        "visible_if": "{{ settings.card_style == 'default' }}",
+        "info": "t:settings_schema.cards.default_hover_background_info"
+      },
+      {
+        "type": "image_picker",
+        "id": "card_default_hover_bg_image",
+        "label": "t:settings_schema.cards.default_hover_bg_image",
+        "visible_if": "{{ settings.card_style == 'default' }}",
+        "info": "t:settings_schema.cards.default_hover_bg_image_info"
+      },
+      {
+        "type": "color_background",
         "id": "card_default_border",
         "label": "t:settings_schema.cards.default_border",
         "default": "linear-gradient(180deg, rgba(250, 198, 122, 1) 0%, rgba(254, 138, 128, 1) 100%)",

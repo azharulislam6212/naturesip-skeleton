@@ -4,8 +4,8 @@
   (`_floating-image` blocks) decorate the section; the background can carry
   a repeating pattern (snippets/background.liquid).
 
-  With no collection chosen, the store's own products fill the section, so it
-  shows different products from the start; an empty store gets placeholders.
+  With no collection chosen (or an empty one), placeholder cards show, each
+  with a different placeholder product.
 {%- endcomment -%}
 
 {{ 'section-featured-collection.css' | asset_url | stylesheet_tag }}
@@ -13,9 +13,7 @@
 {%- liquid
   assign s = section.settings
   assign products = s.collection.products
-  if s.collection == blank
-    assign products = collections.all.products
-  endif
+  assign placeholders = 'product-1,product-2,product-3,product-4,product-5,product-6' | split: ','
   assign column_style = '--columns-desktop: ' | append: s.columns_desktop | append: '; --columns-tablet: ' | append: s.columns_tablet | append: '; --columns-mobile: ' | append: s.columns_mobile | append: ';'
 -%}
 
@@ -43,15 +41,15 @@
           {%- for product in products limit: s.limit -%}
             <li class="slider__slide">{% render 'product-card', product: product, section_id: section.id %}</li>
           {%- else -%}
-            {%- for i in (1..4) -%}
-              <li class="slider__slide">{% render 'product-card', section_id: section.id %}</li>
+            {%- for placeholder in placeholders limit: s.limit -%}
+              <li class="slider__slide">{% render 'product-card', section_id: section.id, placeholder: placeholder %}</li>
             {%- endfor -%}
           {%- endfor -%}
         </ul>
         {%- liquid
           assign slide_count = products.size | at_most: s.limit
           if slide_count == 0
-            assign slide_count = 4
+            assign slide_count = placeholders.size | at_most: s.limit
           endif
         -%}
         {% render 'carousel-controls', settings: s, slides: slide_count %}
@@ -61,8 +59,8 @@
         {%- for product in products limit: s.limit -%}
           <li>{% render 'product-card', product: product, section_id: section.id %}</li>
         {%- else -%}
-          {%- for i in (1..4) -%}
-            <li>{% render 'product-card', section_id: section.id %}</li>
+          {%- for placeholder in placeholders limit: s.limit -%}
+            <li>{% render 'product-card', section_id: section.id, placeholder: placeholder %}</li>
           {%- endfor -%}
         {%- endfor -%}
       </ul>

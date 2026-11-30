@@ -1,12 +1,21 @@
 {% doc %}
   One testimonial card: rating, quote, author and an optional photo or product.
+  In the section's Scatter layout the card is a speech bubble with the photo
+  (a cut-out face works best) under its tail, and it drifts with the scroll.
 
   @example
   {% content_for 'block', type: '_testimonial', id: 'testimonial' %}
 {% enddoc %}
 
-{%- assign s = block.settings -%}
-<li class="testimonial slider__slide" {% render 'animation-attributes' %} {{ block.shopify_attributes }}>
+{%- liquid
+  assign s = block.settings
+  assign scatter = false
+  if section.settings.layout == 'scatter'
+    assign scatter = true
+  endif
+-%}
+
+{%- capture card -%}
   <figure class="testimonial__card color-{{ s.color_scheme.id }}">
     {%- if s.rating > 0 -%}
       <span
@@ -18,11 +27,11 @@
     {%- endif -%}
     <blockquote class="testimonial__quote rte">{{ s.quote }}</blockquote>
     <figcaption class="testimonial__author">
-      {%- if s.image != blank -%}
+      {%- if s.image != blank and scatter == false -%}
         {{ s.image | image_url: width: 120 | image_tag: alt: '', width: 48, height: 48, loading: 'lazy', class: 'testimonial__avatar' }}
       {%- endif -%}
       <span>
-        <strong>{{ s.author | escape }}</strong>
+        <strong class="testimonial__name">{{ s.author | escape }}</strong>
         {%- if s.product != blank -%}
           <a class="testimonial__product" href="{{ s.product.url }}">{{ s.product.title | escape }}</a>
         {%- elsif s.role != blank -%}
@@ -31,6 +40,20 @@
       </span>
     </figcaption>
   </figure>
+{%- endcapture -%}
+
+<li class="testimonial slider__slide" {% render 'animation-attributes' %} {{ block.shopify_attributes }}>
+  {%- if scatter -%}
+    {%- comment -%} Scatter: a speech bubble with the face under its tail, drifting at its own pace as the page scrolls. {%- endcomment -%}
+    <scroll-media class="testimonial__drift" data-range="through">
+      {{ card }}
+      {%- if s.image != blank -%}
+        {{ s.image | image_url: width: 160 | image_tag: alt: '', width: 56, height: 56, loading: 'lazy', class: 'testimonial__face' }}
+      {%- endif -%}
+    </scroll-media>
+  {%- else -%}
+    {{ card }}
+  {%- endif -%}
 </li>
 
 {% schema %}

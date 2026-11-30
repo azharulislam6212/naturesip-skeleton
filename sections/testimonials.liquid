@@ -1,32 +1,45 @@
-{%- comment -%} Testimonials: review cards in a slider or grid, optionally tilted like sticky notes. {%- endcomment -%}
+{%- comment -%}
+  Testimonials: review cards in a slider or a grid (optionally tilted like
+  sticky notes), or Scatter: speech bubbles scattered left and right that
+  scroll up past a heading pinned in place, each drifting at its own pace.
+{%- endcomment -%}
 
 {{ 'section-testimonials.css' | asset_url | stylesheet_tag }}
 
 {%- assign s = section.settings -%}
 <section
-  class="section section-surface testimonials color-{{ s.color_scheme.id }} spacing-style"
-  style="{%- render 'spacing-style', settings: s -%} --columns-desktop: {{ s.columns_desktop }}; --columns-tablet: 2;"
+  class="section section-surface testimonials testimonials--{{ s.layout }} color-{{ s.color_scheme.id }} spacing-style"
+  style="{%- render 'spacing-style', settings: s -%} --columns-desktop: {{ s.columns_desktop }}; --columns-tablet: 2;{% if s.card_color != blank %} --testimonial-card: {{ s.card_color }};{% endif %}"
   {% render 'shape-attributes', settings: s %}
   {% if s.tilt %}
     data-tilt
   {% endif %}
+  {% if s.layout == 'scatter' and s.sticky_heading %}
+    data-sticky-heading
+  {% endif %}
 >
   {% render 'background', settings: s %}
 
-  <div class="layout-stack" style="--gap: var(--space-2xl);">
-    {% content_for 'block', type: 'section-heading', id: 'heading' %}
+  <div class="layout-stack testimonials__content" style="--gap: var(--space-2xl);">
+    <div class="testimonials__heading">
+      {% content_for 'block', type: 'section-heading', id: 'heading' %}
+    </div>
     {%- liquid
       assign carousel = false
       assign mobile_only = false
       if s.layout == 'carousel'
         assign carousel = true
-      elsif s.carousel_on_mobile
+      elsif s.layout == 'grid' and s.carousel_on_mobile
         assign carousel = true
         assign mobile_only = true
       endif
     -%}
     {%- capture blocks -%}{% content_for 'blocks' %}{%- endcapture -%}
-    {%- if carousel -%}
+    {%- if s.layout == 'scatter' -%}
+      <ul class="testimonials__scatter" role="list">
+        {{ blocks }}
+      </ul>
+    {%- elsif carousel -%}
       <slider-component
         class="testimonials__slider"
         aria-roledescription="{{ 'accessibility.carousel' | t }}"
@@ -68,6 +81,10 @@
         {
           "value": "grid",
           "label": "t:options.list_layout.grid"
+        },
+        {
+          "value": "scatter",
+          "label": "t:options.list_layout.scatter"
         }
       ],
       "default": "carousel"
@@ -86,13 +103,30 @@
       "min": 1,
       "max": 4,
       "step": 1,
-      "default": 3
+      "default": 3,
+      "visible_if": "{{ section.settings.layout != 'scatter' }}"
     },
     {
       "type": "checkbox",
       "id": "tilt",
       "label": "t:settings.tilt_cards",
-      "default": true
+      "default": true,
+      "visible_if": "{{ section.settings.layout != 'scatter' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "sticky_heading",
+      "label": "t:settings.sticky_heading",
+      "info": "t:settings.sticky_heading_info",
+      "default": true,
+      "visible_if": "{{ section.settings.layout == 'scatter' }}"
+    },
+    {
+      "type": "color",
+      "id": "card_color",
+      "label": "t:settings.card_color",
+      "info": "t:settings.card_color_info",
+      "visible_if": "{{ section.settings.layout == 'scatter' }}"
     },
     {
       "type": "header",
@@ -337,89 +371,118 @@
       "visible_if": "{{ section.settings.background_image != blank }}"
     },
     {
+      "type": "image_picker",
+      "id": "background_pattern",
+      "label": "t:settings.pattern_image",
+      "info": "t:settings.pattern_image_info"
+    },
+    {
+      "visible_if": "{{ section.settings.background_pattern != blank }}",
+      "type": "range",
+      "id": "background_pattern_size",
+      "label": "t:settings.pattern_size",
+      "min": 100,
+      "max": 2000,
+      "step": 20,
+      "unit": "px",
+      "default": 760
+    },
+    {
+      "visible_if": "{{ section.settings.background_pattern != blank }}",
       "type": "select",
-      "id": "shape_top",
-      "label": "t:settings.shape_top",
+      "id": "background_pattern_blend",
+      "label": "t:settings.pattern_blend",
+      "options": [
+        {
+          "value": "normal",
+          "label": "t:options.blend.normal"
+        },
+        {
+          "value": "multiply",
+          "label": "t:options.blend.multiply"
+        },
+        {
+          "value": "color-burn",
+          "label": "t:options.blend.color_burn"
+        },
+        {
+          "value": "luminosity",
+          "label": "t:options.blend.luminosity"
+        },
+        {
+          "value": "overlay",
+          "label": "t:options.blend.overlay"
+        },
+        {
+          "value": "soft-light",
+          "label": "t:options.blend.soft_light"
+        }
+      ],
+      "default": "color-burn"
+    },
+    {
+      "visible_if": "{{ section.settings.background_pattern != blank }}",
+      "type": "range",
+      "id": "background_pattern_opacity",
+      "label": "t:settings.pattern_opacity",
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 100
+    },
+    {
+      "visible_if": "{{ section.settings.background_pattern != blank }}",
+      "type": "checkbox",
+      "id": "background_pattern_fade",
+      "label": "t:settings.pattern_fade",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "wave_top",
+      "label": "t:settings.wave_top",
+      "info": "t:settings.wave_layer_info",
       "options": [
         {
           "value": "none",
-          "label": "t:options.shape.none"
+          "label": "t:options.wave_layer.none"
         },
         {
-          "value": "wave",
-          "label": "t:options.shape.wave"
+          "value": "outer",
+          "label": "t:options.wave_layer.outer"
         },
         {
-          "value": "waves",
-          "label": "t:options.shape.waves"
+          "value": "inner",
+          "label": "t:options.wave_layer.inner"
         },
         {
-          "value": "curve",
-          "label": "t:options.shape.curve"
-        },
-        {
-          "value": "arch",
-          "label": "t:options.shape.arch"
-        },
-        {
-          "value": "slant",
-          "label": "t:options.shape.slant"
-        },
-        {
-          "value": "triangle",
-          "label": "t:options.shape.triangle"
-        },
-        {
-          "value": "zigzag",
-          "label": "t:options.shape.zigzag"
-        },
-        {
-          "value": "scallop",
-          "label": "t:options.shape.scallop"
+          "value": "both",
+          "label": "t:options.wave_layer.both"
         }
       ],
       "default": "none"
     },
     {
       "type": "select",
-      "id": "shape_bottom",
-      "label": "t:settings.shape_bottom",
+      "id": "wave_bottom",
+      "label": "t:settings.wave_bottom",
       "options": [
         {
           "value": "none",
-          "label": "t:options.shape.none"
+          "label": "t:options.wave_layer.none"
         },
         {
-          "value": "wave",
-          "label": "t:options.shape.wave"
+          "value": "outer",
+          "label": "t:options.wave_layer.outer"
         },
         {
-          "value": "waves",
-          "label": "t:options.shape.waves"
+          "value": "inner",
+          "label": "t:options.wave_layer.inner"
         },
         {
-          "value": "curve",
-          "label": "t:options.shape.curve"
-        },
-        {
-          "value": "arch",
-          "label": "t:options.shape.arch"
-        },
-        {
-          "value": "slant",
-          "label": "t:options.shape.slant"
-        },
-        {
-          "value": "triangle",
-          "label": "t:options.shape.triangle"
-        },
-        {
-          "value": "zigzag",
-          "label": "t:options.shape.zigzag"
-        },
-        {
-          "value": "scallop",
-          "label": "t:options.shape.scallop"
+          "value": "both",
+          "label": "t:options.wave_layer.both"
         }
       ],
       "default": "none"
@@ -443,7 +506,7 @@
         }
       ],
       "default": "medium",
-      "visible_if": "{{ section.settings.shape_top != 'none' or section.settings.shape_bottom != 'none' }}"
+      "visible_if": "{{ section.settings.wave_top == 'outer' or section.settings.wave_top == 'both' or section.settings.wave_bottom == 'outer' or section.settings.wave_bottom == 'both' }}"
     },
     {
       "type": "header",
@@ -562,7 +625,10 @@
       "name": "t:sections.testimonials.name",
       "category": "t:categories.sections.storytelling",
       "settings": {
-        "shape_bottom": "wave"
+        "layout": "scatter",
+        "wave_top": "outer",
+        "wave_bottom": "outer",
+        "card_color": "#fac67a"
       },
       "blocks": {
         "heading": {

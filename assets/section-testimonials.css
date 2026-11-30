@@ -58,3 +58,148 @@
     font-size: 0.875rem;
   }
 }
+
+/* ---------- Scatter: speech bubbles scrolling past a pinned heading ---------- */
+@layer sections {
+  .testimonials--scatter {
+    --testimonial-card: var(--color-background);
+    --bubble-ink: var(--color-heading-stroke, #010507);
+  }
+
+  .testimonials__heading {
+    position: relative;
+    z-index: 0;
+  }
+
+  .testimonials__scatter {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xl);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .testimonials--scatter .testimonial {
+    width: min(100%, 26rem);
+    margin-inline: auto;
+  }
+
+  .testimonial__drift {
+    display: block;
+  }
+
+  .testimonials--scatter .testimonial__card {
+    position: relative;
+    height: auto;
+    padding: var(--space-lg) var(--space-lg) var(--space-md);
+    border: 1px solid var(--bubble-ink);
+    border-radius: 1.125rem;
+    background: var(--testimonial-card);
+    box-shadow: 4px 4px 0 var(--bubble-ink);
+    color: var(--color-foreground);
+    rotate: var(--tilt, -3deg);
+  }
+
+  /* The tail, bottom left, pointing at the face. */
+  .testimonials--scatter .testimonial__card::after {
+    content: '';
+    position: absolute;
+    inset-block-end: -0.6rem;
+    inset-inline-start: 2.25rem;
+    width: 1.1rem;
+    height: 1.1rem;
+    border-inline-end: 1px solid var(--bubble-ink);
+    border-block-end: 1px solid var(--bubble-ink);
+    background: var(--testimonial-card);
+    rotate: 45deg;
+    skew: -12deg -12deg;
+  }
+
+  .testimonials--scatter .rating__stars::before {
+    background: linear-gradient(90deg, #ff6543, #e74e75 var(--percent), color-mix(in srgb, var(--color-foreground) 22%, transparent) var(--percent));
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+
+  .testimonials--scatter .testimonial__quote {
+    font-size: 1rem;
+    font-weight: var(--font-body--weight-bold, 500);
+    line-height: 1.45;
+  }
+
+  .testimonials--scatter .testimonial__author {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .testimonials--scatter .testimonial__name {
+    background-image: var(--gradient-accent);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-family: var(--font-heading--family);
+    text-transform: uppercase;
+  }
+
+  .testimonials--scatter .testimonial__role {
+    color: var(--color-foreground);
+  }
+
+  .testimonial__face {
+    display: block;
+    width: 3.5rem;
+    height: auto;
+    margin-block-start: 0.9rem;
+    margin-inline-start: 1.4rem;
+  }
+
+  /* Each card leans and drifts its own way (progress 0 → 1 through the view). */
+  .testimonials--scatter .testimonial:nth-child(4n + 1) { --tilt: -4deg; --drift: 4rem; }
+  .testimonials--scatter .testimonial:nth-child(4n + 2) { --tilt: -3deg; --drift: 7rem; }
+  .testimonials--scatter .testimonial:nth-child(4n + 3) { --tilt: 4deg; --drift: 5rem; }
+  .testimonials--scatter .testimonial:nth-child(4n + 4) { --tilt: 3deg; --drift: 8rem; }
+
+  .testimonials--scatter .testimonial__drift {
+    translate: 0 calc((0.5 - var(--progress, 0.5)) * var(--drift, 0rem));
+  }
+
+  @media (min-width: 750px) {
+    /* Pinned heading: the cards scroll up past it. */
+    .testimonials[data-sticky-heading] .testimonials__heading {
+      position: sticky;
+      top: calc(var(--header-height, 0px) + var(--space-xl));
+    }
+
+    /* Two loose columns, left and right, overlapping in height. */
+    .testimonials__scatter {
+      gap: 0;
+      padding-block-start: var(--space-md);
+    }
+
+    .testimonials--scatter .testimonial {
+      width: min(32%, 26rem);
+      margin-inline: 0;
+    }
+
+    .testimonials--scatter .testimonial:nth-child(odd) {
+      margin-inline-start: 7%;
+    }
+
+    .testimonials--scatter .testimonial:nth-child(even) {
+      margin-inline-start: 59%;
+    }
+
+    .testimonials--scatter .testimonial + .testimonial {
+      margin-block-start: -4.5rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .testimonials--scatter .testimonial__drift {
+      translate: none;
+    }
+  }
+}

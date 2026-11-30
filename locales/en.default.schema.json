@@ -513,7 +513,8 @@
     "list_layout": {
       "grid": "Grid",
       "slider": "Slider",
-      "carousel": "Carousel"
+      "carousel": "Carousel",
+      "scatter": "Scatter (scrolling bubbles)"
     },
     "max_width": {
       "custom": "Custom",
@@ -1310,7 +1311,11 @@
     "video_cover_info": "Shown until the video plays. Defaults to the video preview or the YouTube thumbnail.",
     "hard_shadow": "Shadow",
     "play_button_size": "Play button size",
-    "scroll_effect": "Scroll effect"
+    "scroll_effect": "Scroll effect",
+    "sticky_heading": "Pin heading while cards scroll",
+    "sticky_heading_info": "Desktop only. The cards scroll up past the heading.",
+    "card_color": "Card color",
+    "card_color_info": "Leave empty to use each card's color scheme."
   },
   "settings_schema": {
     "animations": {

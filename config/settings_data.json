@@ -218,6 +218,45 @@
           "border": "#e5e1e8",
           "shadow": "#1a1020"
         }
+      },
+      "scheme-6": {
+        "settings": {
+          "background": "#FEF0DC",
+          "background_gradient": "linear-gradient(\n  180deg,\n  rgba(254, 138, 128, 0.3) 0%,\n  rgba(250, 198, 122, 0.2) 25%,\n  rgba(250, 198, 122, 0) 50%,\n  rgba(250, 198, 122, 0.2) 75%,\n  rgba(254, 138, 128, 0.3) 100%\n)",
+          "text": "#1a1020",
+          "subtext": "#5a4b5e",
+          "heading": "#1a1020",
+          "heading_gradient": "linear-gradient(90deg, rgba(250, 198, 122, 1), rgba(254, 138, 128, 1) 100%)",
+          "heading_stroke": "#1a1020",
+          "highlight": "#c2357a",
+          "highlight_gradient": "linear-gradient(90deg, rgba(218, 73, 141, 1), rgba(105, 36, 124, 1) 100%)",
+          "accent": "#69247c",
+          "accent_gradient": "linear-gradient(270deg, rgba(100, 13, 95, 1), rgba(138, 46, 143, 1) 100%)",
+          "on_accent": "#ffffff",
+          "sale": "#c2185b",
+          "primary_button": "#69247c",
+          "primary_button_gradient": "linear-gradient(270deg, rgba(100, 13, 95, 1), rgba(138, 46, 143, 1) 100%)",
+          "primary_button_label": "#ffffff",
+          "primary_button_border": "#1a1020",
+          "primary_button_hover": "#fe8a80",
+          "primary_button_gradient_hover": "linear-gradient(90deg, rgba(250, 198, 122, 1), rgba(254, 138, 128, 1) 100%)",
+          "primary_button_label_hover": "#1a1020",
+          "primary_button_border_hover": "#1a1020",
+          "secondary_button": "#ffffff",
+          "secondary_button_gradient": "",
+          "secondary_button_label": "#1a1020",
+          "secondary_button_border": "#1a1020",
+          "secondary_button_hover": "#fac67a",
+          "secondary_button_gradient_hover": "linear-gradient(90deg, rgba(250, 198, 122, 1), rgba(254, 138, 128, 1) 100%)",
+          "secondary_button_label_hover": "#1a1020",
+          "secondary_button_border_hover": "#1a1020",
+          "card": "#ffffff",
+          "input_background": "#ffffff",
+          "input_text": "#1a1020",
+          "input_border": "#69247c",
+          "border": "#e7c9d6",
+          "shadow": "#1a1020"
+        }
       }
     }
   },

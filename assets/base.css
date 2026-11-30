@@ -736,6 +736,28 @@
     }
   }
 
+  /* Likewise below a bottom shape: the shape reaches down over the next
+     section, which gets that much more top padding. (A marquee cancels the
+     overlap instead: section-marquee.css.) */
+  .shopify-section:has(> [data-shape-bottom]) + .shopify-section > .spacing-style:not([data-shape-top], .marquee-section) {
+    --prev-shape-height: clamp(2.5rem, 6vw, 5rem);
+    padding-block-start: calc(var(--padding-top-mobile, 0px) + var(--prev-shape-height));
+  }
+
+  .shopify-section:has(> [data-shape-bottom][data-shape-size='small']) + .shopify-section > .spacing-style {
+    --prev-shape-height: clamp(1.5rem, 3.5vw, 3rem);
+  }
+
+  .shopify-section:has(> [data-shape-bottom][data-shape-size='large']) + .shopify-section > .spacing-style {
+    --prev-shape-height: clamp(3.5rem, 9vw, 8rem);
+  }
+
+  @media (min-width: 750px) {
+    .shopify-section:has(> [data-shape-bottom]) + .shopify-section > .spacing-style:not([data-shape-top], .marquee-section) {
+      padding-block-start: calc(var(--padding-top, 0px) + var(--prev-shape-height));
+    }
+  }
+
   /* ---------- Layout container used by sections & group blocks ---------- */
   .layout-stack {
     display: flex;

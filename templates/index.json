@@ -688,6 +688,7 @@
               "type": "icon",
               "settings": {
                 "icon": "ban",
+                "size_preset": "large",
                 "use_custom_color": false,
                 "color": "#69247c",
                 "padding_device": "desktop",
@@ -700,8 +701,7 @@
                 "padding_left_mobile": 0,
                 "padding_right_mobile": 0,
                 "animation": "theme",
-                "animation_delay": 0,
-                "size_preset": "large"
+                "animation_delay": 0
               },
               "blocks": {}
             },
@@ -807,6 +807,7 @@
               "type": "icon",
               "settings": {
                 "icon": "drop",
+                "size_preset": "large",
                 "use_custom_color": false,
                 "color": "#69247c",
                 "padding_device": "desktop",
@@ -819,8 +820,7 @@
                 "padding_left_mobile": 0,
                 "padding_right_mobile": 0,
                 "animation": "theme",
-                "animation_delay": 0,
-                "size_preset": "large"
+                "animation_delay": 0
               },
               "blocks": {}
             },
@@ -926,6 +926,7 @@
               "type": "icon",
               "settings": {
                 "icon": "leaf",
+                "size_preset": "large",
                 "use_custom_color": false,
                 "color": "#69247c",
                 "padding_device": "desktop",
@@ -938,8 +939,7 @@
                 "padding_left_mobile": 0,
                 "padding_right_mobile": 0,
                 "animation": "theme",
-                "animation_delay": 0,
-                "size_preset": "large"
+                "animation_delay": 0
               },
               "blocks": {}
             },
@@ -1045,6 +1045,7 @@
               "type": "icon",
               "settings": {
                 "icon": "sparkle",
+                "size_preset": "large",
                 "use_custom_color": false,
                 "color": "#69247c",
                 "padding_device": "desktop",
@@ -1057,8 +1058,7 @@
                 "padding_left_mobile": 0,
                 "padding_right_mobile": 0,
                 "animation": "theme",
-                "animation_delay": 0,
-                "size_preset": "large"
+                "animation_delay": 0
               },
               "blocks": {}
             },
@@ -1164,6 +1164,7 @@
               "type": "icon",
               "settings": {
                 "icon": "bolt",
+                "size_preset": "large",
                 "use_custom_color": false,
                 "color": "#69247c",
                 "padding_device": "desktop",
@@ -1176,8 +1177,7 @@
                 "padding_left_mobile": 0,
                 "padding_right_mobile": 0,
                 "animation": "theme",
-                "animation_delay": 0,
-                "size_preset": "large"
+                "animation_delay": 0
               },
               "blocks": {}
             },
@@ -1398,6 +1398,8 @@
       ],
       "settings": {
         "columns": 5,
+        "columns_tablet": 3,
+        "columns_mobile": "2",
         "stagger": true,
         "connectors": true,
         "color_scheme": "scheme-1",
@@ -1411,9 +1413,7 @@
         "padding_top": 80,
         "padding_bottom": 0,
         "padding_top_mobile": 48,
-        "padding_bottom_mobile": 48,
-        "columns_tablet": 3,
-        "columns_mobile": "2"
+        "padding_bottom_mobile": 48
       }
     },
     "marquee": {
@@ -1431,8 +1431,8 @@
           "type": "icon",
           "settings": {
             "icon": "sparkle",
-            "animation": "none",
-            "size_preset": "small"
+            "size_preset": "small",
+            "animation": "none"
           }
         },
         "text_2": {
@@ -1447,8 +1447,8 @@
           "type": "icon",
           "settings": {
             "icon": "sparkle",
-            "animation": "none",
-            "size_preset": "small"
+            "size_preset": "small",
+            "animation": "none"
           }
         },
         "text_3": {
@@ -1463,8 +1463,8 @@
           "type": "icon",
           "settings": {
             "icon": "sparkle",
-            "animation": "none",
-            "size_preset": "small"
+            "size_preset": "small",
+            "animation": "none"
           }
         },
         "text_4": {
@@ -1479,8 +1479,8 @@
           "type": "icon",
           "settings": {
             "icon": "sparkle",
-            "animation": "none",
-            "size_preset": "small"
+            "size_preset": "small",
+            "animation": "none"
           }
         },
         "text_5": {
@@ -1495,8 +1495,8 @@
           "type": "icon",
           "settings": {
             "icon": "sparkle",
-            "animation": "none",
-            "size_preset": "small"
+            "size_preset": "small",
+            "animation": "none"
           }
         }
       },
@@ -1516,18 +1516,18 @@
         "speed": 35,
         "reverse": false,
         "tilt": 1.3,
-        "color_scheme": "scheme-5",
-        "padding_device": "desktop",
-        "padding_top": 24,
-        "padding_bottom": 24,
-        "padding_top_mobile": 16,
-        "padding_bottom_mobile": 16,
         "border_position": "both",
         "border_style": "dashed",
         "border_width": 1,
         "border_color_top": "#fac67a",
         "border_color_bottom": "#fe8a80",
-        "panel_color_scheme": "scheme-5"
+        "color_scheme": "scheme-5",
+        "panel_color_scheme": "scheme-5",
+        "padding_device": "desktop",
+        "padding_top": 24,
+        "padding_bottom": 24,
+        "padding_top_mobile": 16,
+        "padding_bottom_mobile": 16
       }
     },
     "highlights": {
@@ -1870,6 +1870,15 @@
         "f_6"
       ],
       "settings": {
+        "image_width": 540,
+        "image_bleed": true,
+        "zigzag": true,
+        "zigzag_offset": 112,
+        "uppercase": true,
+        "show_waves": true,
+        "wave_position": 29,
+        "wave_opacity": 10,
+        "wave_speed": 20,
         "color_scheme": "scheme-2",
         "background_image_opacity": 100,
         "shape_top": "wave",
@@ -1881,16 +1890,7 @@
         "padding_top": 80,
         "padding_bottom": 80,
         "padding_top_mobile": 48,
-        "padding_bottom_mobile": 48,
-        "image_bleed": true,
-        "zigzag": true,
-        "zigzag_offset": 112,
-        "uppercase": true,
-        "show_waves": true,
-        "wave_position": 29,
-        "wave_opacity": 10,
-        "wave_speed": 20,
-        "image_width": 540
+        "padding_bottom_mobile": 48
       }
     },
     "comparison": {
@@ -2051,7 +2051,6 @@
           ]
         }
       },
-      "block_order": [],
       "settings": {
         "color_scheme": "scheme-1",
         "background_image_opacity": 100,
@@ -2212,6 +2211,12 @@
         "carousel_color_scheme": "",
         "color_scheme": "scheme-4",
         "background_image_opacity": 100,
+        "background_pattern_size": 760,
+        "background_pattern_blend": "color-burn",
+        "background_pattern_opacity": 100,
+        "background_pattern_fade": true,
+        "wave_top": "both",
+        "wave_bottom": "inner",
         "shape_size": "large",
         "section_width": "inherit",
         "section_custom_width": 1280,
@@ -2219,13 +2224,7 @@
         "padding_top": 16,
         "padding_bottom": 80,
         "padding_top_mobile": 16,
-        "padding_bottom_mobile": 48,
-        "background_pattern_fade": true,
-        "background_pattern_blend": "color-burn",
-        "background_pattern_size": 760,
-        "background_pattern_opacity": 100,
-        "wave_top": "both",
-        "wave_bottom": "inner"
+        "padding_bottom_mobile": 48
       }
     },
     "video": {
@@ -2265,42 +2264,6 @@
     "testimonials": {
       "type": "testimonials",
       "blocks": {
-        "t_1": {
-          "type": "_testimonial",
-          "settings": {
-            "rating": 5,
-            "quote": "<p>The perfect pick-me-up during my busy workday. Refreshing, energizing and no crash!</p>",
-            "author": "Sarah M.",
-            "role": "",
-            "product": "",
-            "color_scheme": "scheme-5"
-          },
-          "blocks": {}
-        },
-        "t_2": {
-          "type": "_testimonial",
-          "settings": {
-            "rating": 5,
-            "quote": "<p>Finally an energy drink that doesn't upset my stomach. The berry flavor is amazing.</p>",
-            "author": "Daniel R.",
-            "role": "",
-            "product": "",
-            "color_scheme": "scheme-4"
-          },
-          "blocks": {}
-        },
-        "t_3": {
-          "type": "_testimonial",
-          "settings": {
-            "rating": 5,
-            "quote": "<p>I swapped my afternoon coffee for this and never looked back.</p>",
-            "author": "Priya K.",
-            "role": "",
-            "product": "",
-            "color_scheme": "scheme-5"
-          },
-          "blocks": {}
-        },
         "heading": {
           "type": "section-heading",
           "static": true,
@@ -2312,7 +2275,7 @@
             "max_width": 900,
             "gap": 12,
             "gap_mobile": 10,
-            "action": "arrows",
+            "action": "none",
             "button_label": "View all",
             "button_link": "",
             "button_style": "secondary",
@@ -2377,14 +2340,14 @@
             "text": {
               "type": "text",
               "settings": {
-                "text": "<p>Don't just take our word for it. Hear what our customers say.</p>",
-                "type_preset": "default",
+                "text": "<p>Don't just take our word for it hear what our customers have to say about their NatureSip experience.</p>",
+                "type_preset": "custom",
                 "custom_font": "body",
-                "custom_size": 24,
-                "custom_size_mobile": 20,
-                "custom_line_height": "normal",
+                "custom_size": 16,
+                "custom_size_mobile": 14,
+                "custom_line_height": "snug",
                 "custom_letter_spacing": 0,
-                "custom_case": "none",
+                "custom_case": "uppercase",
                 "text_color": "scheme",
                 "custom_color": "#1a1020",
                 "gradient": "",
@@ -2392,8 +2355,8 @@
                 "highlight_gradient": "",
                 "alignment": "center",
                 "alignment_mobile": "center",
-                "max_width_preset": "large",
-                "max_width": 600,
+                "max_width_preset": "custom",
+                "max_width": 720,
                 "width": "fit",
                 "custom_width": 100,
                 "custom_width_mobile": 100,
@@ -2417,18 +2380,95 @@
             "heading",
             "text"
           ]
+        },
+        "t_1": {
+          "type": "_testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "<p>“Citrus Burst is the perfect pick me up during my busy workday. It's refreshing, energizing, and never leaves me with a crash!”</p>",
+            "author": "Sarah M.",
+            "role": "Marketing Director",
+            "product": "",
+            "color_scheme": "scheme-5"
+          },
+          "blocks": {}
+        },
+        "t_2": {
+          "type": "_testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "<p>“The natural ingredients in Citrus Burst make it the ideal drink for a healthy, sustained boost. I recommend it to all my clients!”</p>",
+            "author": "Emily W.",
+            "role": "Nutritionist",
+            "product": "",
+            "color_scheme": "scheme-5"
+          },
+          "blocks": {}
+        },
+        "t_3": {
+          "type": "_testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "<p>“I love how Citrus Burst supports my gut health while giving me the energy I need to power through my day. A must-have for wellness!”</p>",
+            "author": "Jessica T.",
+            "role": "Health Coach",
+            "product": "",
+            "color_scheme": "scheme-5"
+          },
+          "blocks": {}
+        },
+        "t_4": {
+          "type": "_testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "<p>“I can count on Citrus Burst to keep me energized and focused during long meetings. It's the best alternative to energy drinks!”</p>",
+            "author": "Michael P.",
+            "role": "Entrepreneur",
+            "product": "",
+            "color_scheme": "scheme-5"
+          },
+          "blocks": {}
+        },
+        "t_5": {
+          "type": "_testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "<p>“I've tried many energy drinks, but nothing compares to the clean, natural boost I get from Citrus Burst. It's my go to post workout drink!”</p>",
+            "author": "David L.",
+            "role": "Fitness Trainer",
+            "product": "",
+            "color_scheme": "scheme-5"
+          },
+          "blocks": {}
+        },
+        "t_6": {
+          "type": "_testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "<p>“As someone who's always on the move, I appreciate how convenient and refreshing Citrus Burst is. It's the perfect drink for busy professionals like me.”</p>",
+            "author": "Chris R.",
+            "role": "Creative Director",
+            "product": "",
+            "color_scheme": "scheme-5"
+          },
+          "blocks": {}
         }
       },
       "block_order": [
         "t_1",
         "t_2",
-        "t_3"
+        "t_3",
+        "t_4",
+        "t_5",
+        "t_6"
       ],
       "settings": {
-        "layout": "carousel",
+        "layout": "scatter",
         "carousel_on_mobile": false,
         "columns_desktop": 3,
         "tilt": true,
+        "sticky_heading": true,
+        "card_color": "#fac67a",
         "carousel_loop": false,
         "carousel_autoplay": true,
         "carousel_autoplay_delay": 5,
@@ -2441,18 +2481,22 @@
         "carousel_pagination_align": "start",
         "carousel_inherit_scheme": true,
         "carousel_color_scheme": "",
-        "color_scheme": "scheme-4",
+        "color_scheme": "scheme-1",
         "background_image_opacity": 100,
-        "shape_top": "none",
-        "shape_bottom": "wave",
+        "background_pattern_size": 760,
+        "background_pattern_blend": "color-burn",
+        "background_pattern_opacity": 100,
+        "background_pattern_fade": false,
+        "wave_top": "outer",
+        "wave_bottom": "outer",
         "shape_size": "medium",
         "section_width": "inherit",
         "section_custom_width": 1280,
         "padding_device": "desktop",
         "padding_top": 80,
-        "padding_bottom": 80,
+        "padding_bottom": 120,
         "padding_top_mobile": 48,
-        "padding_bottom_mobile": 48
+        "padding_bottom_mobile": 64
       }
     },
     "featured": {
@@ -2851,22 +2895,22 @@
             "label": "Try NatureSip",
             "link": "shopify://collections/all",
             "style": "primary",
-            "icon": "bag",
-            "size": "medium"
+            "size": "medium",
+            "icon": "bag"
           }
         },
         "floating_image": {
           "type": "_floating-image",
           "settings": {
-            "horizontal_position": 88,
-            "vertical_position": 80,
             "width": 208,
             "width_mobile": 96,
+            "show_mobile": true,
+            "horizontal_position": 88,
+            "vertical_position": 80,
+            "layer": "front",
             "animation": "sway",
             "speed": 6,
-            "parallax": 60,
-            "layer": "front",
-            "show_mobile": true
+            "parallax": 60
           }
         }
       },

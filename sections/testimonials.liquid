@@ -17,6 +17,9 @@
   {% if s.layout == 'scatter' and s.sticky_heading %}
     data-sticky-heading
   {% endif %}
+  {% if s.cycle_six_schemes %}
+    data-six-schemes
+  {% endif %}
 >
   {% render 'background', settings: s %}
 
@@ -36,7 +39,7 @@
     -%}
     {%- capture blocks -%}{% content_for 'blocks' %}{%- endcapture -%}
     {%- if s.layout == 'scatter' -%}
-      <ul class="testimonials__scatter" role="list">
+      <ul class="testimonials__scatter" role="list" {% render 'animation-attributes', animation: 'none', stagger: true %}>
         {{ blocks }}
       </ul>
     {%- elsif carousel -%}
@@ -88,6 +91,13 @@
         }
       ],
       "default": "carousel"
+    },
+    {
+      "type": "checkbox",
+      "id": "cycle_six_schemes",
+      "label": "Use 6 color schemes automatically",
+      "info": "Cycles testimonial cards across Scheme 1 to Scheme 6.",
+      "default": true
     },
     {
       "type": "checkbox",
@@ -626,9 +636,9 @@
       "category": "t:categories.sections.storytelling",
       "settings": {
         "layout": "scatter",
+        "cycle_six_schemes": true,
         "wave_top": "outer",
-        "wave_bottom": "outer",
-        "card_color": "#fac67a"
+        "wave_bottom": "outer"
       },
       "blocks": {
         "heading": {
@@ -669,26 +679,47 @@
         "t_1": {
           "type": "_testimonial",
           "settings": {
-            "color_scheme": "scheme-5"
+            "color_scheme": "scheme-1"
           }
         },
         "t_2": {
           "type": "_testimonial",
           "settings": {
-            "color_scheme": "scheme-4"
+            "color_scheme": "scheme-2"
           }
         },
         "t_3": {
           "type": "_testimonial",
           "settings": {
+            "color_scheme": "scheme-3"
+          }
+        },
+        "t_4": {
+          "type": "_testimonial",
+          "settings": {
+            "color_scheme": "scheme-4"
+          }
+        },
+        "t_5": {
+          "type": "_testimonial",
+          "settings": {
             "color_scheme": "scheme-5"
+          }
+        },
+        "t_6": {
+          "type": "_testimonial",
+          "settings": {
+            "color_scheme": "scheme-6"
           }
         }
       },
       "block_order": [
         "t_1",
         "t_2",
-        "t_3"
+        "t_3",
+        "t_4",
+        "t_5",
+        "t_6"
       ]
     }
   ]

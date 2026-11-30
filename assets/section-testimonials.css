@@ -2,7 +2,12 @@
 @layer sections {
   /* ---------- Testimonials ---------- */
   .testimonials__track {
-    padding-block: var(--space-md);
+    padding-block-start: var(--space-md);
+    padding-block-end: var(--space-2xl, 3rem);
+  }
+
+  .testimonials__track .testimonial {
+    padding-block-end: var(--space-md, 1rem);
   }
 
   .testimonial__card {
@@ -10,12 +15,13 @@
     gap: var(--space-sm);
     height: 100%;
     margin: 0;
-    padding: var(--space-lg);
+    padding: var(--space-lg) var(--space-lg) var(--space-xl, 2.5rem);
     border: 2px dashed var(--color-heading-stroke);
     border-radius: var(--radius-card);
     background-color: var(--color-background);
     background-image: var(--gradient-background);
     box-shadow: 4px 4px 0 var(--color-shadow);
+    color: var(--color-foreground);
     text-align: center;
   }
 
@@ -38,6 +44,7 @@
     align-items: center;
     justify-content: center;
     gap: var(--space-xs);
+    margin-block-end: var(--space-xs, 0.5rem);
     text-align: start;
   }
 
@@ -57,12 +64,38 @@
     color: var(--color-subtext);
     font-size: 0.875rem;
   }
+
+  /* 1-by-1 staggered reveal on scroll and page reload */
+  .testimonials [data-animate-stagger] > .testimonial {
+    --animate-duration: 0.65s;
+    --animate-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .testimonials [data-animate-stagger] > .testimonial:nth-child(1) { --stagger-index: 0; }
+  .testimonials [data-animate-stagger] > .testimonial:nth-child(2) { --stagger-index: 1; }
+  .testimonials [data-animate-stagger] > .testimonial:nth-child(3) { --stagger-index: 2; }
+  .testimonials [data-animate-stagger] > .testimonial:nth-child(4) { --stagger-index: 3; }
+  .testimonials [data-animate-stagger] > .testimonial:nth-child(5) { --stagger-index: 4; }
+  .testimonials [data-animate-stagger] > .testimonial:nth-child(6) { --stagger-index: 5; }
+  .testimonials [data-animate-stagger] > .testimonial:nth-child(7) { --stagger-index: 6; }
+  .testimonials [data-animate-stagger] > .testimonial:nth-child(8) { --stagger-index: 7; }
+  .testimonials [data-animate-stagger] > .testimonial:nth-child(9) { --stagger-index: 8; }
+  .testimonials [data-animate-stagger] > .testimonial:nth-child(10) { --stagger-index: 9; }
+  .testimonials [data-animate-stagger] > .testimonial:nth-child(11) { --stagger-index: 10; }
+  .testimonials [data-animate-stagger] > .testimonial:nth-child(12) { --stagger-index: 11; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .animations-on .testimonials [data-animate-stagger] > .testimonial:not([data-animate-pending]) {
+      animation: animate-in var(--animate-duration, 0.65s) var(--animate-ease, cubic-bezier(0.22, 1, 0.36, 1))
+        calc(var(--stagger-index, 0) * 140ms)
+        backwards;
+    }
+  }
 }
 
 /* ---------- Scatter: speech bubbles scrolling past a pinned heading ---------- */
 @layer sections {
   .testimonials--scatter {
-    --testimonial-card: var(--color-background);
     --bubble-ink: var(--color-heading-stroke, #010507);
   }
 
@@ -76,15 +109,18 @@
     z-index: 1;
     display: flex;
     flex-direction: column;
-    gap: var(--space-xl);
+    gap: var(--space-2xl, 3rem);
     margin: 0;
-    padding: 0;
+    padding-block-start: var(--space-md);
+    padding-block-end: var(--space-2xl, 3rem);
+    padding-inline: 0;
     list-style: none;
   }
 
   .testimonials--scatter .testimonial {
     width: min(100%, 26rem);
     margin-inline: auto;
+    padding-block-end: var(--space-lg, 1.5rem);
   }
 
   .testimonial__drift {
@@ -92,15 +128,22 @@
   }
 
   .testimonials--scatter .testimonial__card {
+    --card-surface: var(--testimonial-card, var(--color-background));
     position: relative;
     height: auto;
-    padding: var(--space-lg) var(--space-lg) var(--space-md);
+    padding: var(--space-lg) var(--space-lg) var(--space-xl, 2.5rem);
     border: 1px solid var(--bubble-ink);
     border-radius: 1.125rem;
-    background: var(--testimonial-card);
+    background-color: var(--card-surface);
+    background-image: var(--gradient-background, none);
     box-shadow: 4px 4px 0 var(--bubble-ink);
     color: var(--color-foreground);
     rotate: var(--tilt, -3deg);
+  }
+
+  /* When an explicit custom card_color is set on the section, override the scheme gradient */
+  .testimonials--scatter[style*='--testimonial-card'] .testimonial__card {
+    background-image: none;
   }
 
   /* The tail, bottom left, pointing at the face. */
@@ -113,7 +156,7 @@
     height: 1.1rem;
     border-inline-end: 1px solid var(--bubble-ink);
     border-block-end: 1px solid var(--bubble-ink);
-    background: var(--testimonial-card);
+    background-color: var(--card-surface);
     rotate: 45deg;
     skew: -12deg -12deg;
   }
@@ -132,6 +175,7 @@
 
   .testimonials--scatter .testimonial__author {
     justify-content: center;
+    margin-block-end: var(--space-xs, 0.5rem);
     text-align: center;
   }
 
@@ -152,11 +196,11 @@
     display: block;
     width: 3.5rem;
     height: auto;
-    margin-block-start: 0.9rem;
+    margin-block-start: 1.25rem;
     margin-inline-start: 1.4rem;
   }
 
-  /* Each card leans and drifts its own way (progress 0 → 1 through the view). */
+  /* Each card leans and drifts its own way (progress 0 -> 1 through the view). */
   .testimonials--scatter .testimonial:nth-child(4n + 1) { --tilt: -4deg; --drift: 4rem; }
   .testimonials--scatter .testimonial:nth-child(4n + 2) { --tilt: -3deg; --drift: 7rem; }
   .testimonials--scatter .testimonial:nth-child(4n + 3) { --tilt: 4deg; --drift: 5rem; }
@@ -173,15 +217,17 @@
       top: calc(var(--header-height, 0px) + var(--space-xl));
     }
 
-    /* Two loose columns, left and right, overlapping in height. */
+    /* Two loose columns, left and right, overlapping with generous bottom breathing room. */
     .testimonials__scatter {
       gap: 0;
       padding-block-start: var(--space-md);
+      padding-block-end: var(--space-2xl, 3rem);
     }
 
     .testimonials--scatter .testimonial {
       width: min(32%, 26rem);
       margin-inline: 0;
+      padding-block-end: var(--space-xl, 2rem);
     }
 
     .testimonials--scatter .testimonial:nth-child(odd) {
@@ -193,7 +239,7 @@
     }
 
     .testimonials--scatter .testimonial + .testimonial {
-      margin-block-start: -4.5rem;
+      margin-block-start: -2.25rem;
     }
   }
 

@@ -13,10 +13,30 @@
   if section.settings.layout == 'scatter'
     assign scatter = true
   endif
+
+  assign scheme_id = s.color_scheme.id
+  assign block_index = 0
+  if section.settings.cycle_six_schemes
+    for b in section.blocks
+      if b.id == block.id
+        assign block_index = forloop.index0
+        assign scheme_num = forloop.index0 | modulo: 6 | plus: 1
+        assign scheme_id = 'scheme-' | append: scheme_num
+        break
+      endif
+    endfor
+  else
+    for b in section.blocks
+      if b.id == block.id
+        assign block_index = forloop.index0
+        break
+      endif
+    endfor
+  endif
 -%}
 
 {%- capture card -%}
-  <figure class="testimonial__card color-{{ s.color_scheme.id }}">
+  <figure class="testimonial__card color-{{ scheme_id }}">
     {%- if s.rating > 0 -%}
       <span
         class="rating__stars"
@@ -42,7 +62,12 @@
   </figure>
 {%- endcapture -%}
 
-<li class="testimonial slider__slide" {% render 'animation-attributes' %} {{ block.shopify_attributes }}>
+<li
+  class="testimonial slider__slide"
+  style="--card-index: {{ block_index }};"
+  {% render 'animation-attributes', animation: 'rise' %}
+  {{ block.shopify_attributes }}
+>
   {%- if scatter -%}
     {%- comment -%} Scatter: a speech bubble with the face under its tail, drifting at its own pace as the page scrolls. {%- endcomment -%}
     <scroll-media class="testimonial__drift" data-range="through">

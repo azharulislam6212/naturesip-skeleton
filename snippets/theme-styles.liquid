@@ -170,6 +170,16 @@
       --card-title-case: {{ settings.card_title_case }};
       --card-shadow-offset: {{ settings.card_shadow_offset }}px;
 
+      {%- comment -%} Default product card (assets/component-product-card.css); `theme.*` product metafields override per card. {%- endcomment -%}
+      {%- if settings.card_default_background != blank %}--pc-background: {{ settings.card_default_background }};{% endif -%}
+      {%- if settings.card_default_border != blank %}--pc-border: {{ settings.card_default_border }};{% endif -%}
+      {%- if settings.card_default_divider != blank %}--pc-divider: {{ settings.card_default_divider }};{% endif -%}
+      {%- if settings.card_default_surface != blank %}--pc-surface: {{ settings.card_default_surface }};{% endif -%}
+      {%- if settings.card_default_shadow != blank %}--pc-shadow: {{ settings.card_default_shadow }};{% endif -%}
+      {%- if settings.card_default_accent != blank %}--pc-accent-color: {{ settings.card_default_accent }};{% endif -%}
+      {%- if settings.card_default_button != blank %}--pc-button: {{ settings.card_default_button }};{% endif -%}
+      {%- if settings.card_default_star != blank %}--pc-star: {{ settings.card_default_star }};{% endif %}
+
       --badge-radius: {{ settings.badge_radius }}px;
       {%- comment -%} Badge colours: --{type}-badge-background / --{type}-badge-text (snippets/product-badges). {%- endcomment -%}
       {%- assign badge_types = 'sale,sold_out,new,hot,best_seller,preorder,custom' | split: ',' -%}

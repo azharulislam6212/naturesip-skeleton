@@ -1791,6 +1791,10 @@
         "label": "t:settings.style",
         "options": [
           {
+            "value": "default",
+            "label": "t:options.card_style.default"
+          },
+          {
             "value": "card",
             "label": "t:options.card_style.card"
           },
@@ -1799,7 +1803,15 @@
             "label": "t:options.card_style.plain"
           }
         ],
-        "default": "card"
+        "default": "default"
+      },
+      {
+        "type": "color_scheme",
+        "id": "card_color_scheme",
+        "label": "t:settings.color_scheme",
+        "default": "scheme-1",
+        "info": "t:settings_schema.cards.color_scheme_info",
+        "visible_if": "{{ settings.card_style != 'default' }}"
       },
       {
         "type": "select",
@@ -1824,6 +1836,22 @@
           }
         ],
         "default": "square"
+      },
+      {
+        "type": "select",
+        "id": "card_image_fit",
+        "label": "t:settings.image_fit",
+        "options": [
+          {
+            "value": "fit",
+            "label": "t:options.fit.fit"
+          },
+          {
+            "value": "fill",
+            "label": "t:options.fit.fill"
+          }
+        ],
+        "default": "fit"
       },
       {
         "type": "checkbox",
@@ -1953,6 +1981,78 @@
         "unit": "px",
         "default": 4,
         "label": "t:settings.shadow_offset"
+      },
+      {
+        "type": "header",
+        "content": "t:settings_schema.cards.default_style"
+      },
+      {
+        "type": "color_background",
+        "id": "card_default_background",
+        "label": "t:settings_schema.cards.default_background",
+        "default": "linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 64, 125, 0.24) 100%)",
+        "visible_if": "{{ settings.card_style == 'default' }}",
+        "info": "t:settings_schema.cards.default_background_info"
+      },
+      {
+        "type": "image_picker",
+        "id": "card_default_bg_image",
+        "label": "t:settings_schema.cards.default_bg_image",
+        "visible_if": "{{ settings.card_style == 'default' }}",
+        "info": "t:settings_schema.cards.default_bg_image_info"
+      },
+      {
+        "type": "color_background",
+        "id": "card_default_border",
+        "label": "t:settings_schema.cards.default_border",
+        "default": "linear-gradient(180deg, rgba(250, 198, 122, 1) 0%, rgba(254, 138, 128, 1) 100%)",
+        "visible_if": "{{ settings.card_style == 'default' }}",
+        "info": "t:settings_schema.cards.default_border_info"
+      },
+      {
+        "type": "color",
+        "id": "card_default_divider",
+        "label": "t:settings_schema.cards.default_divider",
+        "default": "#67196F",
+        "visible_if": "{{ settings.card_style == 'default' }}",
+        "info": "t:settings_schema.cards.default_divider_info"
+      },
+      {
+        "type": "color",
+        "id": "card_default_surface",
+        "label": "t:settings_schema.cards.default_surface",
+        "default": "#FFFFFF",
+        "visible_if": "{{ settings.card_style == 'default' }}"
+      },
+      {
+        "type": "color",
+        "id": "card_default_shadow",
+        "label": "t:settings_schema.cards.default_shadow",
+        "info": "t:settings_schema.cards.default_shadow_info",
+        "default": "#010507",
+        "visible_if": "{{ settings.card_style == 'default' }}"
+      },
+      {
+        "type": "color",
+        "id": "card_default_accent",
+        "label": "t:settings_schema.cards.default_accent",
+        "info": "t:settings_schema.cards.default_accent_info",
+        "default": "#67196F",
+        "visible_if": "{{ settings.card_style == 'default' }}"
+      },
+      {
+        "type": "color_background",
+        "id": "card_default_button",
+        "label": "t:settings_schema.cards.default_button",
+        "default": "linear-gradient(270deg, rgba(100, 13, 95, 1) 0%, rgba(103, 25, 111, 1) 54%, rgba(105, 36, 124, 1) 100%)",
+        "visible_if": "{{ settings.card_style == 'default' }}"
+      },
+      {
+        "type": "color",
+        "id": "card_default_star",
+        "label": "t:settings_schema.cards.default_star",
+        "default": "#F35A5C",
+        "visible_if": "{{ settings.card_style == 'default' }}"
       },
       {
         "type": "header",

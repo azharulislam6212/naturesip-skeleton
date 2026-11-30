@@ -325,6 +325,7 @@
         "one": "{{ count }} {{ option }}",
         "other": "{{ count }} {{ option }}s"
       },
+      "quick_add": "Quick add",
       "quick_view": "Quick view",
       "quick_view_for": "Quick view: {{ product }}",
       "save_amount": "Save {{ amount }}",

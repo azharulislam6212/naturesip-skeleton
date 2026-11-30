@@ -370,6 +370,7 @@
       "start": "Left"
     },
     "card_style": {
+      "default": "NatureSip",
       "card": "Card",
       "plain": "Plain"
     },
@@ -408,7 +409,9 @@
     },
     "fit": {
       "contain": "Contain",
-      "cover": "Cover"
+      "cover": "Cover",
+      "fit": "Fit",
+      "fill": "Fill"
     },
     "font_role": {
       "accent": "Accent font",
@@ -1353,7 +1356,24 @@
       "radius_card": "Card radius",
       "radius_media": "Image radius",
       "radius_media_info": "Images in cards, sections and the product gallery.",
-      "show_swatches_info": "How swatches look is set in Theme settings > Swatches."
+      "show_swatches_info": "How swatches look is set in Theme settings > Swatches.",
+      "default_style": "NatureSip card",
+      "default_background": "Panel behind image",
+      "default_bg_image": "Panel image",
+      "default_border": "Border",
+      "default_divider": "Divider line",
+      "color_scheme_info": "Used by the Card and Plain styles.",
+      "default_background_info": "Per product, override with metafield: theme.card_background (color)",
+      "default_bg_image_info": "Per product, override with metafield: theme.card_background_image (file)",
+      "default_border_info": "Per product, override with metafield: theme.card_border (color)",
+      "default_divider_info": "Per product, override with metafield: theme.card_divider (color)",
+      "default_surface": "Card background",
+      "default_shadow": "Shadow",
+      "default_shadow_info": "Per product, override with metafield: theme.card_shadow (color)",
+      "default_accent": "Accent",
+      "default_accent_info": "Price, review count and quick view button.",
+      "default_button": "Quick add button",
+      "default_star": "Rating stars"
     },
     "cart": {
       "name": "Cart",

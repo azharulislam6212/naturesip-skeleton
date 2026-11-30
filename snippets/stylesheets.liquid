@@ -5,11 +5,11 @@
   - base.css            reset, tokens, layout, core components (button,
                         media, price, dialog, animations), utilities
   - component-*.css     components spread over several files: carousel
-                        (here), cart, facets and search (loaded by their
-                        sections).
+                        and product card (here), cart, facets and search
+                        (loaded by their sections).
   - section-*.css       one file per section, loaded by the section itself.
   - {% stylesheet %}    public blocks and component snippets keep their own
-                        CSS inside the file (accordion, icon-text, product-card,
+                        CSS inside the file (accordion, icon-text,
                         swatch, variant-picker, quantity-input, pagination, ...).
                         Shopify bundles these into one file on every page.
   - rtl.css             right-to-left languages only.
@@ -29,6 +29,7 @@
 {{ 'base.css' | asset_url | stylesheet_tag }}
 {%- unless context == 'minimal' %}
   {{ 'component-carousel.css' | asset_url | stylesheet_tag }}
+  {{ 'component-product-card.css' | asset_url | stylesheet_tag }}
 {%- endunless %}
 {%- if direction == 'rtl' %}
   {{ 'rtl.css' | asset_url | stylesheet_tag }}

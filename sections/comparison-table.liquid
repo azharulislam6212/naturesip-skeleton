@@ -1,7 +1,7 @@
 {%- comment -%}
-  Comparison table: a heading group, then a card (static `_comparison-card`
+  Comparison table: a heading group, then the table (static `_comparison-table`
   block) holding the comparison: your brand against "others", one
-  `_comparison-row` block per feature. App blocks render under the card.
+  `_comparison-row` block per feature. App blocks render under the table.
 {%- endcomment -%}
 
 {{ 'section-comparison-table.css' | asset_url | stylesheet_tag }}
@@ -16,7 +16,7 @@
 
   <div class="layout-stack" style="--gap: var(--space-2xl);">
     {% content_for 'block', type: 'section-heading', id: 'heading' %}
-    {% content_for 'block', type: '_comparison-card', id: 'card' %}
+    {% content_for 'block', type: '_comparison-table', id: 'card' %}
     {% content_for 'blocks' %}
   </div>
 </section>
@@ -319,7 +319,7 @@
           ]
         },
         "card": {
-          "type": "_comparison-card",
+          "type": "_comparison-table",
           "static": true,
           "settings": {
             "background_gradient": "linear-gradient(110deg, rgba(251, 199, 228, 1), rgba(251, 153, 207, 1) 100%)",

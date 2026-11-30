@@ -400,23 +400,89 @@ export class SliderComponent extends Component {
     });
 
     if (pagination.dataset.type !== 'scrollbar') return;
-    // The scrollbar is draggable and clickable, like Swiper's.
-    this.listen(pagination, 'pointerdown', (event) => {
-      const controller = new AbortController();
-      const seek = (/** @type {PointerEvent} */ pointer) => {
-        const rect = pagination.getBoundingClientRect();
-        let ratio = Math.min(1, Math.max(0, (pointer.clientX - rect.left) / rect.width));
-        if (this.#rtl) ratio = 1 - ratio;
-        this.#goToPage(Math.round(ratio * (this.#stopCount - 1)), 'instant');
-      };
-      const stop = () => {
-        controller.abort();
-        this.#settle();
-      };
-      seek(event);
-      window.addEventListener('pointermove', seek, { signal: controller.signal });
-      window.addEventListener('pointerup', stop, { signal: controller.signal });
-    });
+    this.listen(pagination, 'pointerdown', (event) => this.#scrollbarStart(event, pagination));
+  }
+
+  // ---------- Scrollbar ----------
+  // Like Swiper's: dragging the thumb slides the track along with it (snap
+  // waits until it is let go), a click on the bar slides to that point.
+
+  /**
+   * @param {PointerEvent} event
+   * @param {HTMLElement} bar
+   */
+  #scrollbarStart(event, bar) {
+    if (event.button !== 0 || !this.#scrollable) return;
+    event.preventDefault();
+
+    const size = Math.min(1, this.#perView / this.slides.length);
+    const thumbStart = Number(bar.style.getPropertyValue('--progress-offset')) || 0;
+    const startRatio = this.#barRatio(event, bar);
+    const onThumb = startRatio >= thumbStart && startRatio <= thumbStart + size;
+    // Where the thumb was grabbed, so it does not jump under the pointer.
+    const grab = onThumb ? startRatio - thumbStart : size / 2;
+
+    const controller = new AbortController();
+    this.#drag = { x: event.clientX, moved: false, controller };
+    bar.setPointerCapture?.(event.pointerId);
+
+    const move = (/** @type {PointerEvent} */ pointer) => {
+      const drag = this.#drag;
+      if (!drag) return;
+      if (!drag.moved) {
+        if (Math.abs(pointer.clientX - drag.x) < DRAG_START) return;
+        drag.moved = true;
+        this.setAttribute('data-dragging', '');
+        this.#hold('drag');
+      }
+      const travel = 1 - size;
+      const fraction = travel > 0 ? Math.min(1, Math.max(0, (this.#barRatio(pointer, bar) - grab) / travel)) : 0;
+      this.refs.track.scrollLeft = this.#positionAt(fraction) * (this.#rtl ? -1 : 1);
+    };
+
+    const end = (/** @type {PointerEvent} */ pointer) => {
+      const drag = this.#drag;
+      controller.abort();
+      this.#drag = null;
+      if (drag?.moved) {
+        this.#release('drag');
+        this.removeAttribute('data-dragging');
+        // Let go: glide to the nearest slide.
+        this.#goToItem(this.#index);
+        return;
+      }
+      if (onThumb) return;
+      // A click on the bar: slide (not jump) so that point comes into view.
+      const travel = 1 - size;
+      const fraction = travel > 0 ? Math.min(1, Math.max(0, (this.#barRatio(pointer, bar) - size / 2) / travel)) : 0;
+      this.#goToPage(Math.round(fraction * (this.#stopCount - 1)));
+    };
+
+    const options = { signal: controller.signal };
+    window.addEventListener('pointermove', move, options);
+    window.addEventListener('pointerup', end, options);
+    window.addEventListener('pointercancel', end, options);
+  }
+
+  /**
+   * Pointer position along the bar, 0 at the start edge, 1 at the end.
+   * @param {PointerEvent} pointer
+   * @param {HTMLElement} bar
+   */
+  #barRatio(pointer, bar) {
+    const rect = bar.getBoundingClientRect();
+    const ratio = Math.min(1, Math.max(0, (pointer.clientX - rect.left) / rect.width));
+    return this.#rtl ? 1 - ratio : ratio;
+  }
+
+  /**
+   * Track position for a scrollbar fraction (0 to 1). A looping track maps
+   * it onto the real slides, between its clones.
+   * @param {number} fraction
+   */
+  #positionAt(fraction) {
+    if (!this.#looping) return fraction * this.#maxPosition;
+    return (this.#offset + fraction * Math.max(0, this.slides.length - 1)) * this.#stride;
   }
 
   /**

@@ -221,8 +221,8 @@
     "highlight": {
       "name": "Highlight"
     },
-    "comparison_card": {
-      "name": "Comparison card"
+    "comparison_table": {
+      "name": "Comparison table"
     }
   },
   "categories": {
@@ -746,6 +746,12 @@
       "luminosity": "Luminosity",
       "overlay": "Overlay",
       "soft_light": "Soft light"
+    },
+    "wave_layer": {
+      "none": "None",
+      "outer": "Outer",
+      "inner": "Inner",
+      "both": "Outer and inner"
     }
   },
   "sections": {
@@ -765,7 +771,7 @@
       "name": "Collection list"
     },
     "comparison": {
-      "name": "Comparison"
+      "name": "Comparison table"
     },
     "contact_form": {
       "name": "Contact form"
@@ -1279,7 +1285,11 @@
     "us_column_gradient": "Your column gradient",
     "them_column": "Others column",
     "them_icon_color": "Others icon color",
-    "line_color": "Divider color"
+    "line_color": "Divider color",
+    "pattern_fade": "Fade towards the top",
+    "wave_top": "Top wave",
+    "wave_bottom": "Bottom wave",
+    "wave_layer_info": "Outer cuts the section edge with a wave. Inner draws soft wave bands inside the background."
   },
   "settings_schema": {
     "animations": {
@@ -1729,7 +1739,8 @@
       "label": "Style",
       "split": "Split (on the sides)",
       "ghost": "Ghost",
-      "solid": "Solid"
+      "solid": "Solid",
+      "brand": "Brand (like the hero)"
     },
     "pagination": {
       "label": "Pagination",

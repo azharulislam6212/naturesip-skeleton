@@ -397,10 +397,11 @@
   }
 
   .hero-slideshow__arrow {
+    --arrow-size: clamp(2.75rem, 3.27vw, 3.25rem);
     display: grid;
     place-items: center;
-    width: clamp(2.75rem, 3.27vw, 3.25rem);
-    aspect-ratio: 1;
+    width: var(--arrow-size);
+    height: var(--arrow-size);
     padding: 0;
     border: 1px solid transparent;
     border-radius: 0.75rem;
@@ -409,9 +410,7 @@
       linear-gradient(#fac67a, #fe8a80) border-box;
     color: #010507;
     cursor: pointer;
-    transition:
-      translate var(--duration-fast) var(--ease-out),
-      box-shadow var(--duration-base) var(--ease-out);
+    transition: box-shadow var(--duration-base) var(--ease-out);
   }
 
   .hero-slideshow__arrow--next {
@@ -420,8 +419,21 @@
   }
 
   .hero-slideshow__arrow:hover {
-    translate: 0 -2px;
     box-shadow: 2px 2px 0 #010507;
+  }
+
+  /* Same as every carousel arrow (component-carousel.css): the glyph
+     stretches long the way it points, then springs back. */
+  .hero-slideshow__arrow .icon {
+    transform-origin: right center;
+  }
+
+  .hero-slideshow__arrow--next .icon {
+    transform-origin: left center;
+  }
+
+  .hero-slideshow__arrow:hover .icon {
+    animation: arrow-stretch 0.6s var(--ease-out);
   }
 
   .hero-slideshow__arrow:focus-visible {
@@ -477,6 +489,10 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .hero-slideshow__arrow .icon {
+      animation: none;
+    }
+
     .hero-slideshow__float,
     .hero-floater__motion,
     .hero-slide .hero-slide__letter,
@@ -579,5 +595,12 @@
 @keyframes hero-can-flip {
   to {
     transform: rotateY(360deg);
+  }
+}
+
+/* Arrow hover: long, then back (same as component-carousel.css). */
+@keyframes arrow-stretch {
+  50% {
+    scale: 1.45 1;
   }
 }

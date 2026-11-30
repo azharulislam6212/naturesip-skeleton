@@ -195,7 +195,7 @@
     height: var(--arrow-size);
     padding: 0;
     border: 1px solid var(--color-border);
-    border-radius: 50%;
+    border-radius: 999px;
     background: none;
     color: var(--color-foreground);
     font: inherit;
@@ -205,7 +205,8 @@
       background-color var(--duration-fast),
       border-color var(--duration-fast),
       color var(--duration-fast),
-      opacity var(--duration-fast);
+      opacity var(--duration-fast),
+      box-shadow var(--duration-base) var(--ease-out);
   }
 
   .carousel-arrows--large .carousel-arrow {
@@ -268,19 +269,60 @@
     opacity: 0.6;
   }
 
-  /* Curved arrows spin one full turn on hover. */
-  :is(.carousel-arrows--icon-curved .carousel-arrow, .section-heading__arrows--curved .icon-button):hover:not([disabled]) svg {
-    animation: carousel-arrow-spin 0.6s var(--ease-out);
+  /* Brand: the hero slideshow's arrows. A white tile with a peach edge for
+     previous, a peach tile with a dark edge for next. */
+  .carousel-arrows--brand {
+    --brand-peach: linear-gradient(#fac67a, #fe8a80);
+    --brand-ink: #010507;
+    gap: 0.625rem;
   }
 
-  :is(.carousel-arrows--icon-curved, .section-heading__arrows--curved) [ref='next']:hover:not([disabled]) svg,
-  .section-heading__arrows--curved [data-slider-step='1']:hover:not([disabled]) svg {
-    --spin: 360deg;
+  .carousel-arrows--brand .carousel-arrow {
+    --arrow-size: 3rem;
+    border-color: transparent;
+    border-radius: 0.75rem;
+    background:
+      linear-gradient(#fff, #fff) padding-box,
+      var(--brand-peach) border-box;
+    color: var(--brand-ink);
+  }
+
+  .carousel-arrows--brand [ref='next'] {
+    border-color: var(--brand-ink);
+    background: var(--brand-peach);
+  }
+
+  .carousel-arrows--brand .carousel-arrow:hover:not([disabled]) {
+    border-color: transparent;
+    background:
+      linear-gradient(#fff, #fff) padding-box,
+      var(--brand-peach) border-box;
+    color: var(--brand-ink);
+    box-shadow: 2px 2px 0 var(--brand-ink);
+  }
+
+  .carousel-arrows--brand [ref='next']:hover:not([disabled]) {
+    border-color: var(--brand-ink);
+    background: var(--brand-peach);
+  }
+
+  /* Every arrow, whatever its style: on hover the glyph stretches long in
+     the direction it points, then springs back. The button keeps its size.
+     The hero's arrows and the section heading's arrows do the same. */
+  :is(.carousel-arrow, .section-heading__arrows .icon-button) svg {
+    transform-origin: left center;
+  }
+
+  :is(.carousel-arrow[ref='previous'], .section-heading__arrows [data-slider-step='-1']) svg {
+    transform-origin: right center;
+  }
+
+  :is(.carousel-arrow, .section-heading__arrows .icon-button):hover:not([disabled]) svg {
+    animation: arrow-stretch 0.6s var(--ease-out);
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .carousel-arrow svg,
-    .section-heading__arrows .icon-button svg {
+    :is(.carousel-arrow, .section-heading__arrows .icon-button) svg {
       animation: none !important;
     }
   }
@@ -366,6 +408,24 @@
     border-radius: 999px;
   }
 
+  .carousel-bar--style-brand {
+    justify-content: space-between;
+    margin-block-start: var(--space-xl);
+  }
+
+  .carousel-bar--style-brand .slider__progress {
+    flex: 0 1 40rem;
+    height: 0.75rem;
+    border-color: var(--color-foreground);
+    background-color: #fff;
+  }
+
+  .carousel-bar--style-brand .slider__progress-bar {
+    inset-block: 0.125rem;
+    inset-inline-start: 0.125rem;
+    width: calc(100% - 0.25rem);
+  }
+
   .slider__progress-bar {
     position: absolute;
     inset-block: 0;
@@ -379,12 +439,9 @@
   }
 }
 
-@keyframes carousel-arrow-spin {
-  from {
-    rotate: 0deg;
-  }
-
-  to {
-    rotate: var(--spin, -360deg);
+/* Arrow hover: long, then back (also in section-hero-slideshow.css). */
+@keyframes arrow-stretch {
+  50% {
+    scale: 1.45 1;
   }
 }

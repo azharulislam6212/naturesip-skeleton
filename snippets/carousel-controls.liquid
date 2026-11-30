@@ -2,8 +2,9 @@
   Arrows and pagination for <slider-component> (assets/carousel.js), from the
   shared carousel settings. Render it inside the slider, right after the track.
 
-  Split arrows sit on the slider's sides; ghost and solid arrows share the bar
-  under it with the pagination, placed by the pagination alignment.
+  Split arrows sit on the slider's sides; ghost, solid and brand arrows share
+  the bar under it with the pagination, placed by the pagination alignment.
+  Brand: the hero slideshow's look (white and peach tiles, a white scrollbar).
 
   Everything renders here in its first-slide state (dots, numbers, bars,
   disabled previous arrow), so the layout never shifts when the script loads.
@@ -89,7 +90,7 @@
 
 {%- if pagination != 'none' or show_arrows and split == false -%}
   <div
-    class="carousel-bar carousel-bar--{{ s.carousel_pagination_align }}{% if pagination == 'none' %} carousel-bar--arrows-only{% endif %}{{ scheme_class }}{% if class %} {{ class }}{% endif %}"
+    class="carousel-bar carousel-bar--{{ s.carousel_pagination_align }} carousel-bar--style-{{ s.carousel_controls_style }}{% if pagination == 'none' %} carousel-bar--arrows-only{% endif %}{{ scheme_class }}{% if class %} {{ class }}{% endif %}"
     style="--slide-count: {{ count }};"
   >
     {%- case pagination -%}

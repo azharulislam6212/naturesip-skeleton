@@ -1,6 +1,11 @@
 {%- comment -%}
   Featured collection: section heading, then products as a grid or a
-  carousel (optionally a carousel on mobile only).
+  carousel (optionally a carousel on mobile only). Floating images
+  (`_floating-image` blocks) decorate the section; the background can carry
+  a repeating pattern (snippets/background.liquid).
+
+  With no collection chosen, the store's own products fill the section, so it
+  shows different products from the start; an empty store gets placeholders.
 {%- endcomment -%}
 
 {{ 'section-featured-collection.css' | asset_url | stylesheet_tag }}
@@ -8,6 +13,9 @@
 {%- liquid
   assign s = section.settings
   assign products = s.collection.products
+  if s.collection == blank
+    assign products = collections.all.products
+  endif
   assign column_style = '--columns-desktop: ' | append: s.columns_desktop | append: '; --columns-tablet: ' | append: s.columns_tablet | append: '; --columns-mobile: ' | append: s.columns_mobile | append: ';'
 -%}
 
@@ -17,8 +25,9 @@
   {% render 'shape-attributes', settings: s %}
 >
   {% render 'background', settings: s %}
+  {% content_for 'blocks' %}
 
-  <div class="layout-stack" style="--gap: var(--space-xl);">
+  <div class="featured-collection__content layout-stack" style="--gap: var(--space-xl);">
     {% content_for 'block', type: 'section-heading', id: 'heading' %}
 
     {%- if s.layout == 'carousel' or s.carousel_on_mobile -%}
@@ -269,7 +278,7 @@
         }
       ],
       "default": "circle",
-      "visible_if": "{{ section.settings.carousel_navigation and section.settings.layout == 'carousel' or section.settings.carousel_on_mobile }}"
+      "visible_if": "{{ section.settings.carousel_controls_style != 'brand' and section.settings.carousel_navigation and section.settings.layout == 'carousel' or section.settings.carousel_on_mobile }}"
     },
     {
       "type": "select",
@@ -290,7 +299,7 @@
         }
       ],
       "default": "solid",
-      "visible_if": "{{ section.settings.carousel_navigation and section.settings.carousel_nav_shape != 'none' and section.settings.layout == 'carousel' or section.settings.carousel_on_mobile }}"
+      "visible_if": "{{ section.settings.carousel_controls_style != 'brand' and section.settings.carousel_navigation and section.settings.carousel_nav_shape != 'none' and section.settings.layout == 'carousel' or section.settings.carousel_on_mobile }}"
     },
     {
       "type": "select",
@@ -308,9 +317,13 @@
         {
           "value": "solid",
           "label": "t:carousel.controls_style.solid"
+        },
+        {
+          "value": "brand",
+          "label": "t:carousel.controls_style.brand"
         }
       ],
-      "default": "ghost",
+      "default": "brand",
       "visible_if": "{{ section.settings.carousel_navigation and section.settings.layout == 'carousel' or section.settings.carousel_on_mobile }}"
     },
     {
@@ -414,92 +427,121 @@
       "visible_if": "{{ section.settings.background_image != blank }}"
     },
     {
+      "type": "image_picker",
+      "id": "background_pattern",
+      "label": "t:settings.pattern_image",
+      "info": "t:settings.pattern_image_info"
+    },
+    {
+      "visible_if": "{{ section.settings.background_pattern != blank }}",
+      "type": "range",
+      "id": "background_pattern_size",
+      "label": "t:settings.pattern_size",
+      "min": 100,
+      "max": 2000,
+      "step": 20,
+      "unit": "px",
+      "default": 760
+    },
+    {
+      "visible_if": "{{ section.settings.background_pattern != blank }}",
       "type": "select",
-      "id": "shape_top",
-      "label": "t:settings.shape_top",
+      "id": "background_pattern_blend",
+      "label": "t:settings.pattern_blend",
       "options": [
         {
-          "value": "none",
-          "label": "t:options.shape.none"
+          "value": "normal",
+          "label": "t:options.blend.normal"
         },
         {
-          "value": "wave",
-          "label": "t:options.shape.wave"
+          "value": "multiply",
+          "label": "t:options.blend.multiply"
         },
         {
-          "value": "waves",
-          "label": "t:options.shape.waves"
+          "value": "color-burn",
+          "label": "t:options.blend.color_burn"
         },
         {
-          "value": "curve",
-          "label": "t:options.shape.curve"
+          "value": "luminosity",
+          "label": "t:options.blend.luminosity"
         },
         {
-          "value": "arch",
-          "label": "t:options.shape.arch"
+          "value": "overlay",
+          "label": "t:options.blend.overlay"
         },
         {
-          "value": "slant",
-          "label": "t:options.shape.slant"
-        },
-        {
-          "value": "triangle",
-          "label": "t:options.shape.triangle"
-        },
-        {
-          "value": "zigzag",
-          "label": "t:options.shape.zigzag"
-        },
-        {
-          "value": "scallop",
-          "label": "t:options.shape.scallop"
+          "value": "soft-light",
+          "label": "t:options.blend.soft_light"
         }
       ],
-      "default": "none"
+      "default": "color-burn"
+    },
+    {
+      "visible_if": "{{ section.settings.background_pattern != blank }}",
+      "type": "range",
+      "id": "background_pattern_opacity",
+      "label": "t:settings.pattern_opacity",
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 100
+    },
+    {
+      "visible_if": "{{ section.settings.background_pattern != blank }}",
+      "type": "checkbox",
+      "id": "background_pattern_fade",
+      "label": "t:settings.pattern_fade",
+      "default": true
     },
     {
       "type": "select",
-      "id": "shape_bottom",
-      "label": "t:settings.shape_bottom",
+      "id": "wave_top",
+      "label": "t:settings.wave_top",
+      "info": "t:settings.wave_layer_info",
       "options": [
         {
           "value": "none",
-          "label": "t:options.shape.none"
+          "label": "t:options.wave_layer.none"
         },
         {
-          "value": "wave",
-          "label": "t:options.shape.wave"
+          "value": "outer",
+          "label": "t:options.wave_layer.outer"
         },
         {
-          "value": "waves",
-          "label": "t:options.shape.waves"
+          "value": "inner",
+          "label": "t:options.wave_layer.inner"
         },
         {
-          "value": "curve",
-          "label": "t:options.shape.curve"
-        },
-        {
-          "value": "arch",
-          "label": "t:options.shape.arch"
-        },
-        {
-          "value": "slant",
-          "label": "t:options.shape.slant"
-        },
-        {
-          "value": "triangle",
-          "label": "t:options.shape.triangle"
-        },
-        {
-          "value": "zigzag",
-          "label": "t:options.shape.zigzag"
-        },
-        {
-          "value": "scallop",
-          "label": "t:options.shape.scallop"
+          "value": "both",
+          "label": "t:options.wave_layer.both"
         }
       ],
-      "default": "none"
+      "default": "both"
+    },
+    {
+      "type": "select",
+      "id": "wave_bottom",
+      "label": "t:settings.wave_bottom",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:options.wave_layer.none"
+        },
+        {
+          "value": "outer",
+          "label": "t:options.wave_layer.outer"
+        },
+        {
+          "value": "inner",
+          "label": "t:options.wave_layer.inner"
+        },
+        {
+          "value": "both",
+          "label": "t:options.wave_layer.both"
+        }
+      ],
+      "default": "inner"
     },
     {
       "type": "select",
@@ -519,8 +561,8 @@
           "label": "t:options.shape_size.large"
         }
       ],
-      "default": "medium",
-      "visible_if": "{{ section.settings.shape_top != 'none' or section.settings.shape_bottom != 'none' }}"
+      "default": "large",
+      "visible_if": "{{ section.settings.wave_top == 'outer' or section.settings.wave_top == 'both' or section.settings.wave_bottom == 'outer' or section.settings.wave_bottom == 'both' }}"
     },
     {
       "type": "header",
@@ -643,7 +685,8 @@
           "type": "section-heading",
           "static": true,
           "settings": {
-            "alignment": "center"
+            "alignment": "center",
+            "action": "none"
           },
           "blocks": {
             "heading": {
@@ -662,10 +705,16 @@
               "type": "text",
               "settings": {
                 "text": "t:defaults.section_text",
-                "type_preset": "default",
+                "type_preset": "custom",
                 "alignment": "center",
                 "alignment_mobile": "center",
-                "max_width_preset": "large"
+                "max_width_preset": "custom",
+                "custom_font": "body",
+                "custom_size": 16,
+                "custom_size_mobile": 14,
+                "custom_line_height": "snug",
+                "custom_case": "uppercase",
+                "max_width": 880
               }
             }
           },
@@ -673,8 +722,51 @@
             "heading",
             "text"
           ]
+        },
+        "lemon": {
+          "type": "_floating-image",
+          "settings": {
+            "width": 168,
+            "width_mobile": 72,
+            "horizontal_position": 9,
+            "vertical_position": 15,
+            "layer": "back",
+            "animation": "sway"
+          }
+        },
+        "berries": {
+          "type": "_floating-image",
+          "settings": {
+            "width": 148,
+            "width_mobile": 64,
+            "horizontal_position": 92,
+            "vertical_position": 13,
+            "layer": "back",
+            "animation": "float"
+          }
         }
-      }
+      },
+      "settings": {
+        "carousel_controls_style": "brand",
+        "carousel_pagination": "controls",
+        "carousel_pagination_align": "start",
+        "carousel_nav_icon": "curved",
+        "view_all": false,
+        "wave_top": "both",
+        "wave_bottom": "inner",
+        "shape_size": "large",
+        "padding_top": 16,
+        "padding_top_mobile": 16
+      },
+      "block_order": [
+        "lemon",
+        "berries"
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "_floating-image"
     }
   ]
 }

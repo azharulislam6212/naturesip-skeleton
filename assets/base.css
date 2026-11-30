@@ -521,6 +521,48 @@
     opacity: var(--background-image-opacity, 1);
   }
 
+  /* Repeating pattern (snippets/background.liquid), blended into the colour.
+     "Fade" lets it thin out towards the top, the way the designs show it. */
+  .section-surface__pattern {
+    position: absolute;
+    inset: 0;
+    background-image: var(--pattern);
+    background-size: var(--pattern-size, 760px) auto;
+    background-repeat: repeat;
+    mix-blend-mode: var(--pattern-blend, normal);
+    opacity: var(--pattern-opacity, 1);
+    pointer-events: none;
+  }
+
+  .section-surface__pattern--fade {
+    mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.4), #000 50%);
+  }
+
+  /* Wave bands (snippets/background-waves.liquid): two pink, see-through
+     scalloped waves at the top and/or bottom, over the pattern. They scale
+     with the width; the shape mask still cuts them at the section's edge. */
+  .section-surface__waves {
+    position: absolute;
+    inset-inline: 0;
+    width: 100%;
+    fill: #ff407d;
+    fill-opacity: 0.1;
+    pointer-events: none;
+  }
+
+  /* Each band is strongest at its wave and fades towards the section edge. */
+  .section-surface__waves--top {
+    inset-block-start: 0;
+    height: clamp(6rem, 25.6vw, 23rem);
+    mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.5), #000);
+  }
+
+  .section-surface__waves--bottom {
+    inset-block-end: 0;
+    height: clamp(3rem, 11.3vw, 10.25rem);
+    mask-image: linear-gradient(to top, rgb(0 0 0 / 0.5), #000);
+  }
+
   /* Shape dividers (snippets/shape-attributes.liquid). The background layer is
      masked in three bands: the top shape, a solid middle, the bottom shape.
      A shaped section overlaps its neighbour by the shape height and adds the
@@ -603,6 +645,15 @@
     --shape-mask-bottom: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201440%2080'%20preserveAspectRatio='none'%3E%3Cpath%20d='M0%200H1440V44L1400%2080L1360%2044L1320%2080L1280%2044L1240%2080L1200%2044L1160%2080L1120%2044L1080%2080L1040%2044L1000%2080L960%2044L920%2080L880%2044L840%2080L800%2044L760%2080L720%2044L680%2080L640%2044L600%2080L560%2044L520%2080L480%2044L440%2080L400%2044L360%2080L320%2044L280%2080L240%2044L200%2080L160%2044L120%2080L80%2044L40%2080L0%2044L0%2044Z'/%3E%3C/svg%3E");
   }
 
+  /* Organic: the NatureSip designs' loose, uneven wave. */
+  [data-shape-top='organic'] {
+    --shape-mask-top: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 124' preserveAspectRatio='none'%3E%3Cpath fill-rule='evenodd' d='M0 0H1440V124H0ZM-27.4 117.6L-69.6 111.3C-85.9 108.9 -102.6 110.6 -118.1 116.2C-150.5 127.8 -185.2 105.9 -188.6 71.7V-0H1532.5C1585.4 -0 1613.5 64 1562.3 50.6C1546.3 46.4 1529.6 46.2 1513.6 50L1472.1 60C1456 63.8 1439.3 63.6 1423.3 59.4L1382.1 48.6C1366.1 44.4 1349.4 44.2 1333.3 48L1291.8 58C1275.8 61.8 1259 61.6 1243.1 57.4L1201.8 46.6C1185.9 42.4 1169.1 42.2 1153.1 46L1111.6 56C1095.5 59.8 1078.8 59.6 1062.9 55.4L1021.6 44.6C1005.6 40.4 988.9 40.2 972.9 44L965.6 45.8C927.1 54.9 886.9 54.5 848.6 44.4L841.3 42.5C825.4 38.3 808.7 38.1 792.6 42L751.1 51.9C735.1 55.7 718.3 55.5 702.4 51.3L671.3 43.2L647.8 39.7C631.5 37.3 614.9 39 599.3 44.6L592.3 47.1C555 60.5 515.1 64.4 475.9 58.7L468.5 57.6C452.2 55.2 435.5 56.8 420 62.4L379.8 76.9C364.3 82.5 347.7 84.1 331.3 81.7L289.1 75.5C272.8 73.1 256.1 74.8 240.6 80.3L200.5 94.8C185 100.4 168.3 102 152 99.6L109.8 93.4C93.4 91 76.8 92.7 61.3 98.3L21.1 112.7C5.6 118.3 -11.1 120 -27.4 117.6Z'/%3E%3C/svg%3E");
+  }
+
+  [data-shape-bottom='organic'] {
+    --shape-mask-bottom: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 124' preserveAspectRatio='none'%3E%3Cg transform='matrix%281 0 0 -1 0 124%29'%3E%3Cpath fill-rule='evenodd' d='M0 0H1440V124H0ZM-27.4 117.6L-69.6 111.3C-85.9 108.9 -102.6 110.6 -118.1 116.2C-150.5 127.8 -185.2 105.9 -188.6 71.7V-0H1532.5C1585.4 -0 1613.5 64 1562.3 50.6C1546.3 46.4 1529.6 46.2 1513.6 50L1472.1 60C1456 63.8 1439.3 63.6 1423.3 59.4L1382.1 48.6C1366.1 44.4 1349.4 44.2 1333.3 48L1291.8 58C1275.8 61.8 1259 61.6 1243.1 57.4L1201.8 46.6C1185.9 42.4 1169.1 42.2 1153.1 46L1111.6 56C1095.5 59.8 1078.8 59.6 1062.9 55.4L1021.6 44.6C1005.6 40.4 988.9 40.2 972.9 44L965.6 45.8C927.1 54.9 886.9 54.5 848.6 44.4L841.3 42.5C825.4 38.3 808.7 38.1 792.6 42L751.1 51.9C735.1 55.7 718.3 55.5 702.4 51.3L671.3 43.2L647.8 39.7C631.5 37.3 614.9 39 599.3 44.6L592.3 47.1C555 60.5 515.1 64.4 475.9 58.7L468.5 57.6C452.2 55.2 435.5 56.8 420 62.4L379.8 76.9C364.3 82.5 347.7 84.1 331.3 81.7L289.1 75.5C272.8 73.1 256.1 74.8 240.6 80.3L200.5 94.8C185 100.4 168.3 102 152 99.6L109.8 93.4C93.4 91 76.8 92.7 61.3 98.3L21.1 112.7C5.6 118.3 -11.1 120 -27.4 117.6Z'/%3E%3C/g%3E%3C/svg%3E");
+  }
+
   [data-shape-top='scallop'] {
     --shape-mask-top: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201440%2080'%20preserveAspectRatio='none'%3E%3Cg%20transform='matrix%281%200%200%20-1%200%2080%29'%3E%3Cpath%20d='M0%200H1440V40q-40%2080-80%200q-40%2080-80%200q-40%2080-80%200q-40%2080-80%200q-40%2080-80%200q-40%2080-80%200q-40%2080-80%200q-40%2080-80%200q-40%2080-80%200q-40%2080-80%200q-40%2080-80%200q-40%2080-80%200q-40%2080-80%200q-40%2080-80%200q-40%2080-80%200q-40%2080-80%200q-40%2080-80%200q-40%2080-80%200Z'/%3E%3C/g%3E%3C/svg%3E");
   }
@@ -660,6 +711,28 @@
 
     .spacing-style[data-shape-bottom] {
       padding-block-end: calc(var(--padding-bottom, 0px) + var(--shape-bottom-height));
+    }
+  }
+
+  /* The section above a top shape: the shape reaches up over it by the
+     shape's height, so it gets that much more bottom padding. The shape then
+     only covers empty space, never its content. */
+  .shopify-section:has(+ .shopify-section > [data-shape-top]) > .spacing-style:not([data-shape-bottom]) {
+    --next-shape-height: clamp(2.5rem, 6vw, 5rem);
+    padding-block-end: calc(var(--padding-bottom-mobile, 0px) + var(--next-shape-height));
+  }
+
+  .shopify-section:has(+ .shopify-section > [data-shape-top][data-shape-size='small']) > .spacing-style {
+    --next-shape-height: clamp(1.5rem, 3.5vw, 3rem);
+  }
+
+  .shopify-section:has(+ .shopify-section > [data-shape-top][data-shape-size='large']) > .spacing-style {
+    --next-shape-height: clamp(3.5rem, 9vw, 8rem);
+  }
+
+  @media (min-width: 750px) {
+    .shopify-section:has(+ .shopify-section > [data-shape-top]) > .spacing-style:not([data-shape-bottom]) {
+      padding-block-end: calc(var(--padding-bottom, 0px) + var(--next-shape-height));
     }
   }
 
@@ -1109,6 +1182,60 @@
     width: var(--icon-size, 1.25rem);
     height: var(--icon-size, 1.25rem);
     flex-shrink: 0;
+  }
+
+  /* ---------- Arrow hover ----------
+     Every slider arrow (carousels, section heading arrows, the hero): on
+     hover the shaft grows long the way the arrow points, the head rides out
+     with it, past the button's edge if need be; it eases back on leave.
+     Works on arrow, curved (undo/redo) and chevron glyphs. */
+  :is(.carousel-arrow, .section-heading__arrows .icon-button, .hero-slideshow__arrow) {
+    /* How far the arrow grows, in icon units (the icon is 24 wide). */
+    --arrow-reach: 20;
+  }
+
+  :is(.carousel-arrow, .section-heading__arrows .icon-button, .hero-slideshow__arrow) svg {
+    overflow: visible;
+  }
+
+  :is(.carousel-arrow, .section-heading__arrows .icon-button, .hero-slideshow__arrow) svg path {
+    transform-box: fill-box;
+    vector-effect: non-scaling-stroke;
+    transition:
+      translate 0.45s var(--ease-out),
+      scale 0.45s var(--ease-out);
+  }
+
+  /* Shafts stretch from their tail. */
+  :is(.icon--arrow path:first-child, .icon--redo path:last-child) {
+    transform-origin: left center;
+  }
+
+  :is(.icon--arrow-left path:first-child, .icon--undo path:last-child) {
+    transform-origin: right center;
+  }
+
+  /* Straight shaft: 14 units long; curved shaft: 16 units wide. */
+  :is(.carousel-arrow, .section-heading__arrows .icon-button, .hero-slideshow__arrow):hover:not([disabled]) :is(.icon--arrow, .icon--arrow-left) path:first-child {
+    scale: calc((14 + var(--arrow-reach)) / 14) 1;
+  }
+
+  :is(.carousel-arrow, .section-heading__arrows .icon-button, .hero-slideshow__arrow):hover:not([disabled]) :is(.icon--undo, .icon--redo) path:last-child {
+    scale: calc((16 + var(--arrow-reach)) / 16) 1;
+  }
+
+  :is(.carousel-arrow, .section-heading__arrows .icon-button, .hero-slideshow__arrow):hover:not([disabled]) :is(.icon--arrow path:last-child, .icon--redo path:first-child, .icon--chevron-right path) {
+    translate: calc(var(--arrow-reach) * 1px) 0;
+  }
+
+  :is(.carousel-arrow, .section-heading__arrows .icon-button, .hero-slideshow__arrow):hover:not([disabled]) :is(.icon--arrow-left path:last-child, .icon--undo path:first-child, .icon--chevron-left path) {
+    translate: calc(var(--arrow-reach) * -1px) 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :is(.carousel-arrow, .section-heading__arrows .icon-button, .hero-slideshow__arrow) svg path {
+      transition: none;
+    }
   }
 
   /* ---------- Media ---------- */

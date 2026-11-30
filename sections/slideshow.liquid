@@ -214,7 +214,7 @@
         }
       ],
       "default": "circle",
-      "visible_if": "{{ section.settings.carousel_navigation }}"
+      "visible_if": "{{ section.settings.carousel_controls_style != 'brand' and section.settings.carousel_navigation }}"
     },
     {
       "type": "select",
@@ -235,7 +235,7 @@
         }
       ],
       "default": "solid",
-      "visible_if": "{{ section.settings.carousel_navigation and section.settings.carousel_nav_shape != 'none' }}"
+      "visible_if": "{{ section.settings.carousel_controls_style != 'brand' and section.settings.carousel_navigation and section.settings.carousel_nav_shape != 'none' }}"
     },
     {
       "type": "select",
@@ -253,6 +253,10 @@
         {
           "value": "solid",
           "label": "t:carousel.controls_style.solid"
+        },
+        {
+          "value": "brand",
+          "label": "t:carousel.controls_style.brand"
         }
       ],
       "default": "ghost",

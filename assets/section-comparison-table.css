@@ -1,5 +1,5 @@
 /* Section: comparison table (sections/comparison-table.liquid,
-   blocks/_comparison-card.liquid, blocks/_comparison-row.liquid). */
+   blocks/_comparison-table.liquid, blocks/_comparison-row.liquid). */
 @layer sections {
   /* ---------- Card ---------- */
   .comparison-card {

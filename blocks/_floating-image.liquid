@@ -32,6 +32,102 @@
   </div>
 </scroll-media>
 
+{% stylesheet %}
+@layer components {
+  /* Placed over the nearest positioned ancestor (the section). Sections
+     put their content on layer 1, so "behind" (0) and "in front" (3) work
+     anywhere this block is used. */
+  .floating-image {
+    position: absolute;
+    inset-block-start: var(--float-y, 80%);
+    inset-inline-start: var(--float-x, 88%);
+    z-index: 0;
+    display: block;
+    width: var(--float-width-mobile, 6rem);
+    translate: -50% calc(-50% + (0.5 - var(--progress, 0.5)) * var(--float-parallax, 0px));
+    pointer-events: none;
+  }
+
+  .floating-image--front {
+    z-index: 3;
+  }
+
+  /* Behind: under the content, above the section background. */
+  .floating-image--back {
+    z-index: 0;
+  }
+
+  @media (min-width: 750px) {
+    .floating-image {
+      width: var(--float-width, 12rem);
+    }
+  }
+
+  @media (max-width: 749px) {
+    .floating-image--desktop {
+      display: none;
+    }
+  }
+
+  .floating-image__img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .floating-image__placeholder {
+    aspect-ratio: 1;
+    opacity: 0.4;
+  }
+
+  .floating-image__motion--float {
+    animation: floating-image-float var(--float-duration, 6s) ease-in-out infinite;
+  }
+
+  .floating-image__motion--sway {
+    transform-origin: 50% 100%;
+    animation: floating-image-sway var(--float-duration, 6s) ease-in-out infinite;
+  }
+
+  .floating-image__motion--spin {
+    animation: floating-image-spin var(--float-duration, 6s) linear infinite;
+  }
+
+  .floating-image__motion--pulse {
+    animation: floating-image-pulse var(--float-duration, 6s) ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .floating-image,
+    .floating-image__motion {
+      animation: none;
+      transform: none;
+    }
+
+    .floating-image {
+      translate: -50% -50%;
+    }
+  }
+}
+
+@keyframes floating-image-float {
+  50% { transform: translateY(-8%); }
+}
+
+@keyframes floating-image-sway {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(6deg); }
+}
+
+@keyframes floating-image-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes floating-image-pulse {
+  50% { transform: scale(1.08); }
+}
+{% endstylesheet %}
+
 {% schema %}
 {
   "name": "t:blocks.floating_image.name",

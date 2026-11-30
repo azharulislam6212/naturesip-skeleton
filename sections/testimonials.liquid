@@ -188,7 +188,7 @@
         }
       ],
       "default": "circle",
-      "visible_if": "{{ section.settings.carousel_navigation and section.settings.layout == 'carousel' or section.settings.carousel_on_mobile }}"
+      "visible_if": "{{ section.settings.carousel_controls_style != 'brand' and section.settings.carousel_navigation and section.settings.layout == 'carousel' or section.settings.carousel_on_mobile }}"
     },
     {
       "type": "select",
@@ -209,7 +209,7 @@
         }
       ],
       "default": "solid",
-      "visible_if": "{{ section.settings.carousel_navigation and section.settings.carousel_nav_shape != 'none' and section.settings.layout == 'carousel' or section.settings.carousel_on_mobile }}"
+      "visible_if": "{{ section.settings.carousel_controls_style != 'brand' and section.settings.carousel_navigation and section.settings.carousel_nav_shape != 'none' and section.settings.layout == 'carousel' or section.settings.carousel_on_mobile }}"
     },
     {
       "type": "select",
@@ -227,6 +227,10 @@
         {
           "value": "solid",
           "label": "t:carousel.controls_style.solid"
+        },
+        {
+          "value": "brand",
+          "label": "t:carousel.controls_style.brand"
         }
       ],
       "default": "ghost",

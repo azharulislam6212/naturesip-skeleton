@@ -6,6 +6,14 @@
 
   Reads these settings when present:
     background_image, background_image_opacity (0–100), background_priority
+    background_pattern, background_pattern_size (px), background_pattern_blend,
+    background_pattern_opacity (0–100), background_pattern_fade
+    wave_top, wave_bottom: none, outer, inner or both; "inner" and "both"
+    draw the wave band on that edge (snippets/background-waves)
+
+  The pattern repeats over the colour (and the image), blended into it. It is
+  drawn only when a pattern image is chosen: no placeholder, plain colour
+  otherwise. It is part of this layer, so shape masks cut it too.
 
   @param {object} [settings] - section.settings or block.settings. Omit for colour only.
   @param {string} [class] - Extra class names.
@@ -17,6 +25,7 @@
 
 {%- liquid
   assign image = settings.background_image
+  assign pattern = settings.background_pattern
   assign image_sizes = sizes | default: '100vw'
   assign opacity = 1
   if settings.background_image_opacity != blank
@@ -34,4 +43,28 @@
   {%- if image != blank -%}
     {% render 'image', image: image, alt: '', sizes: image_sizes, eager: settings.background_priority %}
   {%- endif -%}
+  {%- if pattern != blank -%}
+    <div
+      class="section-surface__pattern{% if settings.background_pattern_fade %} section-surface__pattern--fade{% endif %}"
+      style="
+        --pattern: url('{{ pattern | image_url: width: 1600 }}');
+        --pattern-size: {{ settings.background_pattern_size | default: 760 }}px;
+        --pattern-blend: {{ settings.background_pattern_blend | default: 'normal' }};
+        --pattern-opacity: {{ settings.background_pattern_opacity | default: 100 | divided_by: 100.0 }};
+      "
+    ></div>
+  {%- endif -%}
+  {%- liquid
+    assign waves_top = false
+    assign waves_bottom = false
+    if settings.wave_top == 'inner' or settings.wave_top == 'both'
+      assign waves_top = true
+    endif
+    if settings.wave_bottom == 'inner' or settings.wave_bottom == 'both'
+      assign waves_bottom = true
+    endif
+    if waves_top or waves_bottom
+      render 'background-waves', top: waves_top, bottom: waves_bottom
+    endif
+  -%}
 </div>

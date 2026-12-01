@@ -28,9 +28,9 @@
   endif
 
   assign scheme_class = ''
-  unless s.carousel_inherit_scheme
+  if s.carousel_inherit_scheme == false and s.carousel_color_scheme != blank
     assign scheme_class = ' color-' | append: s.carousel_color_scheme.id
-  endunless
+  endif
 
   assign glyph = s.carousel_nav_icon | default: 'arrow'
   case glyph

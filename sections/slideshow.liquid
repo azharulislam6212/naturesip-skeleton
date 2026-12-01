@@ -211,7 +211,7 @@
       "type": "checkbox",
       "id": "carousel_loop",
       "label": "t:carousel.loop",
-      "default": true
+      "default": false
     },
     {
       "type": "checkbox",
@@ -412,20 +412,7 @@
     },
     {
       "type": "header",
-      "content": "t:carousel.headers.controls"
-    },
-    {
-      "type": "checkbox",
-      "id": "carousel_inherit_scheme",
-      "label": "t:carousel.inherit_scheme",
-      "default": true
-    },
-    {
-      "type": "color_scheme",
-      "id": "carousel_color_scheme",
-      "label": "t:settings.color_scheme",
-      "default": "scheme-1",
-      "visible_if": "{{ section.settings.carousel_inherit_scheme == false }}"
+      "content": "t:headers.appearance"
     },
     {
       "type": "color_scheme",

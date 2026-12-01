@@ -92,7 +92,58 @@
       "name": "Share"
     },
     "slide": {
-      "name": "Slide"
+      "name": "Slide",
+      "settings": {
+        "media_type": {
+          "label": "Media",
+          "image": "Image",
+          "video": "Video"
+        },
+        "image_mobile_info": "Optional. Shows on phones in place of the image.",
+        "video_info": "Upload an MP4. It plays muted on a loop.",
+        "video_mobile_info": "Optional. Plays on phones in place of the video.",
+        "size_header": "Size",
+        "content_width": {
+          "label": "Content width",
+          "full": "Full",
+          "page": "Page"
+        },
+        "direction": {
+          "label": "Direction",
+          "vertical": "Vertical",
+          "horizontal": "Horizontal"
+        },
+        "alignment": {
+          "label": "Alignment",
+          "left": "Left",
+          "center": "Center",
+          "right": "Right"
+        },
+        "position": {
+          "label": "Position",
+          "top": "Top",
+          "center": "Center",
+          "bottom": "Bottom"
+        },
+        "gap": "Gap",
+        "custom_color_scheme": "Use a custom color scheme",
+        "overlay": "Overlay",
+        "overlay_color": "Overlay color",
+        "overlay_opacity": "Overlay opacity",
+        "overlay_style": {
+          "label": "Overlay style",
+          "solid": "Solid",
+          "gradient": "Gradient"
+        },
+        "gradient_direction": {
+          "label": "Gradient direction",
+          "up": "Up",
+          "down": "Down",
+          "left": "Left",
+          "right": "Right"
+        },
+        "corner_radius": "Corner radius"
+      }
     },
     "social_links": {
       "name": "Social links"
@@ -763,6 +814,10 @@
       "rise": "Rise",
       "tilt": "Tilt up",
       "zoom": "Zoom in"
+    },
+    "controls_layout": {
+      "bar": "Bar under the slides",
+      "side": "Scrollbar on the side, arrows centered"
     }
   },
   "sections": {
@@ -1304,6 +1359,7 @@
     "wave_top": "Top wave",
     "wave_bottom": "Bottom wave",
     "wave_layer_info": "Outer cuts the section edge with a wave. Inner draws soft wave bands inside the background.",
+    "video_mobile": "Mobile video",
     "video_upload_info": "Plays first when set. Otherwise the MP4 link, then the YouTube or Vimeo link.",
     "video_mp4": "MP4 link",
     "video_mp4_info": "Link to an .mp4 file, for example from Content > Files.",
@@ -1315,7 +1371,11 @@
     "sticky_heading": "Pin heading while cards scroll",
     "sticky_heading_info": "Desktop only. The cards scroll up past the heading.",
     "card_color": "Card color",
-    "card_color_info": "Leave empty to use each card's color scheme."
+    "card_color_info": "Leave empty to use each card's color scheme.",
+    "framed_slideshow": "Framed",
+    "framed_slideshow_info": "Inset with rounded corners, an outline and a shadow.",
+    "frame_inset": "Space around",
+    "controls_layout": "Controls position"
   },
   "settings_schema": {
     "animations": {

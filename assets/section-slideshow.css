@@ -24,6 +24,9 @@
     align-items: var(--slide-align, center);
     min-height: var(--section-height-mobile, 70svh);
     padding-block: var(--space-2xl) calc(var(--space-2xl) + 3rem);
+    overflow: clip;
+    border-radius: var(--slide-radius, 0);
+    text-align: var(--slide-text-align, left);
   }
 
   @media (min-width: 750px) {
@@ -32,11 +35,13 @@
     }
   }
 
-  .slide__media::after {
+  /* Overlay: any colour, at the slide's opacity. */
+  .slide[data-overlay] .slide__media::after {
     content: '';
     position: absolute;
     inset: 0;
-    background-color: rgb(0 0 0 / var(--overlay, 0));
+    background-color: var(--overlay-color, #000);
+    opacity: var(--overlay, 0);
   }
 
   .slide__media picture,
@@ -52,8 +57,18 @@
     justify-content: var(--slide-justify, flex-start);
   }
 
-  .slide__inner {
+  /* Content width "Full": across the slide, clear of the page margin. */
+  .slide__content:not(.page-width) {
+    width: 100%;
+    padding-inline: var(--page-margin);
+  }
+
+  .slide--vertical .slide__inner {
     max-width: 44rem;
+  }
+
+  .slide--horizontal .slide__inner {
+    flex-wrap: wrap;
   }
 
   /* The bar floats over the bottom of the slides. */
@@ -63,5 +78,165 @@
     inset-inline: 0;
     z-index: 1;
     margin-block-start: 0;
+  }
+}
+
+@layer sections {
+  /* ---------- Overlay: a gradient, strongest where it starts ---------- */
+  .slide[data-overlay='gradient'] .slide__media::after {
+    background-color: transparent;
+    background-image: linear-gradient(
+      var(--overlay-direction, to top),
+      var(--overlay-color, #000) 0%,
+      color-mix(in srgb, var(--overlay-color, #000) 33%, transparent) 42%,
+      color-mix(in srgb, var(--overlay-color, #000) 33%, transparent) 100%
+    );
+  }
+
+  /* ---------- Framed: inset, rounded, outlined, hard shadow ---------- */
+  .slideshow--framed {
+    padding: var(--frame-inset, 20px);
+  }
+
+  .slideshow--framed .slideshow__slider {
+    overflow: clip;
+    border: 1px solid var(--color-heading-stroke, #010507);
+    border-radius: min(var(--frame-radius, 100px), 12vw);
+    box-shadow: 4px 4px 0 var(--color-shadow, #010507);
+  }
+
+  /* The frame clips; keep the slides from adding their own shape overlap. */
+  .slideshow--framed .slide {
+    min-height: calc(var(--section-height-mobile, 70svh) - var(--frame-inset, 20px) * 2);
+  }
+
+  @media (min-width: 750px) {
+    .slideshow--framed .slide {
+      min-height: calc(var(--section-height, 70svh) - var(--frame-inset, 20px) * 2);
+    }
+
+    .slideshow--framed .slide__content {
+      padding-inline: max(var(--space-xl), min(var(--frame-radius, 100px) * 0.5, 4rem));
+    }
+  }
+
+  /* ---------- Controls on the side: upright scrollbar, arrows centred ---------- */
+  .slideshow--controls-side .slideshow__controls {
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .slideshow--controls-side .slideshow__controls > * {
+    pointer-events: auto;
+  }
+
+  .slideshow--controls-side .carousel-bar .carousel-arrows {
+    position: absolute;
+    inset-block-end: var(--space-xl);
+    inset-inline-start: 50%;
+    z-index: 2;
+    margin: 0;
+    translate: -50% 0;
+  }
+
+  .slideshow--controls-side .carousel-bar .slider__progress {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-end: clamp(1.5rem, 4.7vw, 4.25rem);
+    z-index: 2;
+    flex: none;
+    width: 0.75rem;
+    height: min(60%, 28rem);
+    translate: 0 -50%;
+  }
+
+  .slideshow--controls-side .carousel-bar .slider__progress-bar {
+    inset-block: 0.125rem auto;
+    inset-inline: 0.125rem;
+    width: auto;
+    height: calc(100% - 0.25rem);
+    transform-origin: center top;
+    transform: translateY(calc(var(--progress-offset, 0) * 100%))
+      scaleY(var(--progress-size, min(1, calc(var(--slides-in-view) / var(--slide-count, 4)))));
+  }
+
+  @media (max-width: 749px) {
+    .slideshow--controls-side .carousel-bar .slider__progress {
+      height: min(40%, 12rem);
+    }
+
+    .slideshow--controls-side .carousel-bar .carousel-arrows {
+      inset-block-end: var(--space-md);
+    }
+  }
+}
+
+@layer sections {
+  /* ---------- Video and placeholder fill the slide like the image ---------- */
+  .slide__video,
+  .slide__placeholder {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .slide__placeholder {
+    background-color: rgb(var(--color-foreground-rgb, 1 5 7) / 0.06);
+  }
+
+  .slide__video--mobile {
+    display: none;
+  }
+
+  @media (max-width: 749px) {
+    .slide__video--desktop {
+      display: none;
+    }
+
+    .slide__video--mobile {
+      display: block;
+    }
+  }
+
+  /* ---------- Room for a neighbour's shape ----------
+     The slideshow has no padding settings, so the shared rules in base.css
+     (.spacing-style) skip it. A wave hanging down from the section above, or
+     rising from the section below, gets the same clearance here. */
+  .shopify-section:has(> [data-shape-bottom]) + .shopify-section > .slideshow:not([data-shape-top]) {
+    --prev-shape-height: clamp(2.5rem, 6vw, 5rem);
+    padding-block-start: calc(var(--frame-inset, 0px) + var(--prev-shape-height));
+  }
+
+  .shopify-section:has(> [data-shape-bottom][data-shape-size='small']) + .shopify-section > .slideshow {
+    --prev-shape-height: clamp(1.5rem, 3.5vw, 3rem);
+  }
+
+  .shopify-section:has(> [data-shape-bottom][data-shape-size='large']) + .shopify-section > .slideshow {
+    --prev-shape-height: clamp(3.5rem, 9vw, 8rem);
+  }
+
+  .shopify-section:has(+ .shopify-section > [data-shape-top]) > .slideshow:not([data-shape-bottom]) {
+    --next-shape-height: clamp(2.5rem, 6vw, 5rem);
+    padding-block-end: calc(var(--frame-inset, 0px) + var(--next-shape-height));
+  }
+
+  .shopify-section:has(+ .shopify-section > [data-shape-top][data-shape-size='small']) > .slideshow {
+    --next-shape-height: clamp(1.5rem, 3.5vw, 3rem);
+  }
+
+  .shopify-section:has(+ .shopify-section > [data-shape-top][data-shape-size='large']) > .slideshow {
+    --next-shape-height: clamp(3.5rem, 9vw, 8rem);
+  }
+}
+
+@layer sections {
+  /* ---------- Section width ----------
+     Inside the page width (or the section's own width) the frame already
+     lines up with the other sections, so it keeps only its top and bottom
+     inset. Full width keeps the inset on every side. */
+  .slideshow--framed:not(.section--full-width) {
+    padding-inline: 0;
   }
 }

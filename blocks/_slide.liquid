@@ -1,30 +1,181 @@
 {% doc %}
-  One slide of the slideshow: background image (with optional mobile image),
-  overlay and any content blocks.
+  One slide of the slideshow.
+
+  Media: an image (with an optional mobile image) or an uploaded MP4 video
+  that autoplays muted (with an optional mobile video). Until one is set, a
+  placeholder shows, a different one for each slide.
+
+  Content: any theme blocks (heading, text, button, icon, group…), stacked
+  vertically or in a row, placed by alignment and position, within the page
+  width or across the full slide.
+
+  Appearance: the section's colour scheme or the slide's own, an overlay
+  (solid or gradient, any colour) and rounded corners.
 
   @example
   {% content_for 'block', type: '_slide', id: 'slide' %}
 {% enddoc %}
 
-{%- assign s = block.settings -%}
+{%- liquid
+  assign s = block.settings
+
+  assign slide_index = 0
+  for item in section.blocks
+    if item.id == block.id
+      assign slide_index = forloop.index0
+    endif
+  endfor
+  assign eager = false
+  if slide_index == 0
+    assign eager = true
+  endif
+
+  case s.alignment
+    when 'center'
+      assign justify = 'center'
+    when 'right'
+      assign justify = 'flex-end'
+    else
+      assign justify = 'flex-start'
+  endcase
+
+  case s.position
+    when 'top'
+      assign align = 'flex-start'
+    when 'bottom'
+      assign align = 'flex-end'
+    else
+      assign align = 'center'
+  endcase
+
+  assign overlay = 0
+  if s.overlay
+    assign overlay = s.overlay_opacity | divided_by: 100.0
+  endif
+
+  case s.gradient_direction
+    when 'down'
+      assign gradient = 'to bottom'
+    when 'left'
+      assign gradient = 'to left'
+    when 'right'
+      assign gradient = 'to right'
+    else
+      assign gradient = 'to top'
+  endcase
+
+  assign has_video = false
+  if s.media_type == 'video' and s.video != blank
+    assign has_video = true
+  endif
+  assign has_image = false
+  if s.media_type == 'image'
+    if s.image != blank or s.image_mobile != blank
+      assign has_image = true
+    endif
+  endif
+-%}
+
 <li
-  class="slide slider__slide section-surface color-{{ s.color_scheme.id }}"
-  style="--overlay: {{ s.overlay | divided_by: 100.0 }}; --slide-justify: {{ s.horizontal_position }}; --slide-align: {{ s.vertical_position }};"
+  class="slide slider__slide section-surface slide--{{ s.direction }}{% if s.custom_color_scheme %} color-{{ s.color_scheme.id }}{% endif %}"
+  {% if s.overlay %}
+    data-overlay="{{ s.overlay_style }}"
+  {% endif %}
+  style="
+    --slide-justify: {{ justify }};
+    --slide-align: {{ align }};
+    --slide-text-align: {{ s.alignment }};
+    --slide-radius: {{ s.corner_radius }}px;
+    --overlay: {{ overlay }};
+    --overlay-color: {{ s.overlay_color }};
+    --overlay-direction: {{ gradient }};
+  "
   aria-roledescription="{{ 'accessibility.slide' | t }}"
   {{ block.shopify_attributes }}
 >
   <div class="section-surface__background slide__media" aria-hidden="true">
-    {%- if s.image != blank -%}
+    {%- if has_video -%}
+      {%- comment -%} Uploaded video: plays muted, on a loop, inline. Only MP4 sources are used. {%- endcomment -%}
+      <video
+        class="slide__video{% if s.video_mobile != blank %} slide__video--desktop{% endif %}"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="{% if eager %}auto{% else %}metadata{% endif %}"
+        poster="{{ s.video.preview_image | image_url: width: 1920 }}"
+      >
+        {%- for source in s.video.sources -%}
+          {%- if source.mime_type == 'video/mp4' -%}
+            <source src="{{ source.url }}" type="video/mp4">
+          {%- endif -%}
+        {%- endfor -%}
+      </video>
+      {%- if s.video_mobile != blank -%}
+        <video
+          class="slide__video slide__video--mobile"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          poster="{{ s.video_mobile.preview_image | image_url: width: 1100 }}"
+        >
+          {%- for source in s.video_mobile.sources -%}
+            {%- if source.mime_type == 'video/mp4' -%}
+              <source src="{{ source.url }}" type="video/mp4">
+            {%- endif -%}
+          {%- endfor -%}
+        </video>
+      {%- endif -%}
+    {%- elsif has_image -%}
+      {%- assign slide_image = s.image | default: s.image_mobile -%}
       <picture>
         {%- if s.image_mobile != blank -%}
-          <source media="(max-width: 749px)" srcset="{{ s.image_mobile | image_url: width: 750 }} 750w, {{ s.image_mobile | image_url: width: 1100 }} 1100w" sizes="100vw">
+          <source
+            media="(max-width: 749px)"
+            srcset="{{ s.image_mobile | image_url: width: 750 }} 750w, {{ s.image_mobile | image_url: width: 1100 }} 1100w"
+            sizes="100vw"
+          >
         {%- endif -%}
-        {% render 'image', image: s.image, alt: '', sizes: '100vw', eager: s.priority %}
+        {% render 'image', image: slide_image, alt: '', sizes: '100vw', eager: eager %}
       </picture>
+    {%- else -%}
+      {%- assign placeholder_number = slide_index | modulo: 3 | plus: 1 -%}
+      {%- assign placeholder_name = 'hero-apparel-' | append: placeholder_number -%}
+      {%- comment -%}
+        Shopify's placeholder SVGs reuse the same internal ids (clip paths,
+        gradients). With several on one page, url(#id) resolves to the first
+        slide's definitions and a later slide's drawing is clipped away, so
+        each slide prefixes its ids with the block id.
+      {%- endcomment -%}
+      {%- capture placeholder_svg -%}
+        {{ placeholder_name | placeholder_svg_tag: 'placeholder-svg slide__placeholder' }}
+      {%- endcapture -%}
+      {%- assign id_prefix = 'slide-' | append: block.id | append: '-' -%}
+      {{
+        placeholder_svg
+        | replace: 'id="', 'id="ID_PREFIX'
+        | replace: 'url(#', 'url(#ID_PREFIX'
+        | replace: 'href="#', 'href="#ID_PREFIX'
+        | replace: 'ID_PREFIX', id_prefix
+      }}
     {%- endif -%}
   </div>
-  <div class="slide__content page-width">
-    <div class="slide__inner layout-stack" style="--gap: 20px; --align: {{ s.content_alignment }};">
+
+  <div class="slide__content{% if s.content_width == 'page' %} page-width{% endif %}">
+    <div
+      class="slide__inner layout-stack{% if s.direction == 'horizontal' %} layout-stack--horizontal{% endif %}"
+      style="
+        --direction: {% if s.direction == 'horizontal' %}row{% else %}column{% endif %};
+        --justify: {% if s.direction == 'horizontal' %}{{ justify }}{% else %}flex-start{% endif %};
+        --align: {% if s.direction == 'horizontal' %}center{% else %}{{ justify }}{% endif %};
+        --gap: {{ s.gap }}px;
+      "
+      {% if s.direction == 'horizontal' %}
+        data-stack-mobile
+      {% endif %}
+    >
       {% content_for 'blocks' %}
     </div>
   </div>
@@ -44,101 +195,258 @@
   ],
   "settings": [
     {
+      "type": "select",
+      "id": "media_type",
+      "label": "t:blocks.slide.settings.media_type.label",
+      "default": "image",
+      "options": [
+        {
+          "value": "image",
+          "label": "t:blocks.slide.settings.media_type.image"
+        },
+        {
+          "value": "video",
+          "label": "t:blocks.slide.settings.media_type.video"
+        }
+      ]
+    },
+    {
+      "visible_if": "{{ block.settings.media_type == 'image' }}",
       "type": "image_picker",
       "id": "image",
       "label": "t:settings.image"
     },
     {
+      "visible_if": "{{ block.settings.media_type == 'image' }}",
       "type": "image_picker",
       "id": "image_mobile",
-      "label": "t:settings.image_mobile"
+      "label": "t:settings.image_mobile",
+      "info": "t:blocks.slide.settings.image_mobile_info"
     },
     {
-      "type": "checkbox",
-      "id": "priority",
-      "label": "t:settings.priority",
-      "default": true
+      "visible_if": "{{ block.settings.media_type == 'video' }}",
+      "type": "video",
+      "id": "video",
+      "label": "t:settings.video",
+      "info": "t:blocks.slide.settings.video_info"
+    },
+    {
+      "visible_if": "{{ block.settings.media_type == 'video' }}",
+      "type": "video",
+      "id": "video_mobile",
+      "label": "t:settings.video_mobile",
+      "info": "t:blocks.slide.settings.video_mobile_info"
+    },
+    {
+      "type": "header",
+      "content": "t:blocks.slide.settings.size_header"
+    },
+    {
+      "type": "select",
+      "id": "content_width",
+      "label": "t:blocks.slide.settings.content_width.label",
+      "default": "page",
+      "options": [
+        {
+          "value": "full",
+          "label": "t:blocks.slide.settings.content_width.full"
+        },
+        {
+          "value": "page",
+          "label": "t:blocks.slide.settings.content_width.page"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "t:headers.layout"
+    },
+    {
+      "type": "select",
+      "id": "direction",
+      "label": "t:blocks.slide.settings.direction.label",
+      "default": "vertical",
+      "options": [
+        {
+          "value": "vertical",
+          "label": "t:blocks.slide.settings.direction.vertical"
+        },
+        {
+          "value": "horizontal",
+          "label": "t:blocks.slide.settings.direction.horizontal"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "t:blocks.slide.settings.alignment.label",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:blocks.slide.settings.alignment.left"
+        },
+        {
+          "value": "center",
+          "label": "t:blocks.slide.settings.alignment.center"
+        },
+        {
+          "value": "right",
+          "label": "t:blocks.slide.settings.alignment.right"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "position",
+      "label": "t:blocks.slide.settings.position.label",
+      "default": "center",
+      "options": [
+        {
+          "value": "top",
+          "label": "t:blocks.slide.settings.position.top"
+        },
+        {
+          "value": "center",
+          "label": "t:blocks.slide.settings.position.center"
+        },
+        {
+          "value": "bottom",
+          "label": "t:blocks.slide.settings.position.bottom"
+        }
+      ]
     },
     {
       "type": "range",
-      "id": "overlay",
-      "label": "t:settings.overlay",
+      "id": "gap",
+      "label": "t:blocks.slide.settings.gap",
       "min": 0,
-      "max": 80,
-      "step": 5,
-      "unit": "%",
+      "max": 100,
+      "step": 2,
+      "unit": "px",
       "default": 20
     },
     {
+      "type": "header",
+      "content": "t:headers.appearance"
+    },
+    {
+      "type": "checkbox",
+      "id": "custom_color_scheme",
+      "label": "t:blocks.slide.settings.custom_color_scheme",
+      "default": false
+    },
+    {
+      "visible_if": "{{ block.settings.custom_color_scheme }}",
       "type": "color_scheme",
       "id": "color_scheme",
       "label": "t:settings.color_scheme",
       "default": "scheme-2"
     },
     {
-      "type": "select",
-      "id": "horizontal_position",
-      "label": "t:settings.horizontal_position",
-      "options": [
-        {
-          "value": "flex-start",
-          "label": "t:options.alignment.flex_start"
-        },
-        {
-          "value": "center",
-          "label": "t:options.alignment.center"
-        },
-        {
-          "value": "flex-end",
-          "label": "t:options.alignment.flex_end"
-        }
-      ],
-      "default": "flex-start"
+      "type": "checkbox",
+      "id": "overlay",
+      "label": "t:blocks.slide.settings.overlay",
+      "default": true
     },
     {
-      "type": "select",
-      "id": "vertical_position",
-      "label": "t:settings.vertical_position",
-      "options": [
-        {
-          "value": "flex-start",
-          "label": "t:options.alignment.flex_start"
-        },
-        {
-          "value": "center",
-          "label": "t:options.alignment.center"
-        },
-        {
-          "value": "flex-end",
-          "label": "t:options.alignment.flex_end"
-        }
-      ],
-      "default": "center"
+      "visible_if": "{{ block.settings.overlay }}",
+      "type": "color",
+      "id": "overlay_color",
+      "label": "t:blocks.slide.settings.overlay_color",
+      "default": "#000000"
     },
     {
+      "visible_if": "{{ block.settings.overlay }}",
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "t:blocks.slide.settings.overlay_opacity",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 45
+    },
+    {
+      "visible_if": "{{ block.settings.overlay }}",
       "type": "select",
-      "id": "content_alignment",
-      "label": "t:settings.content_alignment",
+      "id": "overlay_style",
+      "label": "t:blocks.slide.settings.overlay_style.label",
+      "default": "solid",
       "options": [
         {
-          "value": "flex-start",
-          "label": "t:options.alignment.flex_start"
+          "value": "solid",
+          "label": "t:blocks.slide.settings.overlay_style.solid"
         },
         {
-          "value": "center",
-          "label": "t:options.alignment.center"
-        },
-        {
-          "value": "flex-end",
-          "label": "t:options.alignment.flex_end"
+          "value": "gradient",
+          "label": "t:blocks.slide.settings.overlay_style.gradient"
         }
-      ],
-      "default": "flex-start"
+      ]
+    },
+    {
+      "visible_if": "{{ block.settings.overlay and block.settings.overlay_style == 'gradient' }}",
+      "type": "select",
+      "id": "gradient_direction",
+      "label": "t:blocks.slide.settings.gradient_direction.label",
+      "default": "up",
+      "options": [
+        {
+          "value": "up",
+          "label": "t:blocks.slide.settings.gradient_direction.up"
+        },
+        {
+          "value": "down",
+          "label": "t:blocks.slide.settings.gradient_direction.down"
+        },
+        {
+          "value": "left",
+          "label": "t:blocks.slide.settings.gradient_direction.left"
+        },
+        {
+          "value": "right",
+          "label": "t:blocks.slide.settings.gradient_direction.right"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "corner_radius",
+      "label": "t:blocks.slide.settings.corner_radius",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 0
     }
   ],
   "presets": [
     {
-      "name": "t:blocks.slide.name"
+      "name": "t:blocks.slide.name",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "t:defaults.heading",
+            "type_preset": "display_l"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "t:defaults.section_text",
+            "max_width_preset": "medium"
+          }
+        },
+        "button": {
+          "type": "button",
+          "settings": {
+            "link": "shopify://collections/all"
+          }
+        }
+      },
+      "block_order": ["heading", "text", "button"]
     }
   ]
 }

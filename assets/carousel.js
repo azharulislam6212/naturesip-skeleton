@@ -423,14 +423,14 @@ export class SliderComponent extends Component {
     const grab = onThumb ? startRatio - thumbStart : size / 2;
 
     const controller = new AbortController();
-    this.#drag = { x: event.clientX, moved: false, controller };
+    this.#drag = { x: event.clientX, y: event.clientY, moved: false, controller };
     bar.setPointerCapture?.(event.pointerId);
 
     const move = (/** @type {PointerEvent} */ pointer) => {
       const drag = this.#drag;
       if (!drag) return;
       if (!drag.moved) {
-        if (Math.abs(pointer.clientX - drag.x) < DRAG_START) return;
+        if (Math.hypot(pointer.clientX - drag.x, pointer.clientY - (drag.y ?? pointer.clientY)) < DRAG_START) return;
         drag.moved = true;
         this.setAttribute('data-dragging', '');
         this.#hold('drag');
@@ -471,6 +471,10 @@ export class SliderComponent extends Component {
    */
   #barRatio(pointer, bar) {
     const rect = bar.getBoundingClientRect();
+    // An upright bar (the slideshow's side scrollbar) reads the pointer's height.
+    if (rect.height > rect.width) {
+      return Math.min(1, Math.max(0, (pointer.clientY - rect.top) / rect.height));
+    }
     const ratio = Math.min(1, Math.max(0, (pointer.clientX - rect.left) / rect.width));
     return this.#rtl ? 1 - ratio : ratio;
   }

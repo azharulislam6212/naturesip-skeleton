@@ -13,7 +13,9 @@
     "slide": "Slide",
     "slide_position": "Slide {{ index }} of {{ count }}",
     "star_rating": "Rated {{ rating }} out of {{ max }} stars",
-    "zoom": "Zoom"
+    "zoom": "Zoom",
+    "slideshow_label": "Slideshow",
+    "hero_slideshow_label": "Featured flavours"
   },
   "blog": {
     "comments": {

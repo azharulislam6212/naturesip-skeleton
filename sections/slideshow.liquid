@@ -1,20 +1,24 @@
 {%- comment -%}
-  Slideshow: full-width slides, each with its own image, colour scheme and
-  content blocks. A carousel with the shared loop, autoplay, arrows and pagination settings.
+  Slideshow: slides, each with its own image, colour scheme and content
+  blocks. A carousel with the shared loop, autoplay, arrows and pagination
+  settings. As wide as the theme's page width (or its own section width),
+  and full, or framed: inset, rounded, outlined, with a hard
+  shadow. Controls sit in a bar under the slides, or on the side: the
+  scrollbar upright on the right, the arrows centred at the bottom.
 {%- endcomment -%}
 
 {{ 'section-slideshow.css' | asset_url | stylesheet_tag }}
 
 {%- assign s = section.settings -%}
 <section
-  class="section section--full-width slideshow color-{{ s.color_scheme.id }}"
-  style="{% render 'section-height', settings: s %}"
+  class="section{% if s.section_width == 'full' %} section--full-width{% endif %} slideshow slideshow--controls-{{ s.controls_layout | default: 'bar' }}{% if s.framed %} slideshow--framed{% endif %} color-{{ s.color_scheme.id }}"
+  style="{% render 'section-height', settings: s %} {% render 'spacing-style', settings: s %}{% if s.framed %} --frame-inset: {{ s.frame_inset }}px; --frame-radius: {{ s.frame_radius }}px;{% endif %}"
   {% render 'shape-attributes', settings: s %}
 >
   <slider-component
     class="slideshow__slider"
     aria-roledescription="{{ 'accessibility.carousel' | t }}"
-    aria-label="{{ s.accessible_name | escape }}"
+    aria-label="{{ 'accessibility.slideshow_label' | t }}"
     {% render 'carousel-attributes', settings: s %}
   >
     <ul class="slider__track slideshow__track" ref="track" role="list">
@@ -120,10 +124,84 @@
       "default": 600
     },
     {
-      "type": "text",
-      "id": "accessible_name",
-      "label": "t:settings.accessible_name",
-      "default": "t:defaults.slideshow_name"
+      "type": "header",
+      "content": "t:sections.all.section_width.header"
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "t:sections.all.section_width.label",
+      "default": "inherit",
+      "options": [
+        {
+          "value": "inherit",
+          "label": "t:sections.all.section_width.options__1.label"
+        },
+        {
+          "value": "full",
+          "label": "t:sections.all.section_width.options__2.label"
+        },
+        {
+          "value": "wide",
+          "label": "t:sections.all.section_width.options__3.label"
+        },
+        {
+          "value": "standard",
+          "label": "t:sections.all.section_width.options__4.label"
+        },
+        {
+          "value": "narrow",
+          "label": "t:sections.all.section_width.options__5.label"
+        },
+        {
+          "value": "custom",
+          "label": "t:sections.all.section_width.options__6.label"
+        }
+      ]
+    },
+    {
+      "visible_if": "{{ section.settings.section_width == 'custom' }}",
+      "type": "range",
+      "id": "section_custom_width",
+      "label": "t:sections.all.section_width.custom.label",
+      "min": 600,
+      "max": 2000,
+      "step": 20,
+      "unit": "px",
+      "default": 1280
+    },
+    {
+      "type": "header",
+      "content": "t:headers.frame"
+    },
+    {
+      "type": "checkbox",
+      "id": "framed",
+      "label": "t:settings.framed_slideshow",
+      "info": "t:settings.framed_slideshow_info",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "frame_inset",
+      "label": "t:settings.frame_inset",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 20,
+      "visible_if": "{{ section.settings.framed }}"
+    },
+    {
+      "type": "range",
+      "id": "frame_radius",
+      "label": "t:settings.border_radius",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 100,
+      "visible_if": "{{ section.settings.framed }}"
     },
     {
       "type": "header",
@@ -296,6 +374,23 @@
     },
     {
       "type": "select",
+      "id": "controls_layout",
+      "label": "t:settings.controls_layout",
+      "options": [
+        {
+          "value": "bar",
+          "label": "t:options.controls_layout.bar"
+        },
+        {
+          "value": "side",
+          "label": "t:options.controls_layout.side"
+        }
+      ],
+      "default": "bar",
+      "visible_if": "{{ section.settings.carousel_controls_style != 'split' }}"
+    },
+    {
+      "type": "select",
       "id": "carousel_pagination_align",
       "label": "t:carousel.pagination_align.label",
       "options": [
@@ -312,7 +407,8 @@
           "label": "t:carousel.pagination_align.end"
         }
       ],
-      "default": "start"
+      "default": "start",
+      "visible_if": "{{ section.settings.controls_layout != 'side' }}"
     },
     {
       "type": "header",
@@ -513,11 +609,43 @@
             "text",
             "button"
           ]
+        },
+        "slide_3": {
+          "type": "_slide",
+          "blocks": {
+            "heading": {
+              "type": "heading",
+              "settings": {
+                "heading": "t:defaults.heading",
+                "type_preset": "display_l"
+              }
+            },
+            "text": {
+              "type": "text",
+              "settings": {
+                "text": "t:defaults.section_text",
+                "max_width_preset": "medium"
+              }
+            },
+            "button": {
+              "type": "button",
+              "settings": {
+                "link": "shopify://collections/all",
+                "style": "secondary"
+              }
+            }
+          },
+          "block_order": [
+            "heading",
+            "text",
+            "button"
+          ]
         }
       },
       "block_order": [
         "slide_1",
-        "slide_2"
+        "slide_2",
+        "slide_3"
       ]
     }
   ]

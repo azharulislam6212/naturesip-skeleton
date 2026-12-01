@@ -1,11 +1,6 @@
 {% doc %}
   Fonts, design tokens and colour schemes, generated from theme settings.
 
-  Every gradient token (`--gradient-*`) is always a valid <image>: when a
-  gradient setting is empty, its solid colour is wrapped as
-  `linear-gradient(colour, colour)`. That is what lets every colour role use
-  a gradient — or not — without components caring which one they get.
-
   @example
   {% render 'theme-styles' %}
 {% enddoc %}
@@ -32,8 +27,6 @@
   {{ body_italic | font_face: font_display: 'swap' }}
   {{ body_bold_italic | font_face: font_display: 'swap' }}
   {%- liquid
-    # The accent font is often the same file as a heading/body face (e.g. Poppins 700 as both
-    # heading bold and accent). Declare it only when it adds a new face.
     assign accent_url = settings.type_accent_font | font_url
     assign known_urls = settings.type_heading_font | font_url | append: '|'
     assign known_urls = heading_bold | font_url | prepend: known_urls | append: '|'
@@ -172,7 +165,6 @@
       --card-image-bottom-radius: {{ settings.card_image_bottom_radius | default: 0 }}px;
 
       --badge-radius: {{ settings.badge_radius }}px;
-      {%- comment -%} Badge colours: --{type}-badge-background / --{type}-badge-text (snippets/product-badges). {%- endcomment -%}
       {%- assign badge_types = 'sale,sold_out,new,hot,best_seller,preorder,custom' | split: ',' -%}
       {%- for type in badge_types -%}
         {%- liquid

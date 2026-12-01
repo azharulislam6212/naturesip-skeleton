@@ -1,21 +1,3 @@
-/**
- * @layer L3
- * <scroll-media>: writes the element's scroll progress to `--progress`
- * (0 → 1) so CSS can scrub an animation with the page scroll. Used by the
- * Image with text section (blocks/_image-with-text-media.liquid, the image's
- * entrance) and its floating images (blocks/_floating-image.liquid, parallax).
- *
- * data-range="enter" (default): 0 while the element's top is at the bottom of
- *   the viewport, 1 once the element is centred in it. Eased (power2.out),
- *   like a scrubbed GSAP tween.
- * data-range="through": 0 as the element enters at the bottom, 1 as it leaves
- *   at the top. Linear, for parallax.
- *
- * Under prefers-reduced-motion the progress stays at 1 (the final state).
- * Without JavaScript `--progress` is unset and the CSS falls back to 1 too.
- *
- * Also defines <image-sequence> (below), the scroll-scrubbed frame sequence.
- */
 import { Component, defineElement } from '@theme/component';
 import { prefersReducedMotion } from '@theme/utilities';
 
@@ -79,22 +61,6 @@ class ScrollMedia extends Component {
 
 defineElement('scroll-media', ScrollMedia);
 
-/**
- * <image-sequence>: scroll-scrubbed image sequence, as on hydroflowdrink.com.
- * Pre-rendered frames (e.g. cans turning on a diagonal) are drawn on a canvas,
- * one per scroll position, from the moment the element enters the viewport
- * until it leaves. Or, with data-source="video", a muted video's current
- * time follows the scroll instead.
- *
- * Frames: data-url holds the frame URL with {n} where the number goes,
- * data-count the number of frames, data-start the first number (0 or 1) and
- * data-digits the zero padding (3 → 001). The first frame loads at once, the
- * rest once the element is near the viewport; until a frame is ready the
- * nearest loaded one is drawn. The poster image underneath stays visible
- * (and keeps the alt text) until the first frame is drawn.
- *
- * Under prefers-reduced-motion only the first frame shows.
- */
 class ImageSequence extends Component {
   /** @type {HTMLImageElement[]} */
   #frames = [];
@@ -151,7 +117,6 @@ class ImageSequence extends Component {
     this.#frame = 0;
   }
 
-  /** 0 as the element enters at the bottom of the viewport, 1 as it leaves at the top. */
   #progress() {
     const box = this.getBoundingClientRect();
     const viewport = window.innerHeight || 1;
@@ -185,7 +150,6 @@ class ImageSequence extends Component {
       this.#frames.push(image);
     }
 
-    // The first frame at once: it replaces the poster.
     const first = this.#frames[0];
     first.addEventListener('load', () => {
       if (this.#current < 0) this.#draw(prefersReducedMotion() ? 0 : Math.round(this.#progress() * (count - 1)));
@@ -193,7 +157,6 @@ class ImageSequence extends Component {
     first.src = first.dataset.src ?? '';
   }
 
-  /** Loads the remaining frames a few at a time, in order. */
   #loadAll() {
     if (this.#loadedAll || !this.#frames.length) return;
     this.#loadedAll = true;
@@ -219,7 +182,6 @@ class ImageSequence extends Component {
   #draw(index) {
     const context = this.#context;
     if (!context) return;
-    // The nearest frame that has loaded.
     let image = null;
     for (let offset = 0; offset < this.#frames.length && !image; offset++) {
       for (const candidate of [this.#frames[index - offset], this.#frames[index + offset]]) {
@@ -243,7 +205,6 @@ class ImageSequence extends Component {
       canvas.height = height;
     }
 
-    // object-fit: cover
     const scale = Math.max(width / image.naturalWidth, height / image.naturalHeight);
     const w = image.naturalWidth * scale;
     const h = image.naturalHeight * scale;

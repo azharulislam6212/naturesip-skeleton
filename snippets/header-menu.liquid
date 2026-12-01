@@ -6,10 +6,6 @@
   also follows block edits in the theme editor. Items that don't fit move
   into "More".
 
-  Menus open on hover (or click) with a fade, and by keyboard: each opener is
-  a button with aria-expanded; Escape closes and returns focus. Without the
-  script they still open on hover and focus.
-
   @param {object} menu - The link list.
   @param {object} section - The header section (settings and mega menu blocks).
 
@@ -28,8 +24,6 @@
       {%- for link in menu.links -%}
         {%- liquid
           assign panel_id = 'HeaderMenu-' | append: section.id | append: '-' | append: forloop.index
-          # Mega menu blocks find their item by this key (assets/header.js):
-          # the handle, or the plain lowercase title when it has no handle letters.
           assign key = link.title | handleize
           if key == blank
             assign key = link.title | strip | downcase
@@ -75,7 +69,6 @@
         {%- endif -%}
       {%- endfor -%}
 
-      {%- comment -%} Filled by the script with whatever doesn't fit on the line. {%- endcomment -%}
       <li class="header__menu-item header__menu-item--more" data-menu-item data-more hidden>
         {%- assign more_id = 'HeaderMenu-' | append: section.id | append: '-more' -%}
         <button class="header__menu-link" type="button" aria-expanded="false" aria-controls="{{ more_id }}">

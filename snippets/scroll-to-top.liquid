@@ -20,11 +20,7 @@
 
 {% stylesheet %}
 @layer components {
-  /* ---------- Scroll to top ----------
-     Bottom inline-end corner (snippets/scroll-to-top.liquid). Drawn like the
-     icon-text "sketch" frame: a light rounded square with a stroke (::after)
-     on a tilted gradient shape (::before). The shape turns as the page
-     scrolls (--scroll-progress, 0–1, set by assets/scroll-to-top.js). */
+  /* ---------- Scroll to top ---------- */
   .scroll-top {
     position: fixed;
     inset-inline-end: calc(var(--space-md) + 0.4rem);
@@ -75,7 +71,6 @@
     border-radius: inherit;
   }
 
-  /* Tilted gradient shape behind. */
   .scroll-top__button::before {
     inset: -0.3rem;
     z-index: -2;
@@ -85,7 +80,6 @@
     transition: rotate var(--duration-slow) var(--ease-out);
   }
 
-  /* Light face with the stroke. */
   .scroll-top__button::after {
     inset: 0;
     z-index: -1;
@@ -99,7 +93,6 @@
     transition: translate var(--duration-base) var(--ease-out);
   }
 
-  /* While the page moves, the button lifts slightly. */
   .scroll-top[data-scrolling] .scroll-top__button {
     scale: 1.05;
   }

@@ -1,11 +1,3 @@
-{%- comment -%}
-  Product page. Two static blocks make the layout: `_product-media` (gallery)
-  and `_product-details` (title, price, options, buy buttons…). Blocks added
-  to the section itself render full width under them.
-  Variant changes re-render only the parts marked with data-variant-update
-  (assets/variant-picker.js). Same structure as sections/featured-product.
-{%- endcomment -%}
-
 {{ 'section-main-product.css' | asset_url | stylesheet_tag }}
 
 {%- liquid

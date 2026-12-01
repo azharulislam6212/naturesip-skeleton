@@ -3,15 +3,6 @@
   MP4 file link. Source priority: uploaded video, then MP4 link, then the
   YouTube/Vimeo link (a YouTube video is set by default).
 
-  Without autoplay the video shows a cover (the cover image, else the
-  uploaded video's preview or the YouTube thumbnail) and a play button; the
-  player loads only when the visitor presses play. With autoplay it plays
-  muted and looped from the start.
-
-  Frame: corner radius, an outline and a hard shadow. Scroll effect: the
-  video grows, rises, tilts up or zooms in as it scrolls into view
-  (<scroll-media>, assets/scroll-media.js).
-
   @example
   {% content_for 'block', type: 'video', id: 'video' %}
 {% enddoc %}
@@ -56,7 +47,6 @@
   {%- elsif source == 'hosted' -%}
     {% render 'image', image: s.video.preview_image, alt: '', sizes: '(min-width: 990px) 90vw, 100vw', class: 'video-block__cover' %}
   {%- elsif source == 'youtube' -%}
-    {%- # theme-check-disable RemoteAsset -%}
     <img
       class="video-block__cover"
       src="https://i.ytimg.com/vi/{{ s.video_url.id }}/maxresdefault.jpg"
@@ -65,7 +55,6 @@
       height="720"
       loading="lazy"
     >
-    {%- # theme-check-enable RemoteAsset -%}
   {%- else -%}
     {{ 'hero-apparel-1' | placeholder_svg_tag: 'placeholder-svg video-block__cover' }}
   {%- endif -%}
@@ -159,7 +148,6 @@
     display: block;
   }
 
-  /* Frame: radius (--media-radius), outline and hard shadow. */
   .video-block__frame {
     border: var(--video-border, 0px) solid var(--color-heading-stroke, currentColor);
     background-color: #000;

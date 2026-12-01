@@ -1,4 +1,3 @@
-/* Section: featured highlights (sections/feature-highlights.liquid). */
 @layer sections {
   .feature-highlights {
     overflow-x: clip;
@@ -10,9 +9,7 @@
   }
 
   /* ---------- Hatched wave (decoration) ---------- */
-  /* The design's wave, edge to edge (full-width spans the section's whole
-     grid). A solid band and a hatched band; the hatching flows along the
-     wave in a linear endless loop while the wave gently rises and falls. */
+
   .feature-highlights__waves {
     position: absolute;
     inset-inline: 0;
@@ -29,8 +26,6 @@
     overflow: visible;
   }
 
-  /* Each band has its own opacity, as in the design, so they add up where
-     they cross. */
   .feature-highlights__band,
   .feature-highlights__hatch {
     opacity: var(--wave-opacity, 0.1);
@@ -96,7 +91,6 @@
       width: 100%;
     }
 
-    /* Highlights alternate: odd ones in the left column, even ones right. */
     .feature-highlights__grid > :nth-child(even) {
       grid-column: 1;
     }
@@ -105,13 +99,10 @@
       grid-column: 3;
     }
 
-    /* Zigzag: every other row steps in. Children 4n and 4n + 1 are the
-       highlights of rows 2, 4… (the image is child 1). */
     .feature-highlights--zigzag .feature-highlights__grid > :is(:nth-child(4n), :nth-child(4n + 1)):not(.feature-highlights__image) {
       margin-inline-start: var(--highlight-offset, 7rem);
     }
 
-    /* The image stands on the section's bottom edge. */
     .feature-highlights--bleed .feature-highlights__image {
       align-self: end;
       margin-block-end: calc(var(--fh-padding-bottom, 0px) * -1);
@@ -126,8 +117,7 @@
   }
 
   /* ---------- Highlight (blocks/_highlight.liquid) ---------- */
-  /* An icon block (with its own tile and gradient), then heading and text
-     blocks. Text set to the "Default" type preset takes the small size. */
+
   .highlight {
     display: grid;
     justify-items: start;
@@ -160,10 +150,8 @@
   .feature-highlights--uppercase .highlight > .text-block {
     text-transform: uppercase;
   }
-
 }
 
-/* 100 dash periods (1.97 + 1.97): the loop lands on an identical frame. */
 @keyframes feature-highlights-hatch {
   to { stroke-dashoffset: -394; }
 }

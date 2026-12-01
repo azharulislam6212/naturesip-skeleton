@@ -1,17 +1,4 @@
 /**
- * @layer L2
- * Minimal DOM morphing: updates `from` in place so it matches `to`, keeping
- * element identity (and therefore focus, open <details>, scroll position and
- * custom-element state) wherever the structure allows.
- *
- * Matching rules for children: same tag and same `id` (when either has one),
- * otherwise same tag in the same position. Mismatches are replaced.
- * Opt-outs: `data-morph-skip` keeps an element untouched; the value of a focused
- * form field is never overwritten while the visitor is typing; the `open`
- * state of <dialog> and <details> always stays as the visitor left it.
- */
-
-/**
  * @param {Element} from
  * @param {Element} to
  * @param { { childrenOnly?: boolean } } [options]

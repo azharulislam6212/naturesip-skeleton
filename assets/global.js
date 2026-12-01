@@ -1,17 +1,3 @@
-/**
- * @layer L4
- * Entry point. Owns no features: it lazy-loads the module that defines each
- * custom element the first time that element needs to work, and starts the
- * optional enhancements (animations, smooth scroll) after the page is idle.
- *
- * Loading strategies:
- *   eager        import as soon as the element is in the DOM
- *   visible      import when an instance comes near the viewport
- *   interaction  import on the first pointer, focus or touch on an instance
- *
- * A MutationObserver covers markup inserted later (Section Rendering API,
- * quick view, the theme editor), so sections never need inline <script>s.
- */
 import { isDesignMode, onIdle } from '@theme/utilities';
 
 /** @type {Record<string, { module: string, load: 'eager' | 'visible' | 'interaction' }>} */
@@ -131,8 +117,6 @@ document.addEventListener('shopify:section:load', (event) => {
   if (event.target instanceof Element) scan(event.target);
 });
 
-// Dialog openers: `data-dialog-open="<dialog id>"` works even before the
-// owning element's module has loaded (the first click loads it).
 document.addEventListener('click', async (event) => {
   const opener = /** @type {Element} */ (event.target).closest('[data-dialog-open]');
   if (!(opener instanceof HTMLElement)) return;
@@ -145,9 +129,6 @@ document.addEventListener('click', async (event) => {
   /** @type {any} */ (owner).open(opener);
 });
 
-// Product card video (snippets/product-card.liquid): plays while the card is
-// hovered and pauses (fading out) when the pointer leaves. Delegated, so cards
-// added later work too.
 if (matchMedia('(hover: hover)').matches) {
   /** @param {Event} event */
   const cardVideo = (event) =>
@@ -168,12 +149,10 @@ if (matchMedia('(hover: hover)').matches) {
   });
 }
 
-// Entrances are CSS animations; this holds back what is below the fold until it scrolls in.
 if (window.Theme?.settings?.animations) {
   import('@theme/animations').then(({ startAnimations }) => startAnimations());
 }
 
-// Optional enhancements, after the page has settled.
 onIdle(() => {
   const settings = window.Theme?.settings ?? {};
   if (settings.smoothScroll) import('@theme/smooth-scroll').then(({ initSmoothScroll }) => initSmoothScroll());

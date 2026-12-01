@@ -3,11 +3,6 @@
   dropdown, used by every select in the theme (variant dropdown, sort,
   country/currency, language, address country/province).
 
-  The native <select> stays in the markup and in the form: it carries the
-  value, submits with the form and fires the usual change event, so existing
-  listeners keep working. Without JavaScript the native select shows instead.
-  Behaviour lives in assets/custom-select.js.
-
   @param {string} id - Id of the native select (the label points at it).
   @param {string} options - The <option> tags, captured by the caller.
   @param {string} [name] - Form field name.
@@ -102,16 +97,13 @@
 
 {% stylesheet %}
 @layer components {
-  /* ---------- Custom select ----------
-     <custom-select> (snippets/custom-select.liquid): the native select stays
-     for the form and for no-JS; with JS the button and animated panel show. */
+  /* ---------- Custom select ---------- */
   .custom-select {
     position: relative;
     display: block;
     width: 100%;
   }
 
-  /* Inline localization (header): selectors side by side, labels for screen readers. */
   .localization--inline form {
     display: flex;
     align-items: center;
@@ -155,7 +147,6 @@
     rotate: 180deg;
   }
 
-  /* Animated container: optional search field + the option list. */
   .custom-select__panel {
     position: absolute;
     inset-inline: 0;
@@ -210,7 +201,6 @@
     outline: none;
   }
 
-  /* Search field for long lists (countries). */
   .custom-select--searchable .custom-select__panel {
     min-width: min(18rem, 100%);
   }
@@ -282,7 +272,6 @@
     font-weight: var(--font-body--weight-bold);
   }
 
-  /* Check mark on the selected option. */
   .custom-select__option[aria-selected="true"]::after {
     content: "";
     position: absolute;

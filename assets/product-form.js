@@ -1,8 +1,3 @@
-/**
- * @layer L3
- * <product-form>: progressive enhancement of the native add-to-cart form.
- * Without JavaScript the form still posts to /cart/add.
- */
 import { Component, defineElement } from '@theme/component';
 import { CartErrorEvent, CartUpdateEvent, VariantChangeEvent } from '@theme/events';
 import { applySections, cartSectionIds } from '@theme/section-renderer';
@@ -18,7 +13,6 @@ class ProductForm extends Component {
       this.#submit(form);
     });
 
-    // Keep the hidden variant id in sync when the picker in this section changes.
     this.listen(document, VariantChangeEvent.eventName, (event) => {
       if (event.detail.sectionId !== this.dataset.sectionId) return;
       const idInput = /** @type {HTMLInputElement | null} */ (form.querySelector('input[name="id"]'));

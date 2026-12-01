@@ -34,9 +34,6 @@
 
 {% stylesheet %}
 @layer components {
-  /* Placed over the nearest positioned ancestor (the section). Sections
-     put their content on layer 1, so "behind" (0) and "in front" (3) work
-     anywhere this block is used. */
   .floating-image {
     position: absolute;
     inset-block-start: var(--float-y, 80%);
@@ -52,7 +49,6 @@
     z-index: 3;
   }
 
-  /* Behind: under the content, above the section background. */
   .floating-image--back {
     z-index: 0;
   }

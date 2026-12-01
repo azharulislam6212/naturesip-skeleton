@@ -4,36 +4,12 @@
   down, no blank screen. Render once inside <head>, before any stylesheet or
   script.
 
-  - Saves the spot relative to a section (the first one still on screen and
-    how far into it the viewport is), not as a raw pixel offset, so fonts,
-    images or a changed bar above it can't move the visitor to other content.
-  - Restores while the HTML is still being parsed, as soon as that section
-    exists and the page is long enough: in practice before the first paint.
-    Until then the main content and footer stay invisible (the header and
-    announcement bar always show), at most 250 ms.
-  - Holds the spot while the page settles (stylesheets, images, fonts,
-    scripts that size sections): every frame, before it is painted, the spot
-    is checked and corrected, so no shift, even of a few pixels, is ever
-    seen. Until the visitor scrolls, clicks or types, or 4 s after load.
-    Instant jumps only, never a smooth scroll.
-  - Tells the rest of the theme: html[data-restore-y] (the saved position,
-    so the header can show solid before the first paint) and
-    html[data-scroll-held] while the spot is held (the sticky header does
-    not hide on these programmatic moves).
-  - Off in the theme editor: there Shopify itself scrolls the preview to the
-    section being edited. A normal visit starts at the top or at its #anchor.
-
-  Debugging: add ?scroll-debug to the URL to log, in the console, every
-  restore step and every script that scrolls the page (with its stack), to
-  find anything else that moves the page.
-
   @example
   {% render 'scroll-restore' %}
 {% enddoc %}
 
 {%- unless request.design_mode -%}
 <style>
-  /* The header and announcement bar stay visible; only the content that moves is held back. */
   html.is-restoring-scroll :is(#MainContent, .shopify-section-group-footer-group) {
     visibility: hidden;
   }
@@ -46,7 +22,6 @@
     const log = (...args) => debug && console.log('[scroll-restore]', Math.round(performance.now()) + 'ms', ...args);
 
     if (debug) {
-      // Report every scripted scroll of the page, with who asked for it.
       const report = (name) => (...args) => console.trace('[scroll-restore] ' + name, ...args);
       for (const name of ['scrollTo', 'scroll', 'scrollBy']) {
         const original = window[name];
@@ -63,7 +38,6 @@
       addEventListener('scroll', () => log('scroll event, scrollY =', Math.round(scrollY)), { passive: true });
     }
 
-    /** The first section whose bottom is still on screen, and how far down it the viewport starts. */
     const save = () => {
       try {
         let anchor = '';
@@ -105,7 +79,6 @@
       return anchor ? Math.max(0, Math.round(anchor.getBoundingClientRect().top + scrollY + state.offset)) : state.y;
     };
 
-    // Puts the page in place; false while the page is not yet long enough.
     let held = true;
     const place = (reason) => {
       if (!held) return true;
@@ -119,8 +92,6 @@
       return true;
     };
 
-    // While held: check the spot every frame, before it is painted, and
-    // correct any drift (stylesheets, images, fonts, scripts sizing sections).
     let frame = 0;
     const hold = () => {
       place('frame');
@@ -147,20 +118,17 @@
       document.dispatchEvent(new CustomEvent('theme:scroll-restored'));
     };
 
-    // While the HTML is parsed: place the page the moment it can be placed.
     const parsing = new MutationObserver(() => {
       watch();
       if (place('parsing')) show();
     });
     parsing.observe(root, { childList: true, subtree: true });
 
-    // Never leave the page hidden for long.
     setTimeout(() => {
       place('timeout');
       show();
     }, 250);
 
-    // The visitor takes over as soon as they scroll, click or type.
     for (const name of ['wheel', 'touchstart', 'keydown', 'pointerdown']) {
       addEventListener(name, (event) => stop(event.type), { once: true, passive: true, capture: true });
     }

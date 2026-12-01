@@ -4,9 +4,6 @@
   moved by assets/hero-slideshow.js), the big word behind the can, and its
   blocks: heading, text and button, and floating images.
 
-  The word is split into letters here, so its entrance plays from the first
-  paint (assets/section-hero-slideshow.css).
-
   @example
   {% content_for 'block', type: '_hero-slide', id: 'slide' %}
 {% enddoc %}
@@ -57,12 +54,6 @@
     </div>
   </div>
 
-  {%- comment -%}
-    Heading, text and button blocks stack bottom left; floating images are
-    placed over the whole slide (assets/section-hero-slideshow.css). The
-    color scheme gives the blocks their button colors; the slide's gradient
-    stays the background.
-  {%- endcomment -%}
   <div class="hero-slide__content color-{{ s.color_scheme.id }}">
     {% content_for 'blocks' %}
   </div>

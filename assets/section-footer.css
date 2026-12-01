@@ -1,10 +1,8 @@
-/* Section: footer. */
 @layer sections {
   .footer {
     position: relative;
   }
 
-  /* The top shape cuts into the footer itself: nothing is overlapped. */
   .footer[data-shape-top] {
     margin-block-start: 0;
   }

@@ -1,19 +1,3 @@
-/*
- * Global stylesheet: reset, tokens, layout, core components and utilities.
- *
- * Layer order is declared inline, first thing in <head>:
- *   @layer reset, tokens, base, layout, components, sections, utilities;
- * Tokens come from snippets/theme-styles.liquid. Shared components that are
- * not needed everywhere live in component-*.css, each section's styles in
- * section-*.css (loaded by the section), and public blocks carry their own
- * CSS in {% stylesheet %}. No !important anywhere: later layers win.
- */
-
-/* Layout variables set inline on one element must not leak into nested
-   blocks (a section's padding would otherwise pad every block inside it).
-   Valid CSS, served as-is by Shopify. Browsers without @property (before
-   Chrome 85, Safari 16.4, Firefox 128) skip these rules; the markup still
-   writes every value on each element, so nothing leaks there either. */
 @property --padding-top {
   syntax: '<length>';
   inherits: false;
@@ -212,9 +196,6 @@
     overflow: hidden;
   }
 
-  /* Nothing may widen the page: entrance animations, marquees and shapes
-     that poke past the edge would otherwise add a horizontal scrollbar.
-     `clip` (not `hidden`) keeps position: sticky working. */
   html,
   body {
     overflow-x: clip;
@@ -239,8 +220,6 @@
     outline: none;
   }
 
-  /* Colour scheme surfaces (body, .color-scheme-*) are generated in snippets/theme-styles.liquid. */
-
   a {
     color: inherit;
     text-decoration-thickness: 0.08em;
@@ -262,8 +241,6 @@
     outline-offset: 3px;
   }
 
-  /* Heading elements default to their own level. A class can override the
-     visual level independently of the tag (see utilities). */
   h1,
   .type-h1 { --t-family: var(--type-h1-family); --t-style: var(--type-h1-style); --t-weight: var(--type-h1-weight); --t-size: var(--type-h1-size); --t-line-height: var(--type-h1-line-height); --t-letter-spacing: var(--type-h1-letter-spacing); --t-case: var(--type-h1-case); }
   h2,
@@ -288,7 +265,6 @@
     color: var(--color-heading);
   }
 
-  /* Italic in any heading switches to the accent font (Ctrl/Cmd+I in the editor). */
   :is(h1, h2, h3, h4, h5, h6, .type-heading) em {
     font-family: var(--font-accent--family);
     font-style: var(--font-accent--style);
@@ -296,7 +272,6 @@
     color: var(--color-highlight);
   }
 
-  /* Rich text content */
   .rte > * + * {
     margin-block-start: 1em;
   }
@@ -320,7 +295,6 @@
     text-align: start;
   }
 
-  /* Forms */
   .field {
     display: grid;
     gap: var(--space-3xs);
@@ -396,7 +370,6 @@
 
 /* ========================================================== layout */
 @layer layout {
-  /* Layout settings: side padding and grid spacing go full size from 750px. */
   @media (min-width: 750px) {
     :root {
       --page-margin: var(--page-margin-desktop);
@@ -405,19 +378,15 @@
     }
   }
 
-  /* Layout setting "Space between sections". */
   #MainContent > .shopify-section + .shopify-section {
     margin-block-start: var(--section-gap, 0);
   }
 
-  /* Every section is a 3-column grid: margin | content | margin. */
   .shopify-section {
     --content-width: min(var(--page-width), calc(100% - var(--page-margin) * 2));
     --content-grid: minmax(var(--page-margin), 1fr) var(--content-width) minmax(var(--page-margin), 1fr);
   }
 
-  /* A section's own width setting (--section-width, snippets/spacing-style)
-     replaces the page width inside it. */
   .section {
     --content-width: min(var(--section-width, var(--page-width)), calc(100% - var(--page-margin) * 2));
     --content-grid: minmax(var(--page-margin), 1fr) var(--content-width) minmax(var(--page-margin), 1fr);
@@ -458,7 +427,6 @@
     }
   }
 
-  /* Device-aware spacing: desktop from 750px, mobile below (snippets/spacing-style.liquid). */
   .spacing-style {
     padding-block: var(--padding-top-mobile, 0px) var(--padding-bottom-mobile, 0px);
     padding-inline: var(--padding-left-mobile, 0px) var(--padding-right-mobile, 0px);
@@ -508,8 +476,6 @@
     background-image: var(--gradient-background);
   }
 
-  /* Masked (wave, curve…) backgrounds with large images are costly to paint:
-     keep them on their own layer so scrolling does not repaint them. */
   :is([data-shape-top], [data-shape-bottom]) > .section-surface__background {
     will-change: transform;
   }
@@ -521,8 +487,6 @@
     opacity: var(--background-image-opacity, 1);
   }
 
-  /* Repeating pattern (snippets/background.liquid), blended into the colour.
-     "Fade" lets it thin out towards the top, the way the designs show it. */
   .section-surface__pattern {
     position: absolute;
     inset: 0;
@@ -538,9 +502,6 @@
     mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.4), #000 50%);
   }
 
-  /* Wave bands (snippets/background-waves.liquid): two pink, see-through
-     scalloped waves at the top and/or bottom, over the pattern. They scale
-     with the width; the shape mask still cuts them at the section's edge. */
   .section-surface__waves {
     position: absolute;
     inset-inline: 0;
@@ -550,7 +511,6 @@
     pointer-events: none;
   }
 
-  /* Each band is strongest at its wave and fades towards the section edge. */
   .section-surface__waves--top {
     inset-block-start: 0;
     height: clamp(6rem, 25.6vw, 23rem);
@@ -563,11 +523,6 @@
     mask-image: linear-gradient(to top, rgb(0 0 0 / 0.5), #000);
   }
 
-  /* Shape dividers (snippets/shape-attributes.liquid). The background layer is
-     masked in three bands: the top shape, a solid middle, the bottom shape.
-     A shaped section overlaps its neighbour by the shape height and adds the
-     same padding, so the neighbour shows through the cut-out and content
-     stays where it was. */
   [data-shape-top],
   [data-shape-bottom] {
     --shape-height: clamp(2.5rem, 6vw, 5rem);
@@ -645,7 +600,6 @@
     --shape-mask-bottom: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201440%2080'%20preserveAspectRatio='none'%3E%3Cpath%20d='M0%200H1440V44L1400%2080L1360%2044L1320%2080L1280%2044L1240%2080L1200%2044L1160%2080L1120%2044L1080%2080L1040%2044L1000%2080L960%2044L920%2080L880%2044L840%2080L800%2044L760%2080L720%2044L680%2080L640%2044L600%2080L560%2044L520%2080L480%2044L440%2080L400%2044L360%2080L320%2044L280%2080L240%2044L200%2080L160%2044L120%2080L80%2044L40%2080L0%2044L0%2044Z'/%3E%3C/svg%3E");
   }
 
-  /* Organic: the NatureSip designs' loose, uneven wave. */
   [data-shape-top='organic'] {
     --shape-mask-top: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 124' preserveAspectRatio='none'%3E%3Cpath fill-rule='evenodd' d='M0 0H1440V124H0ZM-27.4 117.6L-69.6 111.3C-85.9 108.9 -102.6 110.6 -118.1 116.2C-150.5 127.8 -185.2 105.9 -188.6 71.7V-0H1532.5C1585.4 -0 1613.5 64 1562.3 50.6C1546.3 46.4 1529.6 46.2 1513.6 50L1472.1 60C1456 63.8 1439.3 63.6 1423.3 59.4L1382.1 48.6C1366.1 44.4 1349.4 44.2 1333.3 48L1291.8 58C1275.8 61.8 1259 61.6 1243.1 57.4L1201.8 46.6C1185.9 42.4 1169.1 42.2 1153.1 46L1111.6 56C1095.5 59.8 1078.8 59.6 1062.9 55.4L1021.6 44.6C1005.6 40.4 988.9 40.2 972.9 44L965.6 45.8C927.1 54.9 886.9 54.5 848.6 44.4L841.3 42.5C825.4 38.3 808.7 38.1 792.6 42L751.1 51.9C735.1 55.7 718.3 55.5 702.4 51.3L671.3 43.2L647.8 39.7C631.5 37.3 614.9 39 599.3 44.6L592.3 47.1C555 60.5 515.1 64.4 475.9 58.7L468.5 57.6C452.2 55.2 435.5 56.8 420 62.4L379.8 76.9C364.3 82.5 347.7 84.1 331.3 81.7L289.1 75.5C272.8 73.1 256.1 74.8 240.6 80.3L200.5 94.8C185 100.4 168.3 102 152 99.6L109.8 93.4C93.4 91 76.8 92.7 61.3 98.3L21.1 112.7C5.6 118.3 -11.1 120 -27.4 117.6Z'/%3E%3C/svg%3E");
   }
@@ -681,7 +635,6 @@
     mask-repeat: no-repeat;
   }
 
-  /* Overlap the neighbour; the padding keeps the content in place. */
   .section[data-shape-bottom] {
     z-index: 1;
     margin-block-end: calc(var(--shape-bottom-height) * -1);
@@ -691,7 +644,6 @@
     margin-block-start: calc(var(--shape-top-height) * -1);
   }
 
-  /* Nothing above the first section (or the footer's page) to overlap. */
   main > .shopify-section:first-child .section[data-shape-top] {
     margin-block-start: 0;
   }
@@ -714,9 +666,6 @@
     }
   }
 
-  /* The section above a top shape: the shape reaches up over it by the
-     shape's height, so it gets that much more bottom padding. The shape then
-     only covers empty space, never its content. */
   .shopify-section:has(+ .shopify-section > [data-shape-top]) > .spacing-style:not([data-shape-bottom]) {
     --next-shape-height: clamp(2.5rem, 6vw, 5rem);
     padding-block-end: calc(var(--padding-bottom-mobile, 0px) + var(--next-shape-height));
@@ -736,9 +685,6 @@
     }
   }
 
-  /* Likewise below a bottom shape: the shape reaches down over the next
-     section, which gets that much more top padding. (A marquee cancels the
-     overlap instead: section-marquee.css.) */
   .shopify-section:has(> [data-shape-bottom]) + .shopify-section > .spacing-style:not([data-shape-top], .marquee-section) {
     --prev-shape-height: clamp(2.5rem, 6vw, 5rem);
     padding-block-start: calc(var(--padding-top-mobile, 0px) + var(--prev-shape-height));
@@ -800,7 +746,6 @@
     flex: var(--child-flex, 0 1 auto);
   }
 
-  /* Block width (snippets/size-style.liquid): fit, fill or a custom %. */
   .size-style {
     width: var(--size-width-mobile, var(--size-width, auto));
   }
@@ -868,11 +813,6 @@
     }
   }
 
-  /* Text alignment priority:
-     1. the block's own alignment, when the merchant picks one;
-     2. inside a group/section stack: that container's horizontal alignment
-        (--stack-text-align, set inline on the stack);
-     3. anywhere else: inherited from the surrounding markup. */
   .text-block {
     max-width: var(--max-width, none);
     text-align: var(--text-align-mobile, var(--text-align, inherit));
@@ -882,9 +822,6 @@
     text-align: var(--text-align-mobile, var(--text-align, var(--stack-text-align, inherit)));
   }
 
-  /* A block with its own alignment also positions itself in a vertical stack,
-     so a fit-content or max-width block lines up with its text. Without one
-     it follows the stack's alignment (align-self: auto). */
   .layout-stack:not(.layout-stack--horizontal) > :is(.text-block, .button-block, .group) {
     align-self: var(--align-self-mobile, var(--align-self, auto));
   }
@@ -916,7 +853,6 @@
     color: inherit;
   }
 
-  /* Gradient text (block gradient, or the scheme's heading gradient). */
   .text-gradient,
   .text-gradient :is(h1, h2, h3, h4, h5, h6, p) {
     color: var(--color-heading);
@@ -940,15 +876,12 @@
     paint-order: stroke fill;
   }
 
-  /* Hard shadow. drop-shadow (not text-shadow) so it also works under gradient text. */
   .text-shadow {
     filter: drop-shadow(var(--shadow-offset, var(--heading-shadow-offset)) var(--shadow-offset, var(--heading-shadow-offset)) 0 var(--shadow-color, var(--color-heading-stroke)));
-    /* Own layer: the filtered (and gradient-clipped) text is painted once and
-       moved while scrolling, instead of being repainted every frame. */
+
     will-change: filter;
   }
 
-  /* Highlight styles for italic words inside headings and text blocks. */
   .highlight-gradient em {
     color: var(--color-highlight);
   }
@@ -989,9 +922,7 @@
     -webkit-box-decoration-break: clone;
   }
 
-  /* ---------- Button ----------
-     .button > .button__fill + .button__fill--hover + .button__label (+ .button__icon)
-     The root is slanted; label and icon counter-slant to stay upright. */
+  /* ---------- Button ---------- */
   .button {
     --b-fill: var(--gradient-primary-button);
     --b-fill-hover: var(--gradient-primary-button-hover);
@@ -1154,7 +1085,6 @@
     animation: spin 700ms linear infinite;
   }
 
-  /* Text link style for buttons */
   .link {
     display: inline-flex;
     align-items: center;
@@ -1175,7 +1105,6 @@
     background-position: left bottom, left bottom;
   }
 
-  /* Icon-only round button (drawer close, slider arrows) */
   .icon-button {
     display: inline-grid;
     place-items: center;
@@ -1206,96 +1135,6 @@
     flex-shrink: 0;
   }
 
-  /* ---------- Arrow hover ----------
-     Every slider arrow (carousels, section heading arrows, the hero). The
-     button never moves or resizes; only the glyph inside it changes.
-
-     Curved arrow (undo / redo, the ↩ shape): on hover the curl draws back
-     into the shaft (dash offset), then the straight shaft stretches out
-     the way the arrow points while the head rides out with it, past the
-     button's edge. On leave it runs in reverse: the shaft shrinks back
-     first, then the curl draws in again. A straight arrow stretches the
-     same way; a chevron glides forward.
-
-     Geometry in icon units (24-unit viewBox, snippets/icon.liquid):
-       curved shaft  10.5 straight + 17.3 arc + 3.5 = 31.3 long
-       straight shaft 14 long
-     The head travels --arrow-reach; the shaft scales to stay joined to it. */
-  :is(.carousel-arrow, .section-heading__arrows .icon-button, .hero-slideshow__arrow) {
-    --arrow-reach: 32;
-    --arrow-ease: cubic-bezier(0.22, 1, 0.36, 1);
-    /* Leaving: stretch back first, then redraw the curl. */
-    --arrow-move: translate 0.32s var(--arrow-ease), scale 0.32s var(--arrow-ease);
-    --arrow-draw: stroke-dashoffset 0.22s var(--arrow-ease) 0.18s;
-  }
-
-  /* Enabled only: a button disabled under the pointer (last slide reached)
-     plays the leave order, shaft back first, so the curl never redraws on a
-     stretched shaft. */
-  :is(.carousel-arrow, .section-heading__arrows .icon-button, .hero-slideshow__arrow):hover:not([disabled]) {
-    /* Entering: retract the curl first, then stretch out. */
-    --arrow-move: translate 0.55s cubic-bezier(0.4, 0, 0.2, 1) 0.15s, scale 0.55s cubic-bezier(0.4, 0, 0.2, 1) 0.15s;
-    --arrow-draw: stroke-dashoffset 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-  :is(.carousel-arrow, .section-heading__arrows .icon-button, .hero-slideshow__arrow) svg {
-    overflow: visible;
-  }
-
-  :is(.carousel-arrow, .section-heading__arrows .icon-button, .hero-slideshow__arrow) svg path {
-    transform-box: view-box;
-    transition: var(--arrow-move), var(--arrow-draw);
-    will-change: translate, scale;
-  }
-
-  /* Curved shaft: one dash longer than the path shows all of it; offset
-     by 21.5 only its first 10.5 (the straight part) stays. */
-  :is(.carousel-arrow, .section-heading__arrows .icon-button, .hero-slideshow__arrow) :is(.icon--undo, .icon--redo) path:last-child {
-    stroke-dasharray: 32 32;
-    stroke-dashoffset: 0;
-  }
-
-  :is(.carousel-arrow, .section-heading__arrows .icon-button, .hero-slideshow__arrow):hover:not([disabled]) :is(.icon--undo, .icon--redo) path:last-child {
-    stroke-dashoffset: 21.5;
-  }
-
-  /* Shafts stretch from the end away from the head. */
-  .icon--undo path:last-child { transform-origin: 14.5px 9px; }
-  .icon--redo path:last-child { transform-origin: 9.5px 9px; }
-  .icon--arrow path:first-child { transform-origin: 5px 12px; }
-  .icon--arrow-left path:first-child { transform-origin: 19px 12px; }
-
-  :is(.carousel-arrow, .section-heading__arrows .icon-button, .hero-slideshow__arrow):hover:not([disabled]) :is(.icon--undo, .icon--redo) path:last-child {
-    scale: calc((10.5 + var(--arrow-reach)) / 10.5) 1;
-  }
-
-  :is(.carousel-arrow, .section-heading__arrows .icon-button, .hero-slideshow__arrow):hover:not([disabled]) :is(.icon--arrow, .icon--arrow-left) path:first-child {
-    scale: calc((14 + var(--arrow-reach)) / 14) 1;
-  }
-
-  /* Heads ride out the way they point. */
-  :is(.carousel-arrow, .section-heading__arrows .icon-button, .hero-slideshow__arrow):hover:not([disabled]) :is(.icon--redo path:first-child, .icon--arrow path:last-child) {
-    translate: calc(var(--arrow-reach) * 1px) 0;
-  }
-
-  :is(.carousel-arrow, .section-heading__arrows .icon-button, .hero-slideshow__arrow):hover:not([disabled]) :is(.icon--undo path:first-child, .icon--arrow-left path:last-child) {
-    translate: calc(var(--arrow-reach) * -1px) 0;
-  }
-
-  :is(.carousel-arrow, .section-heading__arrows .icon-button, .hero-slideshow__arrow):hover:not([disabled]) .icon--chevron-right path {
-    translate: 4px 0;
-  }
-
-  :is(.carousel-arrow, .section-heading__arrows .icon-button, .hero-slideshow__arrow):hover:not([disabled]) .icon--chevron-left path {
-    translate: -4px 0;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    :is(.carousel-arrow, .section-heading__arrows .icon-button, .hero-slideshow__arrow) svg path {
-      transition: none;
-    }
-  }
-
   /* ---------- Media ---------- */
   .media {
     position: relative;
@@ -1320,15 +1159,12 @@
     height: auto;
   }
 
-  /* Shopify's illustrated placeholders keep their own colours. */
   .placeholder-svg {
     width: 100%;
     height: 100%;
     object-fit: cover;
   }
 
-  /* Image hover, set per element with data-hover (theme setting image_hover).
-     Applies to the img or to the SVG placeholder shown when no image is set. */
   .media[data-hover='zoom'] > :is(img, svg) {
     transition: transform var(--duration-slow) var(--ease-out);
   }
@@ -1364,7 +1200,6 @@
     text-transform: uppercase;
   }
 
-  /* Badge colours: Theme settings > Badges, falling back to the colour scheme. */
   .badge--sale {
     --badge-background: var(--sale-badge-background, var(--color-sale));
     --badge-text: var(--sale-badge-text, #fff);
@@ -1459,9 +1294,6 @@
     animation: fade-out var(--duration-base) var(--ease-out) forwards;
   }
 
-  /* The drawer itself never scrolls (its body does): hidden pop-ups inside,
-     like a closed country selector, would otherwise make it scrollable and
-     let a swipe drag the whole drawer up. */
   .drawer {
     position: fixed;
     inset-block: 0;
@@ -1536,12 +1368,8 @@
     margin: var(--space-sm);
   }
 
-  /* ---------- Focus rings inside clipping containers ----------
-     Elements that scroll or clip (needed for sliders, galleries, animated
-     accordions) would cut the outside focus ring off. Either the container
-     gets breathing room, or the ring is drawn inside the element. */
+  /* ---------- Focus rings inside clipping containers ---------- */
 
-  /* Full-width items in scrolling lists: ring on the inside. */
   :is(
       .media-gallery__track,
       .media-gallery__thumbnails,
@@ -1553,10 +1381,6 @@
     outline-offset: -3px;
   }
 
-  /* No scroll anchoring in paginated lists. Load more / infinite scroll only
-     add content below the viewport, so anchoring has nothing to keep in place,
-     and Chrome anchoring to the sticky filter sidebar or to the moving
-     pagination block shifts the page, which Lenis then pulls back: a jump. */
   .collection-layout,
   [data-pagination-results],
   [data-pagination-grid],
@@ -1564,7 +1388,6 @@
     overflow-anchor: none;
   }
 
-  /* While a page is being fetched. */
   [data-pagination-results][aria-busy='true'],
   .shopify-section[aria-busy='true'] {
     opacity: 0.5;
@@ -1587,19 +1410,7 @@
     pointer-events: none;
   }
 
-  /* ---------- Animations ----------
-     Entrances are CSS animations, as in Dawn: content on screen when the page
-     paints animates straight away, with no script to wait for, so it never
-     shows first and then jumps. assets/animations.js only holds back what is
-     below the fold (data-animate-pending), restarts it on scroll and splits
-     its text into words or letters.
-
-     A preset only sets its start state (--from-*); one keyframe plays it to
-     the element's normal state. Fill mode backwards: the start state shows
-     during the delay and the element's own styles return afterwards.
-
-     Timing follows a quick, light feel: 0.5s on a soft ease-out, 75ms
-     between items entering together, images settling from a 1.3 zoom. */
+  /* ---------- Animations ---------- */
   @keyframes animate-in {
     from {
       opacity: var(--from-opacity, 1);
@@ -1627,7 +1438,6 @@
     }
   }
 
-  /* Reset first, so a nested animated element never inherits its parent's preset. */
   [data-animate] {
     --animate-name: animate-in;
     --animate-duration: 0.5s;
@@ -1644,7 +1454,6 @@
     --from-opacity: 0;
   }
 
-  /* Rises 30% of its own height: a small label a little, a card more. */
   [data-animate='fade-up'] {
     --from-opacity: 0;
     --from-transform: translateY(30%);
@@ -1704,10 +1513,6 @@
     --to-clip: inset(0 0 0 0);
   }
 
-  /* Mask reveal, no opacity: the element rises while its clip window stays
-     put. The window reaches 10% past every edge, so descenders, strokes and
-     shadows are never cut: top and bottom insets move exactly with the
-     translate (window = -10%…110% of the element throughout). */
   [data-animate='reveal'] {
     --animate-name: animate-in-clip;
     --from-transform: translateY(110%);
@@ -1715,7 +1520,6 @@
     --to-clip: inset(-10% -10% -10% -10%);
   }
 
-  /* Images: a curtain opens upwards while the picture settles from a zoom. */
   [data-animate='image-reveal'] {
     --animate-name: animate-in-clip;
     --animate-duration: 0.8s;
@@ -1750,9 +1554,6 @@
   [data-animate-delay='950'] { --animate-delay: 950ms; }
   [data-animate-delay='1000'] { --animate-delay: 1000ms; }
 
-  /* Children of a stagger parent play one after another. Above the fold this
-     is the child's position; on scroll the script sets the order within the
-     batch entering view. */
   [data-animate-stagger] > * { --stagger-index: 0; }
   [data-animate-stagger] > :nth-child(2) { --stagger-index: 1; }
   [data-animate-stagger] > :nth-child(3) { --stagger-index: 2; }
@@ -1762,8 +1563,6 @@
   [data-animate-stagger] > :nth-child(7) { --stagger-index: 6; }
   [data-animate-stagger] > :nth-child(n + 8) { --stagger-index: 7; }
 
-  /* Split text (snippets/split-text.liquid): each piece plays its mode, one
-     after another. */
   [data-animate-text] .animate-piece {
     --animate-name: animate-in;
     --animate-ease: cubic-bezier(0, 0, 0.3, 1);
@@ -1772,8 +1571,6 @@
     --from-transform: translateY(0.6em);
   }
 
-  /* Letters spring up out of their word; snippets/split-text.liquid times
-     each piece (--piece-delay) so the whole text plays within about 1s. */
   [data-animate-text='chars'] .animate-piece {
     --animate-duration: 0.333s;
     --animate-ease: cubic-bezier(0.27, 0.79, 0.45, 1.24);
@@ -1807,9 +1604,6 @@
         backwards;
     }
 
-    /* Waiting below the fold: just hidden, never moved, so the scroll
-       observer sees the element where it really is. The animation's first
-       frame then starts from the same invisible state. */
     .animations-on [data-animate-pending]:not([data-split]) {
       opacity: var(--from-opacity, 1);
     }
@@ -1823,7 +1617,6 @@
       clip-path: inset(0 0 100% 0);
     }
 
-    /* Split pieces may move: they aren't what the observer watches. */
     .animations-on [data-animate-pending] .animate-piece {
       opacity: var(--from-opacity, 1);
       transform: var(--from-transform, none);
@@ -1845,8 +1638,6 @@
     margin-block: -0.12em;
   }
 
-  /* Gradient text while its split pieces animate: each piece clips its own
-     slice of the gradient (set inline by assets/animations.js). */
   :is(.text-gradient, .highlight-gradient em)[data-sliced] {
     background-image: none;
   }
@@ -1858,7 +1649,6 @@
     color: transparent;
   }
 
-  /* Lenis */
   html.lenis,
   html.lenis body {
     height: auto;
@@ -1868,8 +1658,6 @@
     overflow: clip;
   }
 
-  /* Only areas that scroll on their own keep the wheel to themselves; a closed
-     dialog (desktop filter sidebar) must let the page scroll. */
   .lenis [data-lenis-prevent]:not(dialog),
   .lenis dialog[open] {
     overscroll-behavior: contain;
@@ -1892,12 +1680,8 @@
   }
 }
 
-/* ======================================================== sections
-   Section-specific styles. The `sections` layer sits after `components`,
-   so these always win over shared components regardless of file order. */
+/* ======================================================== sections */
 
-/* Shared by several sections. Each section's own styles live in
-   assets/section-*.css, loaded by the section itself. */
 @layer sections {
   .section > .section-surface__background {
     grid-column: 1 / -1;
@@ -2057,13 +1841,7 @@
   }
 }
 
-/* ============================================== third-party overrides
-   Shopify injects its own stylesheet for the dynamic checkout button.
-   That CSS is unlayered, and unlayered rules beat every layer of this
-   theme, so these overrides are unlayered on purpose (higher specificity,
-   no !important). "Buy it now" takes the theme's primary button look:
-   fill, border, slant and shadow on a ::before layer so the label stays
-   upright, like .button__fill does for theme buttons. */
+/* ============================================== third-party overrides */
 .buy-buttons__dynamic .shopify-payment-button__button--unbranded {
   position: relative;
   isolation: isolate;

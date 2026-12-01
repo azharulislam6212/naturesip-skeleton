@@ -2,13 +2,6 @@
   A swatch for an option value (Theme settings > Swatches). Its fill, first
   match wins:
 
-  1. "Variant image" fill: the image of the value's variant.
-  2. "Theme color list": the value's line in the list (a colour, an image
-     URL or a file from Content > Files).
-  3. Shopify's swatch for the value (colour or image set in the admin).
-  4. The value's name as a CSS colour (Black, Navy, Light Blue…); anything
-     else shows a neutral swatch.
-
   @param {object} value - product_option_value.
   @param {boolean} [unavailable] - Cross the swatch out.
 
@@ -71,8 +64,6 @@
 
 {% stylesheet %}
 @layer components {
-  /* Swatch (snippets/swatch.liquid). The fill sits on its own layer: a
-     value that isn't a colour leaves it empty and the neutral base shows. */
   .swatch {
     --swatch-ring: var(--color-foreground);
     position: relative;
@@ -95,7 +86,6 @@
     box-shadow: inherit;
   }
 
-  /* Value name on hover (Theme settings > Swatches). */
   .swatch[data-tooltip]::after {
     content: attr(data-tooltip);
     position: absolute;
@@ -123,7 +113,6 @@
     translate: -50% 0;
   }
 
-  /* Unavailable: a diagonal strike. */
   .swatch--unavailable {
     background-image: linear-gradient(
       -45deg,

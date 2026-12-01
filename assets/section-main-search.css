@@ -1,4 +1,3 @@
-/* Section: search page header and results. The search form itself is in component-search.css. */
 @layer sections {
   .result-card {
     position: relative;

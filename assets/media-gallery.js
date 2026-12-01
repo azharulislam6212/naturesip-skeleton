@@ -1,13 +1,3 @@
-/**
- * @layer L3
- * <media-gallery>: product media carousel (or grid) with thumbnails,
- * previous/next arrows, a mobile counter, a hover magnifier and the
- * PhotoSwipe lightbox. Follows the selected variant's featured media.
- *
- * Optional refs: thumbnails[], previous, next, counter.
- * data-zoom: 'hover' (magnifier on fine pointers, click opens the lightbox),
- * 'click' (lightbox only) or 'none'.
- */
 import { Component, defineElement } from '@theme/component';
 import { VariantChangeEvent } from '@theme/events';
 import { openZoom, preloadZoom } from '@theme/media-zoom';
@@ -18,7 +8,6 @@ class MediaGallery extends Component {
   /** @type {IntersectionObserver | null} */
   #observer = null;
 
-  /** Media id of the slide currently shown. */
   #currentId = '';
 
   mount() {
@@ -48,7 +37,6 @@ class MediaGallery extends Component {
     }, { root: track, threshold: 0.6 });
     for (const slide of track.children) this.#observer.observe(slide);
 
-    // Open on the selected variant's media without animating the page load.
     const current = thumbnails.find((thumbnail) => thumbnail.getAttribute('aria-current') === 'true');
     if (current && current !== thumbnails[0]) {
       this.select(current.dataset.mediaId, 'instant');
@@ -69,7 +57,6 @@ class MediaGallery extends Component {
   }
 
   /**
-   * Shows one media item.
    * @param {string | undefined} mediaId
    * @param {ScrollBehavior} [behavior]
    */
@@ -82,7 +69,6 @@ class MediaGallery extends Component {
     if (scrollsSideways) {
       track.scrollTo({ left: slide.offsetLeft - track.offsetLeft, behavior });
     } else if (this.#isGrid()) {
-      // Grid on desktop: bring the image into view only when it isn't.
       const box = slide.getBoundingClientRect();
       if (box.top < 0 || box.bottom > window.innerHeight) slide.scrollIntoView({ block: 'nearest', behavior });
     }
@@ -102,7 +88,6 @@ class MediaGallery extends Component {
   }
 
   /**
-   * Grid layout puts the selected variant's media first (CSS order).
    * @param {string} mediaId
    */
   #markFeatured(mediaId) {
@@ -129,7 +114,6 @@ class MediaGallery extends Component {
   }
 
   /**
-   * Scrolls the thumbnail strip, never the page.
    * @param {HTMLElement} thumbnail
    */
   #revealThumbnail(thumbnail) {
@@ -165,7 +149,6 @@ class MediaGallery extends Component {
 
     if (mode !== 'hover') return;
 
-    // Magnifier: the image scales from the pointer position.
     this.listen(this.refs.track, 'pointermove', (event) => {
       if (!finePointer.matches || event.pointerType !== 'mouse') return;
       const link = /** @type {HTMLElement | null} */ (/** @type {Element} */ (event.target).closest('[data-zoom-item]'));

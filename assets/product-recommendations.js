@@ -1,8 +1,3 @@
-/**
- * @layer L3
- * <product-recommendations>: lazily replaces its content with Shopify's
- * related/complementary products when it scrolls into view.
- */
 import { Component, defineElement } from '@theme/component';
 import { ContentUpdateEvent } from '@theme/events';
 

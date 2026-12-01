@@ -5,12 +5,6 @@
   nested block never picks up its parent's padding, even in browsers that
   ignore the `inherits: false` @property rules in base.css.
 
-  Setting ids: padding_top, padding_bottom, padding_left, padding_right,
-  plus the same with a `_mobile` suffix. A section's `section_width` (and
-  `section_custom_width`) also writes --section-width, which base.css uses
-  in place of the theme's page width for that section ('inherit' writes
-  nothing).
-
   @param {object} settings - block.settings or section.settings
 
   @example

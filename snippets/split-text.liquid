@@ -4,9 +4,6 @@
   nothing shows whole first). Tags (<p>, <em>, <a>…) are kept as they are;
   only the text between them is split. HTML entities stay one letter.
 
-  Each piece carries its own delay: the mode's step, shortened so the whole
-  text plays out within about a second however long it is.
-
   @param {string} html - Rich text to split.
   @param {string} mode - Block choice: 'theme' (theme default), 'words', 'chars', 'mask' or 'blur'; anything else, or animations off, prints the text as is.
 
@@ -45,8 +42,6 @@
   assign step = 1000.0 | divided_by: count | at_most: base_step
   assign index = 0
 
-  # Letters read one by one to screen readers: give them the whole text,
-  # unless it holds links or blocks that must stay in the reading order.
   assign hide_pieces = false
   if mode == 'chars'
     unless html contains '<a' or html contains '<p' or html contains '<li'

@@ -1,5 +1,3 @@
-{%- comment -%} Local pickup availability for a variant, rendered through the Section Rendering API. {%- endcomment -%}
-
 {%- assign availabilities = product_variant.store_availabilities | where: 'pick_up_enabled', true -%}
 {%- if availabilities.size > 0 -%}
   <div class="pickup" data-pickup-content>

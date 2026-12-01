@@ -1,8 +1,3 @@
-/**
- * @layer L3
- * <quantity-selector>: minus/plus buttons around a number input that respect
- * min, max and step, then fire a native `change` event.
- */
 import { Component, defineElement } from '@theme/component';
 
 class QuantitySelector extends Component {

@@ -15,7 +15,6 @@
 {%- capture chevron -%}{% render 'icon', name: 'chevron-right', class: 'drawer-menu__chevron' %}{%- endcapture -%}
 
 <div class="drawer-menu" ref="menu">
-  {%- comment -%} Main panel {%- endcomment -%}
   <div class="drawer-menu__panel" data-level="0" data-open>
     <ul class="drawer-menu__list" role="list">
       {%- for link in menu.links -%}
@@ -50,7 +49,6 @@
     </ul>
   </div>
 
-  {%- comment -%} Second and third level panels {%- endcomment -%}
   {%- for link in menu.links -%}
     {%- if link.links.size > 0 -%}
       {%- assign panel_id = 'DrawerMenu-' | append: id | append: '-' | append: forloop.index -%}

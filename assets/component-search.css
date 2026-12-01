@@ -1,6 +1,4 @@
-/* Search: the header search modal, predictive results and the search form (header and search page). */
 @layer sections {
-  /* Search modal */
   .search-modal {
     width: 100vw;
     max-height: 100dvh;
@@ -20,8 +18,6 @@
     inset-inline-end: 0;
   }
 
-  /* Theme settings > Search > "Drawer from the side": the search slides in
-     from the end, full height, results scrolling inside. */
   .search-modal--drawer {
     width: min(32rem, 100vw);
     border-radius: 0;
@@ -45,7 +41,6 @@
     max-height: none;
   }
 
-  /* Popular searches and products, before anything is typed. */
   .search-suggestions {
     display: grid;
     gap: var(--space-lg);

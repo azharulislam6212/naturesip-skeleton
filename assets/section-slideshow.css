@@ -1,4 +1,3 @@
-/* Section: slideshow, built on <slider-component> (component-carousel.css). */
 @layer sections {
   /* ---------- Slideshow ---------- */
   .slideshow__slider {
@@ -35,7 +34,6 @@
     }
   }
 
-  /* Overlay: any colour, at the slide's opacity. */
   .slide[data-overlay] .slide__media::after {
     content: '';
     position: absolute;
@@ -57,7 +55,6 @@
     justify-content: var(--slide-justify, flex-start);
   }
 
-  /* Content width "Full": across the slide, clear of the page margin. */
   .slide__content:not(.page-width) {
     width: 100%;
     padding-inline: var(--page-margin);
@@ -71,7 +68,6 @@
     flex-wrap: wrap;
   }
 
-  /* The bar floats over the bottom of the slides. */
   .slideshow__controls {
     position: absolute;
     inset-block-end: var(--space-lg);
@@ -105,7 +101,6 @@
     box-shadow: 4px 4px 0 var(--color-shadow, #010507);
   }
 
-  /* The frame clips; keep the slides from adding their own shape overlap. */
   .slideshow--framed .slide {
     min-height: calc(var(--section-height-mobile, 70svh) - var(--frame-inset, 20px) * 2);
   }
@@ -200,10 +195,7 @@
     }
   }
 
-  /* ---------- Room for a neighbour's shape ----------
-     The slideshow has no padding settings, so the shared rules in base.css
-     (.spacing-style) skip it. A wave hanging down from the section above, or
-     rising from the section below, gets the same clearance here. */
+  /* ---------- Room for a neighbour's shape ---------- */
   .shopify-section:has(> [data-shape-bottom]) + .shopify-section > .slideshow:not([data-shape-top]) {
     --prev-shape-height: clamp(2.5rem, 6vw, 5rem);
     padding-block-start: calc(var(--frame-inset, 0px) + var(--prev-shape-height));
@@ -232,10 +224,7 @@
 }
 
 @layer sections {
-  /* ---------- Section width ----------
-     Inside the page width (or the section's own width) the frame already
-     lines up with the other sections, so it keeps only its top and bottom
-     inset. Full width keeps the inset on every side. */
+  /* ---------- Section width ---------- */
   .slideshow--framed:not(.section--full-width) {
     padding-inline: 0;
   }

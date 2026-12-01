@@ -1,7 +1,6 @@
-/* Blog and article: sections/blog-posts, sections/main-blog, sections/main-article. */
 @layer sections {
   /* ---------- Blog & article ---------- */
-  /* Article card (Theme settings > Blog cards). */
+
   .article-card {
     position: relative;
     display: grid;

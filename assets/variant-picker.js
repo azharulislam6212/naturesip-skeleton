@@ -1,10 +1,3 @@
-/**
- * @layer L3
- * <variant-picker>: when an option changes, asks Shopify for the section
- * rendered with the chosen option values (`?option_values=`) and morphs only
- * the parts marked with `data-variant-update`. The media gallery listens to
- * the resulting VariantChangeEvent instead of being re-rendered.
- */
 import { Component, defineElement } from '@theme/component';
 import { VariantChangeEvent } from '@theme/events';
 import { fetchSection, parseHTML } from '@theme/section-renderer';
@@ -58,7 +51,6 @@ class VariantPicker extends Component {
 
       const freshProductUrl = fresh.querySelector('variant-picker')?.getAttribute('data-product-url');
       if (freshProductUrl && freshProductUrl !== productUrl) {
-        // Combined listing: a different product, so swap the whole section.
         morph(section, fresh);
       } else {
         for (const target of section.querySelectorAll('[data-variant-update]')) {

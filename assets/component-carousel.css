@@ -1,7 +1,3 @@
-/*
- * Carousel: the shared <slider-component> track, arrows and pagination
- * (snippets/carousel-controls.liquid). The slideshow section is in section-slideshow.css.
- */
 @layer components {
   /* ---------- Slider ---------- */
   slider-component {
@@ -13,8 +9,7 @@
     grid-auto-flow: column;
     grid-auto-columns: var(--slide-width-mobile, 80%);
     gap: var(--grid-gap);
-    /* Room for focus rings, cancelled out by the negative margin so the
-       slides stay exactly where they were. */
+
     margin: -0.375rem;
     padding: 0.375rem 0.375rem calc(var(--space-3xs) + 0.375rem);
     scroll-padding-inline: 0.375rem;
@@ -46,7 +41,6 @@
     scroll-snap-align: start;
   }
 
-  /* Mouse drag (assets/carousel.js): snapping waits until the drag is over. */
   slider-component[data-scrollable='true'] .slider__track {
     cursor: grab;
   }
@@ -62,7 +56,6 @@
     pointer-events: none;
   }
 
-  /* "Carousel on mobile": a grid from 750px, a carousel below. */
   @media (min-width: 750px) {
     slider-component[data-mobile-only] .slider__track {
       grid-auto-flow: row;
@@ -82,7 +75,6 @@
 
   /* ---------- Controls (snippets/carousel-controls.liquid) ---------- */
 
-  /* Split arrows share the track's row, the bar sits in the row below. */
   slider-component:has(> .carousel-arrows--split) {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -93,8 +85,6 @@
     grid-area: 1 / 1;
   }
 
-  /* Controls render in Liquid and show from first paint; the script hides
-     them only once it finds every slide already fits. */
   slider-component[data-scrollable='false'] :is(.carousel-arrows, .carousel-bar) {
     display: none;
   }
@@ -105,7 +95,6 @@
     }
   }
 
-  /* Slides in view per breakpoint, for the scrollbar thumb before the script runs. */
   slider-component {
     --slides-in-view: 1;
   }
@@ -122,7 +111,6 @@
     }
   }
 
-  /* The section heading's arrows drive this slider instead. */
   slider-component[data-external-controls] :is(.carousel-arrows, .carousel-bar--arrows-only) {
     display: none;
   }
@@ -134,17 +122,14 @@
     margin-block-start: var(--space-md);
   }
 
-  /* A scheme of their own sets the colours only, never a painted box. */
   :is(.carousel-bar, .carousel-arrows)[class*='color-'] {
     background: none;
   }
 
-  /* Start: pagination first, arrows at the far end. */
   .carousel-bar--start .carousel-arrows {
     margin-inline-start: auto;
   }
 
-  /* End: arrows first, pagination at the far end. */
   .carousel-bar--end {
     justify-content: flex-end;
   }
@@ -154,7 +139,6 @@
     margin-inline-end: auto;
   }
 
-  /* Center: the arrows flank the pagination. */
   .carousel-bar--center {
     justify-content: center;
   }
@@ -167,7 +151,6 @@
     order: -1;
   }
 
-  /* Arrows alone follow the alignment themselves. */
   .carousel-bar--arrows-only .carousel-arrows {
     margin: 0;
   }
@@ -228,7 +211,6 @@
     border-color: transparent;
   }
 
-  /* Text buttons when the glyph is "None". */
   .carousel-arrow:not(:has(svg)) {
     padding-inline: var(--space-sm);
     border-radius: 999px;
@@ -244,7 +226,6 @@
     color: var(--color-background);
   }
 
-  /* Shape "none": a bare glyph, no surface at all. */
   .carousel-arrows--none .carousel-arrow {
     min-width: auto;
     background: none;
@@ -269,8 +250,6 @@
     opacity: 0.6;
   }
 
-  /* Brand: the hero slideshow's arrows. A white tile with a peach edge for
-     previous, a peach tile with a dark edge for next. */
   .carousel-arrows--brand {
     --brand-peach: linear-gradient(#fac67a, #fe8a80);
     --brand-ink: #010507;
@@ -306,14 +285,73 @@
     background: var(--brand-peach);
   }
 
-  /* Arrow hover (the glyph stretches out of the fixed button): base.css. */
+  [data-arrow] {
+    --arrow-reach: 32;
+    --arrow-move: translate 0.32s cubic-bezier(0.22, 1, 0.36, 1), scale 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    --arrow-draw: stroke-dashoffset 0.22s cubic-bezier(0.22, 1, 0.36, 1) 0.18s;
+  }
+
+  [data-arrow]:hover:not([disabled]) {
+    --arrow-move: translate 0.55s cubic-bezier(0.4, 0, 0.2, 1) 0.15s, scale 0.55s cubic-bezier(0.4, 0, 0.2, 1) 0.15s;
+    --arrow-draw: stroke-dashoffset 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  [data-arrow] svg {
+    overflow: visible;
+  }
+
+  [data-arrow] svg path {
+    transform-box: view-box;
+    transition: var(--arrow-move), var(--arrow-draw);
+    will-change: translate, scale;
+  }
+
+  [data-arrow] :is(.icon--undo, .icon--redo) path:last-child {
+    stroke-dasharray: 32 32;
+    stroke-dashoffset: 0;
+  }
+
+  [data-arrow] .icon--undo path:last-child { transform-origin: 14.5px 9px; }
+  [data-arrow] .icon--redo path:last-child { transform-origin: 9.5px 9px; }
+  [data-arrow] .icon--arrow path:first-child { transform-origin: 5px 12px; }
+  [data-arrow] .icon--arrow-left path:first-child { transform-origin: 19px 12px; }
+
+  [data-arrow]:hover:not([disabled]) :is(.icon--undo, .icon--redo) path:last-child {
+    stroke-dashoffset: 21.5;
+    scale: calc((10.5 + var(--arrow-reach)) / 10.5) 1;
+  }
+
+  [data-arrow]:hover:not([disabled]) :is(.icon--arrow, .icon--arrow-left) path:first-child {
+    scale: calc((14 + var(--arrow-reach)) / 14) 1;
+  }
+
+  [data-arrow]:hover:not([disabled]) :is(.icon--redo path:first-child, .icon--arrow path:last-child) {
+    translate: calc(var(--arrow-reach) * 1px) 0;
+  }
+
+  [data-arrow]:hover:not([disabled]) :is(.icon--undo path:first-child, .icon--arrow-left path:last-child) {
+    translate: calc(var(--arrow-reach) * -1px) 0;
+  }
+
+  [data-arrow]:hover:not([disabled]) .icon--chevron-right path {
+    translate: 4px 0;
+  }
+
+  [data-arrow]:hover:not([disabled]) .icon--chevron-left path {
+    translate: -4px 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-arrow] svg path {
+      transition: none;
+    }
+  }
 
   .carousel-arrow[disabled] {
     opacity: 0.35;
     cursor: not-allowed;
   }
 
-  /* Split arrows step out of the way at the ends, like Swiper's. */
   .carousel-arrows--split .carousel-arrow[disabled] {
     opacity: 0;
     pointer-events: none;
@@ -354,7 +392,6 @@
     opacity: 0.5;
   }
 
-  /* Progress: fills as the slides go by. */
   .carousel-pagination--progress {
     position: relative;
     flex: 1;
@@ -374,7 +411,6 @@
     transition: transform var(--duration-base) var(--ease-out);
   }
 
-  /* Scrollbar (pagination "Controls"): a draggable thumb sized to the view. */
   .carousel-pagination--scrollbar {
     cursor: pointer;
     touch-action: none;

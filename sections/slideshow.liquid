@@ -1,12 +1,3 @@
-{%- comment -%}
-  Slideshow: slides, each with its own image, colour scheme and content
-  blocks. A carousel with the shared loop, autoplay, arrows and pagination
-  settings. As wide as the theme's page width (or its own section width),
-  and full, or framed: inset, rounded, outlined, with a hard
-  shadow. Controls sit in a bar under the slides, or on the side: the
-  scrollbar upright on the right, the arrows centred at the bottom.
-{%- endcomment -%}
-
 {{ 'section-slideshow.css' | asset_url | stylesheet_tag }}
 
 {%- assign s = section.settings -%}

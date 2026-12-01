@@ -1,11 +1,3 @@
-{%- comment -%}
-  Cart page. Two static blocks make the layout: `_cart-items` (title, line
-  items or the empty cart) and `_cart-summary` (shipping extras, note and the
-  static checkout block). Blocks added to the section itself render full
-  width under them. The whole section re-renders after every cart change
-  (data-cart-section, assets/cart.js). Same structure as sections/main-product.
-{%- endcomment -%}
-
 {{ 'component-cart.css' | asset_url | stylesheet_tag }}
 
 {%- liquid

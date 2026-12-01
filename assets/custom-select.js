@@ -1,22 +1,3 @@
-/**
- * @layer L2
- * <custom-select>: an animated listbox (ul/li) that stands in for a native
- * <select>. Markup comes from snippets/custom-select.liquid.
- *
- * The native select remains the source of truth: choosing an option sets its
- * value and dispatches `input` + `change` from it, so forms submit it and
- * existing listeners (variant picker, facets, localization, address form)
- * work unchanged. Options are read from the select each time the panel
- * opens, so options replaced later (morph, provinces) are always current.
- *
- * Searchable variant (`searchable: true`): a text field above the list
- * filters the options as you type; focus stays in the field and the arrow
- * keys move through the matches.
- *
- * Keyboard: Enter / Space / Arrow keys open; Arrow keys, Home, End and
- * type-ahead move; Enter (and Space without search) chooses; Escape closes;
- * Tab closes and moves on.
- */
 import { Component, defineElement } from '@theme/component';
 
 const LIST_MAX_HEIGHT = 288;
@@ -43,7 +24,6 @@ export class CustomSelect extends Component {
     return [...this.refs.list.children];
   }
 
-  /** Element that holds focus while open: the search field, or the list. */
   get #focusTarget() {
     return /** @type {HTMLElement} */ (this.refs.search ?? this.refs.list);
   }
@@ -69,7 +49,6 @@ export class CustomSelect extends Component {
 
     if (search) {
       this.listen(search, 'input', (event) => {
-        // The field is not a form value: keep its events away from form listeners (facets, localization).
         event.stopPropagation();
         this.#filter();
       });
@@ -84,7 +63,6 @@ export class CustomSelect extends Component {
       if (this.isOpen && !this.contains(/** @type {Node | null} */ (event.relatedTarget))) this.close(false);
     });
 
-    // The label points at the hidden native select; send its clicks to the button.
     const label = select.id ? document.querySelector(`label[for="${CSS.escape(select.id)}"]`) : null;
     if (label) {
       this.listen(label, 'click', (event) => {
@@ -93,7 +71,6 @@ export class CustomSelect extends Component {
       });
     }
 
-    // Options or selection changed from elsewhere (morph, address provinces).
     this.#observer = new MutationObserver(() => {
       this.sync();
       if (this.isOpen) {
@@ -109,7 +86,6 @@ export class CustomSelect extends Component {
     window.clearTimeout(this.#typedTimer);
   }
 
-  /** Shows the selected option's text on the button. */
   sync() {
     const option = this.select?.selectedOptions[0];
     if (this.refs.value) this.refs.value.textContent = option?.text.trim() ?? '';
@@ -125,7 +101,6 @@ export class CustomSelect extends Component {
       this.#filter(false);
     }
 
-    // Open upwards when there is no room below but there is above.
     const rect = button.getBoundingClientRect();
     const needed = Math.min(panel.scrollHeight, LIST_MAX_HEIGHT + (search?.offsetHeight ?? 0)) + 8;
     const below = window.innerHeight - rect.bottom;
@@ -166,7 +141,6 @@ export class CustomSelect extends Component {
   }
 
   /**
-   * Hides options that don't match the search field.
    * @param {boolean} [moveActive] Move the highlight to the first match.
    */
   #filter(moveActive = true) {
@@ -220,7 +194,6 @@ export class CustomSelect extends Component {
   }
 
   /**
-   * Next usable (visible, enabled) option from `from` in `step` direction.
    * @param {number} from
    * @param {number} step
    */

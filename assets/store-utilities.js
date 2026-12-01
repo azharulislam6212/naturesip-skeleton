@@ -1,13 +1,3 @@
-/**
- * @layer L3
- * Small storefront helpers that each need only a few lines:
- *   <localization-form>    submits the country/language form on change
- *   <pickup-availability>  local pickup info for the selected variant
- *   <address-form>         country → province select for customer addresses
- *   <deferred-media>       loads a video/iframe only when the visitor asks
- *   <marquee-banner>       pause/play button for the scrolling text ribbon
- *   <share-copy>           copy-link button in the share buttons
- */
 import { Component, defineElement } from '@theme/component';
 import { VariantChangeEvent } from '@theme/events';
 import { fetchSection } from '@theme/section-renderer';
@@ -65,7 +55,6 @@ class AddressForm extends Component {
     if (!country || !province) return;
     if (country.dataset.default) {
       country.value = country.dataset.default;
-      // Let <custom-select> show the restored country.
       country.dispatchEvent(new Event('change', { bubbles: true }));
     }
     this.#fillProvinces(province.dataset.default);
@@ -104,7 +93,6 @@ class DeferredMedia extends Component {
   }
 }
 
-/** <share-copy data-url>: copies the share URL and confirms it. */
 class ShareCopy extends Component {
   /** @type {number | undefined} */
   #timer;

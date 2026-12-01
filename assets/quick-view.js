@@ -1,10 +1,3 @@
-/**
- * @layer L3
- * Quick view from product cards.
- *   <quick-view-button data-product-url="…"><button>…</button></quick-view-button>
- *   <quick-view-dialog> lives once per page (sections/quick-view-dialog.liquid)
- * Content is sections/quick-view.liquid rendered in the product's context.
- */
 import { Component, defineElement } from '@theme/component';
 import { DialogComponent } from '@theme/dialog';
 import { fetchSection } from '@theme/section-renderer';

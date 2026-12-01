@@ -1,15 +1,12 @@
-/* Section: header, desktop and mega menu, mobile menu drawer. */
 @layer sections {
   /* ---------- Header ---------- */
 
-  /* Sticky on the section wrapper, so it sticks for the whole page. */
   .header-section:has(> .header-wrapper:is([data-sticky='always'], [data-sticky='scroll-up'])) {
     position: sticky;
     top: 0;
     z-index: 20;
   }
 
-  /* Transparent: takes no room, so the first section runs up under it. */
   .header-section:has(> .header-wrapper[data-transparent]) {
     height: 0;
   }
@@ -38,7 +35,6 @@
     border-color: transparent;
   }
 
-  /* Own layer: showing / hiding and its shadow never repaint the hero below. */
   .header-wrapper:is([data-sticky='always'], [data-sticky='scroll-up']) {
     will-change: translate;
   }
@@ -51,7 +47,6 @@
     translate: 0 -100%;
   }
 
-  /* Transparent logo while the header is transparent. */
   .header__logo-image--transparent,
   .header-wrapper[data-transparent]:not([data-scrolled]) .header__logo:has(.header__logo-image--transparent) .header__logo-image {
     display: none;
@@ -73,7 +68,6 @@
   }
 
   @media (min-width: 990px) {
-    /* The menu takes what it needs up to the room left; "More" covers the rest. */
     .header--logo-left-menu-center {
       grid-template-columns: minmax(max-content, 1fr) minmax(0, max-content) minmax(max-content, 1fr);
       grid-template-areas: 'logo menu icons';
@@ -101,7 +95,6 @@
         'menu menu menu';
     }
 
-    /* Search sits at the start of the top row; its twin in the icons hides. */
     .header__search--start {
       grid-area: search;
       justify-self: start;
@@ -116,12 +109,10 @@
       border-block-start: 1px solid var(--color-border);
     }
 
-    /* safe: if the line ever overflows, it runs to the end, never over the logo. */
     :is(.header--logo-left-menu-center, .header--logo-top) .header__menu-list {
       justify-content: safe center;
     }
 
-    /* Drawer menu: the toggle before the logo, no menu in the bar. */
     .header--drawer {
       grid-template-columns: auto 1fr auto;
       grid-template-areas: 'drawer logo icons';
@@ -140,7 +131,6 @@
     }
   }
 
-  /* Phones: the header sits 16px from the edges. */
   @media (max-width: 749px) {
     .header.page-width {
       width: calc(100% - 2rem);
@@ -149,7 +139,7 @@
 
   .header__drawer { grid-area: drawer; }
   .header__heading { grid-area: logo; margin: 0; font-size: 1.5rem; line-height: 1; }
-  /* Stretched to its track: the list then knows how much room it has. */
+
   .header__menu { grid-area: menu; justify-self: stretch; min-width: 0; }
   .header__icons { grid-area: icons; display: flex; flex: none; align-items: center; justify-content: flex-end; gap: var(--space-xs); }
   .header__icons > * { flex: none; }
@@ -182,9 +172,7 @@
     font-weight: var(--font-accent--weight);
   }
 
-  /* ---------- Pills and icon buttons ----------
-     A 1px gradient outline (the scheme's accent gradient) drawn by a masked
-     ::before, so it works over any background, transparent included. */
+  /* ---------- Pills and icon buttons ---------- */
   :is(.header__menu-link, .header__icon)::before {
     content: '';
     position: absolute;
@@ -212,8 +200,6 @@
     --icon-size: 1.5rem;
   }
 
-  /* Gradient fill on its own layer: a gradient can't transition, its
-     opacity can, so hovering fades the fill in and out smoothly. */
   :is(.header__menu-link, .header__icon)::after {
     content: '';
     position: absolute;
@@ -226,8 +212,6 @@
     pointer-events: none;
   }
 
-  /* Everything stacks in one cell, so extra children (the cart count's
-     wrapper, hidden labels) never push the icon off centre. */
   .header__icon > * {
     grid-area: 1 / 1;
   }
@@ -261,7 +245,7 @@
     height: 1.25rem;
     padding-inline: 0.25rem;
     border-radius: 999px;
-    /* Always light on the gradient button, whatever the scheme. */
+
     background-color: #fff;
     color: #010507;
     font-size: 0.625rem;
@@ -290,7 +274,6 @@
     flex: none;
   }
 
-  /* Inline country/language selectors, sized like the icon buttons. */
   .header__localization .select {
     min-height: 3rem;
     padding-block: 0;
@@ -305,14 +288,11 @@
     display: none;
   }
 
-  /* Mega menu panels wait here until the script moves them into their item;
-     a mega item's own dropdown steps aside. */
   .header__mega-menus,
   .header__menu-item--mega > .header__dropdown {
     display: none;
   }
 
-  /* Dropdowns hang from their item; mega menus span the whole header. */
   .header__menu-item:not(.header__menu-item--mega) {
     position: relative;
   }
@@ -342,8 +322,6 @@
     --icon-size: 1.5rem;
   }
 
-  /* Gradient label, like the outline. */
-  /* Gradient label; on hover its colour fades in over the gradient. */
   .header__menu-label {
     background-image: var(--gradient-accent);
     -webkit-background-clip: text;
@@ -373,9 +351,7 @@
     rotate: 180deg;
   }
 
-  /* ---------- Panels: fade in and out ----------
-     Header setting "Menu animation": fade, fade up (rises into place) or
-     fade down (drops into place). */
+  /* ---------- Panels: fade in and out ---------- */
   :is(.header__dropdown, .mega-menu, .dropdown--flyout) {
     visibility: hidden;
     opacity: 0;
@@ -412,13 +388,12 @@
   /* ---------- Dropdown ---------- */
   .header__dropdown {
     position: absolute;
-    /* Hangs from the bottom of the header, its notch pointing at the item. */
+
     inset-block-start: calc(100% + var(--header-padding) + 1.125rem);
     inset-inline-start: -0.5rem;
     z-index: 5;
   }
 
-  /* The scheme class only sets colours here; the list paints the surface. */
   .header__dropdown {
     background: none;
   }
@@ -427,7 +402,6 @@
     inset-inline: auto -0.5rem;
   }
 
-  /* Keeps hover alive across the gap between the item and the panel. */
   .header__dropdown::after {
     content: '';
     position: absolute;
@@ -436,8 +410,6 @@
     height: calc(var(--header-padding) + 1.125rem);
   }
 
-  /* Dropdowns and mega menus: the header's panel colour (setting), else the
-     dropdown scheme's background. */
   :is(.dropdown, .mega-menu) {
     --panel-background: var(--menu-panel-background, var(--color-background));
   }
@@ -445,7 +417,7 @@
   .dropdown {
     position: relative;
     display: grid;
-    /* A hair between rows, so highlighted neighbours never merge. */
+
     gap: 2px;
     min-width: 13.75rem;
     margin: 0;
@@ -456,7 +428,6 @@
     list-style: none;
   }
 
-  /* Notch: on top of a dropdown, on the start side of a flyout. */
   .dropdown::before {
     content: '';
     position: absolute;
@@ -504,7 +475,6 @@
     color: var(--color-on-accent);
   }
 
-
   .dropdown__arrow {
     margin-inline-start: auto;
     --icon-size: 1rem;
@@ -530,7 +500,6 @@
     white-space: nowrap;
   }
 
-  /* Flyout: beside its row, notch on the start side. */
   .dropdown--flyout {
     position: absolute;
     inset-block-start: calc(var(--space-2xs) * -1);
@@ -553,8 +522,6 @@
     width: 1.75rem;
   }
 
-  /* Flipped to the other side when it would run off screen (assets/header.js),
-     and always in "More", which sits at the end of the line. */
   :is(.dropdown__item--parent[data-flip], .header__dropdown--end .dropdown__item--parent) > .dropdown--flyout {
     inset-inline: auto calc(100% + 1.75rem);
   }
@@ -581,9 +548,6 @@
     box-shadow: 0 24px 48px -24px rgb(from var(--color-shadow) r g b / 0.35);
   }
 
-  /* Block settings: columns per row (blocks wrap to the next row) and gap. */
-  /* Keeps hover alive across the gap between the item and the panel (the
-     header's bottom padding), over the whole width. */
   .mega-menu::before {
     content: '';
     position: absolute;
@@ -599,13 +563,10 @@
     padding-block: 3.75rem;
   }
 
-  /* The menu's own links take --mega-columns tracks; every nested block
-     (links, promotion, collection) one. */
   .mega-menu__groups {
     grid-column: span var(--mega-columns, 3);
   }
 
-  /* Groups flow into balanced columns with a rule before each. */
   .mega-menu__groups {
     columns: var(--mega-columns, 3);
     column-gap: 0;
@@ -613,7 +574,6 @@
     border-inline-start: 1px solid var(--color-border);
   }
 
-  /* A "Links" block: one column, ruled like the menu's own groups. */
   .mega-menu__column {
     display: grid;
     align-content: start;
@@ -659,7 +619,6 @@
     color: var(--color-accent);
   }
 
-  /* Promotion card: image on top, a soft surface around everything. */
   .mega-menu__promo {
     display: grid;
     align-content: start;
@@ -693,7 +652,6 @@
     transition: scale var(--duration-slow) var(--ease-out);
   }
 
-
   .mega-menu__promo:hover .mega-menu__promo-media :is(img, svg) {
     scale: 1.05;
   }
@@ -724,8 +682,6 @@
     margin-block-start: var(--space-2xs);
   }
 
-  /* Collection card block: the image fills the card, a shade at the bottom
-     carries the title, count and an arrow that slides on hover. */
   .mega-collection {
     position: relative;
     isolation: isolate;
@@ -759,12 +715,10 @@
     transition: scale var(--duration-slow) var(--ease-out);
   }
 
-
   .mega-collection:is(:hover, :focus-visible) .mega-collection__media :is(img, svg) {
     scale: 1.06;
   }
 
-  /* Shade: keeps white text readable on any image. */
   .mega-collection::after {
     content: '';
     position: absolute;
@@ -834,10 +788,7 @@
     scale: -1 1;
   }
 
-  /* ---------- Animated underline (header setting "Link hover") ----------
-     A 1px line drawn as a background on an inline span, so it follows every
-     line of wrapped text. It grows from the start (default), from the
-     centre, or slides: in from the start, out at the end. */
+  /* ---------- Animated underline (header setting "Link hover") ---------- */
   .menu-underline {
     --underline-from: left;
     background-image: linear-gradient(currentColor, currentColor);
@@ -864,7 +815,6 @@
     --underline-from: left;
   }
 
-  /* The line shows on hover, keyboard focus and the current page. */
   :is(
       .dropdown__link:is(:hover, :focus-visible, [aria-current='page']),
       .dropdown__item--parent:is(:hover, :focus-within) > .dropdown__link,
@@ -876,7 +826,6 @@
     background-size: 100% 1px;
   }
 
-  /* Slide: once shown, the line leaves from the other end. */
   header-menu[data-link-hover='slide']
     :is(
       .dropdown__link:is(:hover, :focus-visible, [aria-current='page']),
@@ -905,9 +854,7 @@
     background-image: none;
   }
 
-  /* ---------- Drawer navigation (snippets/header-drawer-menu.liquid) ----------
-     Panels stack in one place: the open one slides in from the end, the one
-     behind slides a little toward the start and fades. */
+  /* ---------- Drawer navigation (snippets/header-drawer-menu.liquid) ---------- */
   .drawer-nav__header {
     padding-block: var(--space-sm);
   }
@@ -980,7 +927,6 @@
     list-style: none;
   }
 
-  /* Items arrive one after another as their panel opens. */
   .drawer-menu__item {
     opacity: 0;
     translate: 1.5rem 0;
@@ -995,8 +941,6 @@
     transition-delay: calc(0.1s + min(var(--item-index, 0), 8) * 0.04s);
   }
 
-  /* Pills like the desktop menu: gradient outline and label; hover, focus
-     and the current page fade the gradient fill in. */
   .drawer-menu__link {
     position: relative;
     isolation: isolate;
@@ -1124,7 +1068,6 @@
     translate: -0.25rem 0;
   }
 
-  /* A mega menu's content, stacked for the drawer. */
   .drawer-mega {
     display: grid;
     gap: var(--space-md);

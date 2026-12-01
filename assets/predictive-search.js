@@ -1,15 +1,8 @@
-/**
- * @layer L3
- * <search-modal>       full-width search dialog opened from the header
- * <predictive-search>  combobox with results from the Predictive Search API,
- *                      rendered by sections/predictive-search.liquid
- */
 import { Component, defineElement } from '@theme/component';
 import { DialogComponent } from '@theme/dialog';
 import { fetchSection } from '@theme/section-renderer';
 import { debounce, t, announce } from '@theme/utilities';
 
-/** Pause between rotating placeholder texts. */
 const PLACEHOLDER_DELAY = 3000;
 
 class SearchModal extends DialogComponent {
@@ -32,8 +25,6 @@ class SearchModal extends DialogComponent {
   }
 
   /**
-   * Theme settings > Search > Placeholder texts: the empty field cycles
-   * through them while the search is open.
    * @param {HTMLInputElement} input
    */
   #rotatePlaceholders(input) {
@@ -108,7 +99,6 @@ class PredictiveSearch extends Component {
   #setExpanded(expanded) {
     this.refs.input.setAttribute('aria-expanded', String(expanded));
     this.toggleAttribute('data-open', expanded);
-    // Suggestions show before typing and step aside for results.
     this.toggleAttribute('data-has-query', Boolean(this.refs.input.value.trim()));
   }
 

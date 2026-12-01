@@ -1,4 +1,3 @@
-/* Customer account pages: login, register, account, order, addresses, activate and reset password. */
 @layer sections {
   .customer__panel {
     display: grid;

@@ -2,12 +2,6 @@
   Section heading: the heading area at the top of a section, holding nested
   heading, text and button blocks.
 
-  Vertical: a centred (or start/end aligned) stack capped at a max width.
-  Horizontal: the stack on one side, actions on the other: a button, slider
-  arrows that drive the section's <slider-component> (assets/carousel.js), or
-  both. Arrows stay hidden until a slider in the same section claims them, so
-  they never show for a grid layout.
-
   @example
   {% content_for 'block', type: 'section-heading', id: 'heading' %}
 {% enddoc %}
@@ -53,7 +47,6 @@
       assign icon_next = 'redo'
   endcase
 -%}
-{%- # No cap by default: each block's own max width decides how narrow it gets. -%}
 {%- capture max_width -%}{% render 'max-width', settings: s %}{%- endcapture -%}
 {%- assign max_width = max_width | strip -%}
 
@@ -88,11 +81,11 @@
       {%- endif -%}
       {%- if show_arrows -%}
         <div class="section-heading__arrows section-heading__arrows--{{ s.arrow_style }}" data-slider-controls hidden>
-          <button class="icon-button" type="button" data-slider-step="-1">
+          <button class="icon-button" type="button" data-slider-step="-1" data-arrow>
             {%- render 'icon', name: icon_previous -%}
             <span class="visually-hidden">{{ 'accessibility.previous' | t }}</span>
           </button>
-          <button class="icon-button" type="button" data-slider-step="1">
+          <button class="icon-button" type="button" data-slider-step="1" data-arrow>
             {%- render 'icon', name: icon_next -%}
             <span class="visually-hidden">{{ 'accessibility.next' | t }}</span>
           </button>
@@ -132,7 +125,6 @@
     display: none;
   }
 
-  /* Diagonal: next points up-end, previous mirrors it. */
   .section-heading__arrows--diagonal [data-slider-step='-1'] svg {
     transform: rotate(180deg);
   }

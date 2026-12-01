@@ -1,16 +1,3 @@
-/**
- * @layer L3
- * Cart handling for the cart page and the cart drawer alike.
- *
- *   <cart-items>          line items: quantity changes and removals
- *   <cart-note>           the order note, saved as it changes
- *   <cart-gift-wrap>      adds or removes the gift wrap product
- *   <shipping-estimator>  shipping rates for an address
- *
- * Every cart change asks the Cart API to re-render all cart sections, then
- * applies them in one go, so the drawer, the cart page and the header count
- * always stay in sync. (<cart-drawer> in cart-drawer.js only opens and closes.)
- */
 import { Component, defineElement } from '@theme/component';
 import { CartErrorEvent, CartUpdateEvent } from '@theme/events';
 import { applySections, cartSectionIds } from '@theme/section-renderer';
@@ -77,7 +64,6 @@ class CartItems extends Component {
 }
 
 /**
- * Sends a cart request that re-renders every cart section, and applies them.
  * @param {string} route Cart API route, without .js
  * @param {object} body
  * @param {string} source CartUpdateEvent source
@@ -97,7 +83,6 @@ async function updateCart(route, body, source, from) {
     return;
   }
   applySections(cart.sections);
-  // /cart/add.js answers with the added items, not the cart.
   const itemCount = cart.item_count ?? undefined;
   from.dispatchEvent(new CartUpdateEvent({ cart, source, itemCount }));
   announce(t('cartUpdated'));
@@ -141,7 +126,6 @@ class CartGiftWrap extends Component {
   }
 }
 
-/** How long to wait between asks while Shopify works the rates out. */
 const RATES_POLL_DELAY = 500;
 const RATES_POLL_TRIES = 20;
 

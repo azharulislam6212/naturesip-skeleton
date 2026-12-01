@@ -1,10 +1,3 @@
-/**
- * @layer L2
- * Section Rendering API client.
- *
- *   const html = await fetchSection('template--123__main', url);
- *   applySections(response.sections);   // from /cart/*.js `sections` responses
- */
 import { morph } from '@theme/morph';
 import { ContentUpdateEvent } from '@theme/events';
 
@@ -13,8 +6,6 @@ const cache = new Map();
 const parser = new DOMParser();
 
 /**
- * Fetches one section rendered for `url` (defaults to the current page).
- * Identical in-flight requests are shared; pass `cache: false` for cart data.
  * @param {string} sectionId
  * @param {string} [url]
  * @param { { signal?: AbortSignal, useCache?: boolean } } [options]
@@ -43,8 +34,6 @@ export function parseHTML(html) {
 }
 
 /**
- * Morphs the parts of `target` matched by `selectors` with the same parts of
- * freshly rendered `html`. With no selectors the whole section is morphed.
  * @param {Element} target
  * @param {string} html
  * @param {string[]} [selectors]
@@ -67,8 +56,6 @@ export function updateFromHTML(target, html, selectors = []) {
 }
 
 /**
- * Applies the `sections` object returned by the Cart Ajax API. A section is
- * applied to `#shopify-section-<id>` and to any `[data-section-target="<id>"]`.
  * @param {Record<string, string | null> | undefined} sections
  */
 export function applySections(sections) {
@@ -83,7 +70,6 @@ export function applySections(sections) {
   }
 }
 
-/** Section ids that must re-render whenever the cart changes. */
 export function cartSectionIds() {
   const ids = new Set(['cart-count']);
   for (const node of document.querySelectorAll('[data-cart-section]')) {

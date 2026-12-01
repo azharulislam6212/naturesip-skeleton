@@ -3,9 +3,6 @@
   mask (assets/section-hero-slideshow.css). Only that shape is printed, so
   more shapes cost the page nothing.
 
-  Each shape is drawn 1440 × 160 (the edge's height is 11.11vw), filled
-  from the top down to the edge.
-
   @param {string} shape - 'wave', 'waves', 'curve', 'arch', 'slant', 'zigzag' or 'scallop'.
 
   @example
@@ -28,7 +25,6 @@
     when 'scallop'
       assign path = 'M0 0H1440V50A60 60 0 0 1 1320 50A60 60 0 0 1 1200 50A60 60 0 0 1 1080 50A60 60 0 0 1 960 50A60 60 0 0 1 840 50A60 60 0 0 1 720 50A60 60 0 0 1 600 50A60 60 0 0 1 480 50A60 60 0 0 1 360 50A60 60 0 0 1 240 50A60 60 0 0 1 120 50A60 60 0 0 1 0 50Z'
     else
-      # The design's wave: wide dips at the ends, small ripples between.
       assign view_box = '0 740 1440 160'
       assign path = 'M1440 0H0V753.718C0 829.641 73.7639 883.691 146.158 860.816C168.183 853.856 191.817 853.856 213.842 860.816L299.739 887.958C338.957 900.351 381.043 900.351 420.261 887.958L479.739 869.164C518.957 856.771 561.043 856.771 600.261 869.164L659.739 887.958C698.957 900.351 741.043 900.351 780.261 887.958L839.739 869.164C878.957 856.771 921.043 856.771 960.261 869.164L1019.74 887.958C1058.96 900.351 1101.04 900.351 1140.26 887.958L1226.16 860.816C1248.18 853.856 1271.82 853.856 1293.84 860.816C1366.24 883.691 1440 829.641 1440 753.718V0Z'
   endcase
@@ -37,5 +33,4 @@
     echo "<svg xmlns='http://www.w3.org/2000/svg' viewBox='" | append: view_box | append: "' preserveAspectRatio='none'><path d='" | append: path | append: "'/></svg>"
   endcapture
 -%}
-{%- # Printed inside a style="" attribute: no double quotes, and the SVG's own quotes escaped. -%}
 --wave: url('data:image/svg+xml,{{ svg | url_escape | replace: "'", '%27' }}');

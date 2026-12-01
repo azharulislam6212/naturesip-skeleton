@@ -51,7 +51,6 @@
       assign align_self = align_self | append: ' --align-self-mobile: flex-end;'
   endcase
 
-  # Fill and Custom size the wrapper; the button then fills the wrapper.
   assign full_width = false
   if s.width == 'fill' or s.width == 'custom'
     assign full_width = true

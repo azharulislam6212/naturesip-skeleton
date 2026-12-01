@@ -1,15 +1,5 @@
-/*
- * Product card (snippets/product-card.liquid).
- * Loaded on every page by snippets/stylesheets.liquid: cards appear in
- * collection grids, search, carousels, recommendations and the cart.
- *
- * Styles: .product-card--card (default) and .product-card--plain, coloured
- * by the scheme picked in Theme settings > Product card > Color scheme.
- */
 @layer components {
-  /* ======================================================================
-     Shared
-     ====================================================================== */
+  /* ====================================================================== */
   .product-card {
     position: relative;
     display: flex;
@@ -41,13 +31,6 @@
     object-fit: contain;
   }
 
-  /* Hover media: the second image or the product video cross-fades over the
-     first one on one long ease: the first image eases in to 1.04 underneath
-     while the second settles from 1.04 to its size, so the swap reads as one
-     smooth move with no jump in either direction. The hover
-     layer carries the media's own backdrop, so a transparent or contained
-     picture never shows the first image through it. The video plays only
-     while hovered (assets/global.js). */
   .product-card__media--has-hover {
     --hover-ease: cubic-bezier(0.25, 0.1, 0.25, 1);
     --hover-fade: 0.7s;
@@ -130,7 +113,6 @@
     line-height: 1.35;
   }
 
-  /* The whole card is clickable through the title link's pseudo-element. */
   .product-card__link {
     color: inherit;
     text-decoration: none;
@@ -186,7 +168,7 @@
     justify-content: var(--card-items, flex-start);
     gap: var(--space-2xs);
     margin-block-start: auto;
-    /* Full card width: a size container gets no width from its content. */
+
     container-type: inline-size;
     width: 100%;
     min-width: 0;
@@ -196,8 +178,6 @@
     display: contents;
   }
 
-  /* The row never gets wider than the card: the main button shrinks, the
-     quick view button keeps its size. */
   .product-card__actions > :is(product-form, quick-view-button, .button) {
     display: flex;
     flex: 0 1 auto;
@@ -229,22 +209,13 @@
     border-radius: var(--radius-input);
   }
 
-  /* ======================================================================
-     Card / plain
-     ====================================================================== */
-  /* The colour scheme class paints a background; a plain card stays see-through. */
+  /* ====================================================================== */
+
   .product-card--plain {
     background-color: transparent;
   }
 
-  /* Card: the 456 × 709 design. Media edge to edge on top (top corners follow
-     the card, bottom corners from Theme settings > Product card > Image
-     bottom radius), a wave-bottomed tint behind the product, a wavy divider
-     between media and text, then the centred body. Colours come from the
-     card's colour scheme. */
   .product-card--card {
-    /* The design's peach-to-coral edge, drawn under a padding-box fill so the
-       gradient shows as a crisp border all round. */
     --card-border: linear-gradient(180deg, #fac67a 0%, #fe8a80 100%);
     container-type: inline-size;
     gap: 0;
@@ -262,7 +233,6 @@
     background: none;
   }
 
-  /* Wave-bottomed tint behind the product. */
   .product-card__backdrop {
     position: absolute;
     inset: 0 0 auto;
@@ -281,7 +251,6 @@
     background: var(--color-card);
   }
 
-  /* Wavy divider between media and text. */
   .product-card__divider {
     position: relative;
     z-index: 3;
@@ -341,7 +310,6 @@
     padding-block-start: clamp(0.25rem, 2cqi, 0.5rem);
   }
 
-  /* Quick view: outlined accent square, filled on hover. */
   .product-card--card .product-card__quick-view {
     width: clamp(2.5rem, 11.5cqi, 3.25rem);
     height: clamp(2.5rem, 11.5cqi, 3.25rem);

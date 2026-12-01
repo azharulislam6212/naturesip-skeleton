@@ -52,7 +52,6 @@
 </script>
 
 {%- liquid
-  # Fields predictive search matches (Theme settings > Search).
   assign search_fields = 'title,product_type,vendor,variants.title'
   if settings.predictive_search_include_skus
     assign search_fields = search_fields | append: ',variants.sku'

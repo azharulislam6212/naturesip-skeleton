@@ -2,13 +2,6 @@
   Arrows and pagination for <slider-component> (assets/carousel.js), from the
   shared carousel settings. Render it inside the slider, right after the track.
 
-  Split arrows sit on the slider's sides; ghost, solid and brand arrows share
-  the bar under it with the pagination, placed by the pagination alignment.
-  Brand: the hero slideshow's look (white and peach tiles, a white scrollbar).
-
-  Everything renders here in its first-slide state (dots, numbers, bars,
-  disabled previous arrow), so the layout never shifts when the script loads.
-
   @param {object} settings - Section settings with the carousel_* settings.
   @param {number} slides - Number of slides.
   @param {string} [class] - Extra classes for the bar under the slider.
@@ -66,7 +59,7 @@
 {%- capture arrows -%}
   {%- if show_arrows -%}
     <div class="{{ arrows_class }}">
-      <button class="carousel-arrow" type="button" ref="previous"{% unless s.carousel_loop %} disabled{% endunless %}>
+      <button class="carousel-arrow" type="button" ref="previous" data-arrow{% unless s.carousel_loop %} disabled{% endunless %}>
         {%- if icon_previous != blank -%}
           {%- render 'icon', name: icon_previous -%}
           <span class="visually-hidden">{{ 'accessibility.previous' | t }}</span>
@@ -74,7 +67,7 @@
           {{- 'accessibility.previous' | t -}}
         {%- endif -%}
       </button>
-      <button class="carousel-arrow" type="button" ref="next">
+      <button class="carousel-arrow" type="button" ref="next" data-arrow>
         {%- if icon_next != blank -%}
           {%- render 'icon', name: icon_next -%}
           <span class="visually-hidden">{{ 'accessibility.next' | t }}</span>

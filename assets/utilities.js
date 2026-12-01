@@ -1,8 +1,3 @@
-/**
- * @layer L0
- * Small, pure helpers shared by every module. No DOM side effects on import.
- */
-
 /** @returns {boolean} true when the visitor asked the OS to reduce motion. */
 export function prefersReducedMotion() {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -19,7 +14,6 @@ export function isTouchDevice() {
 }
 
 /**
- * Runs a callback once the main thread is idle.
  * @param {() => void} callback
  * @param {number} [timeout]
  */
@@ -50,7 +44,6 @@ export function debounce(fn, wait) {
 }
 
 /**
- * Options for a JSON fetch to the Ajax API.
  * @param {object} [body]
  * @returns {RequestInit}
  */
@@ -63,7 +56,6 @@ export function jsonRequest(body) {
 }
 
 /**
- * Reads a JSON payload rendered by Liquid inside <script type="application/json">.
  * @template T
  * @param {ParentNode} root
  * @param {string} selector
@@ -81,7 +73,6 @@ export function readJson(root, selector, fallback) {
 }
 
 /**
- * Translated string from window.Theme.strings with [token] replacement.
  * @param {string} key
  * @param {Record<string, string | number>} [values]
  */
@@ -94,7 +85,6 @@ export function t(key, values = {}) {
 }
 
 /**
- * Announces a message to screen readers through the shared live region.
  * @param {string} message
  */
 export function announce(message) {

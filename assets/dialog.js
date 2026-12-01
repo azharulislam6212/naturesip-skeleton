@@ -1,20 +1,3 @@
-/**
- * @layer L2
- * Modal dialogs and drawers built on the native <dialog> element, which gives
- * us the focus trap, inert background and Escape handling for free.
- *
- * Markup:
- *   <dialog-component>
- *     <button ref="trigger" aria-haspopup="dialog">Open</button>
- *     <dialog ref="dialog" class="drawer" aria-labelledby="…">
- *       <button ref="close">Close</button> …
- *     </dialog>
- *   </dialog-component>
- *
- * Any element with `data-dialog-open="<dialog id>"` anywhere on the page opens
- * the dialog with that id (wired in global.js so it works before this module
- * has loaded).
- */
 import { Component, defineElement } from '@theme/component';
 import { DialogToggleEvent } from '@theme/events';
 
@@ -74,7 +57,6 @@ export class DialogComponent extends Component {
     this.dispatchEvent(new DialogToggleEvent({ open: false, id: this.dialog.id }));
   }
 
-  /** Override for work after the dialog is shown. */
   afterOpen() {}
 
   #finishAnimations() {

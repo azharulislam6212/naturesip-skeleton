@@ -147,8 +147,6 @@
 
             {%- for filter in results.filters -%}
               {%- liquid
-                # Internal tags ("__badge:…" and any other "__" tag) never show
-                # as filter values; a filter with nothing else is left out.
                 assign shown_values = 0
                 for value in filter.values
                   assign value_prefix = value.label | slice: 0, 2
@@ -170,7 +168,6 @@
                   {%- case filter.type -%}
                     {%- when 'price_range' -%}
                       {%- liquid
-                        # Shopify filter values are in cents; the URL takes whole units with a dot decimal.
                         assign range_max = filter.range_max | divided_by: 100.0 | ceil
                         assign min_cents = filter.min_value.value
                         assign max_cents = filter.max_value.value
@@ -289,8 +286,6 @@
                       </ul>
                     {%- else -%}
                       {%- liquid
-                        # Colour filters show as round swatches: when Search & Discovery
-                        # presents them as swatches, or when the filter is about colour.
                         assign filter_key = filter.param_name | append: ' ' | append: filter.label | downcase
                         assign is_colour_filter = false
                         if filter.presentation == 'swatch' or filter_key contains 'color' or filter_key contains 'colour'
@@ -312,8 +307,6 @@
                                   {% if value.count == 0 and value.active == false %}disabled{% endif %}
                                 >
                                 {%- liquid
-                                  # Colour from Shopify's swatch data, else the value name when it
-                                  # is a CSS colour (Black, Navy…), else a blank neutral swatch.
                                   assign swatch_style = ''
                                   assign colour_name = value.label | downcase | remove: ' ' | remove: '-'
                                   assign colour_key = ',' | append: colour_name | append: ','

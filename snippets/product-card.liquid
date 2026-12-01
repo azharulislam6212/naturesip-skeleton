@@ -3,18 +3,6 @@
   Layout and content toggles come from the "Product cards" theme settings.
   Styles live in assets/component-product-card.css.
 
-  Styles "card" and "plain" take their colours from the colour scheme picked
-  in Theme settings > Product card > Color scheme. "card" is the NatureSip
-  design: wave-bottomed tint behind the product and a wavy divider between
-  media and text.
-
-  Hover media (Theme settings > Product card > Show second image on hover):
-  the first Shopify-hosted video, else the second image, fades in over the
-  first image on hover. The video plays only while hovered (assets/global.js).
-
-  Actions: "Quick add" adds to the cart (opens the cart drawer); a product
-  with variants opens quick view instead. The search button opens quick view.
-
   @param {object} [product] - Product object; omit for a placeholder card.
   @param {string} [sizes] - Image sizes attribute.
   @param {boolean} [eager] - First row above the fold: load the image eagerly.
@@ -46,7 +34,6 @@
       assign ratio = '1'
   endcase
 
-  # Hover media: the first hosted video wins, then the second image.
   assign card_video = nil
   assign second_image = nil
   if product != blank and settings.card_show_second_image
@@ -96,7 +83,6 @@
   <div
     data-fit="{{ settings.card_image_fit | default: 'fill' }}"
     class="product-card__media media{{ ratio_class }}{% if second_image or card_video %} product-card__media--has-hover{% endif %}"
-    {%- comment -%} A card with hover media cross-fades instead of the theme's image hover effect. {%- endcomment -%}
     {% unless second_image or card_video %}data-hover="{{ settings.image_hover }}"{% endunless %}
   >
     {%- if card_style == 'card' -%}

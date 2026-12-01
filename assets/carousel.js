@@ -1,41 +1,10 @@
-/**
- * @layer L2
- * <slider-component>: a Swiper-style carousel on a native scroll-snap track.
- * Touch and trackpad scrolling stay native; JavaScript adds mouse dragging,
- * one-slide stepping, infinite loop, autoplay, pagination and arrows.
- *
- *   <slider-component data-loop data-autoplay="5000" data-mobile-only>
- *     <ul ref="track" class="slider__track">…<li class="slider__slide">…</li></ul>
- *     <button ref="previous">…</button> <button ref="next">…</button>
- *     <div ref="pagination" data-type="dots|numbers|progress|scrollbar">…</div>
- *     <span ref="counter"></span>
- *   </slider-component>
- *
- * Arrows and pagination are rendered in Liquid (snippets/carousel-controls.liquid)
- * in their first-slide state, so nothing shifts when this script loads; it
- * only updates their state. `data-scrollable="false"` hides them when every
- * slide already fits.
- *
- *   data-loop         infinite loop: a copy of the slides sits on each side and
- *                     the track jumps back to the real ones once it settles
- *   data-autoplay     delay in ms; pauses on hover, focus, drag, off screen
- *   data-mobile-only  carousel below 750px only (a plain grid above)
- *
- * Arrows can also live outside, in the section heading
- * (blocks/section-heading.liquid): `[data-slider-controls]` holding buttons
- * with `data-slider-step="-1|1"`. The first slider in the section claims them,
- * reveals them and hides its own arrows.
- */
 import { Component, defineElement } from '@theme/component';
 import { t } from '@theme/utilities';
 
 const MOBILE_QUERY = '(max-width: 749px)';
 const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';
-/** Pixels a mouse has to move before a press becomes a drag. */
 const DRAG_START = 6;
-/** Pixels a drag has to travel to move on by a slide even when it snaps back. */
 const DRAG_SWIPE = 40;
-/** Attributes stripped from loop copies so they never animate, submit or select in the editor. */
 const CLONE_ATTRIBUTES = ['id', 'data-animate', 'data-animate-pending', 'data-animate-text', 'data-animate-stagger', 'data-shopify-editor-block'];
 const FOCUSABLE = 'a, button, input, select, textarea, [tabindex]';
 
@@ -50,11 +19,8 @@ export class SliderComponent extends Component {
   /** @type {HTMLButtonElement[]} Previous/next buttons from the section heading. */
   #externalButtons = [];
 
-  /** Carousel behaviour is on (always, or below 750px with data-mobile-only). */
   #active = false;
-  /** Loop copies are in the track. */
   #looping = false;
-  /** Slide the last arrow press or dot is heading for, so quick presses add up. */
   #target = -1;
 
   /** @type {Set<string>} Reasons autoplay is on hold. */
@@ -66,7 +32,6 @@ export class SliderComponent extends Component {
   #drag = null;
   #suppressClick = false;
 
-  /** Real slides, without loop copies. */
   get slides() {
     return /** @type {HTMLElement[]} */ ([...(this.refs.track?.children ?? [])].filter((slide) => !slide.hasAttribute('data-clone')));
   }
@@ -75,7 +40,6 @@ export class SliderComponent extends Component {
     return /** @type {HTMLElement[]} */ ([...this.refs.track.children]);
   }
 
-  /** Index of the first real slide among all items. */
   get #offset() {
     return this.#looping ? this.slides.length : 0;
   }
@@ -84,7 +48,6 @@ export class SliderComponent extends Component {
     return getComputedStyle(this.refs.track).direction === 'rtl';
   }
 
-  /** Distance between two neighbouring slide starts (slide width + gap). */
   get #stride() {
     const [first, second] = this.#items;
     if (!first) return 1;
@@ -101,30 +64,25 @@ export class SliderComponent extends Component {
     return track.scrollWidth - track.clientWidth;
   }
 
-  /** Slides that fit in view at once. */
   get #perView() {
     return Math.max(1, Math.round(this.refs.track.clientWidth / this.#stride));
   }
 
-  /** Item index (loop copies included) of the slide at the start edge. */
   get #index() {
     return Math.round(this.#position / this.#stride);
   }
 
-  /** Index of the real slide at the start edge. */
   get currentIndex() {
     const count = this.slides.length;
     if (!count) return 0;
     return (((this.#index - this.#offset) % count) + count) % count;
   }
 
-  /** Snap stops before the end; the last few slides share the final stop. */
   get #stopCount() {
     const count = this.slides.length;
     return this.#looping ? count : Math.max(1, count - this.#perView + 1);
   }
 
-  /** Pagination page: one per slide, like the dots rendered in Liquid. */
   get #page() {
     if (this.#looping) return this.currentIndex;
     if (this.#position >= this.#maxPosition - 1) return this.slides.length - 1;
@@ -194,7 +152,6 @@ export class SliderComponent extends Component {
   }
 
   /**
-   * Scrolls a real slide to the start edge.
    * @param {number} index
    * @param {ScrollBehavior} [behavior]
    */
@@ -218,8 +175,6 @@ export class SliderComponent extends Component {
     this.#renderPagination(pagination);
   }
 
-  // ---------- Setup ----------
-
   #setup() {
     this.#active = !this.#mobileQuery || this.#mobileQuery.matches;
     this.#syncLoop();
@@ -229,12 +184,10 @@ export class SliderComponent extends Component {
   }
 
   #onResize() {
-    // A resize can change how many slides fit, which decides whether the loop has room.
     this.#syncLoop();
     this.update();
   }
 
-  /** Adds or removes the loop copies to match the current state. */
   #syncLoop() {
     const count = this.slides.length;
     const wanted = this.#active && this.hasAttribute('data-loop') && count > 1 && count > this.#perView;
@@ -278,8 +231,6 @@ export class SliderComponent extends Component {
     }
   }
 
-  // ---------- Movement ----------
-
   /**
    * @param {number} index item index, loop copies included
    * @param {ScrollBehavior} [behavior]
@@ -299,7 +250,6 @@ export class SliderComponent extends Component {
     }
     if (behavior === 'smooth' && matchMedia(REDUCED_MOTION).matches) behavior = 'instant';
     track.scrollTo({ left: left * (this.#rtl ? -1 : 1), behavior });
-    // An instant jump is already over: settle now rather than wait for scrollend.
     if (behavior !== 'smooth') this.#settle();
   }
 
@@ -310,7 +260,6 @@ export class SliderComponent extends Component {
     this.#settleTimer = window.setTimeout(() => this.#settle(), 120);
   }
 
-  /** Runs once the track stops moving: wraps the loop and restarts autoplay. */
   #settle() {
     if (this.#drag) return;
     this.#target = -1;
@@ -331,8 +280,6 @@ export class SliderComponent extends Component {
     if (counter) counter.textContent = t('slidePosition', { index: this.currentIndex + 1, count: this.slides.length });
     this.#schedule();
   }
-
-  // ---------- Mouse drag ----------
 
   /** @param {PointerEvent} event */
   #dragStart(event) {
@@ -372,7 +319,6 @@ export class SliderComponent extends Component {
     setTimeout(() => (this.#suppressClick = false));
     this.#release('drag');
 
-    // Like Swiper: a short flick still moves on by one slide.
     const delta = event.clientX - drag.x;
     let index = this.#index;
     if (index === drag.index && Math.abs(delta) > DRAG_SWIPE) {
@@ -388,8 +334,6 @@ export class SliderComponent extends Component {
     event.stopPropagation();
   }
 
-  // ---------- Pagination ----------
-
   #bindPagination() {
     const pagination = this.refs.pagination;
     if (!pagination) return;
@@ -403,10 +347,6 @@ export class SliderComponent extends Component {
     this.listen(pagination, 'pointerdown', (event) => this.#scrollbarStart(event, pagination));
   }
 
-  // ---------- Scrollbar ----------
-  // Like Swiper's: dragging the thumb slides the track along with it (snap
-  // waits until it is let go), a click on the bar slides to that point.
-
   /**
    * @param {PointerEvent} event
    * @param {HTMLElement} bar
@@ -419,7 +359,6 @@ export class SliderComponent extends Component {
     const thumbStart = Number(bar.style.getPropertyValue('--progress-offset')) || 0;
     const startRatio = this.#barRatio(event, bar);
     const onThumb = startRatio >= thumbStart && startRatio <= thumbStart + size;
-    // Where the thumb was grabbed, so it does not jump under the pointer.
     const grab = onThumb ? startRatio - thumbStart : size / 2;
 
     const controller = new AbortController();
@@ -447,12 +386,10 @@ export class SliderComponent extends Component {
       if (drag?.moved) {
         this.#release('drag');
         this.removeAttribute('data-dragging');
-        // Let go: glide to the nearest slide.
         this.#goToItem(this.#index);
         return;
       }
       if (onThumb) return;
-      // A click on the bar: slide (not jump) so that point comes into view.
       const travel = 1 - size;
       const fraction = travel > 0 ? Math.min(1, Math.max(0, (this.#barRatio(pointer, bar) - size / 2) / travel)) : 0;
       this.#goToPage(Math.round(fraction * (this.#stopCount - 1)));
@@ -465,13 +402,11 @@ export class SliderComponent extends Component {
   }
 
   /**
-   * Pointer position along the bar, 0 at the start edge, 1 at the end.
    * @param {PointerEvent} pointer
    * @param {HTMLElement} bar
    */
   #barRatio(pointer, bar) {
     const rect = bar.getBoundingClientRect();
-    // An upright bar (the slideshow's side scrollbar) reads the pointer's height.
     if (rect.height > rect.width) {
       return Math.min(1, Math.max(0, (pointer.clientY - rect.top) / rect.height));
     }
@@ -480,8 +415,6 @@ export class SliderComponent extends Component {
   }
 
   /**
-   * Track position for a scrollbar fraction (0 to 1). A looping track maps
-   * it onto the real slides, between its clones.
    * @param {number} fraction
    */
   #positionAt(fraction) {
@@ -517,7 +450,6 @@ export class SliderComponent extends Component {
         pagination.style.setProperty('--progress-size', String((page + 1) / count));
         break;
       default: {
-        // Scrollbar: thumb sized to what is in view, moving with the scroll.
         const size = Math.min(1, this.#perView / count);
         const stops = this.#stopCount;
         const travelled = this.#looping
@@ -528,8 +460,6 @@ export class SliderComponent extends Component {
       }
     }
   }
-
-  // ---------- Autoplay ----------
 
   /** @param {string} reason */
   #hold(reason) {
@@ -552,12 +482,9 @@ export class SliderComponent extends Component {
 
   #advance() {
     if (!this.#scrollable) return;
-    // Without a loop, rewind to the first slide after the last one.
     if (!this.#looping && this.#position >= this.#maxPosition - 1) this.#goToItem(0);
     else this.step(1);
   }
-
-  // ---------- Theme editor ----------
 
   /** @param {Event} event */
   #onEditorSelect(event) {

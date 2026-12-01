@@ -1,19 +1,3 @@
-/**
- * @layer L3
- * <pagination-component>: in-place pagination for every paginated section.
- *
- * Works the way Shopify's own themes do: the page URL plus `section_id`
- * (Section Rendering API) is requested with a plain fetch(), the returned
- * HTML is parsed with DOMParser, and the matching part is swapped in.
- * Filtering stays with <facets-form> (assets/facets.js); this only paginates.
- *
- *   data-type="numbered"  a page link replaces `[data-pagination-results]`
- *                         (or the whole section) and pushes the URL to history.
- *   data-type="load_more" the button appends the next page to [data-pagination-grid].
- *   data-type="infinite"  the same, when the element nears the viewport.
- *
- * Any failure falls back to a normal navigation to the same URL.
- */
 import { Component, defineElement } from '@theme/component';
 import { ContentUpdateEvent } from '@theme/events';
 
@@ -24,7 +8,6 @@ const GRID = '[data-pagination-grid]';
 let pageRequest = null;
 
 /**
- * Fetches `pageUrl` rendered as one section and returns it as a document.
  * @param {string} pageUrl
  * @param {string} sectionId
  * @param {AbortSignal} [signal]
@@ -67,13 +50,10 @@ class PaginationComponent extends Component {
     this.#observer = null;
   }
 
-  /* ---------------------------------------------------------- numbered */
-
   #mountNumbered() {
     const sectionId = this.sectionId;
     if (!sectionId) return;
 
-    // Mark the current entry so Back to it is ours to restore.
     if (history.state?.pagination !== sectionId) {
       history.replaceState({ ...(history.state ?? {}), pagination: sectionId }, '');
     }
@@ -89,7 +69,6 @@ class PaginationComponent extends Component {
 
     this.listen(window, 'popstate', (event) => {
       if (event.state?.pagination !== sectionId) return;
-      // Filtered grids: <facets-form> already re-renders on Back/Forward.
       if (customElements.get('facets-form') && this.section?.querySelector('facets-form')) return;
       this.#goTo(window.location.href, false);
     });
@@ -140,10 +119,7 @@ class PaginationComponent extends Component {
     }
   }
 
-  /* ---------------------------------------------- load more / infinite */
-
   #mountAppend() {
-    // Delegated: the button may be re-rendered when filters change.
     this.listen(this, 'click', (event) => {
       if (!(/** @type {Element} */ (event.target).closest('[data-load-more]'))) return;
       event.preventDefault();
@@ -157,15 +133,12 @@ class PaginationComponent extends Component {
         },
         { rootMargin: '0px 0px 600px 0px' }
       );
-      // Watch the last item, not this element: this one floats (sticky) at
-      // the bottom of the screen, so it would always look "in view".
       const watchLast = () => {
         this.#observer?.disconnect();
         const sentinel = this.section?.querySelector(GRID)?.lastElementChild ?? this;
         this.#observer?.observe(sentinel);
       };
       watchLast();
-      // Filters re-render the grid: follow its new last item.
       if (this.section) this.listen(this.section, ContentUpdateEvent.eventName, watchLast);
     }
   }
@@ -199,7 +172,6 @@ class PaginationComponent extends Component {
 
       section.dispatchEvent(new ContentUpdateEvent({ root: section }));
 
-      // Keyboard and screen reader users continue from the first new item.
       if (fromClick) {
         /** @type {HTMLElement | null | undefined} */ (items[0]?.querySelector('a[href]'))?.focus({ preventScroll: true });
       }

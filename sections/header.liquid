@@ -1,10 +1,3 @@
-{%- comment -%}
-  Header: logo, main menu (dropdowns, mega menus and "More" on desktop, a
-  drawer on mobile), search, account, cart and optional country/language
-  selectors. It can sit transparent over the first section, per page type,
-  and turns solid once the page scrolls.
-{%- endcomment -%}
-
 {{ 'section-header.css' | asset_url | stylesheet_tag }}
 {{ 'component-search.css' | asset_url | stylesheet_tag }}
 
@@ -32,7 +25,6 @@
     endcase
   endif
 
-  # Drawer menu: the toggle shows on desktop too, before the logo.
   assign drawer_menu = false
   if s.menu_type == 'drawer'
     assign drawer_menu = true
@@ -121,7 +113,6 @@
       <div class="header__heading">{{ logo }}</div>
     {%- endif -%}
 
-    {%- comment -%} Menu below the logo: search moves to the start of the top row (desktop). {%- endcomment -%}
     {%- if s.show_search and s.layout == 'logo-top' and drawer_menu == false -%}
       <a class="icon-button header__icon header__search header__search--start hide-mobile" href="{{ routes.search_url }}" data-dialog-open="SearchModal" aria-haspopup="dialog">
         {%- render 'icon', name: 'search' -%}
@@ -162,7 +153,6 @@
     </div>
   </header>
 
-  {%- comment -%} Mega menu panels; assets/header.js moves each into its menu item. {%- endcomment -%}
   {%- unless drawer_menu -%}
     <div class="header__mega-menus hide-mobile">
       {% content_for 'blocks' %}
@@ -170,12 +160,8 @@
   {%- endunless -%}
 
   {%- unless drawer_menu -%}
-    {%- comment -%} After the mega menu panels, so it can move them in. {%- endcomment -%}
     <script>
       (() => {
-        // One-line menu: items that don't fit hide and their copies in "More"
-        // show. Runs inline, so the first paint is already right (nothing cut
-        // off or overlapping); assets/header.js runs it again on resize.
         const fit = (list) => {
           const more = list.querySelector(':scope > [data-more]');
           if (!more) return;
@@ -201,11 +187,6 @@
           }
         };
 
-        // Mega menus: each "Mega menu" block names a menu item (data-mega-for =
-        // the item's data-menu-key). Its panel moves into that item, which
-        // then opens it instead of a dropdown; a plain link item gets an
-        // opener button. Inline too, so even the first hover shows the mega
-        // menu; assets/header.js runs it again when a block changes in the editor.
         const attach = (menu) => {
           const header = menu.closest('header-component') ?? document;
           const megaItems = new Set();
@@ -234,7 +215,6 @@
             button.setAttribute('aria-controls', panel.id);
           }
 
-          // Items whose mega menu went away fall back to their dropdown.
           for (const item of menu.querySelectorAll('.header__menu-item--mega')) {
             if (megaItems.has(item)) continue;
             item.classList.remove('header__menu-item--mega');
@@ -251,7 +231,6 @@
         if (!list) return;
         attach(menu);
         fit(list);
-        // Web fonts change the item widths: fit again once they are in.
         document.fonts?.ready.then(() => fit(list));
       })();
     </script>
@@ -310,12 +289,6 @@
     </search-modal>
   {%- endif -%}
 
-  {%- comment -%}
-    Solid header before the first paint. After a reload or back/forward
-    visit the page opens mid-way (snippets/scroll-restore.liquid); without
-    this the header would show transparent, with no background, until
-    assets/header.js loads, then switch with a visible fade.
-  {%- endcomment -%}
   <script>
     (() => {
       const header = document.currentScript.closest('header-component');

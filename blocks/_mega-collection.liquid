@@ -8,7 +8,6 @@
   assign c = block.settings.collection
   assign image = block.settings.image | default: c.featured_image
   assign title = block.settings.title | default: c.title
-  # A number, or nothing: an unset or missing collection has no count.
   assign count = c.products_count
   if title == blank
     assign title = 'header.collection' | t

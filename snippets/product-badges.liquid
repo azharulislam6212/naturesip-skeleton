@@ -12,9 +12,6 @@
 {% enddoc %}
 
 {%- liquid
-  # Badge tags start with "__badge:" (the "__" keeps them out of storefront
-  # filters): __badge:new, __badge:hot, __badge:best seller, __badge:pre-order;
-  # anything else after the colon is a custom badge with that text.
   assign tagged = ','
   assign custom_labels = ''
   for tag in product.tags

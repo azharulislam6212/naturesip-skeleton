@@ -29,8 +29,6 @@
     assign classes = classes | append: ' section-surface'
   endif
 
-  # Max width caps any width (Fill grows to the parent up to it). Alignment
-  # places a capped or fit group in its parent.
   assign align_self = blank
   assign align_self_mobile = blank
   case s.alignment
@@ -50,10 +48,6 @@
       assign align_self_mobile = 'flex-end'
   endcase
 
-  # Each direction has its own pair of settings, so only valid options show:
-  # vertical stacks can't "space between" across, horizontal rows can't
-  # "stretch" along. The horizontal setting also sets the text alignment
-  # that heading/text blocks inside follow.
   if horizontal
     assign justify = s.horizontal_alignment_row
     assign align = s.vertical_alignment_row

@@ -1,18 +1,6 @@
 {% doc %}
   One slide of the slideshow.
 
-  Media: an image (with an optional mobile image) or an uploaded MP4 video
-  that autoplays muted (with an optional mobile video). Until one is set, a
-  placeholder shows, a different one for each slide.
-
-  Content: any theme blocks (heading, text, button, icon, group…), stacked
-  vertically or in a row, placed by alignment and position, within the page
-  width or across the full slide.
-
-  Appearance: the section's colour scheme or the slide's own, an overlay
-  (solid or gradient, any colour) and rounded corners.
-+
-
   @example
   {% content_for 'block', type: '_slide', id: 'slide' %}
 {% enddoc %}
@@ -96,7 +84,6 @@
 >
   <div class="section-surface__background slide__media" aria-hidden="true">
     {%- if has_video -%}
-      {%- comment -%} Uploaded video: plays muted, on a loop, inline. Only MP4 sources are used. {%- endcomment -%}
       <video
         class="slide__video{% if s.video_mobile != blank %} slide__video--desktop{% endif %}"
         autoplay
@@ -144,12 +131,6 @@
     {%- else -%}
       {%- assign placeholder_number = slide_index | modulo: 3 | plus: 1 -%}
       {%- assign placeholder_name = 'hero-apparel-' | append: placeholder_number -%}
-      {%- comment -%}
-        Shopify's placeholder SVGs reuse the same internal ids (clip paths,
-        gradients). With several on one page, url(#id) resolves to the first
-        slide's definitions and a later slide's drawing is clipped away, so
-        each slide prefixes its ids with the block id.
-      {%- endcomment -%}
       {%- capture placeholder_svg -%}
         {{ placeholder_name | placeholder_svg_tag: 'placeholder-svg slide__placeholder' }}
       {%- endcapture -%}

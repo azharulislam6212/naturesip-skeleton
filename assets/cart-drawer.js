@@ -1,8 +1,3 @@
-/**
- * @layer L3
- * <cart-drawer>: the slide-out cart. Its markup is re-rendered by whoever
- * changes the cart (applySections); this element only opens and closes.
- */
 import { defineElement } from '@theme/component';
 import { DialogComponent } from '@theme/dialog';
 import { CartUpdateEvent } from '@theme/events';

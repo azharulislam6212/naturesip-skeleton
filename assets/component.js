@@ -1,14 +1,3 @@
-/**
- * @layer L1
- * Base class for the theme's custom elements.
- *
- * - `this.refs` maps every descendant `[ref="name"]` to its element; names that
- *   end in `[]` collect arrays (`ref="thumbnails[]"`). Refs inside a nested
- *   custom element that is itself a Component belong to that element.
- * - Listeners registered through `this.listen()` (or with `{ signal: this.signal }`)
- *   are removed automatically when the element disconnects.
- * - Subclasses implement `mount()` / `unmount()` rather than the raw callbacks.
- */
 export class Component extends HTMLElement {
   /** @type {Record<string, any>} */
   refs = {};
@@ -33,13 +22,10 @@ export class Component extends HTMLElement {
     this.unmount();
   }
 
-  /** Override to set up the element. Runs on every connection. */
   mount() {}
 
-  /** Override to release resources not tied to `this.signal`. */
   unmount() {}
 
-  /** Re-collects refs; call after replacing child markup. */
   updateRefs() {
     /** @type {Record<string, any>} */
     const refs = {};
@@ -65,7 +51,6 @@ export class Component extends HTMLElement {
   }
 
   /**
-   * addEventListener bound to the element lifecycle.
    * @param {EventTarget} target
    * @param {string} type
    * @param {(event: any) => void} listener
@@ -77,8 +62,6 @@ export class Component extends HTMLElement {
 }
 
 /**
- * customElements.define that tolerates a module being evaluated twice
- * (theme editor reloads, quick view).
  * @param {string} tag
  * @param {CustomElementConstructor} constructor
  */

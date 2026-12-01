@@ -3,8 +3,6 @@
   cart when there is nothing in it. Quantity and remove controls are
   enhanced by <cart-items> (assets/cart.js).
 
-  Static block of sections/main-cart.
-
   @example
   {% content_for 'block', type: '_cart-items', id: 'items' %}
 {% enddoc %}
@@ -19,7 +17,6 @@
   "
   {{ block.shopify_attributes }}
 >
-  {%- comment -%} The page keeps its h1 even when the title is hidden. {%- endcomment -%}
   <h1 class="cart-main__title type-heading type-{{ s.title_size | replace: '_', '-' }}{% unless s.show_title %} visually-hidden{% endunless %}">
     {{- 'cart.title' | t -}}
     {%- if s.show_count and cart.item_count > 0 %}

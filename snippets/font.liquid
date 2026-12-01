@@ -2,13 +2,6 @@
   Font resource hints for <head>. The faces themselves are declared in
   snippets/theme-styles.liquid; this only speeds up the ones seen first.
 
-  - Preloads at most two regular faces: the body font, and the font role
-    the largest heading (Display XL) uses. Follows the typography settings,
-    so a role change never preloads a font the page doesn't use.
-  - Same file twice is preloaded once; system fonts are never preloaded.
-  - Preconnects to fonts.shopifycdn.com only when a preloaded file is
-    actually served from there (otherwise it comes from the store domain).
-
   @example
   {% render 'font' %}
 {% enddoc %}

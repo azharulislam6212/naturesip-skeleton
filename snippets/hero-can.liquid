@@ -3,11 +3,6 @@
   source), else the slide's can image (or the product's image), else a
   placeholder.
 
-  A 3D can never shows an image first: a slim loading bar stands in (from
-  the first paint) until the model is ready and framed, then the model
-  fades in (reveal="manual", see assets/hero-slideshow.js). The first
-  slide's GLB downloads alongside the model-viewer script.
-
   @param {object} block - The _hero-slide block.
   @param {number} index - The slide's position (the first loads its model at once).
 
@@ -38,16 +33,10 @@
 
 <div class="hero-slideshow__model">
   {%- if model_src != blank -%}
-    {%- comment -%}
-      The GLB is product media (not a theme asset, so no preload_tag) and
-      model-viewer isn't on the Shopify CDN.
-    {%- endcomment -%}
-    {% # theme-check-disable AssetPreload, RemoteAsset %}
     {%- if index == 0 -%}
       <link rel="preload" href="{{ model_src }}" as="fetch" crossorigin="anonymous" fetchpriority="high">
     {%- endif -%}
     <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js" async></script>
-    {% # theme-check-enable AssetPreload, RemoteAsset %}
     <model-viewer
       src="{{ model_src }}"
       loading="{% if index == 0 %}eager{% else %}lazy{% endif %}"
@@ -67,10 +56,6 @@
     ></model-viewer>
     <div class="hero-slideshow__loader" aria-hidden="true"><span></span></div>
   {%- elsif poster != blank -%}
-    {%- comment -%}
-      The first slide's can is the hero's LCP candidate: fetched first, at
-      high priority. The rest wait until the page is idle.
-    {%- endcomment -%}
     {%- liquid
       if index == 0
         assign loading = 'eager'

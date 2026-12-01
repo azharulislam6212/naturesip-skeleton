@@ -1,7 +1,4 @@
-/* Product: sections/main-product, sections/featured-product and the quick view, with their _product-* blocks. */
 @layer sections {
-  /* Layout: sections/main-product and sections/featured-product.
-     Two static blocks: .product-media (gallery) and .product-details. */
   .product {
     display: grid;
     gap: var(--product-gap-mobile, var(--space-xl));
@@ -97,7 +94,6 @@
     border: 1px solid var(--color-border);
   }
 
-  /* Grid on desktop; it stays a swipeable carousel on phones. */
   @media (min-width: 990px) {
     .media-gallery--grid .media-gallery__track {
       grid-auto-flow: row;
@@ -120,7 +116,6 @@
     }
   }
 
-  /* Zoom */
   .media--zoom {
     display: block;
     cursor: zoom-in;
@@ -155,7 +150,6 @@
     opacity: 0;
   }
 
-  /* Feature cards over the main image (icon with text blocks). */
   .media-gallery__features {
     position: absolute;
     inset-block-start: var(--space-md);
@@ -211,7 +205,6 @@
   }
 
   @media (max-width: 989px) {
-    /* Phones and tablets: a swipeable row under the image. */
     .media-gallery__features {
       position: static;
       flex-direction: row;
@@ -230,7 +223,6 @@
     }
   }
 
-  /* Mobile counter */
   .media-gallery__counter {
     display: none;
   }
@@ -256,7 +248,6 @@
     }
   }
 
-  /* Thumbnails and arrows */
   .media-gallery__nav {
     display: flex;
     align-items: center;
@@ -361,7 +352,6 @@
       display: none;
     }
 
-    /* Thumbnails beside the image */
     :is(.media-gallery--thumbs-left, .media-gallery--thumbs-right) {
       grid-template-columns: auto minmax(0, 1fr);
       align-items: start;
@@ -408,7 +398,6 @@
     height: 100%;
   }
 
-
   /* ---------- Information blocks ---------- */
   .product-title {
     margin: 0;
@@ -439,7 +428,6 @@
     line-height: var(--line-height-tight);
   }
 
-  /* Compare-at price: struck through with a slanted line in the sale colour. */
   :is(.product-price .price__compare, .purchase-option__price s) {
     text-decoration: none;
     background-image: linear-gradient(
@@ -476,7 +464,6 @@
     gap: var(--space-md);
   }
 
-  /* Variant image tiles (picker style "Variant images") */
   .option__pill--image {
     flex-direction: column;
     gap: var(--space-2xs);
@@ -561,7 +548,6 @@
     box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-sale) 20%, transparent);
   }
 
-  /* Purchase options (one-time / subscription) */
   .purchase-options {
     display: grid;
     gap: var(--space-sm);
@@ -594,7 +580,6 @@
     outline-offset: 2px;
   }
 
-  /* Radio: a ring that fills with the accent colour when chosen. */
   .purchase-option input {
     flex: none;
     width: 1.5rem;
@@ -685,7 +670,6 @@
     font-weight: var(--font-body--weight);
   }
 
-  /* Buy buttons */
   .buy-buttons,
   .buy-buttons__form form {
     display: grid;
@@ -740,8 +724,6 @@
     display: grid;
   }
 
-
-  /* Pickup */
   .pickup {
     display: grid;
     gap: var(--space-3xs);

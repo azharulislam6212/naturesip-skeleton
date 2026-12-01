@@ -1,15 +1,5 @@
-/* Section: Slideshow (hero), sections/hero-slideshow.liquid.
-   Laid out on the 1440 × 929 design: positions are % of the hero box, sizes
-   follow its width (vw) or height (--hero-h).
-
-   Stacking: nothing between the hero and its pieces makes a stacking
-   context, so every slide's layers interleave: the outgoing backdrop (z 1)
-   under the incoming one (z 2), the word and "behind" images (z 3), the
-   fixed can stages (z 4), then the copy, buttons and "in front" images (z 5). */
 @layer sections {
   hero-slideshow {
-    /* Height (section settings, snippets/section-height.liquid); a floor
-       keeps the can and the copy from colliding. */
     --hero-h: max(var(--section-height, 100svh), 24rem);
     --wave-h: 11.11vw;
     --ease-power1: cubic-bezier(0.25, 0.46, 0.45, 0.94);
@@ -19,13 +9,10 @@
     background-color: var(--hero-below, transparent);
     color: #fff;
     overflow-x: clip;
-    /* Sideways swipes change slides (assets/hero-slideshow.js); up and down still scroll. */
+
     touch-action: pan-y;
   }
 
-  /* LCP: Chrome ignores text and images painted at opacity 0, so the first
-     entrance starts just above it. Looks the same, but the word and copy
-     count from the first paint instead of the end of their delay. */
   hero-slideshow:not([data-changed]) {
     --enter-from: 0.01;
   }
@@ -41,14 +28,10 @@
     z-index: 2;
   }
 
-  /* After a change the incoming gradient fades in over the outgoing one. */
   hero-slideshow[data-changed] .hero-slide[data-active] .hero-slide__backdrop {
     animation: fade-in 1s var(--ease-in-out) both;
   }
 
-  /* Grid over the gradient (section setting): the uploaded tile, repeated
-     at --hero-grid-size, else the design's own tile drawn inline: dashed
-     lines that fade out towards its edges, so it melts into the gradient. */
   hero-slideshow[data-grid] .hero-slide__backdrop::after {
     content: '';
     position: absolute;
@@ -58,8 +41,6 @@
       0 0 / var(--hero-grid-size, 27.15vw 32.43vw) repeat;
   }
 
-  /* Bottom edge: the shape chosen in the section (--wave, set inline by
-     snippets/hero-wave.liquid), as a mask under the gradient. */
   hero-slideshow[data-wave] .hero-slide__backdrop {
     -webkit-mask:
       linear-gradient(#000 0 0) top / 100% calc(100% - var(--wave-h) + 1px) no-repeat,
@@ -69,11 +50,8 @@
       var(--wave) bottom / 100% var(--wave-h) no-repeat;
   }
 
-  /* ---------- Can stage: fixed; assets/hero-slideshow.js sets --stage-y,
-     --can-x, --can-scale and --can-turn on the hero ---------- */
-  /* Until the script has measured the page, the stage sits in the hero, so
-     the can starts where it belongs (below anything above the hero, like
-     the announcement bar); then it's fixed at the same spot. */
+  /* ---------- Can stage: fixed; assets/hero-slideshow.js sets --stage-y, */
+
   .hero-slideshow__stage {
     position: absolute;
     inset: 0 0 auto;
@@ -102,17 +80,12 @@
     transform: translate3d(var(--can-x, 0px), 0, 0) scale(var(--can-scale, 1));
   }
 
-  /* An idle bob and tilt, like a can floating in water. A 3D can floats in
-     3D instead (assets/hero-slideshow.js, as hydroflow's <Float>): here it
-     only bobs, by --float-y. */
   .hero-slideshow__float {
     width: 100%;
     height: 100%;
     animation: hero-can-float 3.2s ease-in-out infinite alternate;
   }
 
-  /* A 3D can turns when dragged (assets/hero-slideshow.js), while the hero
-     is in view; up-and-down touch still scrolls the page. */
   hero-slideshow[data-can-drag] .hero-slideshow__can:has(model-viewer) {
     pointer-events: auto;
     cursor: grab;
@@ -124,7 +97,6 @@
     cursor: grabbing;
   }
 
-  /* A 3D can is sized by its camera instead (a scaled canvas blurs). */
   .hero-slideshow__can:has(model-viewer) {
     transform: translate3d(var(--can-x, 0px), 0, 0);
   }
@@ -139,7 +111,6 @@
     inset: 0;
   }
 
-  /* On a change the cans cross-fade while the new one spins in. */
   hero-slideshow[data-changed] .hero-slide[data-active] .hero-slideshow__model {
     animation: fade-in 0.6s var(--ease-out) both;
   }
@@ -159,15 +130,10 @@
     transition: opacity 0.4s ease-out;
   }
 
-  /* Shown once framed by its own camera, so it never jumps into place. */
   .hero-slideshow__model[data-loaded] model-viewer {
     opacity: 1;
   }
 
-  /* Loading bar while a 3D can downloads: shows only if it takes a moment
-     (fades in after 0.25s), fills with the real progress (--progress, set by
-     assets/hero-slideshow.js) and fades out once the model is ready. It sits
-     beside the model-viewer, not in it, so it never moves. */
   .hero-slideshow__loader {
     position: absolute;
     left: 50%;
@@ -193,7 +159,6 @@
     transition: width 0.2s ease-out;
   }
 
-  /* A light sweeps across while it waits. */
   .hero-slideshow__loader::after {
     content: '';
     position: absolute;
@@ -215,7 +180,6 @@
     rotate: var(--can-turn, 0deg);
   }
 
-  /* The slide's "Rotate on scroll" is off. */
   .hero-slide[data-scroll-turn='false'] .hero-slideshow__can-image {
     rotate: none;
   }
@@ -245,7 +209,6 @@
     pointer-events: auto;
   }
 
-  /* The word behind the can: drifts down and fades as the page scrolls. */
   .hero-slide__word {
     position: absolute;
     inset-inline: 0;
@@ -280,9 +243,6 @@
     animation: hero-letter-out 0.5s ease-in calc(var(--i) * 25ms) both;
   }
 
-  /* Blocks: heading, text and button stack bottom left; floating images
-     sit over the whole slide. No z-index here, so each block's layer
-     (z 5, or 3 for "behind" images) interleaves with the can's (z 4). */
   .hero-slide__content {
     position: absolute;
     inset: 0;
@@ -291,15 +251,13 @@
     align-items: flex-start;
     gap: 0.75rem;
     padding: calc(var(--hero-h) * 0.584) 0 0 6.8%;
-    /* The slide's color scheme only colors its buttons: no surface, and
-       text keeps the slide's content color. */
+
     background: none;
     color: var(--copy-color, #fff);
     pointer-events: none;
   }
 
   .hero-slide__content > :not(.hero-floater) {
-    /* Headings too, unless a block sets its own color. */
     --color-heading: var(--copy-color, #fff);
     position: relative;
     z-index: 5;
@@ -307,9 +265,6 @@
     margin: 0;
     pointer-events: auto;
   }
-
-  /* Floating images: placed by the block, drifting with the pointer
-     (translate, eased) and the scroll (transform), bobbing on their own. */
 
   .hero-floater {
     position: absolute;
@@ -353,7 +308,6 @@
     filter: drop-shadow(0 0.75rem 1rem rgb(0 0 0 / 0.25));
   }
 
-  /* Until an image is chosen. */
   .hero-floater__placeholder {
     aspect-ratio: 1;
     border-radius: 50%;
@@ -369,7 +323,6 @@
     animation: hero-pop-out 0.45s ease-in calc(var(--delay) * 0.04s) both;
   }
 
-  /* The copy rises in block by block with its slide. */
   .hero-slide[data-active] .hero-slide__content > :not(.hero-floater) {
     animation: hero-rise 1.25s var(--ease-power1) calc(var(--enter-delay, 0s) + 0.45s) both;
   }
@@ -427,7 +380,6 @@
     outline-offset: 3px;
   }
 
-  /* Arrow hover (the glyph stretches out of the fixed button): base.css. */
   .hero-slideshow__arrow .icon {
     width: 1.625rem;
     height: 1.625rem;

@@ -1,13 +1,3 @@
-/**
- * @layer L3
- * <facets-form>: collection and search filtering, sorting and pagination
- * without page reloads. Builds the URL from the form, renders the section for
- * that URL, morphs the results, and keeps browser history in sync.
- *
- * <price-range>: two range thumbs over one track, kept in step with the
- * From / To number inputs (which carry the form values). Moving either one
- * fires `input`, so the facets form applies the filter as usual.
- */
 import { Component, defineElement } from '@theme/component';
 import { FilterUpdateEvent } from '@theme/events';
 import { fetchSection, updateFromHTML } from '@theme/section-renderer';
@@ -44,8 +34,6 @@ class FacetsForm extends Component {
     });
     this.listen(window, 'popstate', () => this.#apply(window.location.href, false));
 
-    // Swatch tooltips float above everything, so the clipping filter
-    // accordion and drawer never cut them off.
     const place = (/** @type {Event} */ event) => placeSwatchTooltip(/** @type {Element} */ (event.target));
     this.listen(this.section, 'pointerover', place);
     this.listen(this.section, 'focusin', place);
@@ -90,9 +78,6 @@ class FacetsForm extends Component {
 }
 
 /**
- * Positions a swatch's tooltip under the swatch with `position: fixed`,
- * kept inside the viewport. Measures its own containing block first, so it
- * is also right inside a transformed ancestor (an animating drawer).
  * @param {Element} target
  */
 function placeSwatchTooltip(target) {
@@ -132,13 +117,11 @@ class PriceRange extends Component {
     const { minRange, maxRange, minInput, maxInput } = this.refs;
     let min = Number(minRange.value);
     let max = Number(maxRange.value);
-    // Thumbs never cross: the one being dragged stops at the other.
     if (min > max) {
       if (moved === minRange) minRange.value = String((min = max));
       else maxRange.value = String((max = min));
     }
     const top = Number(maxRange.max);
-    // Ends of the track mean "no limit", so the filter is left out of the URL.
     minInput.value = min > 0 ? String(min) : '';
     maxInput.value = max < top ? String(max) : '';
     this.#paint(min, max);

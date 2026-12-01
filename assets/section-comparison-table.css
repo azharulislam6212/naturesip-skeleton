@@ -1,5 +1,3 @@
-/* Section: comparison table (sections/comparison-table.liquid,
-   blocks/_comparison-table.liquid, blocks/_comparison-row.liquid). */
 @layer sections {
   /* ---------- Card ---------- */
   .comparison-card {
@@ -11,7 +9,6 @@
     background: var(--card-background, #fbc7e4);
   }
 
-  /* The pattern, only when one is chosen: blended into the card colour. */
   .comparison-card--pattern::before {
     content: '';
     position: absolute;
@@ -52,9 +49,6 @@
     min-height: 7rem;
   }
 
-  /* Raised panel behind your column and the others column. Absolutely
-     positioned in the grid: it takes no cells, and with no row lines given
-     it runs the table's full height. */
   .comparison__panel,
   .comparison__panel-us {
     position: absolute;
@@ -136,8 +130,6 @@
     font-weight: var(--font-body--weight-bold);
   }
 
-  /* Separators between rows: dashed on the card and in the others column,
-     a soft white line in your column. */
   .comparison__row:not(.comparison__row--head) > * {
     border-block-start: 1px dashed var(--comparison-line, #da498d);
   }

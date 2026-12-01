@@ -1,14 +1,3 @@
-/**
- * @layer L3
- * Optional smooth scrolling with Lenis. Only started when the theme setting
- * is on, never under prefers-reduced-motion, never in the theme editor and
- * never on touch-first devices (native momentum scrolling stays).
- *
- * Lenis drives the real document scroll position, so keyboard scrolling,
- * focus-into-view and find-in-page keep working. Anything that scrolls on
- * its own (drawers, dialogs, the lightbox, sliders) carries
- * `data-lenis-prevent`, and Lenis pauses while a modal is open.
- */
 import { DialogToggleEvent, ScrollToEvent } from '@theme/events';
 import { isDesignMode, isTouchDevice, prefersReducedMotion } from '@theme/utilities';
 
@@ -27,18 +16,9 @@ export async function initSmoothScroll() {
     smoothWheel: true,
     syncTouch: false,
     anchors: { offset: -headerOffset() },
-    // Read the scroll height live instead of caching it. The page keeps
-    // growing after load (lazy images, fonts, recommendations, reveal
-    // animations) and a cached height stopped the scroll before the footer end.
     naiveDimensions: true,
-    // Open drawers / modals, the lightbox and marked scroll areas scroll on
-    // their own. A closed <dialog> (the desktop filter sidebar shown in place)
-    // must not, or the page stops scrolling while the cursor is over it.
     prevent: (/** @type {HTMLElement} */ node) =>
       node.closest('dialog[open], .pswp, [data-lenis-prevent]:not(dialog)') !== null,
-    // Sideways gestures (trackpad swipes on sliders) stay native; Lenis only
-    // takes up/down. So slider tracks need no data-lenis-prevent, and the page
-    // keeps scrolling when the cursor passes over a slider.
     virtualScroll: (/** @type {{ deltaX: number, deltaY: number }} */ { deltaX, deltaY }) =>
       Math.abs(deltaY) >= Math.abs(deltaX),
   });

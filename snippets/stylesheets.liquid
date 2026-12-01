@@ -1,23 +1,6 @@
 {% doc %}
   Global stylesheets, rendered once in <head> after `theme-styles`.
 
-  CSS is split the way Horizon does it:
-  - base.css            reset, tokens, layout, core components (button,
-                        media, price, dialog, animations), utilities
-  - component-*.css     components spread over several files: carousel
-                        and product card (here), cart, facets and search
-                        (loaded by their sections).
-  - section-*.css       one file per section, loaded by the section itself.
-  - {% stylesheet %}    public blocks and component snippets keep their own
-                        CSS inside the file (accordion, icon-text,
-                        swatch, variant-picker, quantity-input, pagination, ...).
-                        Shopify bundles these into one file on every page.
-  - rtl.css             right-to-left languages only.
-
-  The layer order is declared inline at the top of <head> in each layout:
-  reset, tokens, base, layout, components, sections, utilities. Files can
-  load in any order: the layer decides which rule wins.
-
   @param {string} [context] - 'minimal' for pages without header and footer (password, gift card).
 
   @example

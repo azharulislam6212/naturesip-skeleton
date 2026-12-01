@@ -7,8 +7,6 @@
 {% enddoc %}
 
 {%- liquid
-  # Theme default: a one-line subheading rises out of a mask; running text
-  # fades up, as a mask over several lines reads as cut off.
   assign animation = block.settings.animation
   if animation == 'theme'
     if block.settings.type_preset == 'subheading'

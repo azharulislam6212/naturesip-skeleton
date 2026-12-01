@@ -3,18 +3,6 @@
   inside the opening tag of a `.section-surface` (or the slideshow). Writes
   nothing for an edge set to 'none'.
 
-  Shapes: wave, waves, curve, arch, slant, triangle, zigzag, scallop.
-  Sizes:  small, medium, large.
-
-  CSS (assets/base.css, "Section surfaces & shapes") masks the background
-  layer with the chosen shapes and lets the section overlap its neighbour by
-  the shape height, adding the same padding so content keeps its place.
-
-  Reads: shape_top, shape_bottom, shape_size
-  or, in sections with the combined wave settings, wave_top / wave_bottom
-  (none, outer, inner, both): "outer" and "both" cut that edge with the
-  organic wave. The inner band is drawn by snippets/background.liquid.
-
   @param {object} settings - section.settings
 
   @example

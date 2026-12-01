@@ -1,9 +1,6 @@
-/* Section: featured collection. */
 @layer sections {
   /* ---------- Featured collection ---------- */
 
-  /* Content on layer 1: floating images (blocks/_floating-image.liquid) sit
-     behind (0) or in front (3) of it. The section isolates its stacking. */
   .featured-collection__content {
     position: relative;
     z-index: 1;

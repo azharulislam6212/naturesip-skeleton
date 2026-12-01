@@ -1,5 +1,3 @@
-{%- comment -%} Related or complementary products, loaded after the page renders. {%- endcomment -%}
-
 {%- liquid
   assign s = section.settings
   assign url = routes.product_recommendations_url | append: '?section_id=' | append: section.id | append: '&product_id=' | append: product.id | append: '&limit=' | append: s.limit | append: '&intent=' | append: s.intent

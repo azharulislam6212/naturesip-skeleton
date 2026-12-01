@@ -1,14 +1,7 @@
-{%- comment -%}
-  Announcement bar: rotating messages (one per block) with optional social
-  links and a contact line on desktop. Messages scroll natively; arrows
-  appear when there is more than one.
-{%- endcomment -%}
-
 {{ 'section-announcement-bar.css' | asset_url | stylesheet_tag }}
 
 {%- liquid
   assign s = section.settings
-  # The label only makes sense next to icons, so both hide when no profile links are set.
   if s.show_social
     capture social_links
       render 'social-links'

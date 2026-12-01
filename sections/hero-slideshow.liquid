@@ -1,15 +1,3 @@
-{%- comment -%}
-  Slideshow (hero): one 3D can over a gradient hero with a wavy edge. Each
-  slide brings its own gradient, can (a product's 3D model, a GLB link or a
-  flat image), big word behind the can, copy and floating images.
-
-  Gradient, can and the rest are drawn by each slide (blocks/_hero-slide.liquid):
-  a section can't read its theme blocks' settings. Each can sits on a stage
-  fixed to the viewport (assets/hero-slideshow.js): it stays in view and
-  turns while the page scrolls through the next sections, then scrolls away
-  with the last of them.
-{%- endcomment -%}
-
 {{ 'section-hero-slideshow.css' | asset_url | stylesheet_tag }}
 
 {%- assign s = section.settings -%}
@@ -39,10 +27,10 @@
 
   {%- if section.blocks.size > 1 -%}
     <div class="hero-slideshow__nav">
-      <button class="hero-slideshow__arrow" type="button" ref="previous" aria-controls="HeroSlides-{{ section.id }}" aria-label="{{ 'accessibility.previous' | t }}">
+      <button class="hero-slideshow__arrow" type="button" ref="previous" data-arrow aria-controls="HeroSlides-{{ section.id }}" aria-label="{{ 'accessibility.previous' | t }}">
         {%- render 'icon', name: 'undo' -%}
       </button>
-      <button class="hero-slideshow__arrow hero-slideshow__arrow--next" type="button" ref="next" aria-controls="HeroSlides-{{ section.id }}" aria-label="{{ 'accessibility.next' | t }}">
+      <button class="hero-slideshow__arrow hero-slideshow__arrow--next" type="button" ref="next" data-arrow aria-controls="HeroSlides-{{ section.id }}" aria-label="{{ 'accessibility.next' | t }}">
         {%- render 'icon', name: 'redo' -%}
       </button>
     </div>

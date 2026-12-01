@@ -1,13 +1,3 @@
-/**
- * @layer L2
- * Lightbox zoom for product images, powered by PhotoSwipe. Everything (the
- * lightbox, the core and its stylesheet) loads on the first request to zoom.
- * The stylesheet URL comes from the product media gallery that uses zoom
- * (`data-zoom-stylesheet`), so no other page ever references it.
- *
- * Items come from Liquid: `<a href="large.jpg" data-zoom-item data-width data-height>`
- * with the image alt text used as caption. Video and 3D media are never zoomable.
- */
 import { t } from '@theme/utilities';
 
 /** @type {Promise<any> | null} */
@@ -23,7 +13,6 @@ function loadStylesheet(href) {
 }
 
 /**
- * Warm the modules on hover/focus intent so the first open is instant.
  * @param {string} [stylesheet] URL of photoswipe.css
  */
 export function preloadZoom(stylesheet) {

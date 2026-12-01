@@ -1,5 +1,3 @@
-{%- comment -%} Holds the quick view modal. Content comes from sections/quick-view.liquid. {%- endcomment -%}
-
 {%- if settings.card_quick_action != 'none' -%}
   {{ 'section-main-product.css' | asset_url | stylesheet_tag }}
   <quick-view-dialog>

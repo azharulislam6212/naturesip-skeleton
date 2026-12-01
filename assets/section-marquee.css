@@ -1,22 +1,16 @@
-/* Section: marquee. */
 @layer sections {
   /* ---------- Marquee ---------- */
-  /* Only clip sideways, so a tilted ribbon can poke into its neighbours. */
+
   .marquee-section {
     --marquee-gap: 1.875rem;
     overflow-x: clip;
     overflow-y: visible;
   }
 
-  /* A section with a bottom shape (wave, ripple…) normally reaches down over
-     the next section by the shape's height. Above a marquee it must not: the
-     shape ends where the marquee starts, so the two never overlap. */
   .shopify-section:has(+ .shopify-section > .marquee-section) > .section[data-shape-bottom] {
     margin-block-end: 0;
   }
 
-  /* The ribbon has its own colour scheme (class color-*, which paints its
-     background) and sits above a neighbour's shape divider (z-index: 1). */
   .marquee {
     position: relative;
     z-index: 2;
@@ -55,8 +49,6 @@
     white-space: nowrap;
   }
 
-  /* Ribbon type: the body font at ribbon size. Text and heading blocks set
-     to the "Default" type preset take it; any other preset overrides it. */
   .marquee__list {
     font-family: var(--font-body--family);
     font-style: var(--font-body--style);
@@ -65,8 +57,6 @@
     line-height: 1.2;
   }
 
-  /* Text, heading and icon blocks inside the ribbon: one line each, no
-     block spacing of their own beyond their padding settings. */
   .marquee__list > * {
     flex: none;
     max-width: none;
@@ -84,8 +74,6 @@
     color: var(--color-highlight);
   }
 
-  /* Pause button: hidden until it gets keyboard focus (mouse users pause by
-     hovering). Keeps the moving ribbon pausable for keyboard users (WCAG 2.2.2). */
   .marquee__toggle {
     position: absolute;
     inset-inline-end: var(--space-md);

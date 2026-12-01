@@ -25,6 +25,63 @@
   {% render 'split-text', html: block.settings.text, mode: block.settings.text_animation %}
 </div>
 
+{% stylesheet %}
+@layer components {
+  .text-block :where(p, ul, ol, h1, h2, h3, h4, h5, h6) {
+    margin: 0;
+  }
+
+  .text-block :where(p, ul, ol) + :where(p, ul, ol) {
+    margin-block-start: 0.8em;
+  }
+
+  .text-block :where(p, ul, ol, h1, h2, h3, h4, h5, h6) + :where(h1, h2, h3, h4, h5, h6) {
+    margin-block-start: 1em;
+  }
+
+  .text-block :where(h1, h2, h3, h4, h5, h6) + :where(p, ul, ol) {
+    margin-block-start: 0.6em;
+  }
+
+  .text-block:not(.text-color-custom, .text-color-subtext) li::marker {
+    color: var(--color-heading);
+  }
+
+  .text-block.text-gradient li::marker {
+    color: var(--color-heading);
+  }
+
+  .text-block:is(.align-mobile-center, .align-mobile-right) :is(ul, ol) {
+    padding-inline-start: 0;
+    list-style-position: inside;
+  }
+
+  .text-block:is(.align-mobile-center, .align-mobile-right) li {
+    padding-inline-start: 0;
+  }
+
+  @media (min-width: 750px) {
+    .text-block.align-left :is(ul, ol) {
+      padding-inline-start: 1.5em;
+      list-style-position: outside;
+    }
+
+    .text-block.align-left li {
+      padding-inline-start: 0.25em;
+    }
+
+    .text-block:is(.align-center, .align-right) :is(ul, ol) {
+      padding-inline-start: 0;
+      list-style-position: inside;
+    }
+
+    .text-block:is(.align-center, .align-right) li {
+      padding-inline-start: 0;
+    }
+  }
+}
+{% endstylesheet %}
+
 {% schema %}
 {
   "name": "t:blocks.text.name",

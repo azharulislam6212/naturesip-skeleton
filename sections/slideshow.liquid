@@ -2,7 +2,7 @@
 
 {%- assign s = section.settings -%}
 <section
-  class="section{% if s.section_width == 'full' %} section--full-width{% endif %} slideshow slideshow--controls-{{ s.controls_layout | default: 'bar' }}{% if s.framed %} slideshow--framed{% endif %} color-{{ s.color_scheme.id }}"
+  class="section spacing-style{% if s.section_width == 'full' %} section--full-width{% endif %} slideshow slideshow--controls-{{ s.controls_layout | default: 'bar' }}{% if s.framed %} slideshow--framed{% endif %} color-{{ s.color_scheme.id }}"
   style="{% render 'section-height', settings: s %} {% render 'spacing-style', settings: s %}{% if s.framed %} --frame-inset: {{ s.frame_inset }}px; --frame-radius: {{ s.frame_radius }}px;{% endif %}"
   {% render 'shape-attributes', settings: s %}
 >
@@ -124,7 +124,7 @@
       "type": "select",
       "id": "section_width",
       "label": "t:sections.all.section_width.label",
-      "default": "inherit",
+      "default": "full",
       "options": [
         {
           "value": "inherit",
@@ -406,6 +406,70 @@
     {
       "type": "header",
       "content": "t:headers.appearance"
+    },
+    {
+      "type": "header",
+      "content": "t:headers.padding"
+    },
+    {
+      "type": "select",
+      "id": "padding_device",
+      "label": "t:settings.device",
+      "options": [
+        {
+          "value": "desktop",
+          "label": "t:options.device.desktop"
+        },
+        {
+          "value": "mobile",
+          "label": "t:options.device.mobile"
+        }
+      ],
+      "default": "desktop"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:settings.padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 0,
+      "visible_if": "{{ section.settings.padding_device == 'desktop' }}"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:settings.padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 0,
+      "visible_if": "{{ section.settings.padding_device == 'desktop' }}"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "t:settings.padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 0,
+      "visible_if": "{{ section.settings.padding_device == 'mobile' }}"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "t:settings.padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 0,
+      "visible_if": "{{ section.settings.padding_device == 'mobile' }}"
     },
     {
       "type": "color_scheme",
@@ -962,7 +1026,7 @@
         "frame_inset": 20,
         "frame_radius": 100,
         "controls_layout": "side",
-        "section_width": "inherit"
+        "section_width": "full"
       }
     }
   ]

@@ -9,6 +9,10 @@
     padding-block-end: var(--space-md, 1rem);
   }
 
+  .testimonials__slider {
+    --slide-width-mobile: calc((100% - var(--grid-gap, 1rem)) / 2);
+  }
+
   .testimonial__card {
     display: grid;
     gap: var(--space-sm);
@@ -58,8 +62,15 @@
     object-fit: cover;
   }
 
-  .testimonial__role,
-  .testimonial__product {
+  .testimonial__avatar--placeholder {
+    flex: none;
+    height: auto;
+    border-radius: 0;
+    background-color: color-mix(in srgb, var(--color-foreground) 6%, transparent);
+    fill: color-mix(in srgb, var(--color-foreground) 45%, transparent);
+  }
+
+  .testimonial__role {
     color: var(--color-subtext);
     font-size: 0.875rem;
   }
@@ -89,10 +100,8 @@
         backwards;
     }
   }
-}
 
-/* ---------- Scatter: speech bubbles scrolling past a pinned heading ---------- */
-@layer sections {
+  /* ---------- Scatter ---------- */
   .testimonials--scatter {
     --bubble-ink: var(--color-heading-stroke, #010507);
   }
@@ -139,7 +148,8 @@
     rotate: var(--tilt, -3deg);
   }
 
-  .testimonials--scatter[style*='--testimonial-card'] .testimonial__card {
+  .testimonials--scatter[style*='--testimonial-card'] .testimonial__card,
+  .testimonials--scatter[style*='--testimonial-card'] .testimonial__card::after {
     background-image: none;
   }
 
@@ -153,6 +163,9 @@
     border-inline-end: 1px solid var(--bubble-ink);
     border-block-end: 1px solid var(--bubble-ink);
     background-color: var(--card-surface);
+    background-image: var(--gradient-background, none);
+    background-position: 0 100%;
+    background-size: 3000% 3000%;
     rotate: 45deg;
     skew: -12deg -12deg;
   }

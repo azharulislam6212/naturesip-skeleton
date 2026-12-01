@@ -96,7 +96,19 @@
 
   /* ---------- Framed: inset, rounded, outlined, hard shadow ---------- */
   .slideshow--framed {
-    padding: var(--frame-inset, 20px);
+    padding:
+      calc(var(--padding-top-mobile, 0px) + var(--frame-inset, 20px))
+      var(--frame-inset, 20px)
+      calc(var(--padding-bottom-mobile, 0px) + var(--frame-inset, 20px));
+  }
+
+  @media (min-width: 750px) {
+    .slideshow--framed {
+      padding:
+        calc(var(--padding-top, 0px) + var(--frame-inset, 20px))
+        var(--frame-inset, 20px)
+        calc(var(--padding-bottom, 0px) + var(--frame-inset, 20px));
+    }
   }
 
   .slideshow--framed .slideshow__slider {

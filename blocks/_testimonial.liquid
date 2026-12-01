@@ -1,5 +1,5 @@
 {% doc %}
-  One testimonial card: rating, quote, author and an optional photo or product.
+  One testimonial card: rating, quote, author and an optional photo.
   In the section's Scatter layout the card is a speech bubble with the photo
   (a cut-out face works best) under its tail, and it drifts with the scroll.
 
@@ -14,24 +14,18 @@
     assign scatter = true
   endif
 
-  assign scheme_id = s.color_scheme.id
   assign block_index = 0
+  for b in section.blocks
+    if b.id == block.id
+      assign block_index = forloop.index0
+      break
+    endif
+  endfor
+
+  assign scheme_id = s.color_scheme.id
   if section.settings.cycle_six_schemes
-    for b in section.blocks
-      if b.id == block.id
-        assign block_index = forloop.index0
-        assign scheme_num = forloop.index0 | modulo: 6 | plus: 1
-        assign scheme_id = 'scheme-' | append: scheme_num
-        break
-      endif
-    endfor
-  else
-    for b in section.blocks
-      if b.id == block.id
-        assign block_index = forloop.index0
-        break
-      endif
-    endfor
+    assign scheme_num = block_index | modulo: 6 | plus: 1
+    assign scheme_id = 'scheme-' | append: scheme_num
   endif
 -%}
 
@@ -47,14 +41,16 @@
     {%- endif -%}
     <blockquote class="testimonial__quote rte">{{ s.quote }}</blockquote>
     <figcaption class="testimonial__author">
-      {%- if s.image != blank and scatter == false -%}
-        {{ s.image | image_url: width: 120 | image_tag: alt: '', width: 48, height: 48, loading: 'lazy', class: 'testimonial__avatar' }}
-      {%- endif -%}
+      {%- unless scatter -%}
+        {%- if s.image != blank -%}
+          {{ s.image | image_url: width: 120 | image_tag: alt: '', width: 48, height: 48, loading: 'lazy', class: 'testimonial__avatar' }}
+        {%- else -%}
+          {{ 'image' | placeholder_svg_tag: 'testimonial__avatar testimonial__avatar--placeholder' }}
+        {%- endif -%}
+      {%- endunless -%}
       <span>
         <strong class="testimonial__name">{{ s.author | escape }}</strong>
-        {%- if s.product != blank -%}
-          <a class="testimonial__product" href="{{ s.product.url }}">{{ s.product.title | escape }}</a>
-        {%- elsif s.role != blank -%}
+        {%- if s.role != blank -%}
           <span class="testimonial__role">{{ s.role | escape }}</span>
         {%- endif -%}
       </span>
@@ -73,6 +69,8 @@
       {{ card }}
       {%- if s.image != blank -%}
         {{ s.image | image_url: width: 160 | image_tag: alt: '', width: 56, height: 56, loading: 'lazy', class: 'testimonial__face' }}
+      {%- else -%}
+        {{ 'image' | placeholder_svg_tag: 'testimonial__face testimonial__avatar--placeholder' }}
       {%- endif -%}
     </scroll-media>
   {%- else -%}
@@ -110,11 +108,6 @@
       "type": "text",
       "id": "role",
       "label": "t:settings.role"
-    },
-    {
-      "type": "product",
-      "id": "product",
-      "label": "t:settings.product"
     },
     {
       "type": "image_picker",

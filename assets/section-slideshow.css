@@ -5,7 +5,7 @@
     position: relative;
   }
 
-  .slideshow__slider {
+  .slideshow__slider .slider__viewport {
     margin-inline: 0;
     padding-inline: 0;
   }
@@ -151,13 +151,11 @@
   }
 
   .slideshow--controls-side .carousel-bar .slider__progress-bar {
-    inset-block: 0.125rem auto;
-    inset-inline: 0.125rem;
+    inset-inline: 0;
     width: auto;
-    height: calc(100% - 0.25rem);
-    transform-origin: center top;
-    transform: translateY(calc(var(--progress-offset, 0) * 100%))
-      scaleY(var(--progress-size, min(1, calc(var(--slides-in-view) / var(--slide-count, 4)))));
+    height: calc(var(--thumb-size) * 100%);
+    background-image: linear-gradient(180deg, #640d5f 0%, #67196f 54%, #69247c 100%);
+    transform: translate3d(0, calc(var(--progress-offset, 0) / var(--thumb-size) * 100%), 0);
   }
 
   @media (max-width: 749px) {

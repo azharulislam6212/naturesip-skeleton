@@ -54,13 +54,13 @@
   .announcement-bar__slider {
     display: flex;
     align-items: center;
-    margin-inline: 0;
-    padding-inline: 0;
   }
 
   .announcement-bar__viewport {
     flex: 1;
     min-width: 0;
+    margin-inline: 0;
+    padding-inline: 0;
     overflow: clip;
   }
 

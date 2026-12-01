@@ -12,9 +12,11 @@
     aria-label="{{ 'accessibility.slideshow_label' | t }}"
     {% render 'carousel-attributes', settings: s %}
   >
-    <ul class="slider__track slideshow__track" ref="track" role="list">
-      {% content_for 'blocks' %}
-    </ul>
+    <div class="slider__viewport">
+      <ul class="slider__track slideshow__track" ref="track" role="list">
+        {% content_for 'blocks' %}
+      </ul>
+    </div>
     {%- if section.blocks.size > 1 -%}
       {% render 'carousel-controls', settings: s, slides: section.blocks.size, class: 'slideshow__controls page-width' %}
     {%- endif -%}

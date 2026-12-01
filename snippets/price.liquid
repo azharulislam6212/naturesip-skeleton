@@ -15,6 +15,9 @@
   assign target = variant | default: product.selected_or_first_available_variant
   assign price = target.price
   assign compare = target.compare_at_price
+  if product == blank
+    assign price = 1999
+  endif
   if show_from and product.price_varies
     assign price = product.price_min
     assign compare = nil

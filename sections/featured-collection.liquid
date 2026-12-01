@@ -27,15 +27,17 @@
         aria-roledescription="{{ 'accessibility.carousel' | t }}"
         {% render 'carousel-attributes', settings: s, mobile_only: mobile_only %}
       >
-        <ul class="slider__track" ref="track" role="list" {% render 'animation-attributes', animation: 'none', stagger: true %}>
-          {%- for product in products limit: s.limit -%}
-            <li class="slider__slide">{% render 'product-card', product: product, section_id: section.id %}</li>
-          {%- else -%}
-            {%- for placeholder in placeholders limit: s.limit -%}
-              <li class="slider__slide">{% render 'product-card', section_id: section.id, placeholder: placeholder %}</li>
+        <div class="slider__viewport">
+          <ul class="slider__track" ref="track" role="list" {% render 'animation-attributes', animation: 'none', stagger: true %}>
+            {%- for product in products limit: s.limit -%}
+              <li class="slider__slide">{% render 'product-card', product: product, section_id: section.id %}</li>
+            {%- else -%}
+              {%- for placeholder in placeholders limit: s.limit -%}
+                <li class="slider__slide">{% render 'product-card', section_id: section.id, placeholder: placeholder %}</li>
+              {%- endfor -%}
             {%- endfor -%}
-          {%- endfor -%}
-        </ul>
+          </ul>
+        </div>
         {%- liquid
           assign slide_count = products.size | at_most: s.limit
           if slide_count == 0

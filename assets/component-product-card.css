@@ -41,10 +41,27 @@
     object-fit: contain;
   }
 
-  /* Hover media: the second image or the product video fades in over the
-     first one and settles from a slight zoom. It carries the media's own
-     backdrop, so a transparent or contained picture never shows the first
-     image through it. The video plays only while hovered (assets/global.js). */
+  /* Hover media: the second image or the product video cross-fades over the
+     first one on one long ease: the first image eases in to 1.04 underneath
+     while the second settles from 1.04 to its size, so the swap reads as one
+     smooth move with no jump in either direction. The hover
+     layer carries the media's own backdrop, so a transparent or contained
+     picture never shows the first image through it. The video plays only
+     while hovered (assets/global.js). */
+  .product-card__media--has-hover {
+    --hover-ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+    --hover-fade: 0.7s;
+    --hover-zoom: 1.2s;
+  }
+
+  .product-card__media--has-hover > :is(.product-card__image--primary, .product-card__image--hover, .product-card__video) {
+    transition:
+      opacity var(--hover-fade) var(--hover-ease),
+      scale var(--hover-zoom) var(--hover-ease);
+    backface-visibility: hidden;
+    will-change: opacity, scale;
+  }
+
   .product-card__image--hover,
   .product-card__video {
     z-index: 1;
@@ -52,14 +69,15 @@
       linear-gradient(color-mix(in srgb, var(--color-foreground) 6%, transparent) 0 0),
       var(--color-card, var(--color-background));
     opacity: 0;
-    scale: 1.06;
+    scale: 1.04;
     pointer-events: none;
-    transition:
-      opacity 0.5s var(--ease-out),
-      scale 0.9s var(--ease-out);
   }
 
   @media (hover: hover) {
+    .product-card:hover .product-card__media--has-hover > .product-card__image--primary {
+      scale: 1.04;
+    }
+
     .product-card:hover :is(.product-card__image--hover, .product-card__video) {
       opacity: 1;
       scale: 1;
@@ -67,10 +85,9 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .product-card__image--hover,
-    .product-card__video {
+    .product-card__media--has-hover > :is(.product-card__image--primary, .product-card__image--hover, .product-card__video) {
       scale: none;
-      transition: opacity 0.2s linear;
+      transition: opacity 0.3s linear;
     }
   }
 

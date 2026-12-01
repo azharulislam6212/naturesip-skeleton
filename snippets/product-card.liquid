@@ -96,7 +96,8 @@
   <div
     data-fit="{{ settings.card_image_fit | default: 'fill' }}"
     class="product-card__media media{{ ratio_class }}{% if second_image or card_video %} product-card__media--has-hover{% endif %}"
-    data-hover="{{ settings.image_hover }}"
+    {%- comment -%} A card with hover media cross-fades instead of the theme's image hover effect. {%- endcomment -%}
+    {% unless second_image or card_video %}data-hover="{{ settings.image_hover }}"{% endunless %}
   >
     {%- if card_style == 'card' -%}
       <div class="product-card__backdrop" aria-hidden="true"></div>

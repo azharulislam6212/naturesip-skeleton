@@ -47,6 +47,7 @@
 
   assign align = settings.alignment | default: 'left'
   assign align_mobile = settings.alignment_mobile | default: align
+  assign classes = classes | append: ' align-' | append: align | append: ' align-mobile-' | append: align_mobile
 -%}
 {%- capture max_width -%}{% render 'max-width', settings: settings %}{%- endcapture -%}
 {%- assign max_width = max_width | strip -%}

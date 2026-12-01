@@ -9,8 +9,8 @@
     images or a changed bar above it can't move the visitor to other content.
   - Restores while the HTML is still being parsed, as soon as that section
     exists and the page is long enough: in practice before the first paint.
-    The content stays invisible until then (the page background shows, never
-    a white flash), at most 500 ms.
+    Until then the main content and footer stay invisible (the header and
+    announcement bar always show), at most 250 ms.
   - Holds the spot while the page settles (stylesheets, images, fonts,
     scripts that size sections): every frame, before it is painted, the spot
     is checked and corrected, so no shift, even of a few pixels, is ever
@@ -33,7 +33,8 @@
 
 {%- unless request.design_mode -%}
 <style>
-  html.is-restoring-scroll body > * {
+  /* The header and announcement bar stay visible; only the content that moves is held back. */
+  html.is-restoring-scroll :is(#MainContent, .shopify-section-group-footer-group) {
     visibility: hidden;
   }
 </style>
@@ -157,7 +158,7 @@
     setTimeout(() => {
       place('timeout');
       show();
-    }, 500);
+    }, 250);
 
     // The visitor takes over as soon as they scroll, click or type.
     for (const name of ['wheel', 'touchstart', 'keydown', 'pointerdown']) {

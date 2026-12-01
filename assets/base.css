@@ -2170,20 +2170,3 @@
     }
   }
 }
-
-/* ---------- Page transitions ----------
-   Native cross-document view transition: the current page stays on screen
-   until the next one has rendered, then cross-fades into it, so a
-   navigation never flashes a blank page. Browsers without support simply
-   navigate as usual. */
-@media (prefers-reduced-motion: no-preference) {
-  @view-transition {
-    navigation: auto;
-  }
-}
-
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: 300ms;
-  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-}

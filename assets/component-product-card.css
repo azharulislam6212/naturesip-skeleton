@@ -3,14 +3,8 @@
  * Loaded on every page by snippets/stylesheets.liquid: cards appear in
  * collection grids, search, carousels, recommendations and the cart.
  *
- * Styles: .product-card--default (NatureSip card, the theme default),
- *         .product-card--card and .product-card--plain.
- *
- * Card and plain styles take their colours from the colour scheme picked in
- * Theme settings > Product card > Color scheme.
- * The NatureSip (default) style has its own colour pickers there
- * (--pc-* in snippets/theme-styles.liquid); `theme.*` product metafields
- * override panel, border, shadow and divider per card (inline --pc-*).
+ * Styles: .product-card--card (default) and .product-card--plain, coloured
+ * by the scheme picked in Theme settings > Product card > Color scheme.
  */
 @layer components {
   /* ======================================================================
@@ -43,27 +37,40 @@
     position: static;
   }
 
-  /* Second image / video: hidden until hover (video always plays on the default card). */
-  .product-card__image--hover {
-    opacity: 0;
-    transition:
-      opacity var(--duration-base) var(--ease-out),
-      transform var(--duration-slow) var(--ease-out);
+  .product-card__media[data-fit='fit'] > :is(img, video) {
+    object-fit: contain;
   }
 
-  .product-card__image--primary {
-    transition:
-      opacity var(--duration-base) var(--ease-out),
-      transform var(--duration-slow) var(--ease-out);
-  }
-
+  /* Hover media: the second image or the product video fades in over the
+     first one and settles from a slight zoom. It carries the media's own
+     backdrop, so a transparent or contained picture never shows the first
+     image through it. The video plays only while hovered (assets/global.js). */
+  .product-card__image--hover,
   .product-card__video {
+    z-index: 1;
+    background:
+      linear-gradient(color-mix(in srgb, var(--color-foreground) 6%, transparent) 0 0),
+      var(--color-card, var(--color-background));
+    opacity: 0;
+    scale: 1.06;
     pointer-events: none;
+    transition:
+      opacity 0.5s var(--ease-out),
+      scale 0.9s var(--ease-out);
   }
 
   @media (hover: hover) {
-    .product-card:hover .product-card__image--hover {
+    .product-card:hover :is(.product-card__image--hover, .product-card__video) {
       opacity: 1;
+      scale: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .product-card__image--hover,
+    .product-card__video {
+      scale: none;
+      transition: opacity 0.2s linear;
     }
   }
 
@@ -213,12 +220,126 @@
     background-color: transparent;
   }
 
+  /* Card: the 456 × 709 design. Media edge to edge on top (top corners follow
+     the card, bottom corners from Theme settings > Product card > Image
+     bottom radius), a wave-bottomed tint behind the product, a wavy divider
+     between media and text, then the centred body. Colours come from the
+     card's colour scheme. */
   .product-card--card {
-    padding: var(--space-xs);
-    border: 1px solid var(--color-border);
+    /* The design's peach-to-coral edge, drawn under a padding-box fill so the
+       gradient shows as a crisp border all round. */
+    --card-border: linear-gradient(180deg, #fac67a 0%, #fe8a80 100%);
+    container-type: inline-size;
+    gap: 0;
+    border: 1.5px solid transparent;
     border-radius: var(--radius-card);
-    background-color: var(--color-card);
+    background:
+      linear-gradient(var(--color-card), var(--color-card)) padding-box,
+      var(--card-border) border-box;
     box-shadow: var(--card-shadow-offset, 0px) var(--card-shadow-offset, 0px) 0 var(--color-shadow);
+  }
+
+  .product-card--card .product-card__media {
+    --inner-radius: max(0px, calc(var(--radius-card) - 1.5px));
+    border-radius: var(--inner-radius) var(--inner-radius) var(--card-image-bottom-radius, 0px) var(--card-image-bottom-radius, 0px);
+    background: none;
+  }
+
+  /* Wave-bottomed tint behind the product. */
+  .product-card__backdrop {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 74%;
+    background: linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--color-accent) 14%, transparent) 100%);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-3 0 462 293' preserveAspectRatio='none'%3E%3Cpath d='M459.3 0H-3.3V247.8C-3.3 272.11 20.4 289.37 43.54 281.92C50.68 279.61 58.37 279.61 65.52 281.92L83.44 287.69C102.24 293.74 122.47 293.74 141.26 287.69C160.06 281.63 180.29 281.63 199.09 287.69C217.89 293.74 238.11 293.74 256.91 287.69C275.71 281.63 295.94 281.63 314.74 287.69C333.54 293.74 353.76 293.74 372.56 287.69L390.48 281.92C397.63 279.61 405.32 279.61 412.46 281.92C435.6 289.37 459.3 272.11 459.3 247.8V0Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-3 0 462 293' preserveAspectRatio='none'%3E%3Cpath d='M459.3 0H-3.3V247.8C-3.3 272.11 20.4 289.37 43.54 281.92C50.68 279.61 58.37 279.61 65.52 281.92L83.44 287.69C102.24 293.74 122.47 293.74 141.26 287.69C160.06 281.63 180.29 281.63 199.09 287.69C217.89 293.74 238.11 293.74 256.91 287.69C275.71 281.63 295.94 281.63 314.74 287.69C333.54 293.74 353.76 293.74 372.56 287.69L390.48 281.92C397.63 279.61 405.32 279.61 412.46 281.92C435.6 289.37 459.3 272.11 459.3 247.8V0Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  }
+
+  .product-card--card .product-card__media > :is(img, video, svg) {
+    z-index: 1;
+  }
+
+  .product-card--card :is(.product-card__image--hover, .product-card__video) {
+    z-index: 2;
+    background: var(--color-card);
+  }
+
+  /* Wavy divider between media and text. */
+  .product-card__divider {
+    position: relative;
+    z-index: 3;
+    display: block;
+    width: 100%;
+    height: clamp(0.375rem, 2.2cqi, 0.625rem);
+    margin-block-start: -0.25rem;
+    color: var(--color-accent);
+    overflow: visible;
+  }
+
+  .product-card--card .product-card__body {
+    align-items: center;
+    gap: clamp(0.5rem, 3.5cqi, 1rem);
+    padding: clamp(1rem, 6cqi, 1.75rem) clamp(0.75rem, 4.5cqi, 1.5rem) clamp(1rem, 6.5cqi, 1.75rem);
+    text-align: center;
+  }
+
+  .product-card--card .product-card__title {
+    max-width: 30ch;
+    margin: 0;
+    font-size: max(var(--card-title-size, 1rem), clamp(0.9375rem, 5cqi, 1.375rem));
+    line-height: 1.45;
+    text-wrap: balance;
+  }
+
+  .product-card--card .product-card__price {
+    justify-content: center;
+    align-items: baseline;
+    font-family: var(--font-heading--family);
+    font-weight: 600;
+  }
+
+  .product-card--card .price__current {
+    color: var(--color-accent);
+    font-size: clamp(1.125rem, 6.2cqi, 1.75rem);
+  }
+
+  .product-card--card .price__compare {
+    font-size: clamp(1rem, 5cqi, 1.4375rem);
+  }
+
+  .product-card--card .rating__stars {
+    font-size: clamp(0.875rem, 4.6cqi, 1.25rem);
+  }
+
+  .product-card--card .rating__count {
+    color: var(--color-accent);
+    font-size: clamp(0.875rem, 4.2cqi, 1.125rem);
+    font-weight: 600;
+  }
+
+  .product-card--card .product-card__actions {
+    justify-content: center;
+    gap: clamp(0.5rem, 3.4cqi, 0.875rem);
+    margin-block-start: auto;
+    padding-block-start: clamp(0.25rem, 2cqi, 0.5rem);
+  }
+
+  /* Quick view: outlined accent square, filled on hover. */
+  .product-card--card .product-card__quick-view {
+    width: clamp(2.5rem, 11.5cqi, 3.25rem);
+    height: clamp(2.5rem, 11.5cqi, 3.25rem);
+    border: 2px solid var(--color-accent);
+    border-radius: clamp(0.75rem, 3.6cqi, 1rem);
+    background: transparent;
+    color: var(--color-accent);
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out);
+  }
+
+  .product-card--card .product-card__quick-view:is(:hover, :focus-visible) {
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
   }
 
   @container (max-width: 20rem) {
@@ -229,7 +350,7 @@
   }
 
   @media (max-width: 749px) {
-    .product-grid--mobile-2 .product-card:not(.product-card--default) .product-card__actions {
+    .product-grid--mobile-2 .product-card .product-card__actions {
       gap: 0.375rem;
     }
 
@@ -253,500 +374,14 @@
       text-align: center;
     }
 
-    .product-grid--mobile-2 .product-card:not(.product-card--default) .product-card__quick-view {
+    .product-grid--mobile-2 .product-card .product-card__quick-view {
       width: 2.25rem;
       height: 2.25rem;
     }
 
-    .product-grid--mobile-2 .product-card:not(.product-card--default) .product-card__quick-view svg {
+    .product-grid--mobile-2 .product-card .product-card__quick-view svg {
       width: 1rem;
       height: 1rem;
-    }
-  }
-
-  /* ======================================================================
-     Default (NatureSip) card
-     Measured from the 415 × 709 design: sizes scale with the card width
-     (cqi), clamped so 2-up mobile and 4-up desktop both read well.
-     ====================================================================== */
-  .product-card--default {
-    --pc-radius: 2.5rem;
-    --pc-ink: #010507;
-    --pc-on-ink: #fff;
-    --pc-accent-solid: var(--pc-accent-color, #67196f);
-    --pc-shadow-offset: 2px;
-
-    container-type: inline-size;
-    gap: 0;
-    padding: 0;
-    /* No overflow clipping: the quick view tooltip may leave the card. The
-       media clips itself to the card's top corners instead. */
-    border: 1px solid transparent;
-    border-radius: var(--pc-radius);
-    background:
-      linear-gradient(var(--pc-surface, #fff), var(--pc-surface, #fff)) padding-box,
-      var(--pc-border, linear-gradient(180deg, #fac67a 0%, #fe8a80 100%)) border-box;
-    box-shadow: var(--pc-shadow-offset) var(--pc-shadow-offset) 0 var(--pc-shadow, var(--pc-ink));
-    color: var(--pc-ink);
-    text-align: center;
-  }
-
-  @media (max-width: 749px) {
-    .product-card--default {
-      --pc-radius: 1.5rem;
-    }
-  }
-
-  .product-card:has(.product-card__link:focus-visible).product-card--default {
-    border-radius: var(--pc-radius);
-  }
-
-  /* ---------- Media ---------- */
-  .product-card--default .product-card__media {
-    --media-radius: 0;
-    aspect-ratio: 415 / 400;
-    overflow: hidden;
-    border-radius: calc(var(--pc-radius) - 1px) calc(var(--pc-radius) - 1px) 0 0;
-    background: none;
-  }
-
-  /* Wave-bottomed panel behind the product: colour/gradient and optional art. */
-  .product-card__backdrop {
-    position: absolute;
-    inset: 0 0 auto;
-    z-index: 0;
-    height: 74%;
-    background: var(--pc-background, linear-gradient(180deg, rgb(255 255 255 / 0) 0%, rgb(255 64 125 / 0.24) 100%));
-    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-3 0 421 293' preserveAspectRatio='none'%3E%3Cpath d='M418 0H-3V252.35C-3 274.14 18.55 289.37 39.09 282.1C45.91 279.69 53.34 279.69 60.16 282.1L75.94 287.69C92.96 293.71 111.54 293.71 128.56 287.69C145.59 281.66 164.16 281.66 181.19 287.69C198.21 293.71 216.79 293.71 233.81 287.69C250.84 281.66 269.41 281.66 286.44 287.69C303.46 293.71 322.04 293.71 339.06 287.69L354.84 282.1C361.66 279.69 369.09 279.69 375.91 282.1C396.45 289.37 418 274.14 418 252.35V0Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-3 0 421 293' preserveAspectRatio='none'%3E%3Cpath d='M418 0H-3V252.35C-3 274.14 18.55 289.37 39.09 282.1C45.91 279.69 53.34 279.69 60.16 282.1L75.94 287.69C92.96 293.71 111.54 293.71 128.56 287.69C145.59 281.66 164.16 281.66 181.19 287.69C198.21 293.71 216.79 293.71 233.81 287.69C250.84 281.66 269.41 281.66 286.44 287.69C303.46 293.71 322.04 293.71 339.06 287.69L354.84 282.1C361.66 279.69 369.09 279.69 375.91 282.1C396.45 289.37 418 274.14 418 252.35V0Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
-  }
-
-  .product-card__backdrop-image {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  /* Hover backdrop (metafields theme.card_hover_background /
-     theme.card_hover_background_image): fades in over the resting panel and
-     is clipped by the same wave mask. */
-  .product-card__backdrop-hover {
-    position: absolute;
-    inset: 0;
-    background: var(--pc-hover-background, transparent);
-    opacity: 0;
-    transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-  @media (hover: hover) {
-    .product-card--default:hover .product-card__backdrop-hover {
-      opacity: 1;
-    }
-  }
-
-  .product-card--default .product-card__media > :is(img, video, svg) {
-    z-index: 1;
-  }
-
-  /* Image fit (Theme settings > Product card > Image fit).
-     Fit: whole image, inset evenly, top corners rounded to follow the card's
-     corner so nothing pokes into the curve. Fill: edge to edge, cropped; the
-     media's own rounded top corners clip it in line with the card. */
-  .product-card--default .product-card__media[data-fit='fit'] > :is(img, video) {
-    inset: 4% 4% 4%;
-    width: 92%;
-    height: 92%;
-    padding: 0;
-    object-fit: contain;
-    object-position: center bottom;
-    border-radius: var(--card-image-radius, 0);
-  }
-
-  /* Images: the box shrinks to the picture itself (auto size, capped by the
-     inset area, centred, sitting just above the divider), so all four rounded corners
-     land on the picture rather than on empty space around it. */
-  .product-card--default .product-card__media[data-fit='fit'] > img {
-    width: auto;
-    height: auto;
-    max-width: 92%;
-    max-height: 92%;
-    margin: auto auto 0;
-  }
-
-  .product-card--default .product-card__media[data-fit='fill'] > :is(img, video) {
-    padding: 0;
-    object-fit: cover;
-    object-position: var(--focal, center);
-    border-radius: 0;
-  }
-
-  .product-card:not(.product-card--default) .product-card__media[data-fit='fit'] > :is(img, video) {
-    object-fit: contain;
-  }
-
-  .product-card--default .product-card__media > .placeholder-svg {
-    padding: 4%;
-  }
-
-  /* Hover: a slow cross-fade between the two images, same size, no jump.
-     Without a second image the first one zooms in very gently. */
-  .product-card--default :is(.product-card__image--primary, .product-card__image--hover) {
-    transition:
-      opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1),
-      transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
-    will-change: opacity;
-  }
-
-  .product-card--default .product-card__image--hover {
-    z-index: 2;
-    transform: none;
-  }
-
-  .product-card--default .product-card__video {
-    z-index: 2;
-  }
-
-  @media (hover: hover) {
-    .product-card--default:hover .product-card__media:not(.product-card__media--has-hover) .product-card__image--primary {
-      transform: scale(1.03);
-    }
-
-    .product-card--default:hover .product-card__media--has-hover .product-card__image--primary {
-      opacity: 0;
-    }
-
-    .product-card--default:hover .product-card__image--hover {
-      opacity: 1;
-    }
-  }
-
-  .product-card--default .product-card__badges {
-    inset-block-start: clamp(0.75rem, 5cqi, 1.5rem);
-    inset-inline-start: clamp(0.75rem, 6cqi, 1.75rem);
-  }
-
-  .product-card--default .product-card__badges--top-end {
-    inset-inline: auto clamp(0.75rem, 6cqi, 1.75rem);
-  }
-
-  .product-card--default .product-card__badges--bottom-start {
-    inset-block: auto clamp(0.75rem, 5cqi, 1.5rem);
-  }
-
-  /* ---------- Wavy divider ---------- */
-  .product-card__divider {
-    display: block;
-    width: 100%;
-    height: clamp(0.375rem, 2.4cqi, 0.625rem);
-    margin-block-start: -0.25rem;
-    color: var(--pc-divider, var(--pc-accent-solid));
-    overflow: visible;
-  }
-
-  /* ---------- Body ---------- */
-  .product-card--default .product-card__body {
-    align-items: center;
-    gap: 0;
-    padding: clamp(0.75rem, 5.5cqi, 1.375rem) clamp(0.5rem, 3.5cqi, 1rem) clamp(0.875rem, 6cqi, 1.5rem);
-    font-family: var(--font-heading--family);
-  }
-
-  .product-card__rating {
-    display: inline-flex;
-    align-items: center;
-    gap: clamp(0.5rem, 3.6cqi, 0.9375rem);
-    margin-block-end: clamp(0.75rem, 6.5cqi, 1.75rem);
-  }
-
-  .product-card__stars {
-    display: inline-flex;
-    gap: clamp(0.125rem, 1.6cqi, 0.4375rem);
-  }
-
-  .product-card__star {
-    width: clamp(0.75rem, 4.6cqi, 1.25rem);
-    height: auto;
-    aspect-ratio: 20 / 22;
-    fill: var(--pc-star, #f35a5c);
-    stroke: var(--pc-ink);
-    stroke-width: 1.2;
-    stroke-linejoin: round;
-  }
-
-  .product-card__star--empty {
-    opacity: 0.4;
-  }
-
-  .product-card__rating-count {
-    color: var(--pc-accent-solid);
-    font-size: clamp(0.875rem, 4.6cqi, 1.25rem);
-    font-weight: 600;
-    line-height: 1;
-  }
-
-  .product-card--default .product-card__vendor {
-    margin: 0 0 0.25rem;
-    font-size: 0.75rem;
-  }
-
-  .product-card--default .product-card__title {
-    max-width: 30ch;
-    margin: 0;
-    color: var(--pc-ink);
-    font-size: clamp(0.9375rem, 5.3cqi, 1.375rem);
-    font-weight: 600;
-    line-height: 1.45;
-    letter-spacing: 0.01em;
-    text-transform: var(--card-title-case, uppercase);
-    text-wrap: balance;
-  }
-
-  .product-card--default .product-card__price {
-    justify-content: center;
-    align-items: baseline;
-    gap: 0 clamp(0.25rem, 1.6cqi, 0.5rem);
-    margin-block: clamp(0.75rem, 6.6cqi, 1.75rem) clamp(1rem, 7.5cqi, 2rem);
-    font-family: var(--font-heading--family);
-    font-weight: 600;
-    line-height: 1;
-  }
-
-  .product-card--default .price__current {
-    color: var(--pc-accent-solid);
-    font-size: clamp(1.125rem, 6.6cqi, 1.75rem);
-  }
-
-  .product-card--default .price__compare {
-    position: relative;
-    color: var(--pc-ink);
-    font-size: clamp(1rem, 5.4cqi, 1.4375rem);
-    font-weight: 600;
-    text-decoration: none;
-  }
-
-  /* Diagonal strike, as in the design. */
-  .product-card--default .price__compare::after {
-    content: '';
-    position: absolute;
-    inset-inline: -4%;
-    inset-block-start: 50%;
-    height: 2px;
-    background: #ff0051;
-    transform: rotate(12deg);
-  }
-
-  .product-card--default .product-card__swatches,
-  .product-card--default .product-card__swatch-count {
-    justify-content: center;
-    margin-block: calc(-1 * clamp(0.5rem, 4cqi, 1rem)) clamp(0.75rem, 5cqi, 1.25rem);
-  }
-
-  /* ---------- Actions ---------- */
-  .product-card--default .product-card__actions {
-    justify-content: center;
-    gap: clamp(0.5rem, 3.4cqi, 0.875rem);
-    container-type: normal;
-  }
-
-  .product-card--default .product-card__actions > :is(product-form, quick-view-button) {
-    display: flex;
-    flex: 0 1 auto;
-    min-width: 0;
-  }
-
-  /* Quick add, choose options (wrapped) and sold out (bare button): one
-     width, from the design (203 of 415), shrinking only when space runs out. */
-  .product-card--default .product-card__actions > :is(product-form, quick-view-button):has(.product-card__add),
-  .product-card--default .product-card__actions > .product-card__add {
-    flex: 0 1 clamp(7.5rem, 49cqi, 12.75rem);
-    width: clamp(7.5rem, 49cqi, 12.75rem);
-    min-width: 0;
-  }
-
-  /* The quick view square never shrinks: the add button gives way instead. */
-  .product-card--default .product-card__actions > quick-view-button:has(.product-card__quick-view) {
-    flex: none;
-  }
-
-  /* Add to bag: slanted, rounded, purple gradient with a hard shadow. */
-  .product-card__add {
-    position: relative;
-    isolation: isolate;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: clamp(0.375rem, 2.4cqi, 0.625rem);
-    width: 100%;
-    min-width: 0;
-    height: clamp(2.5rem, 13.2cqi, 3.4375rem);
-    padding: 0 clamp(0.75rem, 5cqi, 1.5rem);
-    border: 0;
-    background: none;
-    color: #fff;
-    font-family: var(--font-heading--family);
-    font-size: clamp(0.8125rem, 4.6cqi, 1.25rem);
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
-    white-space: nowrap;
-    cursor: pointer;
-  }
-
-  .product-card__add::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border: 2px solid var(--pc-ink);
-    border-radius: clamp(0.875rem, 4.6cqi, 1.25rem);
-    background: var(--pc-button, linear-gradient(270deg, #640d5f 0%, #67196f 54%, #69247c 100%));
-    box-shadow: 3px 3px 0 var(--pc-ink);
-    transform: skewX(-10deg);
-    transition:
-      box-shadow var(--duration-fast) var(--ease-out),
-      transform var(--duration-fast) var(--ease-out);
-  }
-
-  .product-card__add:hover::before {
-    box-shadow: 5px 5px 0 var(--pc-ink);
-    transform: skewX(-10deg) translate(-1px, -1px);
-  }
-
-  .product-card__add:active::before {
-    box-shadow: 1px 1px 0 var(--pc-ink);
-    transform: skewX(-10deg) translate(2px, 2px);
-  }
-
-  .product-card__add:focus-visible {
-    outline: none;
-  }
-
-  .product-card__add:focus-visible::before {
-    outline: 2px solid var(--pc-ink);
-    outline-offset: 3px;
-  }
-
-  .product-card__add[aria-disabled='true'] {
-    cursor: not-allowed;
-  }
-
-  .product-card__add[aria-disabled='true']::before {
-    opacity: 0.5;
-  }
-
-  .product-card__add[aria-busy='true'] {
-    cursor: progress;
-  }
-
-  .product-card__add[aria-busy='true'] .product-card__add-label {
-    opacity: 0.6;
-  }
-
-  .product-card__add-label {
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .product-card__add-icon {
-    --icon-size: clamp(0.875rem, 4.6cqi, 1.25rem);
-  }
-
-  /* Quick view (search icon): outlined square, dark on hover with a tooltip. */
-  .product-card--default .product-card__quick-view {
-    position: relative;
-    flex: none;
-    width: clamp(2.5rem, 12.8cqi, 3.3125rem);
-    min-width: clamp(2.5rem, 12.8cqi, 3.3125rem);
-    height: clamp(2.5rem, 12.8cqi, 3.3125rem);
-    aspect-ratio: 1;
-    border: 2px solid var(--pc-accent-solid);
-    border-radius: clamp(0.75rem, 4cqi, 1.0625rem);
-    background: transparent;
-    color: var(--pc-accent-solid);
-    transition:
-      background-color var(--duration-fast) var(--ease-out),
-      border-color var(--duration-fast) var(--ease-out),
-      color var(--duration-fast) var(--ease-out);
-  }
-
-  .product-card--default .product-card__quick-view svg {
-    width: clamp(1rem, 5.3cqi, 1.375rem);
-    height: clamp(1rem, 5.3cqi, 1.375rem);
-  }
-
-  .product-card--default .product-card__quick-view:is(:hover, :focus-visible) {
-    border-color: var(--pc-ink);
-    background-color: var(--pc-ink);
-    color: var(--pc-on-ink);
-  }
-
-  /* Right-aligned to the button (the button sits at the card's end), the
-     arrow points at the button's centre: stays inside the card. */
-  .product-card__tooltip {
-    position: absolute;
-    z-index: 3;
-    inset-block-end: calc(100% + 0.625rem);
-    inset-inline-end: -2px;
-    padding: 0.5rem 0.875rem;
-    border-radius: 999px;
-    background: var(--pc-ink);
-    color: var(--pc-on-ink);
-    font-family: var(--font-heading--family);
-    font-size: 0.875rem;
-    font-weight: 600;
-    line-height: 1.2;
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
-    white-space: nowrap;
-    pointer-events: none;
-    opacity: 0;
-    transform: translateY(0.25rem);
-    transition:
-      opacity var(--duration-fast) var(--ease-out),
-      transform var(--duration-fast) var(--ease-out);
-  }
-
-  .product-card__tooltip::after {
-    content: '';
-    position: absolute;
-    inset-block-start: calc(100% - 1px);
-    inset-inline-end: calc(clamp(2.5rem, 12.8cqi, 3.3125rem) / 2);
-    border: 0.375rem solid transparent;
-    border-block-start-color: var(--pc-ink);
-    translate: 50% 0;
-  }
-
-  .product-card--default .product-card__quick-view:is(:hover, :focus-visible) .product-card__tooltip {
-    opacity: 1;
-    transform: none;
-  }
-
-  /* Narrow cards (2-up mobile, 4-up on small laptops): no tooltip, and the
-     bag icon makes room for the label. */
-  @container (max-width: 18rem) {
-    .product-card__tooltip,
-    .product-card__add-icon {
-      display: none;
-    }
-
-    .product-card__add {
-      padding-inline: 0.5rem;
-      letter-spacing: 0;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .product-card--default,
-    .product-card--default :is(.product-card__image--primary, .product-card__image--hover),
-    .product-card__add::before,
-    .product-card__tooltip {
-      transition: none;
-    }
-
-    .product-card--default .product-card__image--hover,
-    .product-card--default:hover .product-card__media--has-hover .product-card__image--primary {
-      transform: none;
     }
   }
 }

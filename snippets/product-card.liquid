@@ -3,24 +3,14 @@
   Layout and content toggles come from the "Product cards" theme settings.
   Styles live in assets/component-product-card.css.
 
-  Card and plain styles take their colours from the colour scheme picked in
-  Theme settings > Product card > Color scheme.
+  Styles "card" and "plain" take their colours from the colour scheme picked
+  in Theme settings > Product card > Color scheme. "card" is the NatureSip
+  design: wave-bottomed tint behind the product and a wavy divider between
+  media and text.
 
-  Card style "default" (the NatureSip card) has its own colour pickers in
-  Theme settings > Product card. Per product, these metafields in the `theme`
-  namespace override them:
-    theme.card_background_image  File (image)   art behind the product image
-    theme.card_background        Color / text   colour or CSS gradient behind the image
-    theme.card_border            Color / text   card border (colour or CSS gradient)
-    theme.card_shadow            Color          card shadow
-    theme.card_divider           Color          wavy line under the image
-    theme.card_hover_background_image  File (image)  art that fades in behind the product on hover
-    theme.card_hover_background        Color / text  colour or CSS gradient that fades in on hover
-  Each product can have its own hover art/colour; without them the hover
-  defaults from Theme settings > Product card are used (or nothing).
-
-  Media: the first image, the second image on hover (animated), and the first
-  Shopify-hosted video autoplays (muted, looped) in place of the hover image.
+  Hover media (Theme settings > Product card > Show second image on hover):
+  the first Shopify-hosted video, else the second image, fades in over the
+  first image on hover. The video plays only while hovered (assets/global.js).
 
   Actions: "Quick add" adds to the cart (opens the cart drawer); a product
   with variants opens quick view instead. The search button opens quick view.
@@ -41,40 +31,32 @@
   assign heading_tag = heading_tag | default: 'h3'
   assign sizes = sizes | default: '(min-width: 990px) 25vw, (min-width: 750px) 33vw, 50vw'
   assign variant = product.selected_or_first_available_variant
-  assign card_style = settings.card_style | default: 'default'
-  assign is_default = false
-  if card_style == 'default'
-    assign is_default = true
-  endif
+  assign card_style = settings.card_style | default: 'card'
 
   assign ratio_class = ''
-  if is_default
-    assign ratio = '1.0375'
-  else
-    case settings.card_image_ratio
-      when 'portrait'
-        assign ratio = '0.8'
-      when 'landscape'
-        assign ratio = '1.33'
-      when 'natural'
-        assign ratio = product.featured_media.aspect_ratio | default: 1
-        assign ratio_class = ' product-card__media--natural'
-      else
-        assign ratio = '1'
-    endcase
-  endif
+  case settings.card_image_ratio
+    when 'portrait'
+      assign ratio = '0.8'
+    when 'landscape'
+      assign ratio = '1.33'
+    when 'natural'
+      assign ratio = product.featured_media.aspect_ratio | default: 1
+      assign ratio_class = ' product-card__media--natural'
+    else
+      assign ratio = '1'
+  endcase
 
   # Hover media: the first hosted video wins, then the second image.
   assign card_video = nil
   assign second_image = nil
-  if product != blank
+  if product != blank and settings.card_show_second_image
     for media in product.media
       if media.media_type == 'video'
         assign card_video = media
         break
       endif
     endfor
-    if card_video == nil and settings.card_show_second_image and product.media.size > 1
+    if card_video == nil
       for media in product.media offset: 1
         if media.media_type == 'image'
           assign second_image = media.preview_image
@@ -92,57 +74,7 @@
   assign escaped_title = title | escape
   assign describedby = 'aria-describedby="CardLink-' | append: card_id | append: '"'
 
-  # Per-product look (default style). Theme settings set the --pc-* defaults
-  # on :root (snippets/theme-styles); product metafields override them here.
   assign card_vars = '--card-ratio: ' | append: ratio | append: ';'
-  assign bg_image = nil
-  assign hover_image = nil
-  assign hover_image_url = nil
-  assign has_hover_bg = false
-  if is_default
-    assign mf = product.metafields.theme
-    assign bg_image = mf.card_background_image.value | default: settings.card_default_bg_image
-    if bg_image.preview_image
-      assign bg_image = bg_image.preview_image
-    endif
-
-    assign bg = mf.card_background.value
-    assign border = mf.card_border.value
-    assign shadow = mf.card_shadow.value
-    assign divider = mf.card_divider.value
-
-    # Hover backdrop: art and/or colour that fade in over the panel.
-    assign hover_image = mf.card_hover_background_image.value | default: settings.card_default_hover_bg_image
-    if hover_image.preview_image
-      assign hover_image = hover_image.preview_image
-    endif
-    if hover_image != blank and hover_image.width == blank
-      # Generic file (e.g. an SVG not processed as an image): use its URL as is.
-      assign hover_image_url = hover_image.url
-      assign hover_image = nil
-    endif
-
-    assign hover_bg = mf.card_hover_background.value
-    if hover_bg != blank
-      assign card_vars = card_vars | append: '--pc-hover-background: ' | append: hover_bg | append: ';'
-    endif
-    if hover_bg != blank or settings.card_default_hover_background != blank or hover_image != blank or hover_image_url != blank
-      assign has_hover_bg = true
-    endif
-
-    if bg != blank
-      assign card_vars = card_vars | append: '--pc-background: ' | append: bg | append: ';'
-    endif
-    if border != blank
-      assign card_vars = card_vars | append: '--pc-border: ' | append: border | append: ';'
-    endif
-    if shadow != blank
-      assign card_vars = card_vars | append: '--pc-shadow: ' | append: shadow | append: ';'
-    endif
-    if divider != blank
-      assign card_vars = card_vars | append: '--pc-divider: ' | append: divider | append: ';'
-    endif
-  endif
 
   assign show_add = false
   assign show_quick_view = false
@@ -157,36 +89,23 @@
 -%}
 
 <article
-  class="product-card product-card--{{ card_style }}{% if is_default == false and settings.card_color_scheme %} color-{{ settings.card_color_scheme.id }}{% endif %}"
+  class="product-card product-card--{{ card_style }}{% if settings.card_color_scheme %} color-{{ settings.card_color_scheme.id }}{% endif %}"
   style="{{ card_vars | escape }}"
   {% render 'animation-attributes' %}
 >
   <div
-    data-fit="{{ settings.card_image_fit | default: 'fit' }}"
+    data-fit="{{ settings.card_image_fit | default: 'fill' }}"
     class="product-card__media media{{ ratio_class }}{% if second_image or card_video %} product-card__media--has-hover{% endif %}"
-    {% unless is_default %}data-hover="{{ settings.image_hover }}"{% endunless %}
+    data-hover="{{ settings.image_hover }}"
   >
-    {%- if is_default -%}
-      <div class="product-card__backdrop" aria-hidden="true">
-        {%- if bg_image != blank -%}
-          {{ bg_image | image_url: width: 900 | image_tag: loading: 'lazy', sizes: sizes, widths: '300, 450, 600, 900', alt: '', class: 'product-card__backdrop-image' }}
-        {%- endif -%}
-        {%- if has_hover_bg -%}
-          <div class="product-card__backdrop-hover">
-            {%- if hover_image != blank -%}
-              {{ hover_image | image_url: width: 900 | image_tag: loading: 'lazy', sizes: sizes, widths: '300, 450, 600, 900', alt: '', class: 'product-card__backdrop-image' }}
-            {%- elsif hover_image_url != blank -%}
-              <img src="{{ hover_image_url }}" alt="" width="421" height="297" loading="lazy" class="product-card__backdrop-image">
-            {%- endif -%}
-          </div>
-        {%- endif -%}
-      </div>
+    {%- if card_style == 'card' -%}
+      <div class="product-card__backdrop" aria-hidden="true"></div>
     {%- endif -%}
 
     {%- if product.featured_media -%}
       {% render 'image', image: product.featured_media.preview_image, sizes: sizes, eager: eager, max_width: 1200, class: 'product-card__image product-card__image--primary' %}
       {%- if card_video -%}
-        {{ card_video | video_tag: image_size: '800x', autoplay: true, loop: true, muted: true, playsinline: true, controls: false, preload: 'none', class: 'product-card__video' }}
+        {{ card_video | video_tag: image_size: '800x', loop: true, muted: true, playsinline: true, controls: false, preload: 'none', class: 'product-card__video', aria-hidden: 'true', tabindex: '-1' }}
       {%- elsif second_image -%}
         {% render 'image', image: second_image, sizes: sizes, max_width: 1200, alt: '', class: 'product-card__image product-card__image--hover' %}
       {%- endif -%}
@@ -198,41 +117,15 @@
     {%- if product != blank -%}{% render 'product-badges', product: product %}{%- endif -%}
   </div>
 
-  {%- if is_default -%}
-    <svg class="product-card__divider" viewBox="0 0 415 10" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-      <path d="M0 8L56.43 3.65C87.9 1.22 119.54 1.83 150.9 5.45C188.51 9.8 226.49 9.8 264.1 5.45C295.46 1.83 327.1 1.22 358.57 3.65L415 8" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/>
+  {%- if card_style == 'card' -%}
+    <svg class="product-card__divider" viewBox="0 0 456 10" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path d="M0 8L62.03 3.65C96.61 1.22 131.34 1.83 165.81 5.45C207.16 9.81 248.84 9.81 290.19 5.45C324.66 1.83 359.39 1.22 393.97 3.65L456 8" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/>
     </svg>
   {%- endif -%}
 
   <div class="product-card__body">
     {%- if settings.card_show_rating -%}
-      {%- if is_default -%}
-        {%- assign rating = product.metafields.reviews.rating.value -%}
-        {%- if rating != blank -%}
-          {%- liquid
-            assign rating_count = product.metafields.reviews.rating_count.value | default: 0
-            assign filled = rating.rating | times: 5.0 | divided_by: rating.scale_max | round
-          -%}
-          <div class="product-card__rating">
-            <span
-              class="product-card__stars"
-              role="img"
-              aria-label="{{ 'accessibility.star_rating' | t: rating: rating.rating, max: rating.scale_max }}"
-            >
-              {%- for i in (1..5) -%}
-                <svg class="product-card__star{% if i > filled %} product-card__star--empty{% endif %}" viewBox="96.5 438.5 20 22" aria-hidden="true" focusable="false">
-                  <path d="M105.54 440.37C105.81 439.4 107.19 439.4 107.46 440.37L108.62 444.43C108.77 444.95 109.3 445.26 109.83 445.13L113.93 444.1C114.9 443.86 115.59 445.05 114.89 445.77L111.95 448.8C111.57 449.19 111.57 449.81 111.95 450.2L114.89 453.23C115.59 453.96 114.9 455.14 113.93 454.9L109.83 453.87C109.3 453.74 108.77 454.05 108.62 454.57L107.46 458.63C107.19 459.6 105.81 459.6 105.54 458.63L104.38 454.57C104.23 454.05 103.7 453.74 103.17 453.87L99.07 454.9C98.1 455.14 97.41 453.96 98.11 453.23L101.05 450.2C101.43 449.81 101.43 449.19 101.05 448.8L98.11 445.77C97.41 445.05 98.1 443.86 99.07 444.1L103.17 445.13C103.7 445.26 104.23 444.95 104.38 444.43L105.54 440.37Z"/>
-                </svg>
-              {%- endfor -%}
-            </span>
-            {%- if rating_count > 0 -%}
-              <span class="product-card__rating-count">{{ 'products.rating.count' | t: count: rating_count }}</span>
-            {%- endif -%}
-          </div>
-        {%- endif -%}
-      {%- else -%}
-        {% render 'rating', product: product, show_count: true %}
-      {%- endif -%}
+      {% render 'rating', product: product, show_count: true %}
     {%- endif -%}
 
     {%- if settings.card_show_vendor and product.vendor != blank -%}
@@ -288,9 +181,7 @@
         {%- if show_add -%}
           {%- liquid
             assign add_label = 'products.product.add_to_cart_short' | t
-            if is_default
-              assign add_label = 'products.product.quick_add' | t
-            elsif product.has_only_default_variant == false
+            if product.has_only_default_variant == false
               assign add_label = 'products.product.choose_options' | t
             endif
           -%}
@@ -298,46 +189,25 @@
             <product-form data-section-id="{{ section_id }}">
               {%- form 'product', product, id: nil, novalidate: 'novalidate' -%}
                 <input type="hidden" name="id" value="{{ variant.id }}">
-                {%- if is_default -%}
-                  <button type="submit" class="product-card__add" {{ describedby }}>
-                    <span class="product-card__add-label">{{ add_label }}</span>
-                    {%- render 'icon', name: 'bag', class: 'product-card__add-icon' -%}
-                  </button>
-                {%- else -%}
-                  {% render 'button', label: add_label, type: 'submit', size: 'small', icon: 'bag', attributes: describedby %}
-                {%- endif -%}
+                {% render 'button', label: add_label, type: 'submit', size: 'small', icon: 'bag', attributes: describedby %}
               {%- endform -%}
             </product-form>
           {%- elsif product.available -%}
             {%- assign options_attributes = 'aria-haspopup="dialog" ' | append: describedby -%}
             <quick-view-button data-product-url="{{ product.url }}">
-              {%- if is_default -%}
-                <button type="button" class="product-card__add" {{ options_attributes }}>
-                  <span class="product-card__add-label">{{ add_label }}</span>
-                  {%- render 'icon', name: 'bag', class: 'product-card__add-icon' -%}
-                </button>
-              {%- else -%}
-                {% render 'button', label: add_label, size: 'small', icon: 'bag', attributes: options_attributes %}
-              {%- endif -%}
+              {% render 'button', label: add_label, size: 'small', icon: 'bag', attributes: options_attributes %}
             </quick-view-button>
           {%- else -%}
             {%- assign sold_out_label = 'products.product.sold_out' | t -%}
-            {%- if is_default -%}
-              <button type="button" class="product-card__add" aria-disabled="true" {{ describedby }}>
-                <span class="product-card__add-label">{{ sold_out_label }}</span>
-              </button>
-            {%- else -%}
-              {% render 'button', label: sold_out_label, size: 'small', attributes: 'aria-disabled="true"' %}
-            {%- endif -%}
+            {% render 'button', label: sold_out_label, size: 'small', attributes: 'aria-disabled="true"' %}
           {%- endif -%}
         {%- endif -%}
 
         {%- if show_quick_view -%}
           <quick-view-button data-product-url="{{ product.url }}">
             <button class="icon-button product-card__quick-view" type="button" aria-haspopup="dialog">
-              {%- if is_default -%}
+              {%- if card_style == 'card' -%}
                 {%- render 'icon', name: 'search' -%}
-                <span class="product-card__tooltip" aria-hidden="true">{{ 'products.product.quick_view' | t }}</span>
               {%- else -%}
                 {%- render 'icon', name: 'eye' -%}
               {%- endif -%}

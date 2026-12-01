@@ -422,7 +422,6 @@
       "start": "Left"
     },
     "card_style": {
-      "default": "NatureSip",
       "card": "Card",
       "plain": "Plain"
     },
@@ -1442,7 +1441,7 @@
       "name": "Product card",
       "quick_action": "Quick action",
       "sale_badge": "Sale badge",
-      "second_image": "Second image",
+      "second_image": "Show second image on hover",
       "show_rating": "Show rating",
       "show_swatches": "Show swatches",
       "show_vendor": "Show vendor",
@@ -1453,28 +1452,8 @@
       "radius_media": "Image radius",
       "radius_media_info": "Images in cards, sections and the product gallery.",
       "show_swatches_info": "How swatches look is set in Theme settings > Swatches.",
-      "default_style": "NatureSip card",
-      "default_background": "Panel behind image",
-      "default_bg_image": "Panel image",
-      "default_border": "Border",
-      "default_divider": "Divider line",
-      "color_scheme_info": "Used by the Card and Plain styles.",
-      "default_background_info": "Metafield: card_background",
-      "default_bg_image_info": "Metafield: card_background_image",
-      "default_hover_background": "Panel behind image on hover",
-      "default_hover_background_info": "Metafield: card_hover_background",
-      "default_hover_bg_image": "Panel image on hover",
-      "default_hover_bg_image_info": "Metafield: card_hover_background_image",
-      "default_border_info": "Metafield: card_border",
-      "default_divider_info": "Metafield: card_divider",
-      "default_surface": "Card background",
-      "default_shadow": "Shadow",
-      "default_shadow_info": "Metafield: card_shadow",
-      "default_accent": "Accent",
-      "default_accent_info": "Price, review count and quick view button.",
-      "default_button": "Quick add button",
-      "default_star": "Rating stars",
-      "image_radius": "Image corner radius"
+      "second_image_info": "A product video plays on hover instead, when the product has one.",
+      "image_bottom_radius": "Image bottom radius"
     },
     "cart": {
       "name": "Cart",

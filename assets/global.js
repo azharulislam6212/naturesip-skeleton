@@ -145,6 +145,29 @@ document.addEventListener('click', async (event) => {
   /** @type {any} */ (owner).open(opener);
 });
 
+// Product card video (snippets/product-card.liquid): plays while the card is
+// hovered and pauses (fading out) when the pointer leaves. Delegated, so cards
+// added later work too.
+if (matchMedia('(hover: hover)').matches) {
+  /** @param {Event} event */
+  const cardVideo = (event) =>
+    /** @type {HTMLVideoElement | null | undefined} */ (
+      /** @type {Element} */ (event.target).closest?.('.product-card')?.querySelector('.product-card__video')
+    );
+
+  document.addEventListener('pointerover', (event) => {
+    const video = cardVideo(event);
+    if (video?.paused) video.play().catch(() => {});
+  });
+
+  document.addEventListener('pointerout', (event) => {
+    const video = cardVideo(event);
+    const card = video?.closest('.product-card');
+    if (!video || card?.contains(/** @type {Node | null} */ (event.relatedTarget))) return;
+    video.pause();
+  });
+}
+
 // Entrances are CSS animations; this holds back what is below the fold until it scrolls in.
 if (window.Theme?.settings?.animations) {
   import('@theme/animations').then(({ startAnimations }) => startAnimations());

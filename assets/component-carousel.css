@@ -188,7 +188,7 @@
 
   .carousel-arrow {
     --arrow-size: 2.75rem;
-    --icon-size: 1.25rem;
+    --icon-size: 1.5rem;
     display: inline-grid;
     place-items: center;
     min-width: var(--arrow-size);
@@ -306,26 +306,7 @@
     background: var(--brand-peach);
   }
 
-  /* Every arrow, whatever its style: on hover the glyph stretches long in
-     the direction it points, then springs back. The button keeps its size.
-     The hero's arrows and the section heading's arrows do the same. */
-  :is(.carousel-arrow, .section-heading__arrows .icon-button) svg {
-    transform-origin: left center;
-  }
-
-  :is(.carousel-arrow[ref='previous'], .section-heading__arrows [data-slider-step='-1']) svg {
-    transform-origin: right center;
-  }
-
-  :is(.carousel-arrow, .section-heading__arrows .icon-button):hover:not([disabled]) svg {
-    animation: arrow-stretch 0.6s var(--ease-out);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    :is(.carousel-arrow, .section-heading__arrows .icon-button) svg {
-      animation: none !important;
-    }
-  }
+  /* Arrow hover (the glyph stretches out of the fixed button): base.css. */
 
   .carousel-arrow[disabled] {
     opacity: 0.35;
@@ -439,9 +420,3 @@
   }
 }
 
-/* Arrow hover: long, then back (also in section-hero-slideshow.css). */
-@keyframes arrow-stretch {
-  50% {
-    scale: 1.45 1;
-  }
-}

@@ -422,28 +422,15 @@
     box-shadow: 2px 2px 0 #010507;
   }
 
-  /* Same as every carousel arrow (component-carousel.css): the glyph
-     stretches long the way it points, then springs back. */
-  .hero-slideshow__arrow .icon {
-    transform-origin: right center;
-  }
-
-  .hero-slideshow__arrow--next .icon {
-    transform-origin: left center;
-  }
-
-  .hero-slideshow__arrow:hover .icon {
-    animation: arrow-stretch 0.6s var(--ease-out);
-  }
-
   .hero-slideshow__arrow:focus-visible {
     outline: 2px solid #fff;
     outline-offset: 3px;
   }
 
+  /* Arrow hover (the glyph stretches out of the fixed button): base.css. */
   .hero-slideshow__arrow .icon {
-    width: 1.25rem;
-    height: 1.25rem;
+    width: 1.625rem;
+    height: 1.625rem;
     stroke-width: 2;
   }
 
@@ -489,10 +476,6 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .hero-slideshow__arrow .icon {
-      animation: none;
-    }
-
     .hero-slideshow__float,
     .hero-floater__motion,
     .hero-slide .hero-slide__letter,
@@ -598,9 +581,3 @@
   }
 }
 
-/* Arrow hover: long, then back (same as component-carousel.css). */
-@keyframes arrow-stretch {
-  50% {
-    scale: 1.45 1;
-  }
-}

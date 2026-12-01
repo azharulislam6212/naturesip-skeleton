@@ -1207,13 +1207,35 @@
   }
 
   /* ---------- Arrow hover ----------
-     Every slider arrow (carousels, section heading arrows, the hero): on
-     hover the shaft grows long the way the arrow points, the head rides out
-     with it, past the button's edge if need be; it eases back on leave.
-     Works on arrow, curved (undo/redo) and chevron glyphs. */
+     Every slider arrow (carousels, section heading arrows, the hero). The
+     button never moves or resizes; only the glyph inside it changes.
+
+     Curved arrow (undo / redo, the ↩ shape): on hover the curl draws back
+     into the shaft (dash offset), then the straight shaft stretches out
+     the way the arrow points while the head rides out with it, past the
+     button's edge. On leave it runs in reverse: the shaft shrinks back
+     first, then the curl draws in again. A straight arrow stretches the
+     same way; a chevron glides forward.
+
+     Geometry in icon units (24-unit viewBox, snippets/icon.liquid):
+       curved shaft  10.5 straight + 17.3 arc + 3.5 = 31.3 long
+       straight shaft 14 long
+     The head travels --arrow-reach; the shaft scales to stay joined to it. */
   :is(.carousel-arrow, .section-heading__arrows .icon-button, .hero-slideshow__arrow) {
-    /* How far the arrow grows, in icon units (the icon is 24 wide). */
-    --arrow-reach: 20;
+    --arrow-reach: 32;
+    --arrow-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    /* Leaving: stretch back first, then redraw the curl. */
+    --arrow-move: translate 0.32s var(--arrow-ease), scale 0.32s var(--arrow-ease);
+    --arrow-draw: stroke-dashoffset 0.22s var(--arrow-ease) 0.18s;
+  }
+
+  /* Enabled only: a button disabled under the pointer (last slide reached)
+     plays the leave order, shaft back first, so the curl never redraws on a
+     stretched shaft. */
+  :is(.carousel-arrow, .section-heading__arrows .icon-button, .hero-slideshow__arrow):hover:not([disabled]) {
+    /* Entering: retract the curl first, then stretch out. */
+    --arrow-move: translate 0.55s cubic-bezier(0.4, 0, 0.2, 1) 0.15s, scale 0.55s cubic-bezier(0.4, 0, 0.2, 1) 0.15s;
+    --arrow-draw: stroke-dashoffset 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   :is(.carousel-arrow, .section-heading__arrows .icon-button, .hero-slideshow__arrow) svg {
@@ -1221,37 +1243,51 @@
   }
 
   :is(.carousel-arrow, .section-heading__arrows .icon-button, .hero-slideshow__arrow) svg path {
-    transform-box: fill-box;
-    vector-effect: non-scaling-stroke;
-    transition:
-      translate 0.45s var(--ease-out),
-      scale 0.45s var(--ease-out);
+    transform-box: view-box;
+    transition: var(--arrow-move), var(--arrow-draw);
+    will-change: translate, scale;
   }
 
-  /* Shafts stretch from their tail. */
-  :is(.icon--arrow path:first-child, .icon--redo path:last-child) {
-    transform-origin: left center;
+  /* Curved shaft: one dash longer than the path shows all of it; offset
+     by 21.5 only its first 10.5 (the straight part) stays. */
+  :is(.carousel-arrow, .section-heading__arrows .icon-button, .hero-slideshow__arrow) :is(.icon--undo, .icon--redo) path:last-child {
+    stroke-dasharray: 32 32;
+    stroke-dashoffset: 0;
   }
 
-  :is(.icon--arrow-left path:first-child, .icon--undo path:last-child) {
-    transform-origin: right center;
+  :is(.carousel-arrow, .section-heading__arrows .icon-button, .hero-slideshow__arrow):hover:not([disabled]) :is(.icon--undo, .icon--redo) path:last-child {
+    stroke-dashoffset: 21.5;
   }
 
-  /* Straight shaft: 14 units long; curved shaft: 16 units wide. */
+  /* Shafts stretch from the end away from the head. */
+  .icon--undo path:last-child { transform-origin: 14.5px 9px; }
+  .icon--redo path:last-child { transform-origin: 9.5px 9px; }
+  .icon--arrow path:first-child { transform-origin: 5px 12px; }
+  .icon--arrow-left path:first-child { transform-origin: 19px 12px; }
+
+  :is(.carousel-arrow, .section-heading__arrows .icon-button, .hero-slideshow__arrow):hover:not([disabled]) :is(.icon--undo, .icon--redo) path:last-child {
+    scale: calc((10.5 + var(--arrow-reach)) / 10.5) 1;
+  }
+
   :is(.carousel-arrow, .section-heading__arrows .icon-button, .hero-slideshow__arrow):hover:not([disabled]) :is(.icon--arrow, .icon--arrow-left) path:first-child {
     scale: calc((14 + var(--arrow-reach)) / 14) 1;
   }
 
-  :is(.carousel-arrow, .section-heading__arrows .icon-button, .hero-slideshow__arrow):hover:not([disabled]) :is(.icon--undo, .icon--redo) path:last-child {
-    scale: calc((16 + var(--arrow-reach)) / 16) 1;
-  }
-
-  :is(.carousel-arrow, .section-heading__arrows .icon-button, .hero-slideshow__arrow):hover:not([disabled]) :is(.icon--arrow path:last-child, .icon--redo path:first-child, .icon--chevron-right path) {
+  /* Heads ride out the way they point. */
+  :is(.carousel-arrow, .section-heading__arrows .icon-button, .hero-slideshow__arrow):hover:not([disabled]) :is(.icon--redo path:first-child, .icon--arrow path:last-child) {
     translate: calc(var(--arrow-reach) * 1px) 0;
   }
 
-  :is(.carousel-arrow, .section-heading__arrows .icon-button, .hero-slideshow__arrow):hover:not([disabled]) :is(.icon--arrow-left path:last-child, .icon--undo path:first-child, .icon--chevron-left path) {
+  :is(.carousel-arrow, .section-heading__arrows .icon-button, .hero-slideshow__arrow):hover:not([disabled]) :is(.icon--undo path:first-child, .icon--arrow-left path:last-child) {
     translate: calc(var(--arrow-reach) * -1px) 0;
+  }
+
+  :is(.carousel-arrow, .section-heading__arrows .icon-button, .hero-slideshow__arrow):hover:not([disabled]) .icon--chevron-right path {
+    translate: 4px 0;
+  }
+
+  :is(.carousel-arrow, .section-heading__arrows .icon-button, .hero-slideshow__arrow):hover:not([disabled]) .icon--chevron-left path {
+    translate: -4px 0;
   }
 
   @media (prefers-reduced-motion: reduce) {

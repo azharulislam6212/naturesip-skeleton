@@ -3324,13 +3324,9 @@
         "video": {
           "type": "video",
           "settings": {
-            "video_mp4": "",
             "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
-            "description": "",
-            "ratio": "landscape",
             "autoplay": false,
             "loop": true,
-            "controls": true,
             "radius": 40,
             "border_width": 2,
             "shadow": true,
@@ -3349,7 +3345,8 @@
             "padding_right_mobile": 0,
             "scroll_effect": "grow",
             "animation": "none",
-            "animation_delay": 0
+            "animation_delay": 0,
+            "video_source": "external"
           },
           "blocks": {}
         }

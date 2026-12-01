@@ -1,6 +1,6 @@
 {% doc %}
-  Video block (public): a Shopify-hosted video, an MP4 file link or a YouTube/Vimeo
-  link, with the theme's play button.
+  Video block (public): an uploaded Shopify video or a YouTube/Vimeo link, with the
+  theme's play button.
 
   @example
   {% content_for 'block', type: 'video', id: 'video' %}
@@ -10,44 +10,51 @@
   assign s = block.settings
 
   assign source = 'none'
-  if s.video != blank
-    assign source = 'hosted'
-  elsif s.video_mp4 != blank
-    assign source = 'mp4'
+  assign video_source = s.video_source
+  if video_source == blank and s.video != blank
+    assign video_source = 'uploaded'
+  endif
+  if video_source == 'uploaded'
+    if s.video != blank
+      assign source = 'hosted'
+    endif
   elsif s.video_url != blank
     assign source = s.video_url.type
   endif
 
   case s.ratio
-    when 'square'
-      assign ratio = '1'
-    when 'portrait'
-      assign ratio = '0.5625'
-    when 'portrait_4_5'
-      assign ratio = '0.8'
-    when 'tall'
-      assign ratio = '0.75'
-    when 'landscape'
-      assign ratio = '1.6'
-    when 'classic'
-      assign ratio = '1.3333'
-    when 'ultrawide'
-      assign ratio = '2.3333'
     when 'natural'
       assign ratio = s.cover_image.aspect_ratio | default: s.video.preview_image.aspect_ratio | default: 1.7778
+    when 'wide'
+      assign ratio = 1.7778
+    when 'classic'
+      assign ratio = 1.3333
+    when 'ultrawide'
+      assign ratio = 2.3333
+    when 'square'
+      assign ratio = 1
+    when 'portrait_4_5'
+      assign ratio = 0.8
+    when 'tall'
+      assign ratio = 0.75
+    when 'portrait'
+      assign ratio = 0.5625
     else
-      assign ratio = '1.7778'
+      assign ratio = 1.635
   endcase
 
   assign play_label = 'accessibility.play_video' | t
-  assign title = s.description | default: play_label | escape
+  assign title = play_label | escape
   assign effect = s.scroll_effect | default: 'none'
   assign position = s.play_position | default: 'center' | replace: '_', '-'
 
   capture frame_style
-    echo '--ratio: ' | append: ratio | append: '; --media-radius: ' | append: s.radius | append: 'px;'
-    echo ' --video-border: ' | append: s.border_width | append: 'px; --play-size: ' | append: s.play_size | append: 'px;'
-    echo ' --play-offset: ' | append: s.play_offset | append: 'px;'
+    assign radius = s.radius | default: 40
+    assign border = s.border_width | default: 2
+    assign play_size = s.play_size | default: 100
+    assign play_offset = s.play_offset | default: 24
+    echo '--ratio: ' | append: ratio | append: '; --media-radius: ' | append: radius | append: 'px; --video-radius: ' | append: radius | append: 'px; --video-border: ' | append: border | append: 'px;'
+    echo ' --play-size: ' | append: play_size | append: 'px; --play-offset: ' | append: play_offset | append: 'px;'
   endcapture
 -%}
 
@@ -74,34 +81,16 @@
   {%- case source -%}
     {%- when 'hosted' -%}
       {%- if s.autoplay -%}
-        {{ s.video | video_tag: autoplay: true, muted: true, loop: s.loop, playsinline: true, controls: s.controls, image_size: '1600x', preload: 'metadata' }}
+        {{ s.video | video_tag: autoplay: true, muted: true, loop: s.loop, playsinline: true, controls: false, image_size: '1600x', preload: 'metadata' }}
       {%- else -%}
-        {{ s.video | video_tag: controls: s.controls, loop: s.loop, playsinline: true, image_size: '1600x', preload: 'metadata' }}
+        {{ s.video | video_tag: controls: false, loop: s.loop, playsinline: true, image_size: '1600x', preload: 'metadata' }}
       {%- endif -%}
-    {%- when 'mp4' -%}
-      <video
-        src="{{ s.video_mp4 }}"
-        playsinline
-        preload="metadata"
-        {% if s.autoplay %}
-          autoplay muted
-        {% endif %}
-        {% if s.controls %}
-          controls
-        {% endif %}
-        {% if s.loop %}
-          loop
-        {% endif %}
-      ></video>
     {%- when 'youtube' -%}
       {%- liquid
         assign query = 'enablejsapi=1&autoplay=1&rel=0&playsinline=1'
         if s.autoplay
-          assign query = query | append: '&mute=1'
+          assign query = query | append: '&mute=1&controls=0'
         endif
-        unless s.controls
-          assign query = query | append: '&controls=0'
-        endunless
         if s.loop
           assign query = query | append: '&loop=1&playlist=' | append: s.video_url.id
         endif
@@ -114,7 +103,7 @@
       ></iframe>
     {%- when 'vimeo' -%}
       <iframe
-        src="https://player.vimeo.com/video/{{ s.video_url.id }}?autoplay=1&dnt=1&playsinline=1{% if s.autoplay %}&muted=1{% endif %}{% unless s.controls %}&controls=0{% endunless %}{% if s.loop %}&loop=1{% endif %}"
+        src="https://player.vimeo.com/video/{{ s.video_url.id }}?autoplay=1&dnt=1&playsinline=1{% if s.autoplay %}&muted=1&controls=0{% endif %}{% if s.loop %}&loop=1{% endif %}"
         title="{{ title }}"
         allow="autoplay; fullscreen; picture-in-picture"
         allowfullscreen
@@ -133,7 +122,7 @@
       <div class="media video-block__frame{% if s.shadow %} video-block__frame--shadow{% endif %}" style="{{ frame_style }}">
         {{ cover }}
         <span class="video-block__play" aria-hidden="true">
-          <span class="deferred-media__icon">{% render 'icon', name: 'play' %}</span>
+          <span class="video-block__icon"><svg class="video-block__glyph video-block__glyph--play" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M67.284 44.779C71.341 47.078 71.341 52.922 67.284 55.221L45.707 67.443C41.707 69.708 36.75 66.819 36.75 62.222L36.75 37.778C36.75 33.181 41.707 30.292 45.707 32.557L67.284 44.779Z"/></svg></span>
         </span>
       </div>
     {%- else -%}
@@ -152,9 +141,9 @@
           <template>{{ player }}</template>
         {%- endif -%}
         <button class="video-block__play" type="button" ref="toggle" aria-label="{{ title }}">
-          <span class="deferred-media__icon">
-            {%- render 'icon', name: 'play' -%}
-            {%- render 'icon', name: 'pause' -%}
+          <span class="video-block__icon">
+            <svg class="video-block__glyph video-block__glyph--play" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M67.284 44.779C71.341 47.078 71.341 52.922 67.284 55.221L45.707 67.443C41.707 69.708 36.75 66.819 36.75 62.222L36.75 37.778C36.75 33.181 41.707 30.292 45.707 32.557L67.284 44.779Z"/></svg>
+            <svg class="video-block__glyph video-block__glyph--pause" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect x="37" y="33" width="9" height="34" rx="3"/><rect x="54" y="33" width="9" height="34" rx="3"/></svg>
           </span>
         </button>
       </video-player>
@@ -170,12 +159,16 @@
 
   .video-block__frame {
     position: relative;
-    border: var(--video-border, 0px) solid var(--color-heading-stroke, currentColor);
-    background-color: #000;
+    display: block;
+    width: 100%;
+    aspect-ratio: var(--ratio, 1.635);
+    border: var(--video-border, 0px) solid #010507;
+    background-color: #fff;
   }
 
+
   .video-block__frame--shadow {
-    box-shadow: 4px 4px 0 var(--color-shadow, #010507);
+    box-shadow: 4px 4px 0 #010507;
   }
 
   .video-block__frame :is(video, iframe, .video-block__cover) {
@@ -208,26 +201,35 @@
     pointer-events: none;
   }
 
-  .video-block__play .deferred-media__icon {
-    width: var(--play-size, 4.5rem);
-    height: var(--play-size, 4.5rem);
-    --icon-size: calc(var(--play-size, 4.5rem) * 0.4);
+  .video-block__icon {
+    display: grid;
+    width: var(--play-size, 6.25rem);
+    height: var(--play-size, 6.25rem);
+    border: 2px solid #010507;
+    border-radius: 50%;
+    background-image: linear-gradient(180deg, #fac67a 0%, #fe8a80 100%);
+    color: #010507;
+    box-shadow: 2px 2px 0 #010507;
+    transition: scale var(--duration-base) var(--ease-out);
   }
 
-  .video-block__play:is(:hover, :focus-visible) .deferred-media__icon {
+  .video-block__play:is(:hover, :focus-visible) .video-block__icon {
     scale: 1.08;
   }
 
-  .video-block__play .icon {
+  .video-block__glyph {
     grid-area: 1 / 1;
+    width: 100%;
+    height: 100%;
+    fill: currentColor;
   }
 
-  .video-block__play .icon--pause,
-  video-player[data-playing] .video-block__play .icon--play {
+  .video-block__glyph--pause,
+  video-player[data-playing] .video-block__glyph--play {
     display: none;
   }
 
-  video-player[data-playing] .video-block__play .icon--pause {
+  video-player[data-playing] .video-block__glyph--pause {
     display: block;
   }
 
@@ -266,9 +268,13 @@
   }
 
   @media (max-width: 749px) {
-    .video-block__play .deferred-media__icon {
-      width: calc(var(--play-size, 4.5rem) * 0.8);
-      height: calc(var(--play-size, 4.5rem) * 0.8);
+    .video-block__frame {
+      border-radius: min(var(--video-radius, 2.5rem), 1.5rem);
+    }
+
+    .video-block__icon {
+      width: calc(var(--play-size, 6.25rem) * 0.72);
+      height: calc(var(--play-size, 6.25rem) * 0.72);
     }
   }
 
@@ -307,16 +313,26 @@
   "tag": null,
   "settings": [
     {
+      "type": "select",
+      "id": "video_source",
+      "label": "t:settings.video_source",
+      "options": [
+        {
+          "value": "uploaded",
+          "label": "t:options.video_source.uploaded"
+        },
+        {
+          "value": "external",
+          "label": "t:options.video_source.external"
+        }
+      ],
+      "default": "external"
+    },
+    {
       "type": "video",
       "id": "video",
       "label": "t:settings.video",
-      "info": "t:settings.video_upload_info"
-    },
-    {
-      "type": "url",
-      "id": "video_mp4",
-      "label": "t:settings.video_mp4",
-      "info": "t:settings.video_mp4_info"
+      "visible_if": "{{ block.settings.video_source == 'uploaded' }}"
     },
     {
       "type": "video_url",
@@ -327,18 +343,26 @@
         "vimeo"
       ],
       "default": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
-      "info": "t:settings.video_url_info"
+      "info": "t:settings.video_url_info",
+      "visible_if": "{{ block.settings.video_source == 'external' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "t:settings.video_autoplay",
+      "info": "t:settings.video_autoplay_info",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "loop",
+      "label": "t:settings.video_looping",
+      "default": true
     },
     {
       "type": "image_picker",
       "id": "cover_image",
-      "label": "t:settings.cover_image",
-      "info": "t:settings.video_cover_info"
-    },
-    {
-      "type": "text",
-      "id": "description",
-      "label": "t:settings.video_description"
+      "label": "t:settings.cover_image"
     },
     {
       "type": "select",
@@ -346,16 +370,16 @@
       "label": "t:settings.aspect_ratio",
       "options": [
         {
+          "value": "design",
+          "label": "t:options.ratio.design"
+        },
+        {
           "value": "natural",
           "label": "t:options.ratio.natural"
         },
         {
           "value": "wide",
           "label": "t:options.ratio.wide"
-        },
-        {
-          "value": "landscape",
-          "label": "t:options.ratio.landscape_16_10"
         },
         {
           "value": "classic",
@@ -382,25 +406,7 @@
           "label": "t:options.ratio.portrait"
         }
       ],
-      "default": "wide"
-    },
-    {
-      "type": "checkbox",
-      "id": "autoplay",
-      "label": "t:settings.autoplay",
-      "default": false
-    },
-    {
-      "type": "checkbox",
-      "id": "loop",
-      "label": "t:settings.loop",
-      "default": true
-    },
-    {
-      "type": "checkbox",
-      "id": "controls",
-      "label": "t:settings.controls",
-      "default": true
+      "default": "design"
     },
     {
       "type": "header",
@@ -414,7 +420,7 @@
       "max": 60,
       "step": 2,
       "unit": "px",
-      "default": 24
+      "default": 40
     },
     {
       "type": "range",
@@ -424,13 +430,13 @@
       "max": 6,
       "step": 1,
       "unit": "px",
-      "default": 0
+      "default": 2
     },
     {
       "type": "checkbox",
       "id": "shadow",
       "label": "t:settings.hard_shadow",
-      "default": false
+      "default": true
     },
     {
       "type": "range",
@@ -440,7 +446,7 @@
       "max": 140,
       "step": 4,
       "unit": "px",
-      "default": 72
+      "default": 100
     },
     {
       "type": "select",
@@ -665,7 +671,7 @@
           "label": "t:options.video_scroll.zoom"
         }
       ],
-      "default": "none"
+      "default": "grow"
     },
     {
       "type": "select",

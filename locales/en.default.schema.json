@@ -368,7 +368,8 @@
     "decoration": "Decoration",
     "card": "Card",
     "table": "Table",
-    "frame": "Frame"
+    "frame": "Frame",
+    "size": "Size"
   },
   "options": {
     "alignment": {
@@ -606,7 +607,8 @@
       "landscape_16_10": "Landscape (16:10)",
       "classic": "Classic (4:3)",
       "ultrawide": "Ultrawide (21:9)",
-      "portrait_4_5": "Portrait (4:5)"
+      "portrait_4_5": "Portrait (4:5)",
+      "design": "Landscape (theme)"
     },
     "sale_badge": {
       "percent": "Percentage saved",
@@ -828,6 +830,10 @@
       "top_right": "Top right",
       "bottom_left": "Bottom left",
       "bottom_right": "Bottom right"
+    },
+    "video_source": {
+      "uploaded": "Uploaded",
+      "external": "External URL"
     }
   },
   "sections": {
@@ -951,12 +957,10 @@
       "name": "Custom section",
       "presets": {
         "faq": "FAQ",
-        "hero": "Hero",
         "icons_with_text": "Icons with text",
         "image_with_text": "Image with text",
         "newsletter": "Newsletter",
-        "rich_text": "Rich text",
-        "video": "Video"
+        "rich_text": "Rich text"
       }
     },
     "slideshow": {
@@ -1373,7 +1377,7 @@
     "video_upload_info": "Plays first when set. Otherwise the MP4 link, then the YouTube or Vimeo link.",
     "video_mp4": "MP4 link",
     "video_mp4_info": "Link to an .mp4 file, for example from Content > Files.",
-    "video_url_info": "A YouTube video is set by default.",
+    "video_url_info": "Use a YouTube or Vimeo URL",
     "video_cover_info": "Shown until the video plays. Defaults to the video preview or the YouTube thumbnail.",
     "hard_shadow": "Shadow",
     "play_button_size": "Play button size",
@@ -1388,7 +1392,11 @@
     "controls_layout": "Controls position",
     "page_title_info": "Leave empty to show the page's own title.",
     "play_position": "Play button position",
-    "play_offset": "Play button offset"
+    "play_offset": "Play button offset",
+    "video_source": "Source",
+    "video_autoplay": "Video autoplay",
+    "video_autoplay_info": "Videos will be muted by default",
+    "video_looping": "Video looping"
   },
   "settings_schema": {
     "animations": {

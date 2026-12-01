@@ -1,7 +1,6 @@
 {% doc %}
-  Video block (public): a YouTube or Vimeo link, a Shopify-hosted video or an
-  MP4 file link. Source priority: uploaded video, then MP4 link, then the
-  YouTube/Vimeo link (a YouTube video is set by default).
+  Video block (public): a Shopify-hosted video, an MP4 file link or a YouTube/Vimeo
+  link, with the theme's play button.
 
   @example
   {% content_for 'block', type: 'video', id: 'video' %}
@@ -9,18 +8,6 @@
 
 {%- liquid
   assign s = block.settings
-  case s.ratio
-    when 'square'
-      assign ratio = '1'
-    when 'portrait'
-      assign ratio = '0.5625'
-    when 'landscape'
-      assign ratio = '1.6'
-    when 'classic'
-      assign ratio = '1.3333'
-    else
-      assign ratio = '1.7778'
-  endcase
 
   assign source = 'none'
   if s.video != blank
@@ -31,13 +18,36 @@
     assign source = s.video_url.type
   endif
 
+  case s.ratio
+    when 'square'
+      assign ratio = '1'
+    when 'portrait'
+      assign ratio = '0.5625'
+    when 'portrait_4_5'
+      assign ratio = '0.8'
+    when 'tall'
+      assign ratio = '0.75'
+    when 'landscape'
+      assign ratio = '1.6'
+    when 'classic'
+      assign ratio = '1.3333'
+    when 'ultrawide'
+      assign ratio = '2.3333'
+    when 'natural'
+      assign ratio = s.cover_image.aspect_ratio | default: s.video.preview_image.aspect_ratio | default: 1.7778
+    else
+      assign ratio = '1.7778'
+  endcase
+
   assign play_label = 'accessibility.play_video' | t
   assign title = s.description | default: play_label | escape
   assign effect = s.scroll_effect | default: 'none'
+  assign position = s.play_position | default: 'center' | replace: '_', '-'
 
   capture frame_style
     echo '--ratio: ' | append: ratio | append: '; --media-radius: ' | append: s.radius | append: 'px;'
     echo ' --video-border: ' | append: s.border_width | append: 'px; --play-size: ' | append: s.play_size | append: 'px;'
+    echo ' --play-offset: ' | append: s.play_offset | append: 'px;'
   endcapture
 -%}
 
@@ -64,35 +74,36 @@
   {%- case source -%}
     {%- when 'hosted' -%}
       {%- if s.autoplay -%}
-        {{ s.video | video_tag: autoplay: true, muted: true, loop: s.loop, playsinline: true, controls: s.controls, image_size: '1600x', preload: 'none' }}
+        {{ s.video | video_tag: autoplay: true, muted: true, loop: s.loop, playsinline: true, controls: s.controls, image_size: '1600x', preload: 'metadata' }}
       {%- else -%}
-        {{ s.video | video_tag: autoplay: true, controls: true, loop: s.loop, playsinline: true, image_size: '1600x' }}
+        {{ s.video | video_tag: controls: s.controls, loop: s.loop, playsinline: true, image_size: '1600x', preload: 'metadata' }}
       {%- endif -%}
     {%- when 'mp4' -%}
       <video
         src="{{ s.video_mp4 }}"
         playsinline
+        preload="metadata"
         {% if s.autoplay %}
-          autoplay muted {% if s.controls %}controls{% endif %}
-        {% else %}
-          autoplay controls
+          autoplay muted
+        {% endif %}
+        {% if s.controls %}
+          controls
         {% endif %}
         {% if s.loop %}
           loop
         {% endif %}
-        preload="metadata"
       ></video>
     {%- when 'youtube' -%}
       {%- liquid
-        assign query = 'autoplay=1&rel=0&playsinline=1'
+        assign query = 'enablejsapi=1&autoplay=1&rel=0&playsinline=1'
         if s.autoplay
           assign query = query | append: '&mute=1'
-          unless s.controls
-            assign query = query | append: '&controls=0'
-          endunless
-          if s.loop
-            assign query = query | append: '&loop=1&playlist=' | append: s.video_url.id
-          endif
+        endif
+        unless s.controls
+          assign query = query | append: '&controls=0'
+        endunless
+        if s.loop
+          assign query = query | append: '&loop=1&playlist=' | append: s.video_url.id
         endif
       -%}
       <iframe
@@ -103,7 +114,7 @@
       ></iframe>
     {%- when 'vimeo' -%}
       <iframe
-        src="https://player.vimeo.com/video/{{ s.video_url.id }}?autoplay=1&dnt=1{% if s.autoplay %}&muted=1&background={% if s.controls %}0{% else %}1{% endif %}{% if s.loop %}&loop=1{% endif %}{% endif %}"
+        src="https://player.vimeo.com/video/{{ s.video_url.id }}?autoplay=1&dnt=1&playsinline=1{% if s.autoplay %}&muted=1{% endif %}{% unless s.controls %}&controls=0{% endunless %}{% if s.loop %}&loop=1{% endif %}"
         title="{{ title }}"
         allow="autoplay; fullscreen; picture-in-picture"
         allowfullscreen
@@ -112,7 +123,7 @@
 {%- endcapture -%}
 
 <div
-  class="video-block spacing-style size-style"
+  class="video-block video-block--play-{{ position }} spacing-style size-style"
   style="{%- render 'spacing-style', settings: s -%} {% render 'size-style', settings: s %}"
   {% render 'animation-attributes', animation: s.animation, delay: s.animation_delay %}
   {{ block.shopify_attributes }}
@@ -121,23 +132,32 @@
     {%- if source == 'none' -%}
       <div class="media video-block__frame{% if s.shadow %} video-block__frame--shadow{% endif %}" style="{{ frame_style }}">
         {{ cover }}
-      </div>
-    {%- elsif s.autoplay -%}
-      <div class="media video-block__frame{% if s.shadow %} video-block__frame--shadow{% endif %}" style="{{ frame_style }}">
-        {{ player }}
+        <span class="video-block__play" aria-hidden="true">
+          <span class="deferred-media__icon">{% render 'icon', name: 'play' %}</span>
+        </span>
       </div>
     {%- else -%}
-      <deferred-media
-        class="media deferred-media video-block__frame{% if s.shadow %} video-block__frame--shadow{% endif %}"
+      <video-player
+        class="media video-block__frame{% if s.shadow %} video-block__frame--shadow{% endif %}"
         style="{{ frame_style }}"
+        data-host="{{ source }}"
+        {% if s.autoplay %}
+          data-autoplay data-loaded data-playing
+        {% endif %}
       >
-        {{ cover }}
-        <button class="deferred-media__button" type="button" data-load>
-          <span class="deferred-media__icon">{% render 'icon', name: 'play' %}</span>
-          <span class="visually-hidden">{{ title }}</span>
+        {%- if s.autoplay -%}
+          {{ player }}
+        {%- else -%}
+          {{ cover }}
+          <template>{{ player }}</template>
+        {%- endif -%}
+        <button class="video-block__play" type="button" ref="toggle" aria-label="{{ title }}">
+          <span class="deferred-media__icon">
+            {%- render 'icon', name: 'play' -%}
+            {%- render 'icon', name: 'pause' -%}
+          </span>
         </button>
-        <template>{{ player }}</template>
-      </deferred-media>
+      </video-player>
     {%- endif -%}
   </scroll-media>
 </div>
@@ -149,6 +169,7 @@
   }
 
   .video-block__frame {
+    position: relative;
     border: var(--video-border, 0px) solid var(--color-heading-stroke, currentColor);
     background-color: #000;
   }
@@ -158,18 +179,99 @@
   }
 
   .video-block__frame :is(video, iframe, .video-block__cover) {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
+    border: 0;
     object-fit: cover;
   }
 
-  .video-block__frame .deferred-media__icon {
+  video-player[data-loaded] > .video-block__cover {
+    display: none;
+  }
+
+  .video-block__play {
+    position: absolute;
+    z-index: 2;
+    display: grid;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+    translate: var(--play-shift, 0 0);
+    transition: opacity var(--duration-base) var(--ease-out);
+  }
+
+  span.video-block__play {
+    pointer-events: none;
+  }
+
+  .video-block__play .deferred-media__icon {
     width: var(--play-size, 4.5rem);
     height: var(--play-size, 4.5rem);
     --icon-size: calc(var(--play-size, 4.5rem) * 0.4);
   }
 
-  /* ---------- Scroll effects (progress: 0 entering → 1 centred) ---------- */
+  .video-block__play:is(:hover, :focus-visible) .deferred-media__icon {
+    scale: 1.08;
+  }
+
+  .video-block__play .icon {
+    grid-area: 1 / 1;
+  }
+
+  .video-block__play .icon--pause,
+  video-player[data-playing] .video-block__play .icon--play {
+    display: none;
+  }
+
+  video-player[data-playing] .video-block__play .icon--pause {
+    display: block;
+  }
+
+  video-player[data-playing] .video-block__play {
+    opacity: 0;
+  }
+
+  video-player[data-playing]:is(:hover, :focus-within) .video-block__play {
+    opacity: 1;
+  }
+
+  .video-block--play-center .video-block__play {
+    --play-shift: -50% -50%;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+  }
+
+  .video-block--play-top-left .video-block__play {
+    inset-block-start: var(--play-offset, 1.5rem);
+    inset-inline-start: var(--play-offset, 1.5rem);
+  }
+
+  .video-block--play-top-right .video-block__play {
+    inset-block-start: var(--play-offset, 1.5rem);
+    inset-inline-end: var(--play-offset, 1.5rem);
+  }
+
+  .video-block--play-bottom-left .video-block__play {
+    inset-block-end: var(--play-offset, 1.5rem);
+    inset-inline-start: var(--play-offset, 1.5rem);
+  }
+
+  .video-block--play-bottom-right .video-block__play {
+    inset-block-end: var(--play-offset, 1.5rem);
+    inset-inline-end: var(--play-offset, 1.5rem);
+  }
+
+  @media (max-width: 749px) {
+    .video-block__play .deferred-media__icon {
+      width: calc(var(--play-size, 4.5rem) * 0.8);
+      height: calc(var(--play-size, 4.5rem) * 0.8);
+    }
+  }
+
   .video-block__stage[data-effect='grow'] {
     scale: calc(0.8 + 0.2 * var(--progress, 1));
   }
@@ -244,6 +346,10 @@
       "label": "t:settings.aspect_ratio",
       "options": [
         {
+          "value": "natural",
+          "label": "t:options.ratio.natural"
+        },
+        {
           "value": "wide",
           "label": "t:options.ratio.wide"
         },
@@ -256,8 +362,20 @@
           "label": "t:options.ratio.classic"
         },
         {
+          "value": "ultrawide",
+          "label": "t:options.ratio.ultrawide"
+        },
+        {
           "value": "square",
           "label": "t:options.ratio.square"
+        },
+        {
+          "value": "portrait_4_5",
+          "label": "t:options.ratio.portrait_4_5"
+        },
+        {
+          "value": "tall",
+          "label": "t:options.ratio.tall"
         },
         {
           "value": "portrait",
@@ -323,6 +441,45 @@
       "step": 4,
       "unit": "px",
       "default": 72
+    },
+    {
+      "type": "select",
+      "id": "play_position",
+      "label": "t:settings.play_position",
+      "options": [
+        {
+          "value": "center",
+          "label": "t:options.play_position.center"
+        },
+        {
+          "value": "top_left",
+          "label": "t:options.play_position.top_left"
+        },
+        {
+          "value": "top_right",
+          "label": "t:options.play_position.top_right"
+        },
+        {
+          "value": "bottom_left",
+          "label": "t:options.play_position.bottom_left"
+        },
+        {
+          "value": "bottom_right",
+          "label": "t:options.play_position.bottom_right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "range",
+      "id": "play_offset",
+      "label": "t:settings.play_offset",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 24,
+      "visible_if": "{{ block.settings.play_position != 'center' }}"
     },
     {
       "type": "header",

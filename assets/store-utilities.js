@@ -93,6 +93,62 @@ class DeferredMedia extends Component {
   }
 }
 
+class VideoPlayer extends Component {
+  mount() {
+    this.listen(this.refs.toggle, 'click', () => this.toggle());
+    const media = this.#media;
+    if (media instanceof HTMLVideoElement) this.#watch(media);
+  }
+
+  get #media() {
+    return /** @type {HTMLVideoElement | HTMLIFrameElement | null} */ (this.querySelector(':scope > video, :scope > iframe'));
+  }
+
+  toggle() {
+    if (!this.hasAttribute('data-loaded')) {
+      this.#load();
+      return;
+    }
+    const media = this.#media;
+    const play = !this.hasAttribute('data-playing');
+    if (media instanceof HTMLVideoElement) {
+      if (play) media.play().catch(() => {});
+      else media.pause();
+      return;
+    }
+    if (media instanceof HTMLIFrameElement) {
+      const message =
+        this.dataset.host === 'vimeo'
+          ? { method: play ? 'play' : 'pause' }
+          : { event: 'command', func: play ? 'playVideo' : 'pauseVideo', args: [] };
+      media.contentWindow?.postMessage(JSON.stringify(message), '*');
+      this.toggleAttribute('data-playing', play);
+    }
+  }
+
+  #load() {
+    const template = this.querySelector('template');
+    if (!template) return;
+    this.setAttribute('data-loaded', '');
+    this.prepend(document.importNode(template.content, true));
+    const media = this.#media;
+    if (media instanceof HTMLVideoElement) {
+      this.#watch(media);
+      media.play().catch(() => {});
+    } else {
+      this.setAttribute('data-playing', '');
+    }
+  }
+
+  /** @param {HTMLVideoElement} video */
+  #watch(video) {
+    this.listen(video, 'play', () => this.setAttribute('data-playing', ''));
+    this.listen(video, 'pause', () => this.removeAttribute('data-playing'));
+    this.listen(video, 'ended', () => this.removeAttribute('data-playing'));
+    this.toggleAttribute('data-playing', !video.paused);
+  }
+}
+
 class ShareCopy extends Component {
   /** @type {number | undefined} */
   #timer;
@@ -134,5 +190,6 @@ defineElement('localization-form', LocalizationForm);
 defineElement('pickup-availability', PickupAvailability);
 defineElement('address-form', AddressForm);
 defineElement('deferred-media', DeferredMedia);
+defineElement('video-player', VideoPlayer);
 defineElement('marquee-banner', MarqueeBanner);
 defineElement('share-copy', ShareCopy);

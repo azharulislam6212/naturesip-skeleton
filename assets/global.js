@@ -30,6 +30,7 @@ const REGISTRY = {
   'pickup-availability': { module: '@theme/store-utilities', load: 'visible' },
   'address-form': { module: '@theme/store-utilities', load: 'visible' },
   'deferred-media': { module: '@theme/store-utilities', load: 'interaction' },
+  'video-player': { module: '@theme/store-utilities', load: 'visible' },
   'marquee-banner': { module: '@theme/store-utilities', load: 'interaction' },
   'share-copy': { module: '@theme/store-utilities', load: 'visible' },
   'hero-slideshow': { module: '@theme/hero-slideshow', load: 'eager' },

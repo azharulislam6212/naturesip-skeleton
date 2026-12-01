@@ -604,7 +604,9 @@
       "theme": "Theme default",
       "tall": "Tall (3:4)",
       "landscape_16_10": "Landscape (16:10)",
-      "classic": "Classic (4:3)"
+      "classic": "Classic (4:3)",
+      "ultrawide": "Ultrawide (21:9)",
+      "portrait_4_5": "Portrait (4:5)"
     },
     "sale_badge": {
       "percent": "Percentage saved",
@@ -819,6 +821,13 @@
     "controls_layout": {
       "bar": "Bar under the slides",
       "side": "Scrollbar on the side, arrows centered"
+    },
+    "play_position": {
+      "center": "Center",
+      "top_left": "Top left",
+      "top_right": "Top right",
+      "bottom_left": "Bottom left",
+      "bottom_right": "Bottom right"
     }
   },
   "sections": {
@@ -1377,7 +1386,9 @@
     "framed_slideshow_info": "Inset with rounded corners, an outline and a shadow.",
     "frame_inset": "Space around",
     "controls_layout": "Controls position",
-    "page_title_info": "Leave empty to show the page's own title."
+    "page_title_info": "Leave empty to show the page's own title.",
+    "play_position": "Play button position",
+    "play_offset": "Play button offset"
   },
   "settings_schema": {
     "animations": {

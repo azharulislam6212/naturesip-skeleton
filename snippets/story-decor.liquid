@@ -1,0 +1,32 @@
+{% doc %}
+  Floating decoration image for the Story line section. With `tint` the
+  image becomes a mask filled with the accent gradient.
+
+  @param {object} image - Image object; renders nothing when blank.
+  @param {string} [class] - Extra class names.
+  @param {boolean} [tint] - Fill the image shape with the accent gradient.
+  @param {number} [width] - Width in px. Default: 160.
+  @param {number} [x] - Left position in % of the panel.
+  @param {number} [y] - Top position in % of the panel.
+
+  @example
+  {% render 'story-decor', image: block.settings.decor, tint: true, x: 30, y: 8 %}
+{% enddoc %}
+
+{%- if image != blank -%}
+  <span
+    class="story-decor{% if tint %} story-decor--tint{% endif %}{% if class != blank %} {{ class }}{% endif %}"
+    style="
+      --decor-width: {{ width | default: 160 }};
+      --decor-ratio: {{ image.aspect_ratio | default: 1.25 }};
+      {%- if x != blank %} --decor-x: {{ x }}%;{% endif -%}
+      {%- if y != blank %} --decor-y: {{ y }}%;{% endif -%}
+      {%- if tint %} --decor-mask: url('{{ image | image_url: width: 400 }}');{% endif -%}
+    "
+    aria-hidden="true"
+  >
+    {%- unless tint -%}
+      {% render 'image', image: image, alt: '', sizes: '200px', max_width: 400 %}
+    {%- endunless -%}
+  </span>
+{%- endif -%}

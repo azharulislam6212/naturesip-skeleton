@@ -1,0 +1,154 @@
+{% doc %}
+  Closing panel of the Story line timeline: a row of feature cards with an
+  icon marker where the dotted path ends.
+
+  @example
+  {% content_for 'block', type: '_story-features', id: 'features' %}
+{% enddoc %}
+
+{%- assign s = block.settings -%}
+<div class="story-panel story-features" {{ block.shopify_attributes }}>
+  <div class="story-features__cards" {% render 'animation-attributes', animation: 'none', stagger: true %}>
+    {% content_for 'blocks' %}
+  </div>
+
+  {% render 'story-decor', image: s.decor, tint: s.decor_tint, width: s.decor_width, x: s.decor_x, y: s.decor_y %}
+  {% render 'story-marker', icon: s.marker_icon, image: s.marker_image, end: true %}
+</div>
+
+{% schema %}
+{
+  "name": "t:blocks.story_features.name",
+  "tag": null,
+  "blocks": [
+    {
+      "type": "_story-card"
+    }
+  ],
+  "settings": [
+    {
+      "type": "select",
+      "id": "marker_icon",
+      "label": "t:blocks.story_features.settings.marker_icon.label",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:options.icon.none"
+        },
+        {
+          "value": "leaf",
+          "label": "t:options.icon.leaf"
+        },
+        {
+          "value": "bolt",
+          "label": "t:options.icon.bolt"
+        },
+        {
+          "value": "drop",
+          "label": "t:options.icon.drop"
+        },
+        {
+          "value": "heart",
+          "label": "t:options.icon.heart"
+        },
+        {
+          "value": "shield",
+          "label": "t:options.icon.shield"
+        },
+        {
+          "value": "sparkle",
+          "label": "t:options.icon.sparkle"
+        },
+        {
+          "value": "sun",
+          "label": "t:options.icon.sun"
+        },
+        {
+          "value": "star",
+          "label": "t:options.icon.star"
+        },
+        {
+          "value": "check",
+          "label": "t:options.icon.check"
+        },
+        {
+          "value": "gift",
+          "label": "t:options.icon.gift"
+        }
+      ],
+      "default": "sparkle"
+    },
+    {
+      "type": "image_picker",
+      "id": "marker_image",
+      "label": "t:blocks.story_features.settings.marker_image.label"
+    },
+    {
+      "type": "header",
+      "content": "t:headers.decoration"
+    },
+    {
+      "type": "image_picker",
+      "id": "decor",
+      "label": "t:settings.decor_image"
+    },
+    {
+      "type": "checkbox",
+      "id": "decor_tint",
+      "label": "t:blocks.story_step.settings.decor_tint.label",
+      "default": false,
+      "visible_if": "{{ block.settings.decor != blank }}"
+    },
+    {
+      "type": "range",
+      "id": "decor_width",
+      "label": "t:settings.decor_width",
+      "min": 60,
+      "max": 300,
+      "step": 4,
+      "unit": "px",
+      "default": 140,
+      "visible_if": "{{ block.settings.decor != blank }}"
+    },
+    {
+      "type": "range",
+      "id": "decor_x",
+      "label": "t:blocks.story_step.settings.decor_x.label",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 58,
+      "visible_if": "{{ block.settings.decor != blank }}"
+    },
+    {
+      "type": "range",
+      "id": "decor_y",
+      "label": "t:blocks.story_step.settings.decor_y.label",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 16,
+      "visible_if": "{{ block.settings.decor != blank }}"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.story_features.name",
+      "blocks": {
+        "card_1": {
+          "type": "_story-card"
+        },
+        "card_2": {
+          "type": "_story-card"
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2"
+      ]
+    }
+  ]
+}
+{% endschema %}

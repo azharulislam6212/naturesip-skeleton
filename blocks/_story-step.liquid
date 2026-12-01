@@ -1,0 +1,192 @@
+{% doc %}
+  One milestone of the Story line timeline: nested text blocks beside a
+  round image, with its marker on the dotted path below.
+
+  @example
+  {% content_for 'block', type: '_story-step', id: 'step' %}
+{% enddoc %}
+
+{%- assign s = block.settings -%}
+<div class="story-panel story-step" {{ block.shopify_attributes }}>
+  <div class="story-step__content">
+    {% content_for 'blocks' %}
+  </div>
+
+  <div class="story-step__media" {% render 'animation-attributes', animation: s.animation, image: true %}>
+    {% render 'image', image: s.image, alt: s.image.alt, sizes: '(min-width: 750px) 400px, 60vw', max_width: 800, class: 'story-step__image' %}
+  </div>
+
+  {% render 'story-decor', image: s.decor, tint: s.decor_tint, width: s.decor_width, x: s.decor_x, y: s.decor_y %}
+  {% render 'story-marker', label: s.marker %}
+</div>
+
+{% schema %}
+{
+  "name": "t:blocks.story_step.name",
+  "tag": null,
+  "blocks": [
+    {
+      "type": "heading"
+    },
+    {
+      "type": "text"
+    },
+    {
+      "type": "button"
+    },
+    {
+      "type": "spacer"
+    }
+  ],
+  "settings": [
+    {
+      "type": "text",
+      "id": "marker",
+      "label": "t:blocks.story_step.settings.marker.label",
+      "info": "t:blocks.story_step.settings.marker.info",
+      "default": "2021"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:settings.image"
+    },
+    {
+      "type": "select",
+      "id": "animation",
+      "label": "t:settings.animation",
+      "options": [
+        {
+          "value": "theme",
+          "label": "t:options.animation.theme"
+        },
+        {
+          "value": "none",
+          "label": "t:options.animation.none"
+        },
+        {
+          "value": "fade",
+          "label": "t:options.animation.fade"
+        },
+        {
+          "value": "zoom",
+          "label": "t:options.animation.zoom"
+        },
+        {
+          "value": "fade-up",
+          "label": "t:options.animation.fade_up"
+        },
+        {
+          "value": "blur",
+          "label": "t:options.animation.blur"
+        }
+      ],
+      "default": "zoom"
+    },
+    {
+      "type": "header",
+      "content": "t:headers.decoration"
+    },
+    {
+      "type": "image_picker",
+      "id": "decor",
+      "label": "t:settings.decor_image"
+    },
+    {
+      "type": "checkbox",
+      "id": "decor_tint",
+      "label": "t:blocks.story_step.settings.decor_tint.label",
+      "default": true,
+      "visible_if": "{{ block.settings.decor != blank }}"
+    },
+    {
+      "type": "range",
+      "id": "decor_width",
+      "label": "t:settings.decor_width",
+      "min": 60,
+      "max": 300,
+      "step": 4,
+      "unit": "px",
+      "default": 140,
+      "visible_if": "{{ block.settings.decor != blank }}"
+    },
+    {
+      "type": "range",
+      "id": "decor_x",
+      "label": "t:blocks.story_step.settings.decor_x.label",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 32,
+      "visible_if": "{{ block.settings.decor != blank }}"
+    },
+    {
+      "type": "range",
+      "id": "decor_y",
+      "label": "t:blocks.story_step.settings.decor_y.label",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 9,
+      "visible_if": "{{ block.settings.decor != blank }}"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.story_step.name",
+      "blocks": {
+        "year": {
+          "type": "heading",
+          "settings": {
+            "heading": "2021",
+            "tag": "p",
+            "type_preset": "custom",
+            "custom_font": "heading",
+            "custom_size": 32,
+            "custom_size_mobile": 24,
+            "custom_line_height": "tight",
+            "text_color": "gradient",
+            "gradient": "linear-gradient(270deg, #DA498D 0%, #F22887 100%)",
+            "text_animation": "none"
+          }
+        },
+        "title": {
+          "type": "heading",
+          "settings": {
+            "heading": "t:defaults.story_step_title",
+            "tag": "h3",
+            "type_preset": "custom",
+            "custom_font": "heading",
+            "custom_size": 40,
+            "custom_size_mobile": 28,
+            "custom_line_height": "snug",
+            "text_color": "gradient",
+            "gradient": "linear-gradient(270deg, #640D5F 0%, #67196F 54%, #69247C 100%)",
+            "text_animation": "none"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "t:defaults.story_step_text",
+            "type_preset": "custom",
+            "custom_font": "body",
+            "custom_size": 18,
+            "custom_size_mobile": 16,
+            "custom_line_height": "relaxed",
+            "padding_top": 16,
+            "padding_top_mobile": 8
+          }
+        }
+      },
+      "block_order": [
+        "year",
+        "title",
+        "text"
+      ]
+    }
+  ]
+}
+{% endschema %}

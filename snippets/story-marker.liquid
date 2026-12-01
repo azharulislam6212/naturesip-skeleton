@@ -1,0 +1,28 @@
+{% doc %}
+  Timeline marker for the Story line section: a dashed ring holding a label
+  or an icon, followed by the dotted path to the next marker.
+
+  @param {string} [label] - Text inside the ring, such as a year.
+  @param {string} [icon] - Theme icon name, used when there is no label or image.
+  @param {object} [image] - Custom icon image.
+  @param {boolean} [end] - The path stops with an end dot instead of running on.
+
+  @example
+  {% render 'story-marker', label: block.settings.marker %}
+{% enddoc %}
+
+<div class="story-marker{% if end %} story-marker--end{% endif %}" aria-hidden="true">
+  <span class="story-marker__dot">
+    <svg class="story-marker__ring" viewBox="0 0 120 120" focusable="false">
+      <circle cx="60" cy="60" r="58" />
+    </svg>
+    {%- if label != blank -%}
+      <span class="story-marker__label">{{ label | escape }}</span>
+    {%- elsif image != blank -%}
+      {% render 'image', image: image, alt: '', sizes: '48px', max_width: 120, class: 'story-marker__icon' %}
+    {%- elsif icon != blank and icon != 'none' -%}
+      {% render 'icon', name: icon, class: 'story-marker__icon' %}
+    {%- endif -%}
+  </span>
+  <span class="story-marker__path"></span>
+</div>

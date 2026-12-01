@@ -1,0 +1,84 @@
+{% doc %}
+  Feature card for the Story line section: warm gradient tile holding an
+  icon, a heading and a text as nested blocks.
+
+  @example
+  {% content_for 'block', type: '_story-card', id: 'card' %}
+{% enddoc %}
+
+<div class="story-card" {{ block.shopify_attributes }}>
+  {% content_for 'blocks' %}
+</div>
+
+{% schema %}
+{
+  "name": "t:blocks.story_card.name",
+  "tag": null,
+  "blocks": [
+    {
+      "type": "icon"
+    },
+    {
+      "type": "heading"
+    },
+    {
+      "type": "text"
+    },
+    {
+      "type": "button"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.story_card.name",
+      "blocks": {
+        "icon": {
+          "type": "icon",
+          "settings": {
+            "icon": "leaf",
+            "size_preset": "custom",
+            "size": 36,
+            "use_custom_color": true,
+            "color": "#69247C",
+            "animation": "none"
+          }
+        },
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "t:defaults.story_card_title",
+            "tag": "h4",
+            "type_preset": "custom",
+            "custom_font": "heading",
+            "custom_size": 20,
+            "custom_size_mobile": 18,
+            "custom_line_height": "snug",
+            "custom_letter_spacing": 4,
+            "custom_case": "uppercase",
+            "animation": "none",
+            "text_animation": "none"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "t:defaults.story_card_text",
+            "type_preset": "custom",
+            "custom_font": "body",
+            "custom_size": 14,
+            "custom_size_mobile": 14,
+            "custom_line_height": "relaxed",
+            "custom_case": "uppercase",
+            "animation": "none"
+          }
+        }
+      },
+      "block_order": [
+        "icon",
+        "heading",
+        "text"
+      ]
+    }
+  ]
+}
+{% endschema %}

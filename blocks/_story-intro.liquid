@@ -1,0 +1,139 @@
+{% doc %}
+  Opening panel of the Story line section. Starts on the heading and the
+  opening image, then swaps to the text blocks and the main image as the
+  visitor scrolls.
+
+  @example
+  {% content_for 'block', type: '_story-intro', id: 'intro' %}
+{% enddoc %}
+
+{%- assign s = block.settings -%}
+<div class="story-panel story-intro" {{ block.shopify_attributes }}>
+  <div class="story-intro__copy">
+    <div class="story-intro__title">
+      {% content_for 'block', type: 'heading', id: 'title' %}
+    </div>
+    <div class="story-intro__content">
+      {% content_for 'blocks' %}
+    </div>
+  </div>
+
+  <div class="story-intro__frame">
+    {% render 'image', image: s.image, alt: s.image.alt, sizes: '(min-width: 750px) 45vw, 90vw', class: 'story-intro__image' %}
+    {%- if s.image_start != blank -%}
+      {% render 'image', image: s.image_start, sizes: '(min-width: 750px) 45vw, 90vw', eager: true, class: 'story-intro__image story-intro__image--start' %}
+    {%- endif -%}
+  </div>
+
+  {% render 'story-decor', image: s.decor_start, tint: s.decor_tint, width: 168, class: 'story-decor--start' %}
+  {% render 'story-decor', image: s.decor_corner, width: 140, class: 'story-decor--corner' %}
+  {% render 'story-decor', image: s.decor_end, width: 176, class: 'story-decor--end' %}
+</div>
+
+{% schema %}
+{
+  "name": "t:blocks.story_intro.name",
+  "tag": null,
+  "blocks": [
+    {
+      "type": "text"
+    },
+    {
+      "type": "heading"
+    },
+    {
+      "type": "button"
+    },
+    {
+      "type": "spacer"
+    }
+  ],
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:headers.image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_start",
+      "label": "t:blocks.story_intro.settings.image_start.label",
+      "info": "t:blocks.story_intro.settings.image_start.info"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:blocks.story_intro.settings.image.label"
+    },
+    {
+      "type": "header",
+      "content": "t:headers.decoration"
+    },
+    {
+      "type": "image_picker",
+      "id": "decor_start",
+      "label": "t:blocks.story_intro.settings.decor_start.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "decor_corner",
+      "label": "t:blocks.story_intro.settings.decor_corner.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "decor_end",
+      "label": "t:blocks.story_intro.settings.decor_end.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "decor_tint",
+      "label": "t:blocks.story_intro.settings.decor_tint.label",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.story_intro.name",
+      "blocks": {
+        "title": {
+          "type": "heading",
+          "static": true,
+          "settings": {
+            "heading": "t:defaults.story_title",
+            "tag": "h2",
+            "type_preset": "custom",
+            "custom_font": "heading",
+            "custom_size": 72,
+            "custom_size_mobile": 40,
+            "custom_line_height": "normal",
+            "custom_case": "uppercase",
+            "text_color": "gradient",
+            "stroke": true,
+            "shadow": true,
+            "shadow_offset": 2,
+            "animation": "none",
+            "text_animation": "none"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "t:defaults.story_intro_text",
+            "type_preset": "custom",
+            "custom_font": "body",
+            "custom_size": 30,
+            "custom_size_mobile": 18,
+            "custom_line_height": "relaxed",
+            "custom_case": "uppercase",
+            "max_width_preset": "custom",
+            "max_width": 540,
+            "animation": "none"
+          }
+        }
+      },
+      "block_order": [
+        "text"
+      ]
+    }
+  ]
+}
+{% endschema %}

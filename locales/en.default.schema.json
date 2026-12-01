@@ -276,6 +276,62 @@
     },
     "page_title": {
       "name": "Page title"
+    },
+    "story_intro": {
+      "name": "Intro",
+      "settings": {
+        "image_start": {
+          "label": "Opening image",
+          "info": "Shown with the heading, then replaced by the main image on scroll."
+        },
+        "image": {
+          "label": "Main image"
+        },
+        "decor_start": {
+          "label": "Decoration beside heading"
+        },
+        "decor_corner": {
+          "label": "Decoration on image corner"
+        },
+        "decor_end": {
+          "label": "Decoration below text"
+        },
+        "decor_tint": {
+          "label": "Tint decorations with accent gradient"
+        }
+      }
+    },
+    "story_step": {
+      "name": "Milestone",
+      "settings": {
+        "marker": {
+          "label": "Marker label",
+          "info": "Short text in the timeline circle, such as a year."
+        },
+        "decor_x": {
+          "label": "Decoration horizontal position"
+        },
+        "decor_y": {
+          "label": "Decoration vertical position"
+        },
+        "decor_tint": {
+          "label": "Tint decoration with accent gradient"
+        }
+      }
+    },
+    "story_features": {
+      "name": "Feature cards",
+      "settings": {
+        "marker_icon": {
+          "label": "Marker icon"
+        },
+        "marker_image": {
+          "label": "Custom marker icon"
+        }
+      }
+    },
+    "story_card": {
+      "name": "Card"
     }
   },
   "categories": {
@@ -334,7 +390,13 @@
     "text": "<p>Share details about your brand, a product or a promotion. Use <em>italic</em> to highlight words.</p>",
     "them_label": "Others",
     "us_label": "Our brand",
-    "view_all": "View all"
+    "view_all": "View all",
+    "story_title": "The story behind our success",
+    "story_intro_text": "<p>Every great company has a story worth telling. Ours began with a vision to make a difference, and over the years, that vision has grown into a journey filled with challenges, achievements, and countless memories.</p>",
+    "story_step_title": "Milestone title",
+    "story_step_text": "<p>Share what happened in this chapter of your story and why it mattered to your customers.</p>",
+    "story_card_title": "Natural ingredients",
+    "story_card_text": "<p>Made with only the finest natural ingredients for a clean, health conscious energy boost.</p>"
   },
   "headers": {
     "actions": "Actions",
@@ -805,7 +867,8 @@
       "color_burn": "Color burn",
       "luminosity": "Luminosity",
       "overlay": "Overlay",
-      "soft_light": "Soft light"
+      "soft_light": "Soft light",
+      "screen": "Screen"
     },
     "wave_layer": {
       "none": "None",
@@ -1057,6 +1120,19 @@
     },
     "video": {
       "name": "Video"
+    },
+    "story_line": {
+      "name": "Story line",
+      "settings": {
+        "scroll_length": {
+          "label": "Scroll length",
+          "info": "How far visitors scroll to move through the whole story."
+        },
+        "background_gradient": {
+          "label": "Background gradient",
+          "info": "Leave empty to use the color scheme background."
+        }
+      }
     }
   },
   "settings": {

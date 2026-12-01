@@ -36,6 +36,7 @@ const REGISTRY = {
   'hero-slideshow': { module: '@theme/hero-slideshow', load: 'eager' },
   'scroll-media': { module: '@theme/scroll-media', load: 'visible' },
   'image-sequence': { module: '@theme/scroll-media', load: 'visible' },
+  'story-line': { module: '@theme/story-line', load: 'eager' },
 };
 
 /** @type {Map<string, Promise<unknown>>} */

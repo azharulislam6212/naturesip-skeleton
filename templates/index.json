@@ -4448,6 +4448,339 @@
         "shape_bottom": "none",
         "shape_size": "medium"
       }
+    },
+    "story_line": {
+      "type": "story-line",
+      "blocks": {
+        "intro": {
+          "type": "_story-intro",
+          "blocks": {
+            "title": {
+              "type": "heading",
+              "static": true,
+              "settings": {
+                "heading": "The story behind our success",
+                "tag": "h2",
+                "type_preset": "custom",
+                "custom_font": "heading",
+                "custom_size": 72,
+                "custom_size_mobile": 40,
+                "custom_line_height": "normal",
+                "custom_case": "uppercase",
+                "text_color": "gradient",
+                "stroke": true,
+                "shadow": true,
+                "shadow_offset": 2,
+                "animation": "none",
+                "text_animation": "none"
+              }
+            },
+            "text": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Every great company has a story worth telling. Ours began with a vision to make a difference, and over the years, that vision has grown into a journey filled with challenges, achievements, and countless memories.</p>",
+                "type_preset": "custom",
+                "custom_font": "body",
+                "custom_size": 30,
+                "custom_size_mobile": 18,
+                "custom_line_height": "relaxed",
+                "custom_case": "uppercase",
+                "max_width_preset": "custom",
+                "max_width": 540,
+                "animation": "none"
+              }
+            }
+          },
+          "block_order": [
+            "text"
+          ]
+        },
+        "step_1": {
+          "type": "_story-step",
+          "settings": {
+            "marker": "2021"
+          },
+          "blocks": {
+            "year": {
+              "type": "heading",
+              "settings": {
+                "heading": "2021",
+                "tag": "p",
+                "type_preset": "custom",
+                "custom_font": "heading",
+                "custom_size": 32,
+                "custom_size_mobile": 24,
+                "custom_line_height": "tight",
+                "text_color": "gradient",
+                "gradient": "linear-gradient(270deg, #DA498D 0%, #F22887 100%)",
+                "text_animation": "none"
+              }
+            },
+            "title": {
+              "type": "heading",
+              "settings": {
+                "heading": "Sustained Energy",
+                "tag": "h3",
+                "type_preset": "custom",
+                "custom_font": "heading",
+                "custom_size": 40,
+                "custom_size_mobile": 28,
+                "custom_line_height": "snug",
+                "text_color": "gradient",
+                "gradient": "linear-gradient(270deg, #640D5F 0%, #67196F 54%, #69247C 100%)",
+                "text_animation": "none"
+              }
+            },
+            "text": {
+              "type": "text",
+              "settings": {
+                "text": "<p>NatureSip was born from a simple idea: pure, natural refreshment without artificial additives.</p><p>Starting from a small kitchen experiment, our founders crafted the first batch of naturally infused drinks using fresh fruits and herbs, driven by a passion for healthier choices.</p>",
+                "type_preset": "custom",
+                "custom_font": "body",
+                "custom_size": 18,
+                "custom_size_mobile": 16,
+                "custom_line_height": "relaxed",
+                "padding_top": 16,
+                "padding_top_mobile": 8
+              }
+            }
+          },
+          "block_order": [
+            "year",
+            "title",
+            "text"
+          ]
+        },
+        "step_2": {
+          "type": "_story-step",
+          "settings": {
+            "marker": "2022"
+          },
+          "blocks": {
+            "year": {
+              "type": "heading",
+              "settings": {
+                "heading": "2022",
+                "tag": "p",
+                "type_preset": "custom",
+                "custom_font": "heading",
+                "custom_size": 32,
+                "custom_size_mobile": 24,
+                "custom_line_height": "tight",
+                "text_color": "gradient",
+                "gradient": "linear-gradient(270deg, #DA498D 0%, #F22887 100%)",
+                "text_animation": "none"
+              }
+            },
+            "title": {
+              "type": "heading",
+              "settings": {
+                "heading": "Growing Roots",
+                "tag": "h3",
+                "type_preset": "custom",
+                "custom_font": "heading",
+                "custom_size": 40,
+                "custom_size_mobile": 28,
+                "custom_line_height": "snug",
+                "text_color": "gradient",
+                "gradient": "linear-gradient(270deg, #640D5F 0%, #67196F 54%, #69247C 100%)",
+                "text_animation": "none"
+              }
+            },
+            "text": {
+              "type": "text",
+              "settings": {
+                "text": "<p>NatureSip expanded its recipes and packaging, partnering with local farms to source the freshest natural ingredients.</p><p>This year marked our official entry into the market, reaching hundreds of happy customers who fell in love with our clean, honest taste.</p>",
+                "type_preset": "custom",
+                "custom_font": "body",
+                "custom_size": 18,
+                "custom_size_mobile": 16,
+                "custom_line_height": "relaxed",
+                "padding_top": 16,
+                "padding_top_mobile": 8
+              }
+            }
+          },
+          "block_order": [
+            "year",
+            "title",
+            "text"
+          ]
+        },
+        "step_3": {
+          "type": "_story-step",
+          "settings": {
+            "marker": "2023"
+          },
+          "blocks": {
+            "year": {
+              "type": "heading",
+              "settings": {
+                "heading": "2023",
+                "tag": "p",
+                "type_preset": "custom",
+                "custom_font": "heading",
+                "custom_size": 32,
+                "custom_size_mobile": 24,
+                "custom_line_height": "tight",
+                "text_color": "gradient",
+                "gradient": "linear-gradient(270deg, #DA498D 0%, #F22887 100%)",
+                "text_animation": "none"
+              }
+            },
+            "title": {
+              "type": "heading",
+              "settings": {
+                "heading": "Refreshing The Future",
+                "tag": "h3",
+                "type_preset": "custom",
+                "custom_font": "heading",
+                "custom_size": 40,
+                "custom_size_mobile": 28,
+                "custom_line_height": "snug",
+                "text_color": "gradient",
+                "gradient": "linear-gradient(270deg, #640D5F 0%, #67196F 54%, #69247C 100%)",
+                "text_animation": "none"
+              }
+            },
+            "text": {
+              "type": "text",
+              "settings": {
+                "text": "<p>NatureSip became a trusted name for natural, preservative-free beverages.</p><p>We introduced new flavors, upgraded our sustainable packaging, and built a loyal community of health-conscious customers — all while staying true to our core promise: nature in every sip.</p>",
+                "type_preset": "custom",
+                "custom_font": "body",
+                "custom_size": 18,
+                "custom_size_mobile": 16,
+                "custom_line_height": "relaxed",
+                "padding_top": 16,
+                "padding_top_mobile": 8
+              }
+            }
+          },
+          "block_order": [
+            "year",
+            "title",
+            "text"
+          ]
+        },
+        "features": {
+          "type": "_story-features",
+          "blocks": {
+            "card_1": {
+              "type": "_story-card",
+              "blocks": {
+                "icon": {
+                  "type": "icon",
+                  "settings": {
+                    "icon": "leaf",
+                    "size_preset": "custom",
+                    "size": 36,
+                    "use_custom_color": true,
+                    "color": "#69247C",
+                    "animation": "none"
+                  }
+                },
+                "heading": {
+                  "type": "heading",
+                  "settings": {
+                    "heading": "Natural Ingredients",
+                    "tag": "h4",
+                    "type_preset": "custom",
+                    "custom_font": "heading",
+                    "custom_size": 20,
+                    "custom_size_mobile": 18,
+                    "custom_line_height": "snug",
+                    "custom_letter_spacing": 4,
+                    "custom_case": "uppercase",
+                    "animation": "none",
+                    "text_animation": "none"
+                  }
+                },
+                "text": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Made with only the finest natural ingredients for a clean, health conscious energy boost.</p>",
+                    "type_preset": "custom",
+                    "custom_font": "body",
+                    "custom_size": 14,
+                    "custom_size_mobile": 14,
+                    "custom_line_height": "relaxed",
+                    "custom_case": "uppercase",
+                    "animation": "none"
+                  }
+                }
+              },
+              "block_order": [
+                "icon",
+                "heading",
+                "text"
+              ]
+            },
+            "card_2": {
+              "type": "_story-card",
+              "blocks": {
+                "icon": {
+                  "type": "icon",
+                  "settings": {
+                    "icon": "drop",
+                    "size_preset": "custom",
+                    "size": 36,
+                    "use_custom_color": true,
+                    "color": "#69247C",
+                    "animation": "none"
+                  }
+                },
+                "heading": {
+                  "type": "heading",
+                  "settings": {
+                    "heading": "No Added Sugar",
+                    "tag": "h4",
+                    "type_preset": "custom",
+                    "custom_font": "heading",
+                    "custom_size": 20,
+                    "custom_size_mobile": 18,
+                    "custom_line_height": "snug",
+                    "custom_letter_spacing": 4,
+                    "custom_case": "uppercase",
+                    "animation": "none",
+                    "text_animation": "none"
+                  }
+                },
+                "text": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Enjoy the refreshing taste without the guilt of added sugars or artificial sweeteners.</p>",
+                    "type_preset": "custom",
+                    "custom_font": "body",
+                    "custom_size": 14,
+                    "custom_size_mobile": 14,
+                    "custom_line_height": "relaxed",
+                    "custom_case": "uppercase",
+                    "animation": "none"
+                  }
+                }
+              },
+              "block_order": [
+                "icon",
+                "heading",
+                "text"
+              ]
+            }
+          },
+          "block_order": [
+            "card_1",
+            "card_2"
+          ]
+        }
+      },
+      "block_order": [
+        "intro",
+        "step_1",
+        "step_2",
+        "step_3",
+        "features"
+      ],
+      "settings": {}
     }
   },
   "order": [
@@ -4461,6 +4794,7 @@
     "video",
     "testimonials",
     "featured",
-    "slideshow_eQMyWi"
+    "slideshow_eQMyWi",
+    "story_line"
   ]
 }

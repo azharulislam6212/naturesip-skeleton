@@ -1,0 +1,429 @@
+{{ 'section-story-line.css' | asset_url | stylesheet_tag }}
+
+{%- assign s = section.settings -%}
+<story-line
+  class="story-line color-{{ s.color_scheme.id }}"
+  style="--story-length: {{ s.scroll_length | divided_by: 100.0 }};{% if s.background_gradient != blank %} --story-background: {{ s.background_gradient }};{% endif %}"
+>
+  <div class="story-line__stage" ref="stage">
+    <div class="story-line__track section-surface" ref="track">
+      {% render 'background', settings: s %}
+      {% content_for 'blocks' %}
+    </div>
+  </div>
+</story-line>
+
+{% schema %}
+{
+  "name": "t:sections.story_line.name",
+  "class": "section-wrapper",
+  "max_blocks": 12,
+  "blocks": [
+    {
+      "type": "_story-intro"
+    },
+    {
+      "type": "_story-step"
+    },
+    {
+      "type": "_story-features"
+    }
+  ],
+  "settings": [
+    {
+      "type": "range",
+      "id": "scroll_length",
+      "label": "t:sections.story_line.settings.scroll_length.label",
+      "info": "t:sections.story_line.settings.scroll_length.info",
+      "min": 50,
+      "max": 200,
+      "step": 10,
+      "unit": "%",
+      "default": 100
+    },
+    {
+      "type": "header",
+      "content": "t:headers.appearance"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:settings.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "color_background",
+      "id": "background_gradient",
+      "label": "t:sections.story_line.settings.background_gradient.label",
+      "info": "t:sections.story_line.settings.background_gradient.info",
+      "default": "linear-gradient(126deg, #FFD5E8 0%, #FFF6EB 49%, #FFCDE4 100%)"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "t:settings.background_image"
+    },
+    {
+      "type": "range",
+      "id": "background_image_opacity",
+      "label": "t:settings.background_image_opacity",
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 100,
+      "visible_if": "{{ section.settings.background_image != blank }}"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_pattern",
+      "label": "t:settings.pattern_image",
+      "info": "t:settings.pattern_image_info"
+    },
+    {
+      "visible_if": "{{ section.settings.background_pattern != blank }}",
+      "type": "range",
+      "id": "background_pattern_size",
+      "label": "t:settings.pattern_size",
+      "min": 100,
+      "max": 2000,
+      "step": 20,
+      "unit": "px",
+      "default": 300
+    },
+    {
+      "visible_if": "{{ section.settings.background_pattern != blank }}",
+      "type": "select",
+      "id": "background_pattern_blend",
+      "label": "t:settings.pattern_blend",
+      "options": [
+        {
+          "value": "normal",
+          "label": "t:options.blend.normal"
+        },
+        {
+          "value": "screen",
+          "label": "t:options.blend.screen"
+        },
+        {
+          "value": "multiply",
+          "label": "t:options.blend.multiply"
+        },
+        {
+          "value": "color-burn",
+          "label": "t:options.blend.color_burn"
+        },
+        {
+          "value": "luminosity",
+          "label": "t:options.blend.luminosity"
+        },
+        {
+          "value": "overlay",
+          "label": "t:options.blend.overlay"
+        },
+        {
+          "value": "soft-light",
+          "label": "t:options.blend.soft_light"
+        }
+      ],
+      "default": "screen"
+    },
+    {
+      "visible_if": "{{ section.settings.background_pattern != blank }}",
+      "type": "range",
+      "id": "background_pattern_opacity",
+      "label": "t:settings.pattern_opacity",
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 100
+    },
+    {
+      "visible_if": "{{ section.settings.background_pattern != blank }}",
+      "type": "checkbox",
+      "id": "background_pattern_fade",
+      "label": "t:settings.pattern_fade",
+      "default": false
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.story_line.name",
+      "category": "t:categories.sections.storytelling",
+      "blocks": {
+        "intro": {
+          "type": "_story-intro",
+          "blocks": {
+            "title": {
+              "type": "heading",
+              "static": true,
+              "settings": {
+                "heading": "t:defaults.story_title",
+                "tag": "h2",
+                "type_preset": "custom",
+                "custom_font": "heading",
+                "custom_size": 72,
+                "custom_size_mobile": 40,
+                "custom_line_height": "normal",
+                "custom_case": "uppercase",
+                "text_color": "gradient",
+                "stroke": true,
+                "shadow": true,
+                "shadow_offset": 2,
+                "animation": "none",
+                "text_animation": "none"
+              }
+            },
+            "text": {
+              "type": "text",
+              "settings": {
+                "text": "t:defaults.story_intro_text",
+                "type_preset": "custom",
+                "custom_font": "body",
+                "custom_size": 30,
+                "custom_size_mobile": 18,
+                "custom_line_height": "relaxed",
+                "custom_case": "uppercase",
+                "max_width_preset": "custom",
+                "max_width": 540,
+                "animation": "none"
+              }
+            }
+          },
+          "block_order": [
+            "text"
+          ]
+        },
+        "step_1": {
+          "type": "_story-step",
+          "settings": {
+            "marker": "2021"
+          },
+          "blocks": {
+            "year": {
+              "type": "heading",
+              "settings": {
+                "heading": "2021",
+                "tag": "p",
+                "type_preset": "custom",
+                "custom_font": "heading",
+                "custom_size": 32,
+                "custom_size_mobile": 24,
+                "custom_line_height": "tight",
+                "text_color": "gradient",
+                "gradient": "linear-gradient(270deg, #DA498D 0%, #F22887 100%)",
+                "text_animation": "none"
+              }
+            },
+            "title": {
+              "type": "heading",
+              "settings": {
+                "heading": "t:defaults.story_step_title",
+                "tag": "h3",
+                "type_preset": "custom",
+                "custom_font": "heading",
+                "custom_size": 40,
+                "custom_size_mobile": 28,
+                "custom_line_height": "snug",
+                "text_color": "gradient",
+                "gradient": "linear-gradient(270deg, #640D5F 0%, #67196F 54%, #69247C 100%)",
+                "text_animation": "none"
+              }
+            },
+            "text": {
+              "type": "text",
+              "settings": {
+                "text": "t:defaults.story_step_text",
+                "type_preset": "custom",
+                "custom_font": "body",
+                "custom_size": 18,
+                "custom_size_mobile": 16,
+                "custom_line_height": "relaxed",
+                "padding_top": 16,
+                "padding_top_mobile": 8
+              }
+            }
+          },
+          "block_order": [
+            "year",
+            "title",
+            "text"
+          ]
+        },
+        "step_2": {
+          "type": "_story-step",
+          "settings": {
+            "marker": "2022"
+          },
+          "blocks": {
+            "year": {
+              "type": "heading",
+              "settings": {
+                "heading": "2022",
+                "tag": "p",
+                "type_preset": "custom",
+                "custom_font": "heading",
+                "custom_size": 32,
+                "custom_size_mobile": 24,
+                "custom_line_height": "tight",
+                "text_color": "gradient",
+                "gradient": "linear-gradient(270deg, #DA498D 0%, #F22887 100%)",
+                "text_animation": "none"
+              }
+            },
+            "title": {
+              "type": "heading",
+              "settings": {
+                "heading": "t:defaults.story_step_title",
+                "tag": "h3",
+                "type_preset": "custom",
+                "custom_font": "heading",
+                "custom_size": 40,
+                "custom_size_mobile": 28,
+                "custom_line_height": "snug",
+                "text_color": "gradient",
+                "gradient": "linear-gradient(270deg, #640D5F 0%, #67196F 54%, #69247C 100%)",
+                "text_animation": "none"
+              }
+            },
+            "text": {
+              "type": "text",
+              "settings": {
+                "text": "t:defaults.story_step_text",
+                "type_preset": "custom",
+                "custom_font": "body",
+                "custom_size": 18,
+                "custom_size_mobile": 16,
+                "custom_line_height": "relaxed",
+                "padding_top": 16,
+                "padding_top_mobile": 8
+              }
+            }
+          },
+          "block_order": [
+            "year",
+            "title",
+            "text"
+          ]
+        },
+        "features": {
+          "type": "_story-features",
+          "blocks": {
+            "card_1": {
+              "type": "_story-card",
+              "blocks": {
+                "icon": {
+                  "type": "icon",
+                  "settings": {
+                    "icon": "leaf",
+                    "size_preset": "custom",
+                    "size": 36,
+                    "use_custom_color": true,
+                    "color": "#69247C",
+                    "animation": "none"
+                  }
+                },
+                "heading": {
+                  "type": "heading",
+                  "settings": {
+                    "heading": "t:defaults.story_card_title",
+                    "tag": "h4",
+                    "type_preset": "custom",
+                    "custom_font": "heading",
+                    "custom_size": 20,
+                    "custom_size_mobile": 18,
+                    "custom_line_height": "snug",
+                    "custom_letter_spacing": 4,
+                    "custom_case": "uppercase",
+                    "animation": "none",
+                    "text_animation": "none"
+                  }
+                },
+                "text": {
+                  "type": "text",
+                  "settings": {
+                    "text": "t:defaults.story_card_text",
+                    "type_preset": "custom",
+                    "custom_font": "body",
+                    "custom_size": 14,
+                    "custom_size_mobile": 14,
+                    "custom_line_height": "relaxed",
+                    "custom_case": "uppercase",
+                    "animation": "none"
+                  }
+                }
+              },
+              "block_order": [
+                "icon",
+                "heading",
+                "text"
+              ]
+            },
+            "card_2": {
+              "type": "_story-card",
+              "blocks": {
+                "icon": {
+                  "type": "icon",
+                  "settings": {
+                    "icon": "drop",
+                    "size_preset": "custom",
+                    "size": 36,
+                    "use_custom_color": true,
+                    "color": "#69247C",
+                    "animation": "none"
+                  }
+                },
+                "heading": {
+                  "type": "heading",
+                  "settings": {
+                    "heading": "t:defaults.story_card_title",
+                    "tag": "h4",
+                    "type_preset": "custom",
+                    "custom_font": "heading",
+                    "custom_size": 20,
+                    "custom_size_mobile": 18,
+                    "custom_line_height": "snug",
+                    "custom_letter_spacing": 4,
+                    "custom_case": "uppercase",
+                    "animation": "none",
+                    "text_animation": "none"
+                  }
+                },
+                "text": {
+                  "type": "text",
+                  "settings": {
+                    "text": "t:defaults.story_card_text",
+                    "type_preset": "custom",
+                    "custom_font": "body",
+                    "custom_size": 14,
+                    "custom_size_mobile": 14,
+                    "custom_line_height": "relaxed",
+                    "custom_case": "uppercase",
+                    "animation": "none"
+                  }
+                }
+              },
+              "block_order": [
+                "icon",
+                "heading",
+                "text"
+              ]
+            }
+          },
+          "block_order": [
+            "card_1",
+            "card_2"
+          ]
+        }
+      },
+      "block_order": [
+        "intro",
+        "step_1",
+        "step_2",
+        "features"
+      ]
+    }
+  ]
+}
+{% endschema %}

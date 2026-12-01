@@ -818,6 +818,16 @@
     text-align: var(--text-align-mobile, var(--text-align, inherit));
   }
 
+  .text-block:is(.type-heading, .type-paragraph, .type-subheading, .type-custom) :is(h1, h2, h3, h4, h5, h6, p) {
+    font-family: inherit;
+    font-style: inherit;
+    font-weight: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+  }
+
   .layout-stack > .text-block {
     text-align: var(--text-align-mobile, var(--text-align, var(--stack-text-align, inherit)));
   }
@@ -1647,6 +1657,32 @@
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .animations-on [data-split]:not([data-animate-done]).text-gradient,
+    .animations-on [data-split]:not([data-animate-done]) .text-gradient,
+    .animations-on [data-split]:not([data-animate-done]).highlight-gradient em,
+    .animations-on [data-split]:not([data-animate-done]) .highlight-gradient em {
+      background-image: none;
+    }
+
+    .animations-on [data-split]:not([data-animate-done]).text-gradient .animate-piece,
+    .animations-on [data-split]:not([data-animate-done]) .text-gradient .animate-piece {
+      background-image: var(--text-gradient, var(--gradient-heading));
+    }
+
+    .animations-on [data-split]:not([data-animate-done]).highlight-gradient em .animate-piece,
+    .animations-on [data-split]:not([data-animate-done]) .highlight-gradient em .animate-piece {
+      background-image: var(--highlight-gradient, var(--gradient-highlight));
+    }
+
+    .animations-on [data-split]:not([data-animate-done]).text-gradient .animate-piece,
+    .animations-on [data-split]:not([data-animate-done]) :is(.text-gradient, .highlight-gradient em) .animate-piece {
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
   }
 
   html.lenis,

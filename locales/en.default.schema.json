@@ -157,7 +157,6 @@
     "text": {
       "name": "Text",
       "presets": {
-        "heading": "Title",
         "subheading": "Subheading"
       }
     },
@@ -274,6 +273,9 @@
     },
     "comparison_table": {
       "name": "Comparison table"
+    },
+    "page_title": {
+      "name": "Page title"
     }
   },
   "categories": {
@@ -1374,7 +1376,8 @@
     "framed_slideshow": "Framed",
     "framed_slideshow_info": "Inset with rounded corners, an outline and a shadow.",
     "frame_inset": "Space around",
-    "controls_layout": "Controls position"
+    "controls_layout": "Controls position",
+    "page_title_info": "Leave empty to show the page's own title."
   },
   "settings_schema": {
     "animations": {

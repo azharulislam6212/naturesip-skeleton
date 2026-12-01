@@ -5,6 +5,11 @@
     position: relative;
   }
 
+  .slideshow__slider {
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+
   .slideshow__track {
     grid-auto-columns: 100%;
     gap: 0;

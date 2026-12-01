@@ -12,12 +12,13 @@ const GRADIENT_TEXT = '.text-gradient, .highlight-gradient em';
  */
 function sliceGradient(element) {
   const pieces = /** @type {HTMLElement[]} */ ([...element.querySelectorAll('.animate-piece')]);
+  pieces.at(-1)?.addEventListener('animationend', () => element.setAttribute('data-animate-done', ''), { once: true });
   /** @type {Map<HTMLElement, string>} */
   const owners = new Map();
   for (const piece of pieces) {
     const owner = /** @type {HTMLElement | null} */ (piece.parentElement?.closest(GRADIENT_TEXT) ?? null);
     if (!owner || !element.contains(owner)) continue;
-    if (!owners.has(owner)) owners.set(owner, getComputedStyle(owner).backgroundImage);
+    if (!owners.has(owner)) owners.set(owner, getComputedStyle(piece).backgroundImage);
 
     const x = piece.offsetParent === owner ? piece.offsetLeft : piece.offsetLeft - owner.offsetLeft;
     const y = piece.offsetParent === owner ? piece.offsetTop : piece.offsetTop - owner.offsetTop;

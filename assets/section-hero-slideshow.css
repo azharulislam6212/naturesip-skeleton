@@ -351,6 +351,8 @@
 
   .hero-slideshow__arrow {
     --arrow-size: clamp(2.75rem, 3.27vw, 3.25rem);
+    position: relative;
+    isolation: isolate;
     display: grid;
     place-items: center;
     width: var(--arrow-size);
@@ -366,13 +368,24 @@
     transition: box-shadow var(--duration-base) var(--ease-out);
   }
 
-  .hero-slideshow__arrow--next {
-    border-color: #010507;
+  .hero-slideshow__arrow::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    z-index: -1;
+    border: 1px solid #010507;
+    border-radius: inherit;
     background: linear-gradient(#fac67a, #fe8a80);
+    opacity: 0;
+    transition: opacity var(--duration-base) var(--ease-out);
   }
 
   .hero-slideshow__arrow:hover {
     box-shadow: 2px 2px 0 #010507;
+  }
+
+  .hero-slideshow__arrow:hover::before {
+    opacity: 1;
   }
 
   .hero-slideshow__arrow:focus-visible {

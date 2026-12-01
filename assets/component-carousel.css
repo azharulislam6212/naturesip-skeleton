@@ -246,6 +246,8 @@
 
   .carousel-arrows--brand .carousel-arrow {
     --arrow-size: 3rem;
+    position: relative;
+    isolation: isolate;
     border-color: transparent;
     border-radius: 0.75rem;
     background:
@@ -254,9 +256,16 @@
     color: var(--brand-ink);
   }
 
-  .carousel-arrows--brand [ref='next'] {
-    border-color: var(--brand-ink);
+  .carousel-arrows--brand .carousel-arrow::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    z-index: -1;
+    border: 1px solid var(--brand-ink);
+    border-radius: inherit;
     background: var(--brand-peach);
+    opacity: 0;
+    transition: opacity var(--duration-base) var(--ease-out);
   }
 
   .carousel-arrows--brand .carousel-arrow:hover:not([disabled]) {
@@ -268,9 +277,8 @@
     box-shadow: 2px 2px 0 var(--brand-ink);
   }
 
-  .carousel-arrows--brand [ref='next']:hover:not([disabled]) {
-    border-color: var(--brand-ink);
-    background: var(--brand-peach);
+  .carousel-arrows--brand .carousel-arrow:hover:not([disabled])::before {
+    opacity: 1;
   }
 
   [data-arrow] {

@@ -1,152 +1,116 @@
 {% doc %}
-  Keeps the visitor exactly where they were when the page is reloaded or
-  revisited with back/forward: same section, same spot in it, no jump up or
-  down, no blank screen. Render once inside <head>, before any stylesheet or
-  script.
+  Reload and back/forward open on the section the visitor was on, without
+  first painting the top of the page and then jumping down.
+
+  @param {string} [position] - 'head' (default) or 'end'
 
   @example
-  {% render 'scroll-restore' %}
+    {% render 'scroll-restore' %}
+    {% render 'scroll-restore', position: 'end' %}
 {% enddoc %}
 
 {%- unless request.design_mode -%}
-<style>
-  html.is-restoring-scroll :is(#MainContent, .shopify-section-group-footer-group) {
-    visibility: hidden;
-  }
-</style>
-<script>
-  (() => {
-    const key = 'theme:scroll:' + location.pathname + location.search;
-    const root = document.documentElement;
-    const debug = location.search.includes('scroll-debug');
-    const log = (...args) => debug && console.log('[scroll-restore]', Math.round(performance.now()) + 'ms', ...args);
-
-    if (debug) {
-      const report = (name) => (...args) => console.trace('[scroll-restore] ' + name, ...args);
-      for (const name of ['scrollTo', 'scroll', 'scrollBy']) {
-        const original = window[name];
-        window[name] = function (...args) {
-          report('window.' + name)(...args);
-          return original.apply(this, args);
-        };
+  {%- if position == 'end' -%}
+    <script id="scroll-restore-end">window.Theme?.placeRestoredScroll?.();</script>
+  {%- else -%}
+    <style>
+      html.is-restoring-scroll :is(#MainContent, .shopify-section-group-footer-group) {
+        visibility: hidden;
       }
-      const into = Element.prototype.scrollIntoView;
-      Element.prototype.scrollIntoView = function (...args) {
-        report('scrollIntoView on ' + (this.id || this.className || this.localName))(...args);
-        return into.apply(this, args);
-      };
-      addEventListener('scroll', () => log('scroll event, scrollY =', Math.round(scrollY)), { passive: true });
-    }
+    </style>
+    <script>
+      (() => {
+        const key = 'theme:scroll:' + location.pathname + location.search;
+        const root = document.documentElement;
+        const type = performance.getEntriesByType('navigation')[0]?.type;
 
-    const save = () => {
-      try {
-        let anchor = '';
-        let offset = 0;
-        for (const section of document.querySelectorAll('.shopify-section')) {
-          const box = section.getBoundingClientRect();
-          if (box.bottom > 0 && box.height > 0) {
-            anchor = section.id;
-            offset = Math.round(-box.top);
-            break;
+        const pinned = (element) => {
+          for (let el = element; el && el !== document.body; el = el.parentElement) {
+            const { position } = getComputedStyle(el);
+            if (position === 'sticky' || position === 'fixed') return true;
           }
+          return false;
+        };
+
+        let saved = null;
+        try {
+          addEventListener('pagehide', () => {
+            const entry = { y: Math.round(scrollY), id: null, offset: 0 };
+            for (const section of document.querySelectorAll('.shopify-section')) {
+              const rect = section.getBoundingClientRect();
+              if (rect.bottom > 0 && rect.height > 0 && section.id && !pinned(section)) {
+                entry.id = section.id;
+                entry.offset = rect.top;
+                break;
+              }
+            }
+            sessionStorage.setItem(key, JSON.stringify(entry));
+          });
+          saved = JSON.parse(sessionStorage.getItem(key));
+        } catch (error) {
+          return;
         }
-        sessionStorage.setItem(key, JSON.stringify({ y: Math.round(scrollY), anchor, offset }));
-      } catch (e) {}
-    };
-    addEventListener('pagehide', save);
-    document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'hidden') save();
-    });
 
-    let state = null;
-    try {
-      state = JSON.parse(sessionStorage.getItem(key) || 'null');
-    } catch (e) {
-      return;
-    }
+        if (!saved || !(saved.y > 0) || location.hash || (type !== 'reload' && type !== 'back_forward')) return;
 
-    const type = performance.getEntriesByType('navigation')[0]?.type;
-    log('navigation', type, 'saved', state);
-    if (!state || state.y <= 0 || location.hash || (type !== 'reload' && type !== 'back_forward')) return;
+        history.scrollRestoration = 'manual';
+        root.classList.add('is-restoring-scroll');
+        root.dataset.restoreY = String(saved.y);
+        root.setAttribute('data-scroll-held', '');
 
-    history.scrollRestoration = 'manual';
-    root.classList.add('is-restoring-scroll');
-    root.dataset.restoreY = String(state.y);
-    root.setAttribute('data-scroll-held', '');
+        const expect = document.createElement('link');
+        expect.rel = 'expect';
+        expect.href = '#scroll-restore-end';
+        expect.setAttribute('blocking', 'render');
+        document.head.append(expect);
 
-    const target = () => {
-      const anchor = state.anchor && document.getElementById(state.anchor);
-      return anchor ? Math.max(0, Math.round(anchor.getBoundingClientRect().top + scrollY + state.offset)) : state.y;
-    };
+        let shown = false;
+        let holding = true;
 
-    let held = true;
-    const place = (reason) => {
-      if (!held) return true;
-      if (state.anchor && !document.getElementById(state.anchor)) return false;
-      const top = target();
-      if (top > root.scrollHeight - innerHeight + 1) return false;
-      if (Math.abs(scrollY - top) > 1) {
-        log('place', reason, 'from', Math.round(scrollY), 'to', top);
-        scrollTo({ top, left: 0, behavior: 'instant' });
-      }
-      return true;
-    };
+        const target = () => {
+          const anchor = saved.id && document.getElementById(saved.id);
+          return anchor ? anchor.getBoundingClientRect().top + scrollY - saved.offset : saved.y;
+        };
 
-    let frame = 0;
-    const hold = () => {
-      place('frame');
-      if (held) frame = requestAnimationFrame(hold);
-    };
-    const watch = () => {
-      if (!frame && document.body) frame = requestAnimationFrame(hold);
-    };
-    const stop = (reason) => {
-      if (!held) return;
-      held = false;
-      cancelAnimationFrame(frame);
-      root.removeAttribute('data-scroll-held');
-      log('released:', reason);
-    };
+        const place = () => {
+          const top = Math.max(0, Math.round(target()));
+          if (Math.abs(scrollY - top) > 1) scrollTo({ top, left: 0, behavior: 'instant' });
+        };
 
-    let shown = false;
-    const show = () => {
-      if (shown) return;
-      shown = true;
-      parsing.disconnect();
-      root.classList.remove('is-restoring-scroll');
-      log('shown at', Math.round(scrollY));
-      document.dispatchEvent(new CustomEvent('theme:scroll-restored'));
-    };
+        const release = () => {
+          holding = false;
+          root.removeAttribute('data-scroll-held');
+        };
 
-    const parsing = new MutationObserver(() => {
-      watch();
-      if (place('parsing')) show();
-    });
-    parsing.observe(root, { childList: true, subtree: true });
+        const placeAndShow = () => {
+          if (shown) return;
+          shown = true;
+          place();
+          root.classList.remove('is-restoring-scroll');
+          document.dispatchEvent(new CustomEvent('theme:scroll-restored'));
 
-    setTimeout(() => {
-      place('timeout');
-      show();
-    }, 250);
+          const observer = new ResizeObserver(() => (holding ? place() : observer.disconnect()));
+          observer.observe(document.body);
+        };
 
-    for (const name of ['wheel', 'touchstart', 'keydown', 'pointerdown']) {
-      addEventListener(name, (event) => stop(event.type), { once: true, passive: true, capture: true });
-    }
+        window.Theme = window.Theme || {};
+        Theme.placeRestoredScroll = placeAndShow;
 
-    document.addEventListener('DOMContentLoaded', () => {
-      watch();
-      place('DOMContentLoaded');
-      show();
-      document.fonts?.ready.then(() => place('fonts'));
-    }, { once: true });
+        document.addEventListener('DOMContentLoaded', placeAndShow, { once: true });
+        setTimeout(placeAndShow, 3000);
 
-    addEventListener('load', () => {
-      place('load');
-      setTimeout(() => {
-        place('settled');
-        stop('settled');
-      }, 4000);
-    }, { once: true });
-  })();
-</script>
+        addEventListener('load', () => {
+          if (holding) place();
+          setTimeout(() => {
+            if (holding) place();
+            release();
+          }, 800);
+        }, { once: true });
+
+        for (const name of ['wheel', 'touchstart', 'keydown', 'mousedown']) {
+          addEventListener(name, release, { once: true, passive: true, capture: true });
+        }
+      })();
+    </script>
+  {%- endif -%}
 {%- endunless -%}

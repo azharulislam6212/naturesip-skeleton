@@ -24,6 +24,7 @@ export class SliderComponent extends Component {
   #active = false;
   #looping = false;
   #current = 0;
+  #activePage = -1;
   #translate = 0;
   #moving = false;
 
@@ -204,6 +205,17 @@ export class SliderComponent extends Component {
     for (const button of this.#externalButtons) button.disabled = disable(Number(button.dataset.sliderStep));
 
     if (pagination && scrollable) this.#renderPagination(pagination);
+    this.#markActive();
+  }
+
+  #markActive() {
+    const count = this.slides.length;
+    const page = this.currentIndex;
+    if (!count || page === this.#activePage) return;
+    const first = this.#activePage < 0;
+    this.#activePage = page;
+    if (first) return;
+    this.#items.forEach((item, index) => item.toggleAttribute('data-active', index % count === page));
   }
 
   #setup() {

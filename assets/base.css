@@ -201,6 +201,16 @@
     overflow-x: clip;
   }
 
+  @media (max-width: 749px) {
+    html {
+      scrollbar-width: none;
+    }
+
+    html::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
   body {
     display: flex;
     flex-direction: column;

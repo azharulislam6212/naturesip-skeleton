@@ -239,6 +239,33 @@
 }
 
 @layer sections {
+  /* ---------- Content enters with each slide change ---------- */
+  .slide[data-active] .slide__inner > * {
+    animation: slide-content-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(0.2s + var(--slide-item, 0) * 0.12s);
+  }
+
+  .slide__inner > :nth-child(2) { --slide-item: 1; }
+  .slide__inner > :nth-child(3) { --slide-item: 2; }
+  .slide__inner > :nth-child(4) { --slide-item: 3; }
+  .slide__inner > :nth-child(5) { --slide-item: 4; }
+  .slide__inner > :nth-child(n + 6) { --slide-item: 5; }
+
+  @keyframes slide-content-in {
+    from {
+      opacity: 0;
+      translate: 0 2.5rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .slide[data-active] .slide__inner > * {
+      animation: none;
+    }
+  }
+}
+
+@layer sections {
   /* ---------- Section width ---------- */
   .slideshow--framed:not(.section--full-width) {
     padding-inline: 0;

@@ -31,10 +31,6 @@
     will-change: transform;
   }
 
-  .story-line__track > .section-surface__background {
-    background-image: var(--story-background, var(--gradient-background));
-  }
-
   .story-panel {
     position: relative;
     flex: none;

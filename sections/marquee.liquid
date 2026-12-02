@@ -1,0 +1,303 @@
+{{ 'section-marquee.css' | asset_url | stylesheet_tag }}
+
+{%- assign s = section.settings -%}
+<div
+  class="section section--full-width marquee-section section-surface color-{{ s.color_scheme.id }} spacing-style"
+  style="{%- render 'spacing-style', settings: s -%} --marquee-tilt: {{ s.tilt }}deg; --marquee-row-gap: {{ s.row_gap }}px;"
+>
+  {% render 'background', settings: s %}
+  <div class="marquee">
+    {% content_for 'blocks' %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.marquee.name",
+  "class": "section-wrapper",
+  "max_blocks": 6,
+  "blocks": [
+    {
+      "type": "_marquee-row"
+    }
+  ],
+  "settings": [
+    {
+      "type": "range",
+      "id": "tilt",
+      "label": "t:settings.tilt",
+      "min": -4,
+      "max": 4,
+      "step": 0.1,
+      "unit": "deg",
+      "default": 1.7
+    },
+    {
+      "type": "range",
+      "id": "row_gap",
+      "label": "t:sections.marquee.settings.row_gap.label",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "header",
+      "content": "t:headers.appearance"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:settings.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "color_background",
+      "id": "background_gradient",
+      "label": "t:settings.background_gradient",
+      "info": "t:settings.background_gradient_info"
+    },
+    {
+      "type": "header",
+      "content": "t:headers.padding"
+    },
+    {
+      "type": "select",
+      "id": "padding_device",
+      "label": "t:settings.device",
+      "options": [
+        {
+          "value": "desktop",
+          "label": "t:options.device.desktop"
+        },
+        {
+          "value": "mobile",
+          "label": "t:options.device.mobile"
+        }
+      ],
+      "default": "desktop"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:settings.padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 24,
+      "visible_if": "{{ section.settings.padding_device == 'desktop' }}"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:settings.padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 24,
+      "visible_if": "{{ section.settings.padding_device == 'desktop' }}"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "t:settings.padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 16,
+      "visible_if": "{{ section.settings.padding_device == 'mobile' }}"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "t:settings.padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 16,
+      "visible_if": "{{ section.settings.padding_device == 'mobile' }}"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.marquee.name",
+      "category": "t:categories.sections.banners",
+      "blocks": {
+        "row_1": {
+          "type": "_marquee-row",
+          "settings": {
+            "reverse": false
+          },
+          "blocks": {
+            "tag_1": {
+              "type": "_marquee-tag",
+              "settings": {
+                "label": "Energy",
+                "background": "linear-gradient(270deg, #DA498D 0%, #F22887 100%)",
+                "text_color": "#010507"
+              }
+            },
+            "tag_2": {
+              "type": "_marquee-tag",
+              "settings": {
+                "label": "No crash",
+                "background": "linear-gradient(270deg, #640D5F 0%, #67196F 54%, #69247C 100%)",
+                "text_color": "#FFFFFF"
+              }
+            },
+            "tag_3": {
+              "type": "_marquee-tag",
+              "settings": {
+                "label": "Gut health",
+                "background": "linear-gradient(180deg, #FAC67A 0%, #FE8A80 100%)",
+                "text_color": "#010507"
+              }
+            },
+            "tag_4": {
+              "type": "_marquee-tag",
+              "settings": {
+                "label": "Hydration boost",
+                "background": "linear-gradient(180deg, #E74E75 0%, #FF6543 100%)",
+                "text_color": "#010507"
+              }
+            },
+            "tag_5": {
+              "type": "_marquee-tag",
+              "settings": {
+                "label": "Sustained vitality",
+                "background": "linear-gradient(270deg, #DA498D 0%, #F22887 100%)",
+                "text_color": "#010507"
+              }
+            },
+            "tag_6": {
+              "type": "_marquee-tag",
+              "settings": {
+                "label": "No added sugars",
+                "background": "linear-gradient(270deg, #640D5F 0%, #67196F 54%, #69247C 100%)",
+                "text_color": "#FFFFFF"
+              }
+            },
+            "tag_7": {
+              "type": "_marquee-tag",
+              "settings": {
+                "label": "Cleansing benefits",
+                "background": "linear-gradient(180deg, #FAC67A 0%, #FE8A80 100%)",
+                "text_color": "#010507"
+              }
+            },
+            "tag_8": {
+              "type": "_marquee-tag",
+              "settings": {
+                "label": "Refreshing taste",
+                "background": "linear-gradient(180deg, #E74E75 0%, #FF6543 100%)",
+                "text_color": "#010507"
+              }
+            }
+          },
+          "block_order": [
+            "tag_1",
+            "tag_2",
+            "tag_3",
+            "tag_4",
+            "tag_5",
+            "tag_6",
+            "tag_7",
+            "tag_8"
+          ]
+        },
+        "row_2": {
+          "type": "_marquee-row",
+          "settings": {
+            "reverse": true
+          },
+          "blocks": {
+            "tag_1": {
+              "type": "_marquee-tag",
+              "settings": {
+                "label": "No crash",
+                "background": "linear-gradient(270deg, #640D5F 0%, #67196F 54%, #69247C 100%)",
+                "text_color": "#FFFFFF"
+              }
+            },
+            "tag_2": {
+              "type": "_marquee-tag",
+              "settings": {
+                "label": "Gut health",
+                "background": "linear-gradient(180deg, #FAC67A 0%, #FE8A80 100%)",
+                "text_color": "#010507"
+              }
+            },
+            "tag_3": {
+              "type": "_marquee-tag",
+              "settings": {
+                "label": "Hydration boost",
+                "background": "linear-gradient(180deg, #E74E75 0%, #FF6543 100%)",
+                "text_color": "#010507"
+              }
+            },
+            "tag_4": {
+              "type": "_marquee-tag",
+              "settings": {
+                "label": "Sustained vitality",
+                "background": "linear-gradient(270deg, #DA498D 0%, #F22887 100%)",
+                "text_color": "#010507"
+              }
+            },
+            "tag_5": {
+              "type": "_marquee-tag",
+              "settings": {
+                "label": "No added sugars",
+                "background": "linear-gradient(270deg, #640D5F 0%, #67196F 54%, #69247C 100%)",
+                "text_color": "#FFFFFF"
+              }
+            },
+            "tag_6": {
+              "type": "_marquee-tag",
+              "settings": {
+                "label": "Cleansing benefits",
+                "background": "linear-gradient(180deg, #FAC67A 0%, #FE8A80 100%)",
+                "text_color": "#010507"
+              }
+            },
+            "tag_7": {
+              "type": "_marquee-tag",
+              "settings": {
+                "label": "Refreshing taste",
+                "background": "linear-gradient(180deg, #E74E75 0%, #FF6543 100%)",
+                "text_color": "#010507"
+              }
+            },
+            "tag_8": {
+              "type": "_marquee-tag",
+              "settings": {
+                "label": "Energy",
+                "background": "linear-gradient(270deg, #DA498D 0%, #F22887 100%)",
+                "text_color": "#010507"
+              }
+            }
+          },
+          "block_order": [
+            "tag_1",
+            "tag_2",
+            "tag_3",
+            "tag_4",
+            "tag_5",
+            "tag_6",
+            "tag_7",
+            "tag_8"
+          ]
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2"
+      ]
+    }
+  ]
+}
+{% endschema %}

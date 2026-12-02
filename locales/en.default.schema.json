@@ -335,6 +335,12 @@
     },
     "stack_card": {
       "name": "Category card"
+    },
+    "marquee_row": {
+      "name": "Row"
+    },
+    "marquee_tag": {
+      "name": "Tag"
     }
   },
   "categories": {
@@ -1003,7 +1009,12 @@
       "name": "Main search"
     },
     "marquee": {
-      "name": "Marquee"
+      "name": "Marquee",
+      "settings": {
+        "row_gap": {
+          "label": "Row gap"
+        }
+      }
     },
     "pickup_availability": {
       "name": "Pickup availability"
@@ -1125,6 +1136,9 @@
     "video": {
       "name": "Video"
     },
+    "text_scroll": {
+      "name": "Text scroll"
+    },
     "story_line": {
       "name": "Story line",
       "settings": {
@@ -1133,8 +1147,7 @@
           "info": "How far visitors scroll to move through the whole story."
         },
         "background_gradient": {
-          "label": "Background gradient",
-          "info": "Leave empty to use the color scheme background."
+          "label": "Background gradient"
         }
       }
     },
@@ -1144,9 +1157,6 @@
         "scroll_length": {
           "label": "Scroll length per card",
           "info": "How far visitors scroll before the next card flies away."
-        },
-        "background_gradient": {
-          "info": "Leave empty to use the color scheme background."
         }
       }
     }
@@ -1166,6 +1176,7 @@
     "autoplay": "Autoplay",
     "background": "Background",
     "background_gradient": "Background gradient",
+    "background_gradient_info": "Leave empty to use the color scheme background.",
     "background_gradient_hover": "Background gradient hover",
     "background_hover": "Background hover",
     "background_image": "Background image",

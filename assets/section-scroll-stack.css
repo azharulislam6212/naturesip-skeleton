@@ -19,10 +19,6 @@
     overflow: clip;
   }
 
-  .scroll-stack__stage > .section-surface__background {
-    background-image: var(--stack-background, var(--gradient-background));
-  }
-
   .scroll-stack__heading {
     position: relative;
     display: flex;

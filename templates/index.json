@@ -1450,8 +1450,8 @@
         "padding_bottom_mobile": 48
       }
     },
-    "marquee": {
-      "type": "marquee",
+    "text_scroll": {
+      "type": "text-scroll",
       "blocks": {
         "text_1": {
           "type": "text",
@@ -4863,12 +4863,196 @@
         "color_scheme": "scheme-1",
         "background_gradient": ""
       }
+    },
+    "marquee": {
+      "type": "marquee",
+      "blocks": {
+        "row_1": {
+          "type": "_marquee-row",
+          "settings": {
+            "reverse": false
+          },
+          "blocks": {
+            "tag_1": {
+              "type": "_marquee-tag",
+              "settings": {
+                "label": "Energy",
+                "background": "linear-gradient(270deg, #DA498D 0%, #F22887 100%)",
+                "text_color": "#010507"
+              }
+            },
+            "tag_2": {
+              "type": "_marquee-tag",
+              "settings": {
+                "label": "No crash",
+                "background": "linear-gradient(270deg, #640D5F 0%, #67196F 54%, #69247C 100%)",
+                "text_color": "#FFFFFF"
+              }
+            },
+            "tag_3": {
+              "type": "_marquee-tag",
+              "settings": {
+                "label": "Gut health",
+                "background": "linear-gradient(180deg, #FAC67A 0%, #FE8A80 100%)",
+                "text_color": "#010507"
+              }
+            },
+            "tag_4": {
+              "type": "_marquee-tag",
+              "settings": {
+                "label": "Hydration boost",
+                "background": "linear-gradient(180deg, #E74E75 0%, #FF6543 100%)",
+                "text_color": "#010507"
+              }
+            },
+            "tag_5": {
+              "type": "_marquee-tag",
+              "settings": {
+                "label": "Sustained vitality",
+                "background": "linear-gradient(270deg, #DA498D 0%, #F22887 100%)",
+                "text_color": "#010507"
+              }
+            },
+            "tag_6": {
+              "type": "_marquee-tag",
+              "settings": {
+                "label": "No added sugars",
+                "background": "linear-gradient(270deg, #640D5F 0%, #67196F 54%, #69247C 100%)",
+                "text_color": "#FFFFFF"
+              }
+            },
+            "tag_7": {
+              "type": "_marquee-tag",
+              "settings": {
+                "label": "Cleansing benefits",
+                "background": "linear-gradient(180deg, #FAC67A 0%, #FE8A80 100%)",
+                "text_color": "#010507"
+              }
+            },
+            "tag_8": {
+              "type": "_marquee-tag",
+              "settings": {
+                "label": "Refreshing taste",
+                "background": "linear-gradient(180deg, #E74E75 0%, #FF6543 100%)",
+                "text_color": "#010507"
+              }
+            }
+          },
+          "block_order": [
+            "tag_1",
+            "tag_2",
+            "tag_3",
+            "tag_4",
+            "tag_5",
+            "tag_6",
+            "tag_7",
+            "tag_8"
+          ]
+        },
+        "row_2": {
+          "type": "_marquee-row",
+          "settings": {
+            "reverse": true
+          },
+          "blocks": {
+            "tag_1": {
+              "type": "_marquee-tag",
+              "settings": {
+                "label": "No crash",
+                "background": "linear-gradient(270deg, #640D5F 0%, #67196F 54%, #69247C 100%)",
+                "text_color": "#FFFFFF"
+              }
+            },
+            "tag_2": {
+              "type": "_marquee-tag",
+              "settings": {
+                "label": "Gut health",
+                "background": "linear-gradient(180deg, #FAC67A 0%, #FE8A80 100%)",
+                "text_color": "#010507"
+              }
+            },
+            "tag_3": {
+              "type": "_marquee-tag",
+              "settings": {
+                "label": "Hydration boost",
+                "background": "linear-gradient(180deg, #E74E75 0%, #FF6543 100%)",
+                "text_color": "#010507"
+              }
+            },
+            "tag_4": {
+              "type": "_marquee-tag",
+              "settings": {
+                "label": "Sustained vitality",
+                "background": "linear-gradient(270deg, #DA498D 0%, #F22887 100%)",
+                "text_color": "#010507"
+              }
+            },
+            "tag_5": {
+              "type": "_marquee-tag",
+              "settings": {
+                "label": "No added sugars",
+                "background": "linear-gradient(270deg, #640D5F 0%, #67196F 54%, #69247C 100%)",
+                "text_color": "#FFFFFF"
+              }
+            },
+            "tag_6": {
+              "type": "_marquee-tag",
+              "settings": {
+                "label": "Cleansing benefits",
+                "background": "linear-gradient(180deg, #FAC67A 0%, #FE8A80 100%)",
+                "text_color": "#010507"
+              }
+            },
+            "tag_7": {
+              "type": "_marquee-tag",
+              "settings": {
+                "label": "Refreshing taste",
+                "background": "linear-gradient(180deg, #E74E75 0%, #FF6543 100%)",
+                "text_color": "#010507"
+              }
+            },
+            "tag_8": {
+              "type": "_marquee-tag",
+              "settings": {
+                "label": "Energy",
+                "background": "linear-gradient(270deg, #DA498D 0%, #F22887 100%)",
+                "text_color": "#010507"
+              }
+            }
+          },
+          "block_order": [
+            "tag_1",
+            "tag_2",
+            "tag_3",
+            "tag_4",
+            "tag_5",
+            "tag_6",
+            "tag_7",
+            "tag_8"
+          ]
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2"
+      ],
+      "settings": {
+        "tilt": 1.7,
+        "row_gap": 24,
+        "color_scheme": "scheme-1",
+        "background_gradient": "#FFE3EA",
+        "padding_device": "desktop",
+        "padding_top": 48,
+        "padding_bottom": 48,
+        "padding_top_mobile": 32,
+        "padding_bottom_mobile": 32
+      }
     }
   },
   "order": [
     "hero_slideshow_iqXwqG",
     "steps",
-    "marquee",
+    "text_scroll",
     "image_with_text",
     "highlights",
     "comparison",
@@ -4878,6 +5062,7 @@
     "featured",
     "slideshow_eQMyWi",
     "story_line",
-    "scroll_stack"
+    "scroll_stack",
+    "marquee"
   ]
 }

@@ -1,4 +1,4 @@
-{{ 'section-marquee.css' | asset_url | stylesheet_tag }}
+{{ 'section-text-scroll.css' | asset_url | stylesheet_tag }}
 
 {%- liquid
   assign s = section.settings
@@ -14,32 +14,32 @@
 {%- capture items -%}{% content_for 'blocks' %}{%- endcapture -%}
 
 <section
-  class="section{% if s.section_width == 'full' %} section--full-width{% endif %} marquee-section color-{{ s.color_scheme.id }} spacing-style"
-  style="{%- render 'spacing-style', settings: s -%} --marquee-duration: {{ s.speed }}s; --marquee-tilt: {{ s.tilt }}deg;"
+  class="section{% if s.section_width == 'full' %} section--full-width{% endif %} text-scroll-section color-{{ s.color_scheme.id }} spacing-style"
+  style="{%- render 'spacing-style', settings: s -%} --text-scroll-duration: {{ s.speed }}s; --text-scroll-tilt: {{ s.tilt }}deg;"
 >
-  <marquee-banner
-    class="marquee color-{{ s.panel_color_scheme.id }}{% if s.reverse %} marquee--reverse{% endif %}"
+  <text-scroll
+    class="text-scroll color-{{ s.panel_color_scheme.id }}{% if s.reverse %} text-scroll--reverse{% endif %}"
     style="
-      --marquee-border-style: {{ s.border_style }};
-      --marquee-border-top: {{ border_top }}px;
-      --marquee-border-bottom: {{ border_bottom }}px;
-      --marquee-border-top-color: {{ s.border_color_top }};
-      --marquee-border-bottom-color: {{ s.border_color_bottom }};
+      --text-scroll-border-style: {{ s.border_style }};
+      --text-scroll-border-top: {{ border_top }}px;
+      --text-scroll-border-bottom: {{ border_bottom }}px;
+      --text-scroll-border-top-color: {{ s.border_color_top }};
+      --text-scroll-border-bottom-color: {{ s.border_color_bottom }};
     "
   >
-    <div class="marquee__track">
-      <div class="marquee__list">{{ items }}</div>
-      <div class="marquee__list" aria-hidden="true" inert>{{ items }}</div>
+    <div class="text-scroll__track">
+      <div class="text-scroll__list">{{ items }}</div>
+      <div class="text-scroll__list" aria-hidden="true" inert>{{ items }}</div>
     </div>
-    <button class="marquee__toggle" type="button" ref="toggle" aria-pressed="false">
+    <button class="text-scroll__toggle" type="button" ref="toggle" aria-pressed="false">
       {{- 'accessibility.pause_animation' | t -}}
     </button>
-  </marquee-banner>
+  </text-scroll>
 </section>
 
 {% schema %}
 {
-  "name": "t:sections.marquee.name",
+  "name": "t:sections.text_scroll.name",
   "class": "section-wrapper",
   "max_blocks": 24,
   "blocks": [
@@ -284,7 +284,7 @@
   ],
   "presets": [
     {
-      "name": "t:sections.marquee.name",
+      "name": "t:sections.text_scroll.name",
       "category": "t:categories.sections.banners",
       "blocks": {
         "text_1": {

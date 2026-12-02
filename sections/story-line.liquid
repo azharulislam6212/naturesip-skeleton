@@ -3,7 +3,7 @@
 {%- assign s = section.settings -%}
 <story-line
   class="story-line color-{{ s.color_scheme.id }}"
-  style="--story-length: {{ s.scroll_length | divided_by: 100.0 }};{% if s.background_gradient != blank %} --story-background: {{ s.background_gradient }};{% endif %}"
+  style="--story-length: {{ s.scroll_length | divided_by: 100.0 }};"
 >
   <div class="story-line__stage" ref="stage">
     <div class="story-line__track section-surface" ref="track">
@@ -55,7 +55,7 @@
       "type": "color_background",
       "id": "background_gradient",
       "label": "t:sections.story_line.settings.background_gradient.label",
-      "info": "t:sections.story_line.settings.background_gradient.info",
+      "info": "t:settings.background_gradient_info",
       "default": "linear-gradient(126deg, #FFD5E8 0%, #FFF6EB 49%, #FFCDE4 100%)"
     },
     {

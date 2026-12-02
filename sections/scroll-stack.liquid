@@ -3,7 +3,7 @@
 {%- assign s = section.settings -%}
 <scroll-stack
   class="scroll-stack color-{{ s.color_scheme.id }}"
-  style="--stack-length: {{ s.scroll_length }};{% if s.background_gradient != blank %} --stack-background: {{ s.background_gradient }};{% endif %}"
+  style="--stack-length: {{ s.scroll_length }};"
 >
   <div class="scroll-stack__stage section-surface">
     {% render 'background', settings: s %}
@@ -52,7 +52,7 @@
       "type": "color_background",
       "id": "background_gradient",
       "label": "t:settings.background_gradient",
-      "info": "t:sections.scroll_stack.settings.background_gradient.info"
+      "info": "t:settings.background_gradient_info"
     },
     {
       "type": "image_picker",

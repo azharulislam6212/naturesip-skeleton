@@ -1,6 +1,7 @@
 {% doc %}
   Background layer for a section or group: the colour scheme's background
-  (solid or gradient) plus an optional image with opacity. Sits behind the
+  (solid or gradient), or the `background_gradient` setting when filled,
+  plus an optional image with opacity. Sits behind the
   content of any `.section-surface`; shape masks (snippets/shape-attributes)
   cut this layer.
 
@@ -20,12 +21,16 @@
   if settings.background_image_opacity != blank
     assign opacity = settings.background_image_opacity | divided_by: 100.0
   endif
+  assign custom_background = settings.background_gradient
 -%}
 
 <div
   class="section-surface__background{% if class != blank %} {{ class }}{% endif %}"
-  {% if image != blank %}
-    style="--background-image-opacity: {{ opacity }};"
+  {% if image != blank or custom_background != blank %}
+    style="
+      {%- if custom_background != blank %}background: {{ custom_background }};{% endif -%}
+      {%- if image != blank %} --background-image-opacity: {{ opacity }};{% endif -%}
+    "
   {% endif %}
   aria-hidden="true"
 >

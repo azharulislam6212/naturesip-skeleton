@@ -174,7 +174,7 @@ class ShareCopy extends Component {
   }
 }
 
-class MarqueeBanner extends Component {
+class TextScroll extends Component {
   mount() {
     const { toggle } = this.refs;
     if (!toggle) return;
@@ -191,5 +191,5 @@ defineElement('pickup-availability', PickupAvailability);
 defineElement('address-form', AddressForm);
 defineElement('deferred-media', DeferredMedia);
 defineElement('video-player', VideoPlayer);
-defineElement('marquee-banner', MarqueeBanner);
+defineElement('text-scroll', TextScroll);
 defineElement('share-copy', ShareCopy);

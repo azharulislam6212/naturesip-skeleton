@@ -843,6 +843,7 @@
       "arch": "Arch",
       "curve": "Curve",
       "none": "None",
+      "organic": "Organic",
       "ripple": "Ripple",
       "scallop": "Scallop",
       "slant": "Slant",
@@ -1033,11 +1034,11 @@
       "soft_light": "Soft light",
       "screen": "Screen"
     },
-    "wave_layer": {
+    "inner_waves": {
       "none": "None",
-      "outer": "Outer",
-      "inner": "Inner",
-      "both": "Outer and inner"
+      "top": "Top",
+      "bottom": "Bottom",
+      "both": "Top and bottom"
     },
     "video_scroll": {
       "none": "None",
@@ -1731,9 +1732,8 @@
     "them_icon_color": "Others icon color",
     "line_color": "Divider color",
     "pattern_fade": "Fade towards the top",
-    "wave_top": "Top wave",
-    "wave_bottom": "Bottom wave",
-    "wave_layer_info": "Outer cuts the section edge with a wave. Inner draws soft wave bands inside the background.",
+    "inner_waves": "Inner waves",
+    "inner_waves_info": "Soft wave bands inside the background. Works with any edge shape.",
     "video_mobile": "Mobile video",
     "video_upload_info": "Plays first when set. Otherwise the MP4 link, then the YouTube or Vimeo link.",
     "video_mp4": "MP4 link",

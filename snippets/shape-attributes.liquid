@@ -12,12 +12,6 @@
 {%- liquid
   assign top = settings.shape_top | default: 'none'
   assign bottom = settings.shape_bottom | default: 'none'
-  if settings.wave_top == 'outer' or settings.wave_top == 'both'
-    assign top = 'organic'
-  endif
-  if settings.wave_bottom == 'outer' or settings.wave_bottom == 'both'
-    assign bottom = 'organic'
-  endif
   assign size = settings.shape_size | default: 'medium'
 -%}
 {%- if top != 'none' %} data-shape-top="{{ top }}"{% endif -%}

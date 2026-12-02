@@ -51,10 +51,10 @@
   {%- liquid
     assign waves_top = false
     assign waves_bottom = false
-    if settings.wave_top == 'inner' or settings.wave_top == 'both'
+    if settings.inner_waves == 'top' or settings.inner_waves == 'both'
       assign waves_top = true
     endif
-    if settings.wave_bottom == 'inner' or settings.wave_bottom == 'both'
+    if settings.inner_waves == 'bottom' or settings.inner_waves == 'both'
       assign waves_bottom = true
     endif
     if waves_top or waves_bottom

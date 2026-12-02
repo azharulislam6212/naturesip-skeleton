@@ -446,49 +446,100 @@
     },
     {
       "type": "select",
-      "id": "wave_top",
-      "label": "t:settings.wave_top",
-      "info": "t:settings.wave_layer_info",
+      "id": "shape_top",
+      "label": "t:settings.shape_top",
       "options": [
         {
           "value": "none",
-          "label": "t:options.wave_layer.none"
+          "label": "t:options.shape.none"
         },
         {
-          "value": "outer",
-          "label": "t:options.wave_layer.outer"
+          "value": "organic",
+          "label": "t:options.shape.organic"
         },
         {
-          "value": "inner",
-          "label": "t:options.wave_layer.inner"
+          "value": "wave",
+          "label": "t:options.shape.wave"
         },
         {
-          "value": "both",
-          "label": "t:options.wave_layer.both"
+          "value": "waves",
+          "label": "t:options.shape.waves"
+        },
+        {
+          "value": "curve",
+          "label": "t:options.shape.curve"
+        },
+        {
+          "value": "arch",
+          "label": "t:options.shape.arch"
+        },
+        {
+          "value": "slant",
+          "label": "t:options.shape.slant"
+        },
+        {
+          "value": "triangle",
+          "label": "t:options.shape.triangle"
+        },
+        {
+          "value": "zigzag",
+          "label": "t:options.shape.zigzag"
+        },
+        {
+          "value": "scallop",
+          "label": "t:options.shape.scallop"
         }
       ],
       "default": "none"
     },
     {
       "type": "select",
-      "id": "wave_bottom",
-      "label": "t:settings.wave_bottom",
+      "id": "shape_bottom",
+      "label": "t:settings.shape_bottom",
       "options": [
         {
           "value": "none",
-          "label": "t:options.wave_layer.none"
+          "label": "t:options.shape.none"
         },
         {
-          "value": "outer",
-          "label": "t:options.wave_layer.outer"
+          "value": "organic",
+          "label": "t:options.shape.organic"
         },
         {
-          "value": "inner",
-          "label": "t:options.wave_layer.inner"
+          "value": "wave",
+          "label": "t:options.shape.wave"
         },
         {
-          "value": "both",
-          "label": "t:options.wave_layer.both"
+          "value": "waves",
+          "label": "t:options.shape.waves"
+        },
+        {
+          "value": "curve",
+          "label": "t:options.shape.curve"
+        },
+        {
+          "value": "arch",
+          "label": "t:options.shape.arch"
+        },
+        {
+          "value": "slant",
+          "label": "t:options.shape.slant"
+        },
+        {
+          "value": "triangle",
+          "label": "t:options.shape.triangle"
+        },
+        {
+          "value": "zigzag",
+          "label": "t:options.shape.zigzag"
+        },
+        {
+          "value": "scallop",
+          "label": "t:options.shape.scallop"
+        },
+        {
+          "value": "ripple",
+          "label": "t:options.shape.ripple"
         }
       ],
       "default": "none"
@@ -512,7 +563,32 @@
         }
       ],
       "default": "medium",
-      "visible_if": "{{ section.settings.wave_top == 'outer' or section.settings.wave_top == 'both' or section.settings.wave_bottom == 'outer' or section.settings.wave_bottom == 'both' }}"
+      "visible_if": "{{ section.settings.shape_top != 'none' or section.settings.shape_bottom != 'none' }}"
+    },
+    {
+      "type": "select",
+      "id": "inner_waves",
+      "label": "t:settings.inner_waves",
+      "info": "t:settings.inner_waves_info",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:options.inner_waves.none"
+        },
+        {
+          "value": "top",
+          "label": "t:options.inner_waves.top"
+        },
+        {
+          "value": "bottom",
+          "label": "t:options.inner_waves.bottom"
+        },
+        {
+          "value": "both",
+          "label": "t:options.inner_waves.both"
+        }
+      ],
+      "default": "none"
     },
     {
       "type": "header",
@@ -633,8 +709,9 @@
       "settings": {
         "layout": "scatter",
         "cycle_six_schemes": true,
-        "wave_top": "outer",
-        "wave_bottom": "outer"
+        "shape_top": "organic",
+        "shape_bottom": "organic",
+        "inner_waves": "none"
       },
       "blocks": {
         "heading": {

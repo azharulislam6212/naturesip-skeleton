@@ -2,7 +2,6 @@
   /* ---------- Ripple bottom edge (design wave, with a gradient hairline) ---------- */
   .featured-steps[data-shape-bottom='ripple'] {
     --shape-bottom-height: calc(100vw * 173.5 / 1440);
-    --shape-mask-bottom: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 586 1440 173.5' preserveAspectRatio='none'%3E%3Cpath fill-rule='evenodd' d='M0 586H1440V759.5H0ZM311.34 730.794L209.459 705.238C190.119 700.387 169.881 700.387 150.541 705.238C74.0974 724.413 0 666.607 0 587.796V759.5H1440V587.796C1440 666.607 1365.9 724.413 1289.46 705.238C1270.12 700.387 1249.88 700.387 1230.54 705.238L1128.66 730.794C1096.71 738.807 1063.29 738.807 1031.34 730.794L948.66 710.055C916.715 702.042 883.285 702.042 851.34 710.055L768.66 730.794C736.715 738.807 703.285 738.807 671.34 730.794L588.66 710.055C556.715 702.042 523.285 702.042 491.34 710.055L408.66 730.794C376.715 738.807 343.285 738.807 311.34 730.794Z'/%3E%3C/svg%3E");
   }
 
   .featured-steps[data-shape-bottom='ripple']::before {

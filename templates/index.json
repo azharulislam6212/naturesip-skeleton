@@ -5880,7 +5880,7 @@
         "padding_top_mobile": 32,
         "padding_bottom_mobile": 32,
         "layout": "carousel",
-        "columns_mobile": 1
+        "columns_mobile": "1"
       }
     }
   },

@@ -16,7 +16,6 @@
   assign title = article.title
   if article == blank
     assign title = 'onboarding.article_title' | t
-    assign minutes = 10
     assign tags = 'Energy,Boosters' | split: ','
   endif
 -%}
@@ -60,7 +59,7 @@
     <a href="{{ url }}">{{ title | escape }}</a>
   </h3>
 
-  {%- if s.show_author or s.show_read_time -%}
+  {%- if article != blank and s.show_author or s.show_read_time -%}
     <div class="article-tile__meta">
       {%- if s.show_author -%}
         <div class="article-tile__author">
@@ -92,7 +91,7 @@
     </div>
   {%- endif -%}
 
-  {%- if s.button_label != blank -%}
+  {%- if article != blank and s.button_label != blank -%}
     <div class="article-tile__action">
       {% render 'button', label: s.button_label, url: url, icon: 'diagonal', size: 'small' %}
     </div>

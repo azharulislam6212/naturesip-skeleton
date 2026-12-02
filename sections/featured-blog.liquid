@@ -7,6 +7,7 @@
     assign carousel = true
   endif
 -%}
+{%- capture blocks -%}{% content_for 'blocks' %}{%- endcapture -%}
 <section
   class="section section-surface featured-blog featured-blog--{{ s.layout }}{% if s.waves %} wave-edges{% endif %} color-{{ s.color_scheme.id }} spacing-style"
   style="{%- render 'spacing-style', settings: s -%} --columns-desktop: {{ s.columns }}; --columns-tablet: {{ s.columns | at_most: 2 }}; --columns-mobile: {{ s.columns_mobile }};"
@@ -30,7 +31,7 @@
     >
       <div class="slider__viewport">
         <div class="slider__track featured-blog__track" ref="track" {% render 'animation-attributes', animation: 'none', stagger: true %}>
-          {% content_for 'blocks' %}
+          {{ blocks }}
         </div>
       </div>
       <span class="visually-hidden" ref="counter" aria-live="polite"></span>
@@ -48,7 +49,7 @@
     </div>
   {%- else -%}
     <div class="grid featured-blog__grid" {% render 'animation-attributes', animation: 'none', stagger: true %}>
-      {% content_for 'blocks' %}
+      {{ blocks }}
     </div>
   {%- endif -%}
 </section>
@@ -90,13 +91,20 @@
       "default": 3
     },
     {
-      "type": "range",
+      "type": "select",
       "id": "columns_mobile",
-      "label": "t:sections.featured_blog.settings.columns_mobile.label",
-      "min": 1,
-      "max": 2,
-      "step": 1,
-      "default": 1
+      "label": "t:settings.columns_mobile",
+      "options": [
+        {
+          "value": "1",
+          "label": "t:options.columns.one"
+        },
+        {
+          "value": "2",
+          "label": "t:options.columns.two"
+        }
+      ],
+      "default": "1"
     },
     {
       "type": "header",

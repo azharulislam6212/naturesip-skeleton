@@ -17,6 +17,7 @@
         "newsletter": {
           "type": "_footer-newsletter",
           "static": true,
+          "settings": {},
           "blocks": {
             "heading": {
               "type": "heading",

@@ -66,7 +66,8 @@ class StoryLine extends Component {
     this.style.setProperty('--story-intro', intro.toFixed(4));
     this.refs.track.style.transform = `translate3d(${(this.#direction * x).toFixed(2)}px, 0, 0)`;
 
-    const focus = x + this.#viewport * 0.5;
+    const progress = this.#distance ? x / this.#distance : 1;
+    const focus = x + this.#viewport * (0.5 + progress * 0.5);
     for (const { element, start, width } of this.#panels) {
       element.style.setProperty('--story-fill', clamp((focus - start) / width).toFixed(4));
       element.toggleAttribute('data-reached', focus >= start);

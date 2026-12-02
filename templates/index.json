@@ -4502,10 +4502,10 @@
           },
           "blocks": {
             "year": {
-              "type": "heading",
+              "type": "text",
+              "name": "t:blocks.text.presets.subheading",
               "settings": {
-                "heading": "2021",
-                "tag": "p",
+                "text": "<p>2021</p>",
                 "type_preset": "custom",
                 "custom_font": "heading",
                 "custom_size": 32,
@@ -4558,10 +4558,10 @@
           },
           "blocks": {
             "year": {
-              "type": "heading",
+              "type": "text",
+              "name": "t:blocks.text.presets.subheading",
               "settings": {
-                "heading": "2022",
-                "tag": "p",
+                "text": "<p>2022</p>",
                 "type_preset": "custom",
                 "custom_font": "heading",
                 "custom_size": 32,
@@ -4614,10 +4614,10 @@
           },
           "blocks": {
             "year": {
-              "type": "heading",
+              "type": "text",
+              "name": "t:blocks.text.presets.subheading",
               "settings": {
-                "heading": "2023",
-                "tag": "p",
+                "text": "<p>2023</p>",
                 "type_preset": "custom",
                 "custom_font": "heading",
                 "custom_size": 32,

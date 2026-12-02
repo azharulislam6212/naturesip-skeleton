@@ -16,9 +16,6 @@
   assign type_levels = 'display_xl,display_l,display_m,display_s,h1,h2,h3,h4,h5,h6' | split: ','
 -%}
 
-{%- liquid
-  assign body_scheme_id = settings.color_schemes.first.id
--%}
 {% style %}
   {{ settings.type_heading_font | font_face: font_display: 'swap' }}
   {{ heading_bold | font_face: font_display: 'swap' }}
@@ -205,7 +202,7 @@
         assign s = scheme.settings
         assign pairs = 'background:background_gradient,heading:heading_gradient,highlight:highlight_gradient,accent:accent_gradient,primary_button:primary_button_gradient,primary_button_hover:primary_button_gradient_hover,secondary_button:secondary_button_gradient,secondary_button_hover:secondary_button_gradient_hover' | split: ','
       -%}
-      {% if scheme.id == body_scheme_id %}:root,{% endif %}
+      {% if forloop.first %}:root,{% endif %}
       .color-{{ scheme.id }} {
         --color-background: {{ s.background }};
         --color-foreground: {{ s.text }};

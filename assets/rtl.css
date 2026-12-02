@@ -42,10 +42,18 @@
 
 @layer sections {
   @media (prefers-reduced-motion: no-preference) {
-    [dir='rtl'] :is(.text-scroll__track, .marquee-row__track) {
+    [dir='rtl'] .text-scroll__track {
       animation-name: text-scroll-rtl;
     }
+
+    [dir='rtl'] .marquee-row__track {
+      animation-name: marquee-row-rtl;
+    }
   }
+}
+
+@keyframes marquee-row-rtl {
+  to { transform: translateX(var(--marquee-distance, 25%)); }
 }
 
 @keyframes text-scroll-rtl {

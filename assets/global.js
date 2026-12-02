@@ -38,6 +38,7 @@ const REGISTRY = {
   'image-sequence': { module: '@theme/scroll-media', load: 'visible' },
   'story-line': { module: '@theme/story-line', load: 'eager' },
   'scroll-stack': { module: '@theme/scroll-stack', load: 'eager' },
+  'marquee-row': { module: '@theme/marquee', load: 'visible' },
 };
 
 /** @type {Map<string, Promise<unknown>>} */

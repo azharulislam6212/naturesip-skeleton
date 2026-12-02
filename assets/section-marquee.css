@@ -7,18 +7,20 @@
     display: flex;
     flex-direction: column;
     gap: var(--marquee-row-gap, 1.5rem);
+    min-width: 0;
     margin-inline: -2rem;
     rotate: var(--marquee-tilt, 0deg);
   }
 
   .marquee-row {
     display: flex;
+    min-width: 0;
     overflow: hidden;
   }
 
   .marquee-row__track {
     display: flex;
-    width: max-content;
+    flex: none;
     animation: marquee-row var(--marquee-duration, 30s) linear infinite;
   }
 
@@ -72,6 +74,6 @@
 
 @keyframes marquee-row {
   to {
-    transform: translateX(-50%);
+    transform: translateX(calc(var(--marquee-distance, 25%) * -1));
   }
 }

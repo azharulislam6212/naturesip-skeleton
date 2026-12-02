@@ -1,6 +1,8 @@
 {% doc %}
-  One looping row of the Marquee section. Its tags render twice so the
-  loop stays seamless; each row can run forward or in reverse.
+  One looping row of the Marquee section. Renders the tags with three
+  copies so the loop is seamless before JS; JS then adds copies until the
+  row is filled and scrolls exactly one group width. Each row can run
+  forward or in reverse.
 
   @example
   {% content_for 'block', type: '_marquee-row', id: 'row' %}
@@ -8,17 +10,20 @@
 
 {%- assign s = block.settings -%}
 {%- capture tags -%}{% content_for 'blocks' %}{%- endcapture -%}
+{%- assign clone = tags | replace: ' id="', ' data-clone-id="' | replace: 'data-shopify-editor-block=', 'data-clone-editor-block=' -%}
 
-<div
+<marquee-row
   class="marquee-row{% if s.reverse %} marquee-row--reverse{% endif %}"
   style="--marquee-duration: {{ s.speed }}s;"
   {{ block.shopify_attributes }}
 >
-  <div class="marquee-row__track">
-    <div class="marquee-row__list">{{ tags }}</div>
-    <div class="marquee-row__list" aria-hidden="true" inert>{{ tags }}</div>
+  <div class="marquee-row__track" ref="track">
+    <div class="marquee-row__list" ref="group">{{ tags }}</div>
+    {%- for i in (1..3) %}
+      <div class="marquee-row__list" data-clone aria-hidden="true" inert>{{ clone }}</div>
+    {%- endfor %}
   </div>
-</div>
+</marquee-row>
 
 {% schema %}
 {

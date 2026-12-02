@@ -1,0 +1,84 @@
+{% doc %}
+  Category card for the Scroll stack section: a gradient link tile with a
+  label and an arrow. Cards pile up and fly off one by one on scroll.
+
+  @example
+  {% content_for 'block', type: '_stack-card', id: 'card' %}
+{% enddoc %}
+
+{%- assign s = block.settings -%}
+<a
+  class="stack-card"
+  href="{{ s.link | default: '#' }}"
+  style="--card-background: {{ s.background }}; --card-text: {{ s.text_color }}; --card-icon: {{ s.icon_color }}; --card-rotate: {{ s.rotation }}deg;"
+  {% if s.open_in_new_tab %}
+    target="_blank" rel="noopener"
+  {% endif %}
+  {{ block.shopify_attributes }}
+>
+  <span class="stack-card__label">{{ s.label }}</span>
+  <span class="stack-card__arrow" aria-hidden="true">{% render 'icon', name: 'arrow' %}</span>
+</a>
+
+{% schema %}
+{
+  "name": "t:blocks.stack_card.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "t:settings.label",
+      "default": "Mango"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "t:settings.link"
+    },
+    {
+      "type": "checkbox",
+      "id": "open_in_new_tab",
+      "label": "t:settings.open_in_new_tab",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "rotation",
+      "label": "t:settings.rotation",
+      "min": -10,
+      "max": 10,
+      "step": 1,
+      "unit": "°",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "t:headers.color"
+    },
+    {
+      "type": "color_background",
+      "id": "background",
+      "label": "t:settings.background",
+      "default": "linear-gradient(270deg, #640D5F 0%, #67196F 54%, #69247C 100%)"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "t:settings.text_color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "icon_color",
+      "label": "t:settings.icon_color",
+      "default": "#FFFFFF"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.stack_card.name"
+    }
+  ]
+}
+{% endschema %}

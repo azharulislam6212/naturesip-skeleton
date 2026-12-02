@@ -1,0 +1,105 @@
+@layer sections {
+  .scroll-stack {
+    --stack-ink: var(--color-heading-stroke, #010507);
+    display: block;
+    position: relative;
+    height: calc(100svh + var(--stack-steps, 0) * var(--stack-length) * 1svh);
+  }
+
+  .scroll-stack__stage {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(2rem, 6svh, 3.5rem);
+    height: 100svh;
+    padding-inline: var(--page-margin);
+    overflow: clip;
+  }
+
+  .scroll-stack__stage > .section-surface__background {
+    background-image: var(--stack-background, var(--gradient-background));
+  }
+
+  .scroll-stack__heading {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .scroll-stack__cards {
+    position: relative;
+    display: grid;
+  }
+
+  .stack-card {
+    --fly: 0;
+    grid-area: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: min(25rem, calc(100vw - var(--page-margin) * 2));
+    height: 4.75rem;
+    padding-inline: 1.6875rem 1.125rem;
+    border: 1px solid var(--stack-ink);
+    border-radius: 1.25rem;
+    background-image: var(--card-background);
+    box-shadow: 1px 1px 0 var(--stack-ink);
+    color: var(--card-text);
+    text-decoration: none;
+    translate: 0 calc(var(--fly) * -100svh);
+    rotate: calc(var(--card-rotate) + var(--fly) * var(--spin, 0deg));
+  }
+
+  .stack-card__label {
+    overflow: hidden;
+    font-family: var(--font-heading--family);
+    font-weight: var(--font-heading--weight-bold);
+    font-size: 2.25rem;
+    line-height: 1;
+    text-transform: uppercase;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .stack-card__arrow {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2rem;
+    aspect-ratio: 1;
+    border: 1px solid var(--card-icon);
+    border-radius: 0.75rem;
+    color: var(--card-icon);
+    transition:
+      background-color var(--duration-base) var(--ease-out),
+      color var(--duration-base) var(--ease-out);
+  }
+
+  .stack-card__arrow svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  @media (hover: hover) {
+    .stack-card:hover .stack-card__arrow {
+      background-color: var(--card-icon);
+      color: var(--stack-ink);
+    }
+  }
+
+  @media (max-width: 749px) {
+    .stack-card {
+      height: 4rem;
+      border-radius: 1rem;
+    }
+
+    .stack-card__label {
+      font-size: 1.75rem;
+    }
+  }
+}

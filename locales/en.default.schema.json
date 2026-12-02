@@ -332,6 +332,9 @@
     },
     "story_card": {
       "name": "Card"
+    },
+    "stack_card": {
+      "name": "Category card"
     }
   },
   "categories": {
@@ -396,6 +399,7 @@
     "story_step_title": "Milestone title",
     "story_step_text": "<p>Share what happened in this chapter of your story and why it mattered to your customers.</p>",
     "story_card_title": "Natural ingredients",
+    "scroll_stack_heading": "Choose your favorite flavor",
     "story_card_text": "<p>Made with only the finest natural ingredients for a clean, health conscious energy boost.</p>"
   },
   "headers": {
@@ -1133,6 +1137,18 @@
           "info": "Leave empty to use the color scheme background."
         }
       }
+    },
+    "scroll_stack": {
+      "name": "Scroll stack categories",
+      "settings": {
+        "scroll_length": {
+          "label": "Scroll length per card",
+          "info": "How far visitors scroll before the next card flies away."
+        },
+        "background_gradient": {
+          "info": "Leave empty to use the color scheme background."
+        }
+      }
     }
   },
   "settings": {
@@ -1146,6 +1162,7 @@
     "aspect_ratio": "Aspect ratio",
     "author": "Author",
     "author_photo": "Author photo",
+    "rotation": "Rotation",
     "autoplay": "Autoplay",
     "background": "Background",
     "background_gradient": "Background gradient",

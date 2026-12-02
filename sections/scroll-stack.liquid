@@ -1,0 +1,155 @@
+{{ 'section-scroll-stack.css' | asset_url | stylesheet_tag }}
+
+{%- assign s = section.settings -%}
+<scroll-stack
+  class="scroll-stack color-{{ s.color_scheme.id }}"
+  style="--stack-length: {{ s.scroll_length }};{% if s.background_gradient != blank %} --stack-background: {{ s.background_gradient }};{% endif %}"
+>
+  <div class="scroll-stack__stage section-surface">
+    {% render 'background', settings: s %}
+    <div class="scroll-stack__heading">
+      {% content_for 'block', type: 'heading', id: 'heading' %}
+    </div>
+    <div class="scroll-stack__cards">
+      {% content_for 'blocks' %}
+    </div>
+  </div>
+</scroll-stack>
+
+{% schema %}
+{
+  "name": "t:sections.scroll_stack.name",
+  "class": "section-wrapper",
+  "max_blocks": 12,
+  "blocks": [
+    {
+      "type": "_stack-card"
+    }
+  ],
+  "settings": [
+    {
+      "type": "range",
+      "id": "scroll_length",
+      "label": "t:sections.scroll_stack.settings.scroll_length.label",
+      "info": "t:sections.scroll_stack.settings.scroll_length.info",
+      "min": 20,
+      "max": 150,
+      "step": 10,
+      "unit": "%",
+      "default": 60
+    },
+    {
+      "type": "header",
+      "content": "t:headers.appearance"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:settings.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "color_background",
+      "id": "background_gradient",
+      "label": "t:settings.background_gradient",
+      "info": "t:sections.scroll_stack.settings.background_gradient.info"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "t:settings.background_image"
+    },
+    {
+      "type": "range",
+      "id": "background_image_opacity",
+      "label": "t:settings.background_image_opacity",
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 100,
+      "visible_if": "{{ section.settings.background_image != blank }}"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.scroll_stack.name",
+      "category": "t:categories.sections.storytelling",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "static": true,
+          "settings": {
+            "heading": "t:defaults.scroll_stack_heading",
+            "tag": "h2",
+            "type_preset": "custom",
+            "custom_font": "heading",
+            "custom_size": 72,
+            "custom_size_mobile": 40,
+            "custom_line_height": "normal",
+            "custom_case": "uppercase",
+            "text_color": "gradient",
+            "gradient": "linear-gradient(180deg, #FAC67A 0%, #FE8A80 100%)",
+            "stroke": true,
+            "shadow": true,
+            "shadow_offset": 2,
+            "alignment": "center",
+            "alignment_mobile": "center",
+            "max_width_preset": "custom",
+            "max_width": 620,
+            "animation": "none",
+            "text_animation": "none"
+          }
+        },
+        "strawberry": {
+          "type": "_stack-card",
+          "settings": {
+            "label": "Strawberry",
+            "rotation": 5
+          }
+        },
+        "matcha": {
+          "type": "_stack-card",
+          "settings": {
+            "label": "Matcha",
+            "background": "linear-gradient(180deg, #E74E75 0%, #FF6543 100%)",
+            "text_color": "#010507",
+            "rotation": -4
+          }
+        },
+        "orange": {
+          "type": "_stack-card",
+          "settings": {
+            "label": "Orange",
+            "background": "linear-gradient(180deg, #FAC67A 0%, #FE8A80 100%)",
+            "text_color": "#010507",
+            "rotation": 4
+          }
+        },
+        "berry": {
+          "type": "_stack-card",
+          "settings": {
+            "label": "Berry",
+            "background": "linear-gradient(270deg, #DA498D 0%, #F22887 100%)",
+            "rotation": -3
+          }
+        },
+        "mango": {
+          "type": "_stack-card",
+          "settings": {
+            "label": "Mango",
+            "rotation": 3
+          }
+        }
+      },
+      "block_order": [
+        "strawberry",
+        "matcha",
+        "orange",
+        "berry",
+        "mango"
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -12,6 +12,17 @@
     </div>
   </div>
 </story-line>
+<script>
+  (() => {
+    const line = document.currentScript.previousElementSibling;
+    const track = line.querySelector('.story-line__track');
+    const stage = line.querySelector('.story-line__stage');
+    const length = Number(getComputedStyle(line).getPropertyValue('--story-length')) || 1;
+    const intro = track.querySelector(':scope > .story-intro') ? innerHeight : 0;
+    const distance = Math.max(0, track.scrollWidth - stage.clientWidth);
+    line.style.setProperty('--story-scroll', `${Math.round(intro + distance * length)}px`);
+  })();
+</script>
 
 {% schema %}
 {

@@ -51,17 +51,6 @@
     text-decoration: underline;
   }
 
-  .email-signup__row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-xs);
-  }
-
-  .email-signup__row .input {
-    flex: 1 1 14rem;
-    border-radius: 999px;
-  }
-
   .footer__bottom {
     display: flex;
     flex-wrap: wrap;

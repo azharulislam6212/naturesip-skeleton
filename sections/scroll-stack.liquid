@@ -1,16 +1,19 @@
 {{ 'section-scroll-stack.css' | asset_url | stylesheet_tag }}
 
-{%- assign s = section.settings -%}
+{%- liquid
+  assign s = section.settings
+  assign steps = section.blocks | where: 'type', '_stack-card' | size | minus: 1 | at_least: 0
+-%}
 <scroll-stack
   class="scroll-stack color-{{ s.color_scheme.id }}"
-  style="--stack-length: {{ s.scroll_length }};"
+  style="--stack-length: {{ s.scroll_length }}; --stack-steps: {{ steps }};"
 >
   <div class="scroll-stack__stage section-surface">
     {% render 'background', settings: s %}
     <div class="scroll-stack__heading">
       {% content_for 'block', type: 'heading', id: 'heading' %}
     </div>
-    <div class="scroll-stack__cards">
+    <div class="scroll-stack__cards" {% render 'animation-attributes', delay: 200 %}>
       {% content_for 'blocks' %}
     </div>
   </div>
@@ -96,9 +99,7 @@
             "alignment": "center",
             "alignment_mobile": "center",
             "max_width_preset": "custom",
-            "max_width": 620,
-            "animation": "none",
-            "text_animation": "none"
+            "max_width": 620
           }
         },
         "strawberry": {

@@ -39,7 +39,7 @@
     {% render 'carousel-attributes', settings: s %}
   >
     <div class="slider__viewport">
-      <ul class="slider__track gallery__track" ref="track" role="list">
+      <ul class="slider__track gallery__track" ref="track" role="list" {% render 'animation-attributes', animation: 'none', stagger: true %}>
         {% content_for 'blocks' %}
       </ul>
     </div>
@@ -358,9 +358,7 @@
                 "gradient": "linear-gradient(180deg, #FAC67A 0%, #FE8A80 100%)",
                 "stroke": true,
                 "shadow": true,
-                "shadow_offset": 2,
-                "animation": "none",
-                "text_animation": "none"
+                "shadow_offset": 2
               }
             },
             "text": {
@@ -374,8 +372,7 @@
                 "custom_line_height": "relaxed",
                 "custom_case": "uppercase",
                 "max_width_preset": "custom",
-                "max_width": 500,
-                "animation": "none"
+                "max_width": 500
               }
             }
           },

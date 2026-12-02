@@ -15,6 +15,7 @@
 <marquee-row
   class="marquee-row{% if s.reverse %} marquee-row--reverse{% endif %}"
   style="--marquee-duration: {{ s.speed }}s;"
+  {% render 'animation-attributes' %}
   {{ block.shopify_attributes }}
 >
   <div class="marquee-row__track" ref="track">

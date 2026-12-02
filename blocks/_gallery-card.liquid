@@ -42,7 +42,11 @@
   {%- endif -%}
 {%- endcapture -%}
 
-<li class="gallery-card{% if s.highlight %} gallery-card--highlight{% endif %}" {{ block.shopify_attributes }}>
+<li
+  class="gallery-card{% if s.highlight %} gallery-card--highlight{% endif %}"
+  {% render 'animation-attributes' %}
+  {{ block.shopify_attributes }}
+>
   <div class="gallery-card__header">
     <span class="gallery-card__name">{{ s.username }}</span>
     {%- if rating > 0 -%}

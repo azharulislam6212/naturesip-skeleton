@@ -5354,8 +5354,6 @@
             "padding_bottom_mobile": 0,
             "padding_left_mobile": 0,
             "padding_right_mobile": 0,
-            "animation": "none",
-            "text_animation": "none",
             "animation_delay": 0
           },
           "blocks": {}
@@ -5622,9 +5620,7 @@
                 "gradient": "linear-gradient(180deg, #FAC67A 0%, #FE8A80 100%)",
                 "stroke": true,
                 "shadow": true,
-                "shadow_offset": 2,
-                "animation": "none",
-                "text_animation": "none"
+                "shadow_offset": 2
               }
             },
             "text": {
@@ -5638,8 +5634,7 @@
                 "custom_line_height": "relaxed",
                 "custom_case": "uppercase",
                 "max_width_preset": "custom",
-                "max_width": 500,
-                "animation": "none"
+                "max_width": 500
               }
             }
           },
@@ -5712,6 +5707,76 @@
         "padding_top_mobile": 32,
         "padding_bottom_mobile": 32
       }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Subscribe Newsletter",
+            "tag": "h2",
+            "type_preset": "custom",
+            "custom_font": "heading",
+            "custom_size": 72,
+            "custom_size_mobile": 40,
+            "custom_line_height": "tight",
+            "custom_case": "none",
+            "text_color": "custom",
+            "custom_color": "#010507",
+            "alignment": "center",
+            "alignment_mobile": "center"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Stay updated with the latest news, exclusive offers, and exciting new products by subscribing to our newsletter. Don’t miss out on special</p>",
+            "type_preset": "custom",
+            "custom_font": "body",
+            "custom_size": 16,
+            "custom_size_mobile": 14,
+            "custom_line_height": "relaxed",
+            "custom_case": "uppercase",
+            "alignment": "center",
+            "alignment_mobile": "center",
+            "max_width_preset": "custom",
+            "max_width": 700,
+            "padding_top": 12,
+            "padding_top_mobile": 8
+          }
+        },
+        "signup": {
+          "type": "email-signup",
+          "settings": {
+            "button_label": "Subscribe now",
+            "button_icon": "diagonal",
+            "show_consent": true,
+            "width": "fill",
+            "padding_top": 40,
+            "padding_top_mobile": 24,
+            "consent_text": "By subscribing you agree to the <a href=\"/policies/terms-of-service\">Terms of use</a> & <a href=\"/policies/privacy-policy\">Privacy Policy</a>"
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "text",
+        "signup"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "background_gradient": "linear-gradient(180deg, #FAC67A 0%, #FE8A80 100%)",
+        "background_pattern_size": 240,
+        "background_pattern_blend": "screen",
+        "background_pattern_opacity": 40,
+        "waves": true,
+        "card_shadow": true,
+        "padding_top": 80,
+        "padding_bottom": 80,
+        "padding_top_mobile": 48,
+        "padding_bottom_mobile": 48
+      }
     }
   },
   "order": [
@@ -5729,6 +5794,7 @@
     "story_line",
     "scroll_stack",
     "marquee",
-    "gallery"
+    "gallery",
+    "newsletter"
   ]
 }

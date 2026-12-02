@@ -6,7 +6,7 @@
   style="{%- render 'spacing-style', settings: s -%} --marquee-tilt: {{ s.tilt }}deg; --marquee-row-gap: {{ s.row_gap }}px;"
 >
   {% render 'background', settings: s %}
-  <div class="marquee">
+  <div class="marquee" {% render 'animation-attributes', animation: 'none', stagger: true %}>
     {% content_for 'blocks' %}
   </div>
 </div>

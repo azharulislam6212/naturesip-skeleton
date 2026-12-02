@@ -338,40 +338,24 @@
   }
 
   .rte a:not([class]) {
-    --link-line: 0.08em;
+    --link-line: max(1px, 0.08em);
     color: inherit;
-    text-decoration: underline;
-    text-decoration-thickness: max(1px, var(--link-line));
-    text-underline-offset: 0.2em;
+    text-decoration: none;
     background-image: linear-gradient(90deg, currentColor, currentColor);
     background-repeat: no-repeat;
-    background-size: 0% var(--link-line);
-    background-position: right bottom;
+    background-size: 100% var(--link-line);
+    background-position: left bottom;
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
   }
 
-  .rte a:not([class]):is(:hover, :focus-visible) {
-    text-decoration-color: transparent;
-    background-size: 100% var(--link-line);
-    background-position: left bottom;
-    animation: rte-link-redraw var(--duration-slow) var(--ease-out);
-  }
-
-  [dir='rtl'] .rte a:not([class]) {
-    background-position: left bottom;
-  }
-
-  [dir='rtl'] .rte a:not([class]):is(:hover, :focus-visible) {
-    background-position: right bottom;
-    animation-name: rte-link-redraw-rtl;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
+  @media (prefers-reduced-motion: no-preference) {
     .rte a:not([class]):is(:hover, :focus-visible) {
-      animation: none;
-      text-decoration-color: currentColor;
-      background-size: 0% var(--link-line);
+      animation: rte-link-redraw var(--duration-slow) var(--ease-out);
+    }
+
+    [dir='rtl'] .rte a:not([class]):is(:hover, :focus-visible) {
+      animation-name: rte-link-redraw-rtl;
     }
   }
 

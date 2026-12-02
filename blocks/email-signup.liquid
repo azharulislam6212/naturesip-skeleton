@@ -5,7 +5,11 @@
   {% content_for 'block', type: 'email-signup', id: 'newsletter' %}
 {% enddoc %}
 
-{%- assign form_id = 'Newsletter-' | append: block.id -%}
+{%- liquid
+  assign s = block.settings
+  assign form_id = 'Newsletter-' | append: block.id
+  assign icon = s.button_icon | default: 'arrow'
+-%}
 <div class="email-signup spacing-style size-style" style="{%- render 'spacing-style', settings: block.settings -%} {% render 'size-style', settings: block.settings %}" {{ block.shopify_attributes }}>
   {%- form 'customer', id: form_id, class: 'email-signup__form' -%}
     <input type="hidden" name="contact[tags]" value="newsletter">
@@ -27,8 +31,14 @@
       >
       {%- assign signup_label = block.settings.button_label | default: 'newsletter.subscribe' -%}
       {%- if block.settings.button_label == blank -%}{%- assign signup_label = 'newsletter.subscribe' | t -%}{%- endif -%}
-      {% render 'button', label: signup_label, type: 'submit', variant: block.settings.button_style, icon: 'arrow' %}
+      {% render 'button', label: signup_label, type: 'submit', variant: block.settings.button_style, icon: icon %}
     </div>
+    {%- if s.show_consent and s.consent_text != blank -%}
+      <label class="email-signup__consent checkbox" for="{{ form_id }}-Consent">
+        <input id="{{ form_id }}-Consent" type="checkbox" required>
+        <span class="rte">{{ s.consent_text }}</span>
+      </label>
+    {%- endif -%}
     {%- if form.errors -%}
       <p class="form-message form-message--error" id="{{ form_id }}-Error" role="alert">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
     {%- elsif form.posted_successfully? -%}
@@ -36,6 +46,30 @@
     {%- endif -%}
   {%- endform -%}
 </div>
+
+{% stylesheet %}
+@layer components {
+  .email-signup__form {
+    display: grid;
+    gap: var(--space-sm);
+  }
+
+  .email-signup__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+  }
+
+  .email-signup__row .input {
+    flex: 1 1 14rem;
+    border-radius: 999px;
+  }
+
+  .email-signup__consent {
+    font-size: 0.875rem;
+  }
+}
+{% endstylesheet %}
 
 {% schema %}
 {
@@ -62,6 +96,39 @@
         }
       ],
       "default": "primary"
+    },
+    {
+      "type": "select",
+      "id": "button_icon",
+      "label": "t:blocks.email_signup.settings.button_icon.label",
+      "options": [
+        {
+          "value": "arrow",
+          "label": "t:blocks.email_signup.settings.button_icon.options.arrow"
+        },
+        {
+          "value": "diagonal",
+          "label": "t:blocks.email_signup.settings.button_icon.options.diagonal"
+        },
+        {
+          "value": "none",
+          "label": "t:blocks.email_signup.settings.button_icon.options.none"
+        }
+      ],
+      "default": "arrow"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_consent",
+      "label": "t:blocks.email_signup.settings.show_consent.label",
+      "default": false
+    },
+    {
+      "type": "inline_richtext",
+      "id": "consent_text",
+      "label": "t:blocks.email_signup.settings.consent_text.label",
+      "default": "By subscribing you agree to the <a href=\"/policies/terms-of-service\">Terms of use</a> & <a href=\"/policies/privacy-policy\">Privacy Policy</a>",
+      "visible_if": "{{ block.settings.show_consent }}"
     },
     {
       "type": "header",

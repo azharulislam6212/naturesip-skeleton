@@ -25,7 +25,23 @@
       "name": "Divider"
     },
     "email_signup": {
-      "name": "Email signup"
+      "name": "Email signup",
+      "settings": {
+        "button_icon": {
+          "label": "Button icon",
+          "options": {
+            "arrow": "Arrow",
+            "diagonal": "Diagonal arrow",
+            "none": "None"
+          }
+        },
+        "show_consent": {
+          "label": "Show consent checkbox"
+        },
+        "consent_text": {
+          "label": "Consent text"
+        }
+      }
     },
     "group": {
       "name": "Group",
@@ -438,6 +454,8 @@
     "story_card_title": "Natural ingredients",
     "scroll_stack_heading": "Choose your favorite flavor",
     "gallery_heading": "Follow the vibe",
+    "newsletter_section_heading": "Subscribe Newsletter",
+    "newsletter_section_text": "<p>Stay updated with the latest news, exclusive offers, and exciting new products by subscribing to our newsletter. Don’t miss out on special</p>",
     "gallery_text": "<p>NatureSip see how our community sips, shares, and stays energized.</p>",
     "story_card_text": "<p>Made with only the finest natural ingredients for a clean, health conscious energy boost.</p>"
   },
@@ -1171,6 +1189,26 @@
     },
     "text_scroll": {
       "name": "Text scroll"
+    },
+    "newsletter": {
+      "name": "Newsletter",
+      "settings": {
+        "decor_start": {
+          "label": "Left decoration image"
+        },
+        "decor_end": {
+          "label": "Right decoration image"
+        },
+        "decor_end_tint": {
+          "label": "Tint right decoration with accent gradient"
+        },
+        "waves": {
+          "label": "Show wave bands"
+        },
+        "card_shadow": {
+          "label": "Card shadow"
+        }
+      }
     },
     "gallery": {
       "name": "Gallery",

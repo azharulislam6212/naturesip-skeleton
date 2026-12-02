@@ -700,6 +700,7 @@
   }
 
   :is([data-shape-top], [data-shape-bottom]) > .section-surface__background,
+  :is(.story-line, .scroll-stack):is([data-shape-top], [data-shape-bottom]) .section-surface > .section-surface__background,
   .slideshow:is([data-shape-top], [data-shape-bottom]) .slide__media {
     --solid: linear-gradient(#000 0 0);
     -webkit-mask-image: var(--shape-mask-top, var(--solid)), var(--solid), var(--shape-mask-bottom, var(--solid));
@@ -718,16 +719,16 @@
     mask-repeat: no-repeat;
   }
 
-  .section[data-shape-bottom] {
+  :is(.section, .story-line, .scroll-stack)[data-shape-bottom] {
     z-index: 1;
     margin-block-end: calc(var(--shape-bottom-height) * -1);
   }
 
-  .section[data-shape-top] {
+  :is(.section, .story-line, .scroll-stack)[data-shape-top] {
     margin-block-start: calc(var(--shape-top-height) * -1);
   }
 
-  main > .shopify-section:first-child .section[data-shape-top] {
+  main > .shopify-section:first-child :is(.section, .story-line, .scroll-stack)[data-shape-top] {
     margin-block-start: 0;
   }
 

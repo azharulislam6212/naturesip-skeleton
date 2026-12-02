@@ -28,6 +28,10 @@
     "moderated": "Comments are reviewed before they are published.",
     "name": "Name",
     "post": "Post comment",
+    "read_time": {
+      "one": "{{ count }} Min Read",
+      "other": "{{ count }} Min Read"
+    },
     "success": "Thanks! Your comment has been posted.",
     "success_moderated": "Thanks! Your comment will appear once it has been approved."
   },

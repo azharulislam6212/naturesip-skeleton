@@ -1,0 +1,104 @@
+{% doc %}
+  Footer contact column: address, contact details, social links and the
+  Shop app follow button.
+
+  @example
+  {% content_for 'block', type: '_footer-contact', id: 'contact' %}
+{% enddoc %}
+
+{%- assign s = block.settings -%}
+<div class="footer-contact" {% render 'animation-attributes' %} {{ block.shopify_attributes }}>
+  {%- if s.address_heading != blank or s.address != blank -%}
+    <div class="footer-contact__item">
+      {%- if s.address_heading != blank -%}
+        <h2 class="footer-contact__heading">{% render 'icon', name: 'pin' %}{{ s.address_heading | escape }}</h2>
+      {%- endif -%}
+      <div class="footer-contact__text rte">{{ s.address }}</div>
+    </div>
+  {%- endif -%}
+
+  {%- if s.contact_heading != blank or s.contact != blank -%}
+    <div class="footer-contact__item">
+      {%- if s.contact_heading != blank -%}
+        <h2 class="footer-contact__heading">{% render 'icon', name: 'chat' %}{{ s.contact_heading | escape }}</h2>
+      {%- endif -%}
+      <div class="footer-contact__text rte">{{ s.contact }}</div>
+    </div>
+  {%- endif -%}
+
+  {%- if s.show_social or s.show_follow_on_shop -%}
+    <div class="footer-contact__item">
+      {%- if s.social_heading != blank -%}
+        <h2 class="footer-contact__heading">{{ s.social_heading | escape }}</h2>
+      {%- endif -%}
+      {%- if s.show_social -%}
+        {% render 'social-links' %}
+      {%- endif -%}
+      {%- if s.show_follow_on_shop and shop.features.follow_on_shop? -%}
+        <div class="footer-contact__follow">{{ shop | login_button: action: 'follow' }}</div>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "t:blocks.footer_contact.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "address_heading",
+      "label": "t:blocks.footer_contact.settings.address_heading.label",
+      "default": "Address"
+    },
+    {
+      "type": "richtext",
+      "id": "address",
+      "label": "t:blocks.footer_contact.settings.address.label",
+      "default": "<p>123 maple lane, apt 4b<br/>springfield, il 62701, usa</p>"
+    },
+    {
+      "type": "text",
+      "id": "contact_heading",
+      "label": "t:blocks.footer_contact.settings.contact_heading.label",
+      "default": "Get in touch"
+    },
+    {
+      "type": "richtext",
+      "id": "contact",
+      "label": "t:blocks.footer_contact.settings.contact.label",
+      "default": "<p><a href=\"tel:+12125550198\">+1 (212) 555-0198</a><br/><a href=\"mailto:support@domain.com\">support@domain.com</a></p>"
+    },
+    {
+      "type": "header",
+      "content": "t:headers.social"
+    },
+    {
+      "type": "text",
+      "id": "social_heading",
+      "label": "t:blocks.footer_contact.settings.social_heading.label",
+      "default": "Follow us:"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_social",
+      "label": "t:blocks.footer_contact.settings.show_social.label",
+      "info": "t:blocks.footer_contact.settings.show_social.info",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_follow_on_shop",
+      "label": "t:blocks.footer_contact.settings.show_follow_on_shop.label",
+      "info": "t:blocks.footer_contact.settings.show_follow_on_shop.info",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.footer_contact.name"
+    }
+  ]
+}
+{% endschema %}

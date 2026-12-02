@@ -240,6 +240,7 @@
     "hero_slide": {
       "name": "Hero slide",
       "headers": {
+    "social": "Social",
         "can": "Can"
       },
       "settings": {
@@ -355,6 +356,104 @@
     "marquee_row": {
       "name": "Row"
     },
+    "footer_menu": {
+      "name": "Footer menu",
+      "settings": {
+        "menu": {
+          "label": "Menu"
+        },
+        "style": {
+          "label": "Link style",
+          "options": {
+            "pill": "Gradient pills",
+            "plain": "Plain links"
+          }
+        }
+      }
+    },
+    "footer_contact": {
+      "name": "Contact",
+      "settings": {
+        "address_heading": {
+          "label": "Address heading"
+        },
+        "address": {
+          "label": "Address"
+        },
+        "contact_heading": {
+          "label": "Contact heading"
+        },
+        "contact": {
+          "label": "Contact details"
+        },
+        "social_heading": {
+          "label": "Social heading"
+        },
+        "show_social": {
+          "label": "Show social links",
+          "info": "Add your profiles in Theme settings > Social media."
+        },
+        "show_follow_on_shop": {
+          "label": "Show Follow on Shop",
+          "info": "Shows when Shop Pay is enabled."
+        }
+      }
+    },
+    "footer_newsletter": {
+      "name": "Newsletter"
+    },
+    "footer_bar": {
+      "name": "Bottom bar",
+      "settings": {
+        "copyright": {
+          "label": "Copyright text",
+          "info": "Use [year] for the current year. Leave empty to show the store name."
+        }
+      }
+    },
+    "footer_logo": {
+      "name": "Logo",
+      "settings": {
+        "image": {
+          "label": "Logo image",
+          "info": "Shown full width. Leave empty to use animated text."
+        },
+        "text": {
+          "label": "Logo text",
+          "info": "Defaults to the store name."
+        },
+        "stroke": {
+          "label": "Outline color"
+        }
+      }
+    },
+    "article_card": {
+      "name": "Article card",
+      "settings": {
+        "article": {
+          "label": "Article"
+        },
+        "show_date": {
+          "label": "Show date"
+        },
+        "show_tags": {
+          "label": "Show tags"
+        },
+        "show_author": {
+          "label": "Show author"
+        },
+        "author_image": {
+          "label": "Author image",
+          "info": "Used when the author has no profile picture."
+        },
+        "author_subtitle": {
+          "label": "Author subtitle"
+        },
+        "show_read_time": {
+          "label": "Show read time"
+        }
+      }
+    },
     "gallery_card": {
       "name": "Gallery card",
       "settings": {
@@ -454,12 +553,15 @@
     "story_card_title": "Natural ingredients",
     "scroll_stack_heading": "Choose your favorite flavor",
     "gallery_heading": "Follow the vibe",
+    "featured_blog_heading": "Explore our insight",
+    "featured_blog_text": "<p>Our next-gen social tonic is the experience you've been waiting for. Each sip is your ticket to bliss wherever and whenever.</p>",
     "newsletter_section_heading": "Subscribe Newsletter",
     "newsletter_section_text": "<p>Stay updated with the latest news, exclusive offers, and exciting new products by subscribing to our newsletter. Don’t miss out on special</p>",
     "gallery_text": "<p>NatureSip see how our community sips, shares, and stays energized.</p>",
     "story_card_text": "<p>Made with only the finest natural ingredients for a clean, health conscious energy boost.</p>"
   },
   "headers": {
+    "social": "Social",
     "actions": "Actions",
     "animation": "Animation",
     "appearance": "Appearance",
@@ -998,7 +1100,15 @@
       "name": "Featured product"
     },
     "footer": {
-      "name": "Footer"
+      "name": "Footer",
+      "settings": {
+        "line_color": {
+          "label": "Divider line color"
+        },
+        "radius": {
+          "label": "Top corner radius"
+        }
+      }
     },
     "groups": {
       "footer": "Footer",
@@ -1189,6 +1299,49 @@
     },
     "text_scroll": {
       "name": "Text scroll"
+    },
+    "featured_blog": {
+      "name": "Featured blog",
+      "settings": {
+        "layout": {
+          "label": "Layout",
+          "options": {
+            "carousel": "Carousel",
+            "grid": "Grid"
+          }
+        },
+        "columns": {
+          "label": "Cards per row on desktop"
+        },
+        "columns_mobile": {
+          "label": "Cards per row on mobile"
+        },
+        "decor_start": {
+          "label": "Top decoration image"
+        },
+        "decor_end": {
+          "label": "Bottom decoration image"
+        },
+        "decor_width": {
+          "label": "Decoration width"
+        },
+        "decor_x": {
+          "label": "Decoration horizontal position"
+        },
+        "decor_y": {
+          "label": "Decoration vertical position"
+        },
+        "waves": {
+          "label": "Show wave edges"
+        },
+        "wave_outer": {
+          "label": "Wave outer color",
+          "info": "Match the background of the sections above and below."
+        },
+        "wave_line": {
+          "label": "Wave line color"
+        }
+      }
     },
     "newsletter": {
       "name": "Newsletter",

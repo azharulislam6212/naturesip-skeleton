@@ -1,0 +1,395 @@
+{% doc %}
+  Article card (public): image with a date badge, tags, title, author, read
+  time and a read more button. Takes the warm gradient look on hover.
+
+  @example
+  {% content_for 'block', type: 'article-card', id: 'card' %}
+{% enddoc %}
+
+{%- liquid
+  assign s = block.settings
+  assign article = s.article
+  assign words = article.content | strip_html | split: ' ' | size
+  assign minutes = words | divided_by: 200 | at_least: 1
+  assign tags = article.tags
+  assign url = article.url | default: '#'
+  assign title = article.title
+  if article == blank
+    assign title = 'onboarding.article_title' | t
+    assign minutes = 10
+    assign tags = 'Energy,Boosters' | split: ','
+  endif
+-%}
+
+<article
+  class="article-tile"
+  {% render 'animation-attributes' %}
+  {{ block.shopify_attributes }}
+>
+  <div class="article-tile__media">
+    <a class="article-tile__image" href="{{ url }}" tabindex="-1" aria-hidden="true">
+      {%- if article.image != blank -%}
+        {% render 'image', image: article.image, alt: article.image.alt, sizes: '(min-width: 990px) 400px, (min-width: 750px) 45vw, 85vw', max_width: 900 %}
+      {%- else -%}
+        {{ 'lifestyle-2' | placeholder_svg_tag: 'placeholder-svg' }}
+      {%- endif -%}
+    </a>
+    {%- if s.show_date -%}
+      <span class="article-tile__date">
+        {% render 'icon', name: 'calendar' %}
+        {%- if article != blank -%}
+          {{ article.published_at | time_tag: '%b %d' }}
+        {%- else -%}
+          {{ 'now' | date: '%b %d' }}
+        {%- endif -%}
+      </span>
+    {%- endif -%}
+  </div>
+
+  {%- if s.show_tags -%}
+    {%- if tags.size > 0 -%}
+      <ul class="article-tile__tags" role="list">
+        {%- for tag in tags limit: 2 -%}
+          <li class="article-tile__tag">{{ tag | escape }}</li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  {%- endif -%}
+
+  <h3 class="article-tile__title">
+    <a href="{{ url }}">{{ title | escape }}</a>
+  </h3>
+
+  {%- if s.show_author or s.show_read_time -%}
+    <div class="article-tile__meta">
+      {%- if s.show_author -%}
+        <div class="article-tile__author">
+          <span class="article-tile__avatar">
+            {%- if article.user.image != blank -%}
+              {% render 'image', image: article.user.image, alt: '', sizes: '48px', max_width: 120 %}
+            {%- elsif s.author_image != blank -%}
+              {% render 'image', image: s.author_image, alt: '', sizes: '48px', max_width: 120 %}
+            {%- else -%}
+              {% render 'icon', name: 'account' %}
+            {%- endif -%}
+          </span>
+          <span class="article-tile__byline">
+            <span class="article-tile__name">{{ article.author | default: shop.name | escape }}</span>
+            {%- if s.author_subtitle != blank -%}
+              <span class="article-tile__role">{{ s.author_subtitle | escape }}</span>
+            {%- endif -%}
+          </span>
+        </div>
+      {%- endif -%}
+      {%- if s.show_read_time -%}
+        <span class="article-tile__time">
+          <span class="article-tile__time-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false"><path d="M6 2.5h12M6 21.5h12M7.5 2.5v3.8c0 1.5.7 2.9 1.9 3.8L12 12l2.6-1.9a4.8 4.8 0 0 0 1.9-3.8V2.5M7.5 21.5v-3.8c0-1.5.7-2.9 1.9-3.8L12 12l2.6 1.9c1.2.9 1.9 2.3 1.9 3.8v3.8"/><path d="M9.5 19.5h5l-2.5-2.2z" fill="currentColor"/></svg>
+          </span>
+          {{ 'blog.read_time' | t: count: minutes }}
+        </span>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+
+  {%- if s.button_label != blank -%}
+    <div class="article-tile__action">
+      {% render 'button', label: s.button_label, url: url, icon: 'diagonal', size: 'small' %}
+    </div>
+  {%- endif -%}
+</article>
+
+{% stylesheet %}
+@layer components {
+  .article-tile {
+    --tile-ink: #010507;
+    --tile-warm: linear-gradient(180deg, #fac67a 0%, #fe8a80 100%);
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    height: 100%;
+    padding: 1.25rem 1.25rem 1.5rem;
+    border: 2px solid transparent;
+    border-radius: 2.5rem;
+    background-color: #fff;
+    color: var(--tile-ink);
+    transition:
+      border-color var(--duration-base) var(--ease-out),
+      box-shadow var(--duration-base) var(--ease-out);
+  }
+
+  .article-tile::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background-image: var(--tile-warm);
+    opacity: 0;
+    transition: opacity var(--duration-base) var(--ease-out);
+  }
+
+  .article-tile__media {
+    position: relative;
+    margin-block-end: 0.75rem;
+  }
+
+  .article-tile__image {
+    display: block;
+    aspect-ratio: 378 / 300;
+    overflow: hidden;
+    border-radius: 1.375rem;
+    background-color: #f4ecef;
+  }
+
+  .article-tile__image :is(img, svg) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: scale var(--duration-slow) var(--ease-out);
+  }
+
+  .article-tile__date {
+    position: absolute;
+    inset-inline-end: 0.625rem;
+    bottom: -1.875rem;
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 0.25rem;
+    width: 5.0625rem;
+    aspect-ratio: 1;
+    border: 1px solid var(--tile-ink);
+    border-radius: 1.375rem;
+    background-color: #fff;
+    font-size: 1rem;
+    line-height: 1;
+  }
+
+  .article-tile__date .icon {
+    --icon-size: 1.5rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+  }
+
+  .article-tile__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .article-tile__tag {
+    padding: 0.4375rem 1rem;
+    border: 1px solid var(--tile-ink);
+    border-radius: 999px;
+    background-image: var(--tile-warm);
+    box-shadow: 1px 1px 0 var(--tile-ink);
+    font-size: 1rem;
+    line-height: 1.25;
+    transition: background-color var(--duration-base) var(--ease-out);
+  }
+
+  .article-tile__title {
+    margin: 0;
+    font-family: var(--font-heading--family);
+    font-weight: var(--font-heading--weight);
+    font-size: clamp(1.25rem, 1.7vw, 1.5rem);
+    line-height: 1.5;
+  }
+
+  .article-tile__title a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .article-tile__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    margin-block-start: auto;
+  }
+
+  .article-tile__author {
+    display: flex;
+    align-items: center;
+    gap: 0.9375rem;
+  }
+
+  .article-tile__avatar {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 3.1875rem;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border: 1px solid transparent;
+    border-radius: 50%;
+    background: linear-gradient(#fff, #fff) padding-box, var(--tile-warm) border-box;
+  }
+
+  .article-tile__avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .article-tile__avatar .icon {
+    --icon-size: 1.625rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+  }
+
+  .article-tile__byline {
+    display: grid;
+    gap: 0.25rem;
+    line-height: 1.2;
+  }
+
+  .article-tile__name {
+    font-size: 1rem;
+  }
+
+  .article-tile__role,
+  .article-tile__time {
+    font-size: 0.875rem;
+  }
+
+  .article-tile__time {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .article-tile__time-icon {
+    display: grid;
+    place-items: center;
+    width: 1.6875rem;
+    aspect-ratio: 1;
+    border: 1px solid transparent;
+    border-radius: 0.5rem;
+    background: linear-gradient(#fff, #fff) padding-box, var(--tile-warm) border-box;
+    color: var(--tile-ink);
+  }
+
+  .article-tile__time-icon svg {
+    width: 1rem;
+    height: 1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .article-tile__action {
+    padding-block-start: 0.5rem;
+  }
+
+  .article-tile:is(:hover, :focus-within) {
+    border-color: var(--tile-ink);
+    box-shadow: 4px 4px 0 var(--tile-ink);
+  }
+
+  .article-tile:is(:hover, :focus-within)::before {
+    opacity: 1;
+  }
+
+  .article-tile:is(:hover, :focus-within) .article-tile__tag {
+    background-color: #fff;
+    background-image: none;
+  }
+
+  .article-tile:is(:hover, :focus-within) :is(.article-tile__avatar, .article-tile__time-icon) {
+    background: linear-gradient(#fff, #fff) padding-box, #fff border-box;
+  }
+
+  @media (hover: hover) {
+    .article-tile:hover .article-tile__image :is(img, svg) {
+      scale: 1.05;
+    }
+  }
+
+  @media (max-width: 749px) {
+    .article-tile {
+      border-radius: 1.75rem;
+    }
+  }
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:blocks.article_card.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "article",
+      "id": "article",
+      "label": "t:blocks.article_card.settings.article.label"
+    },
+    {
+      "type": "header",
+      "content": "t:headers.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_date",
+      "label": "t:blocks.article_card.settings.show_date.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_tags",
+      "label": "t:blocks.article_card.settings.show_tags.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_author",
+      "label": "t:blocks.article_card.settings.show_author.label",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "author_image",
+      "label": "t:blocks.article_card.settings.author_image.label",
+      "info": "t:blocks.article_card.settings.author_image.info",
+      "visible_if": "{{ block.settings.show_author }}"
+    },
+    {
+      "type": "text",
+      "id": "author_subtitle",
+      "label": "t:blocks.article_card.settings.author_subtitle.label",
+      "default": "NatureSip Team",
+      "visible_if": "{{ block.settings.show_author }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_read_time",
+      "label": "t:blocks.article_card.settings.show_read_time.label",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:settings.button_label",
+      "default": "Read more"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.article_card.name",
+      "category": "t:categories.blocks.media"
+    }
+  ]
+}
+{% endschema %}

@@ -3,47 +3,8 @@
     --gallery-ink: #010507;
     --gallery-purple: linear-gradient(270deg, #640d5f 0%, #67196f 54%, #69247c 100%);
     --gallery-warm: linear-gradient(180deg, #fac67a 0%, #fe8a80 100%);
-    --gallery-wave: calc(100vw * 153 / 1440);
-    --gallery-wave-space: calc(var(--gallery-wave) * 0.25);
     row-gap: clamp(1.5rem, 2.8vw, 2.5rem);
     overflow-x: clip;
-  }
-
-  .gallery[data-waves] {
-    padding-block: calc(var(--padding-top-mobile, 0px) + var(--gallery-wave-space)) calc(var(--padding-bottom-mobile, 0px) + var(--gallery-wave-space));
-  }
-
-  @media (min-width: 750px) {
-    .gallery[data-waves] {
-      padding-block: calc(var(--padding-top, 0px) + var(--gallery-wave-space)) calc(var(--padding-bottom, 0px) + var(--gallery-wave-space));
-    }
-  }
-
-  /* ---------- Waves ---------- */
-  .gallery__wave {
-    position: absolute;
-    grid-column: 1 / -1;
-    inset-inline: 0;
-    z-index: 0;
-    width: 100%;
-    height: var(--gallery-wave);
-    pointer-events: none;
-  }
-
-  .gallery__wave--top {
-    top: -1px;
-  }
-
-  .gallery__wave--bottom {
-    bottom: -1px;
-  }
-
-  .gallery__wave-line {
-    fill: var(--gallery-line);
-  }
-
-  .gallery__wave-fill {
-    fill: var(--gallery-outer);
   }
 
   .gallery__defs {

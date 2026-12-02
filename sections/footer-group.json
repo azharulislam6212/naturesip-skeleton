@@ -14,65 +14,113 @@
     "footer": {
       "type": "footer",
       "blocks": {
-        "about": {
-          "type": "group",
-          "settings": {
-            "gap": 16,
-            "width": "fill"
-          },
+        "newsletter": {
+          "type": "_footer-newsletter",
+          "static": true,
           "blocks": {
             "heading": {
               "type": "heading",
               "settings": {
-                "heading": "Stay refreshed",
+                "heading": "Save $5 on your next order",
                 "tag": "h2",
-                "type_preset": "h4"
+                "type_preset": "custom",
+                "custom_font": "heading",
+                "custom_size": 40,
+                "custom_size_mobile": 28,
+                "custom_line_height": "tight",
+                "custom_case": "uppercase",
+                "text_color": "custom",
+                "custom_color": "#010507"
               }
             },
             "text": {
               "type": "text",
               "settings": {
-                "text": "<p>New flavors, recipes and offers — straight to your inbox.</p>"
+                "text": "<p>Our next-gen natural energy drink is here subscribe for tips, deals, and early access.</p>",
+                "type_preset": "custom",
+                "custom_font": "body",
+                "custom_size": 16,
+                "custom_size_mobile": 14,
+                "custom_line_height": "relaxed",
+                "custom_case": "uppercase",
+                "max_width_preset": "custom",
+                "max_width": 560,
+                "padding_top": 16,
+                "padding_top_mobile": 12
               }
             },
             "signup": {
               "type": "email-signup",
-              "settings": {}
-            },
-            "social": {
-              "type": "social-links",
-              "settings": {}
+              "settings": {
+                "button_label": "Subscribe now",
+                "button_icon": "diagonal",
+                "show_consent": true,
+                "consent_text": "By subscribing you agree to the <a href=\"/policies/terms-of-service\">Terms of use</a> & <a href=\"/policies/privacy-policy\">Privacy Policy</a>"
+              }
             }
           },
           "block_order": [
             "heading",
             "text",
-            "signup",
-            "social"
+            "signup"
           ]
         },
-        "menu_1": {
-          "type": "menu",
+        "menu_pages": {
+          "type": "_footer-menu",
           "settings": {
-            "heading": "Shop",
-            "menu": "main-menu"
+            "heading": "Pages",
+            "menu": "main-menu",
+            "style": "pill"
           }
         },
-        "menu_2": {
-          "type": "menu",
+        "menu_about": {
+          "type": "_footer-menu",
           "settings": {
-            "heading": "Information",
-            "menu": "footer"
+            "heading": "About Shop",
+            "menu": "footer",
+            "style": "pill"
           }
+        },
+        "menu_help": {
+          "type": "_footer-menu",
+          "settings": {
+            "heading": "Help & Support",
+            "menu": "footer",
+            "style": "pill"
+          }
+        },
+        "contact": {
+          "type": "_footer-contact",
+          "settings": {}
+        },
+        "bar": {
+          "type": "_footer-bar",
+          "static": true,
+          "settings": {
+            "copyright": "<p>©[year] <a href=\"/\">NatureSip</a> All rights reserved. If you're using a screen reader and need assistance, please call <a href=\"tel:+001234567890\">+00 (123) 456 789.</a></p>",
+            "show_payment_icons": true,
+            "show_policies": false,
+            "show_country": true,
+            "show_language": true
+          }
+        },
+        "logo": {
+          "type": "_footer-logo",
+          "static": true,
+          "settings": {}
         }
       },
       "block_order": [
-        "about",
-        "menu_1",
-        "menu_2"
+        "menu_pages",
+        "menu_about",
+        "menu_help",
+        "contact"
       ],
       "settings": {
-        "color_scheme": "scheme-2"
+        "color_scheme": "scheme-4",
+        "background_gradient": "linear-gradient(180deg, #FFE8F0 0%, #FEF6F2 50%, #FFE3EA 100%)",
+        "line_color": "#69247C",
+        "radius": 80
       }
     }
   },

@@ -39,6 +39,8 @@ const REGISTRY = {
   'story-line': { module: '@theme/story-line', load: 'eager' },
   'scroll-stack': { module: '@theme/scroll-stack', load: 'eager' },
   'marquee-row': { module: '@theme/marquee', load: 'visible' },
+  'footer-accordion': { module: '@theme/footer', load: 'eager' },
+  'fit-text': { module: '@theme/footer', load: 'eager' },
 };
 
 /** @type {Map<string, Promise<unknown>>} */

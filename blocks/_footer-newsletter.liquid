@@ -1,0 +1,34 @@
+{% doc %}
+  Footer top row: a heading and text beside the email sign-up form, all as
+  nested blocks.
+
+  @example
+  {% content_for 'block', type: '_footer-newsletter', id: 'newsletter' %}
+{% enddoc %}
+
+<div class="footer-newsletter" {% render 'animation-attributes', animation: 'none', stagger: true %} {{ block.shopify_attributes }}>
+  {% content_for 'blocks' %}
+</div>
+
+{% schema %}
+{
+  "name": "t:blocks.footer_newsletter.name",
+  "tag": null,
+  "blocks": [
+    {
+      "type": "heading"
+    },
+    {
+      "type": "text"
+    },
+    {
+      "type": "email-signup"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.footer_newsletter.name"
+    }
+  ]
+}
+{% endschema %}

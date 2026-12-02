@@ -1,193 +1,51 @@
 {{ 'section-footer.css' | asset_url | stylesheet_tag }}
 
 {%- assign s = section.settings -%}
-<footer
+<div
   class="footer section-surface color-{{ s.color_scheme.id }} spacing-style"
-  style="{%- render 'spacing-style', settings: s -%} --footer-columns: {{ s.columns }};"
-  {% render 'shape-attributes', settings: s %}
+  style="{%- render 'spacing-style', settings: s -%} --footer-line: {{ s.line_color }}; --footer-radius: {{ s.radius }}px;"
 >
-  {% render 'background' %}
-  <div class="footer__inner page-width">
-    <div class="footer__blocks" {% render 'animation-attributes', animation: 'theme', stagger: true %}>
+  {% render 'background', settings: s %}
+
+  <div class="footer__row footer__row--top">
+    {% content_for 'block', type: '_footer-newsletter', id: 'newsletter' %}
+  </div>
+
+  <div class="footer__row footer__row--main">
+    <div class="footer__columns" {% render 'animation-attributes', animation: 'none', stagger: true %}>
       {% content_for 'blocks' %}
     </div>
-
-    <div class="footer__bottom">
-      <div class="footer__meta">
-        {% render 'localization-form', id: 'FooterLocalization', show_country: s.show_country, show_language: s.show_language %}
-        <p class="footer__copyright">
-          &copy; {{ 'now' | date: '%Y' }} {{ shop.name | link_to: routes.root_url }}
-          {%- if s.show_powered_by %} · {{ powered_by_link }}{% endif -%}
-        </p>
-        {%- if s.show_policies and shop.policies.size > 0 -%}
-          <ul class="footer__policies" role="list">
-            {%- for policy in shop.policies -%}
-              <li><a href="{{ policy.url }}">{{ policy.title | escape }}</a></li>
-            {%- endfor -%}
-          </ul>
-        {%- endif -%}
-      </div>
-
-      {%- if s.show_payment_icons and shop.enabled_payment_types.size > 0 -%}
-        <ul class="footer__payment" role="list" aria-label="{{ 'footer.payment_methods' | t }}">
-          {%- for type in shop.enabled_payment_types -%}
-            <li>{{ type | payment_type_svg_tag: class: 'footer__payment-icon' }}</li>
-          {%- endfor -%}
-        </ul>
-      {%- endif -%}
-    </div>
   </div>
-</footer>
+
+  <div class="footer__row footer__row--bar">
+    {% content_for 'block', type: '_footer-bar', id: 'bar' %}
+  </div>
+
+  {% content_for 'block', type: '_footer-logo', id: 'logo' %}
+</div>
 
 {% schema %}
 {
-  "name": "t:sections.footer.name",
-  "enabled_on": {
-    "groups": [
-      "footer"
-    ]
-  },
+  "name": "t:sections.groups.footer",
+  "tag": "footer",
   "blocks": [
     {
-      "type": "menu"
+      "type": "_footer-menu"
+    },
+    {
+      "type": "_footer-contact"
     },
     {
       "type": "text"
     },
     {
-      "type": "heading"
-    },
-    {
-      "type": "email-signup"
-    },
-    {
-      "type": "social-links"
-    },
-    {
-      "type": "group"
-    },
-    {
       "type": "image"
     },
     {
-      "type": "icon-text"
-    },
-    {
       "type": "custom-liquid"
-    },
-    {
-      "type": "@app"
     }
   ],
   "settings": [
-    {
-      "type": "range",
-      "id": "columns",
-      "label": "t:settings.columns_desktop",
-      "min": 1,
-      "max": 6,
-      "step": 1,
-      "default": 4
-    },
-    {
-      "type": "select",
-      "id": "shape_top",
-      "label": "t:settings.shape_top",
-      "options": [
-        {
-          "value": "none",
-          "label": "t:options.shape.none"
-        },
-        {
-          "value": "wave",
-          "label": "t:options.shape.wave"
-        },
-        {
-          "value": "waves",
-          "label": "t:options.shape.waves"
-        },
-        {
-          "value": "curve",
-          "label": "t:options.shape.curve"
-        },
-        {
-          "value": "arch",
-          "label": "t:options.shape.arch"
-        },
-        {
-          "value": "slant",
-          "label": "t:options.shape.slant"
-        },
-        {
-          "value": "triangle",
-          "label": "t:options.shape.triangle"
-        },
-        {
-          "value": "zigzag",
-          "label": "t:options.shape.zigzag"
-        },
-        {
-          "value": "scallop",
-          "label": "t:options.shape.scallop"
-        }
-      ],
-      "default": "wave"
-    },
-    {
-      "type": "select",
-      "id": "shape_size",
-      "label": "t:settings.shape_size",
-      "options": [
-        {
-          "value": "small",
-          "label": "t:options.shape_size.small"
-        },
-        {
-          "value": "medium",
-          "label": "t:options.shape_size.medium"
-        },
-        {
-          "value": "large",
-          "label": "t:options.shape_size.large"
-        }
-      ],
-      "default": "medium",
-      "visible_if": "{{ section.settings.shape_top != 'none' }}"
-    },
-    {
-      "type": "header",
-      "content": "t:headers.bottom_bar"
-    },
-    {
-      "type": "checkbox",
-      "id": "show_payment_icons",
-      "label": "t:settings.show_payment_icons",
-      "default": true
-    },
-    {
-      "type": "checkbox",
-      "id": "show_policies",
-      "label": "t:settings.show_policies",
-      "default": true
-    },
-    {
-      "type": "checkbox",
-      "id": "show_powered_by",
-      "label": "t:settings.show_powered_by",
-      "default": false
-    },
-    {
-      "type": "checkbox",
-      "id": "show_country",
-      "label": "t:settings.show_country",
-      "default": true
-    },
-    {
-      "type": "checkbox",
-      "id": "show_language",
-      "label": "t:settings.show_language",
-      "default": true
-    },
     {
       "type": "header",
       "content": "t:headers.appearance"
@@ -196,7 +54,118 @@
       "type": "color_scheme",
       "id": "color_scheme",
       "label": "t:settings.color_scheme",
-      "default": "scheme-2"
+      "default": "scheme-4"
+    },
+    {
+      "type": "color_background",
+      "id": "background_gradient",
+      "label": "t:settings.background_gradient",
+      "info": "t:settings.background_gradient_info",
+      "default": "linear-gradient(180deg, #FFE8F0 0%, #FEF6F2 50%, #FFE3EA 100%)"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "t:settings.background_image"
+    },
+    {
+      "type": "range",
+      "id": "background_image_opacity",
+      "label": "t:settings.background_image_opacity",
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 100,
+      "visible_if": "{{ section.settings.background_image != blank }}"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_pattern",
+      "label": "t:settings.pattern_image",
+      "info": "t:settings.pattern_image_info"
+    },
+    {
+      "visible_if": "{{ section.settings.background_pattern != blank }}",
+      "type": "range",
+      "id": "background_pattern_size",
+      "label": "t:settings.pattern_size",
+      "min": 100,
+      "max": 2000,
+      "step": 20,
+      "unit": "px",
+      "default": 300
+    },
+    {
+      "visible_if": "{{ section.settings.background_pattern != blank }}",
+      "type": "select",
+      "id": "background_pattern_blend",
+      "label": "t:settings.pattern_blend",
+      "options": [
+        {
+          "value": "normal",
+          "label": "t:options.blend.normal"
+        },
+        {
+          "value": "screen",
+          "label": "t:options.blend.screen"
+        },
+        {
+          "value": "multiply",
+          "label": "t:options.blend.multiply"
+        },
+        {
+          "value": "color-burn",
+          "label": "t:options.blend.color_burn"
+        },
+        {
+          "value": "luminosity",
+          "label": "t:options.blend.luminosity"
+        },
+        {
+          "value": "overlay",
+          "label": "t:options.blend.overlay"
+        },
+        {
+          "value": "soft-light",
+          "label": "t:options.blend.soft_light"
+        }
+      ],
+      "default": "screen"
+    },
+    {
+      "visible_if": "{{ section.settings.background_pattern != blank }}",
+      "type": "range",
+      "id": "background_pattern_opacity",
+      "label": "t:settings.pattern_opacity",
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 100
+    },
+    {
+      "visible_if": "{{ section.settings.background_pattern != blank }}",
+      "type": "checkbox",
+      "id": "background_pattern_fade",
+      "label": "t:settings.pattern_fade",
+      "default": false
+    },
+    {
+      "type": "color",
+      "id": "line_color",
+      "label": "t:sections.footer.settings.line_color.label",
+      "default": "#69247C"
+    },
+    {
+      "type": "range",
+      "id": "radius",
+      "label": "t:sections.footer.settings.radius.label",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 80
     },
     {
       "type": "header",
@@ -226,7 +195,7 @@
       "max": 200,
       "step": 4,
       "unit": "px",
-      "default": 96,
+      "default": 0,
       "visible_if": "{{ section.settings.padding_device == 'desktop' }}"
     },
     {
@@ -237,7 +206,7 @@
       "max": 200,
       "step": 4,
       "unit": "px",
-      "default": 32,
+      "default": 48,
       "visible_if": "{{ section.settings.padding_device == 'desktop' }}"
     },
     {
@@ -248,7 +217,7 @@
       "max": 200,
       "step": 4,
       "unit": "px",
-      "default": 64,
+      "default": 0,
       "visible_if": "{{ section.settings.padding_device == 'mobile' }}"
     },
     {
@@ -259,7 +228,7 @@
       "max": 200,
       "step": 4,
       "unit": "px",
-      "default": 24,
+      "default": 32,
       "visible_if": "{{ section.settings.padding_device == 'mobile' }}"
     }
   ]

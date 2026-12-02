@@ -1,0 +1,92 @@
+{% doc %}
+  Footer bottom bar: copyright text, country and language selectors, store
+  policies and the accepted payment icons.
+
+  @example
+  {% content_for 'block', type: '_footer-bar', id: 'bar' %}
+{% enddoc %}
+
+{%- liquid
+  assign s = block.settings
+  assign year = 'now' | date: '%Y'
+-%}
+<div class="footer-bar" {% render 'animation-attributes' %} {{ block.shopify_attributes }}>
+  <div class="footer-bar__meta">
+    <div class="footer-bar__copyright rte">
+      {%- if s.copyright != blank -%}
+        {{ s.copyright | replace: '[year]', year }}
+      {%- else -%}
+        <p>&copy;{{ year }} {{ shop.name | link_to: routes.root_url }}</p>
+      {%- endif -%}
+    </div>
+    {%- if s.show_powered_by -%}
+      <p class="footer-bar__powered">{{ powered_by_link }}</p>
+    {%- endif -%}
+    {% render 'localization-form', id: 'FooterLocalization', show_country: s.show_country, show_language: s.show_language, inline: true %}
+    {%- if s.show_policies and shop.policies.size > 0 -%}
+      <ul class="footer-bar__policies" role="list">
+        {%- for policy in shop.policies -%}
+          <li><a href="{{ policy.url }}">{{ policy.title | escape }}</a></li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+
+  {%- if s.show_payment_icons and shop.enabled_payment_types.size > 0 -%}
+    <ul class="footer-bar__payment" role="list" aria-label="{{ 'footer.payment_methods' | t }}">
+      {%- for type in shop.enabled_payment_types -%}
+        <li>{{ type | payment_type_svg_tag: class: 'footer-bar__payment-icon' }}</li>
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "t:blocks.footer_bar.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "richtext",
+      "id": "copyright",
+      "label": "t:blocks.footer_bar.settings.copyright.label",
+      "info": "t:blocks.footer_bar.settings.copyright.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payment_icons",
+      "label": "t:settings.show_payment_icons",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_policies",
+      "label": "t:settings.show_policies",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_powered_by",
+      "label": "t:settings.show_powered_by",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_country",
+      "label": "t:settings.show_country",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_language",
+      "label": "t:settings.show_language",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.footer_bar.name"
+    }
+  ]
+}
+{% endschema %}

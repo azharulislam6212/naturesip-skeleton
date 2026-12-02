@@ -1,0 +1,75 @@
+{% doc %}
+  Large brand mark at the foot of the page: an uploaded logo image, or the
+  store name in gradient letters that rise in one by one.
+
+  @example
+  {% content_for 'block', type: '_footer-logo', id: 'logo' %}
+{% enddoc %}
+
+{%- liquid
+  assign s = block.settings
+  assign text = s.text | default: shop.name
+  assign chars = text | size | at_least: 1
+-%}
+
+<div class="footer-logo" {{ block.shopify_attributes }}>
+  <a class="footer-logo__link" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }}">
+    {%- if s.image != blank -%}
+      <span class="footer-logo__image" {% render 'animation-attributes', animation: 'clip-up' %}>
+        {% render 'image', image: s.image, alt: '', sizes: '100vw', max_width: 2400 %}
+      </span>
+    {%- else -%}
+      <fit-text class="footer-logo__fit" style="--logo-chars: {{ chars }};">
+        <span
+          class="footer-logo__text"
+          ref="text"
+          style="--logo-gradient: {{ s.gradient }}; --logo-stroke: {{ s.stroke }};"
+          {% render 'animation-attributes', text: 'chars' %}
+        >
+          {%- render 'split-text', html: text, mode: 'chars' -%}
+        </span>
+      </fit-text>
+    {%- endif -%}
+  </a>
+</div>
+
+{% schema %}
+{
+  "name": "t:blocks.footer_logo.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:blocks.footer_logo.settings.image.label",
+      "info": "t:blocks.footer_logo.settings.image.info"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "t:blocks.footer_logo.settings.text.label",
+      "info": "t:blocks.footer_logo.settings.text.info",
+      "visible_if": "{{ block.settings.image == blank }}"
+    },
+    {
+      "type": "color_background",
+      "id": "gradient",
+      "label": "t:settings.gradient",
+      "default": "linear-gradient(180deg, #FAC67A 0%, #FE8A80 100%)",
+      "visible_if": "{{ block.settings.image == blank }}"
+    },
+    {
+      "type": "color",
+      "id": "stroke",
+      "label": "t:blocks.footer_logo.settings.stroke.label",
+      "default": "#69247C",
+      "visible_if": "{{ block.settings.image == blank }}"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.footer_logo.name"
+    }
+  ]
+}
+{% endschema %}

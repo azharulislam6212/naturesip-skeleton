@@ -29,6 +29,7 @@
   {%- elsif source == 'hosted' -%}
     {% render 'image', image: s.video.preview_image, alt: alt, sizes: '(min-width: 750px) 320px, 75vw', max_width: 800, class: 'gallery-card__cover' %}
   {%- elsif source == 'youtube' -%}
+    {% # theme-check-disable-next-line RemoteAsset %}
     <img
       class="gallery-card__cover"
       src="https://i.ytimg.com/vi/{{ s.video_url.id }}/hqdefault.jpg"

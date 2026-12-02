@@ -64,6 +64,7 @@
   {%- elsif source == 'hosted' -%}
     {% render 'image', image: s.video.preview_image, alt: '', sizes: '(min-width: 990px) 90vw, 100vw', class: 'video-block__cover' %}
   {%- elsif source == 'youtube' -%}
+    {% # theme-check-disable-next-line RemoteAsset %}
     <img
       class="video-block__cover"
       src="https://i.ytimg.com/vi/{{ s.video_url.id }}/maxresdefault.jpg"

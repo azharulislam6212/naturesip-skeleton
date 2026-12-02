@@ -10,6 +10,7 @@
 {%- capture direction -%}{% render 'text-direction' %}{%- endcapture -%}
 
 {{ 'base.css' | asset_url | stylesheet_tag }}
+{{ 'component-accordion.css' | asset_url | stylesheet_tag }}
 {%- unless context == 'minimal' %}
   {{ 'component-carousel.css' | asset_url | stylesheet_tag }}
   {{ 'component-product-card.css' | asset_url | stylesheet_tag }}

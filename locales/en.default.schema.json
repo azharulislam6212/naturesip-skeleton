@@ -18,6 +18,9 @@
     "collection_card": {
       "name": "Collection card"
     },
+    "comparison_card": {
+      "name": "Comparison card"
+    },
     "comparison_row": {
       "name": "Comparison row"
     },

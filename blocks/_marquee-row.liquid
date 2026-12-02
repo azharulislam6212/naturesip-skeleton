@@ -1,6 +1,6 @@
 {% doc %}
-  One looping row of the Marquee section. Its tags render four times so
-  the loop stays seamless on wide screens; each row can run forward or in reverse.
+  One looping row of the Marquee section. Its tags render twice so the
+  loop stays seamless; each row can run forward or in reverse.
 
   @example
   {% content_for 'block', type: '_marquee-row', id: 'row' %}
@@ -16,9 +16,7 @@
 >
   <div class="marquee-row__track">
     <div class="marquee-row__list">{{ tags }}</div>
-    {%- for i in (1..3) %}
-      <div class="marquee-row__list" aria-hidden="true" inert>{{ tags }}</div>
-    {%- endfor %}
+    <div class="marquee-row__list" aria-hidden="true" inert>{{ tags }}</div>
   </div>
 </div>
 

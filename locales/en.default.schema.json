@@ -339,6 +339,37 @@
     "marquee_row": {
       "name": "Row"
     },
+    "gallery_card": {
+      "name": "Gallery card",
+      "settings": {
+        "username": {
+          "label": "Username"
+        },
+        "rating": {
+          "label": "Star rating"
+        },
+        "highlight": {
+          "label": "Highlight card"
+        },
+        "image": {
+          "info": "Also used as the video cover."
+        },
+        "video": {
+          "label": "Video"
+        },
+        "media_type": {
+          "label": "Media type",
+          "options": {
+            "image": "Image",
+            "video": "Video"
+          }
+        },
+        "video_url": {
+          "label": "YouTube or Vimeo URL",
+          "info": "Used when no video is uploaded."
+        }
+      }
+    },
     "marquee_tag": {
       "name": "Tag"
     }
@@ -406,6 +437,8 @@
     "story_step_text": "<p>Share what happened in this chapter of your story and why it mattered to your customers.</p>",
     "story_card_title": "Natural ingredients",
     "scroll_stack_heading": "Choose your favorite flavor",
+    "gallery_heading": "Follow the vibe",
+    "gallery_text": "<p>NatureSip see how our community sips, shares, and stays energized.</p>",
     "story_card_text": "<p>Made with only the finest natural ingredients for a clean, health conscious energy boost.</p>"
   },
   "headers": {
@@ -1138,6 +1171,39 @@
     },
     "text_scroll": {
       "name": "Text scroll"
+    },
+    "gallery": {
+      "name": "Gallery",
+      "headers": {
+        "decoration": "Decoration"
+      },
+      "settings": {
+        "decor": {
+          "label": "Decoration image"
+        },
+        "decor_tint": {
+          "label": "Tint decoration with accent gradient"
+        },
+        "decor_width": {
+          "label": "Decoration width"
+        },
+        "decor_x": {
+          "label": "Decoration horizontal position"
+        },
+        "decor_y": {
+          "label": "Decoration vertical position"
+        },
+        "waves": {
+          "label": "Show wave edges"
+        },
+        "wave_outer": {
+          "label": "Wave outer color",
+          "info": "Match the background of the sections above and below."
+        },
+        "wave_line": {
+          "label": "Wave line color"
+        }
+      }
     },
     "story_line": {
       "name": "Story line",

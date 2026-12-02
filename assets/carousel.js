@@ -206,6 +206,12 @@ export class SliderComponent extends Component {
 
     if (pagination && scrollable) this.#renderPagination(pagination);
     this.#markActive();
+    this.#markSlots();
+  }
+
+  #markSlots() {
+    const current = this.#current;
+    this.#items.forEach((item, index) => item.toggleAttribute('data-slot-odd', Math.abs(index - current) % 2 === 1));
   }
 
   #markActive() {
@@ -329,8 +335,11 @@ export class SliderComponent extends Component {
     const shift = this.#current < count ? count : this.#current >= count * 2 ? -count : 0;
     if (!shift) return;
     this.#current += shift;
+    this.setAttribute('data-instant', '');
     this.#setTranslate(this.#snap(this.#current), 0);
+    this.#markSlots();
     void this.refs.track.offsetWidth;
+    requestAnimationFrame(() => this.removeAttribute('data-instant'));
   }
 
   #settle() {

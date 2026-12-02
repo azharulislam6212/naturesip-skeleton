@@ -5592,6 +5592,126 @@
         "padding_top_mobile": 32,
         "padding_bottom_mobile": 32
       }
+    },
+    "gallery": {
+      "type": "gallery",
+      "blocks": {
+        "heading": {
+          "type": "section-heading",
+          "static": true,
+          "settings": {
+            "layout": "horizontal",
+            "vertical_alignment": "center",
+            "action": "arrows",
+            "arrow_style": "curved",
+            "gap": 16
+          },
+          "blocks": {
+            "heading": {
+              "type": "heading",
+              "settings": {
+                "heading": "Follow the vibe",
+                "tag": "h2",
+                "type_preset": "custom",
+                "custom_font": "heading",
+                "custom_size": 80,
+                "custom_size_mobile": 44,
+                "custom_line_height": "tight",
+                "custom_case": "uppercase",
+                "text_color": "gradient",
+                "gradient": "linear-gradient(180deg, #FAC67A 0%, #FE8A80 100%)",
+                "stroke": true,
+                "shadow": true,
+                "shadow_offset": 2,
+                "animation": "none",
+                "text_animation": "none"
+              }
+            },
+            "text": {
+              "type": "text",
+              "settings": {
+                "text": "<p>NatureSip see how our community sips, shares, and stays energized.</p>",
+                "type_preset": "custom",
+                "custom_font": "body",
+                "custom_size": 16,
+                "custom_size_mobile": 14,
+                "custom_line_height": "relaxed",
+                "custom_case": "uppercase",
+                "max_width_preset": "custom",
+                "max_width": 500,
+                "animation": "none"
+              }
+            }
+          },
+          "block_order": [
+            "heading",
+            "text"
+          ]
+        },
+        "card_1": {
+          "type": "_gallery-card",
+          "settings": {
+            "username": "@Jhony",
+            "rating": 5,
+            "highlight": false
+          }
+        },
+        "card_2": {
+          "type": "_gallery-card",
+          "settings": {
+            "username": "@Jordan",
+            "rating": 3,
+            "highlight": true
+          }
+        },
+        "card_3": {
+          "type": "_gallery-card",
+          "settings": {
+            "username": "@Alison",
+            "media_type": "video",
+            "rating": 1,
+            "highlight": false
+          }
+        },
+        "card_4": {
+          "type": "_gallery-card",
+          "settings": {
+            "username": "@Amanda",
+            "rating": 5,
+            "highlight": false
+          }
+        },
+        "card_5": {
+          "type": "_gallery-card",
+          "settings": {
+            "username": "@Lucas",
+            "rating": 4,
+            "highlight": false
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2",
+        "card_3",
+        "card_4",
+        "card_5"
+      ],
+      "settings": {
+        "carousel_loop": true,
+        "carousel_autoplay": false,
+        "carousel_autoplay_delay": 5,
+        "color_scheme": "scheme-1",
+        "background_gradient": "linear-gradient(180deg, #FDEFE4 0%, #FDEFE4 100%)",
+        "background_pattern_blend": "screen",
+        "waves": true,
+        "wave_outer": "#FEF6F2",
+        "wave_line": "#FE8A80",
+        "padding_top": 48,
+        "padding_bottom": 48,
+        "padding_top_mobile": 32,
+        "padding_bottom_mobile": 32
+      }
     }
   },
   "order": [
@@ -5608,6 +5728,7 @@
     "slideshow_eQMyWi",
     "story_line",
     "scroll_stack",
-    "marquee"
+    "marquee",
+    "gallery"
   ]
 }

@@ -1,0 +1,175 @@
+{% doc %}
+  Gallery card: a username and star rating above a photo or a video
+  (uploaded, YouTube or Vimeo) with the theme's play button.
+
+  @example
+  {% content_for 'block', type: '_gallery-card', id: 'card' %}
+{% enddoc %}
+
+{%- liquid
+  assign s = block.settings
+  assign rating = s.rating | default: 0
+
+  assign source = 'none'
+  if s.media_type == 'video'
+    if s.video != blank
+      assign source = 'hosted'
+    elsif s.video_url != blank
+      assign source = s.video_url.type
+    endif
+  endif
+
+  assign play_label = 'accessibility.play_video' | t | escape
+  assign alt = s.image.alt | default: s.username | escape
+-%}
+
+{%- capture cover -%}
+  {%- if s.image != blank -%}
+    {% render 'image', image: s.image, alt: alt, sizes: '(min-width: 750px) 320px, 75vw', max_width: 800, class: 'gallery-card__cover' %}
+  {%- elsif source == 'hosted' -%}
+    {% render 'image', image: s.video.preview_image, alt: alt, sizes: '(min-width: 750px) 320px, 75vw', max_width: 800, class: 'gallery-card__cover' %}
+  {%- elsif source == 'youtube' -%}
+    <img
+      class="gallery-card__cover"
+      src="https://i.ytimg.com/vi/{{ s.video_url.id }}/hqdefault.jpg"
+      alt="{{ alt }}"
+      width="480"
+      height="360"
+      loading="lazy"
+    >
+  {%- else -%}
+    {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg gallery-card__cover' }}
+  {%- endif -%}
+{%- endcapture -%}
+
+<li class="gallery-card{% if s.highlight %} gallery-card--highlight{% endif %}" {{ block.shopify_attributes }}>
+  <div class="gallery-card__header">
+    <span class="gallery-card__name">{{ s.username }}</span>
+    {%- if rating > 0 -%}
+      <span class="gallery-card__rating" role="img" aria-label="{{ 'accessibility.star_rating' | t: rating: rating, max: 5 }}">
+        {%- for i in (1..5) -%}
+          <svg
+            class="gallery-card__star{% if i > rating %} gallery-card__star--empty{% endif %}"
+            viewBox="259 293.4 14 16.2"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path class="gallery-card__star-fill" fill="url(#GalleryStar-{{ section.id }})" d="M265.038 294.869C265.314 293.902 266.686 293.902 266.962 294.869L267.644 297.261C267.792 297.78 268.325 298.088 268.849 297.957L271.261 297.352C272.237 297.107 272.923 298.295 272.223 299.018L270.493 300.804C270.118 301.192 270.118 301.808 270.493 302.196L272.223 303.982C272.923 304.705 272.237 305.893 271.261 305.648L268.849 305.043C268.325 304.912 267.792 305.22 267.644 305.739L266.962 308.131C266.686 309.098 265.314 309.098 265.038 308.131L264.356 305.739C264.208 305.22 263.675 304.912 263.151 305.043L260.739 305.648C259.763 305.893 259.077 304.705 259.777 303.982L261.507 302.196C261.882 301.808 261.882 301.192 261.507 300.804L259.777 299.018C259.077 298.295 259.763 297.107 260.739 297.352L263.151 297.957C263.675 298.088 264.208 297.78 264.356 297.261L265.038 294.869Z"/>
+            <path class="gallery-card__star-light" d="M265.038 294.869C265.314 293.902 266.686 293.902 266.962 294.869L267.644 297.261C267.792 297.78 268.325 298.088 268.849 297.957L271.261 297.352C272.237 297.107 272.923 298.295 272.223 299.018L270.493 300.804C270.118 301.192 270.118 301.808 270.493 302.196L272.223 303.982C272.923 304.705 272.237 305.893 271.261 305.648L268.849 305.043C268.325 304.912 267.792 305.22 267.644 305.739L266.962 308.131C266.686 309.098 265.314 309.098 265.038 308.131L264.356 305.739C264.208 305.22 263.675 304.912 263.151 305.043L260.739 305.648C259.763 305.893 259.077 304.705 259.777 303.982L261.507 302.196C261.882 301.808 261.882 301.192 261.507 300.804L259.777 299.018C259.077 298.295 259.763 297.107 260.739 297.352L263.151 297.957C263.675 298.088 264.208 297.78 264.356 297.261L265.038 294.869Z"/>
+          </svg>
+        {%- endfor -%}
+      </span>
+    {%- endif -%}
+  </div>
+
+  {%- if source == 'none' -%}
+    <div class="gallery-card__media">{{ cover }}</div>
+  {%- else -%}
+    <video-player class="gallery-card__media" data-host="{{ source }}">
+      {{ cover }}
+      <template>
+        {%- case source -%}
+          {%- when 'hosted' -%}
+            {{ s.video | video_tag: controls: false, loop: true, playsinline: true, image_size: '800x', preload: 'metadata' }}
+          {%- when 'youtube' -%}
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/{{ s.video_url.id }}?enablejsapi=1&autoplay=1&rel=0&playsinline=1"
+              title="{{ play_label }}"
+              allow="autoplay; encrypted-media; picture-in-picture"
+              allowfullscreen
+            ></iframe>
+          {%- when 'vimeo' -%}
+            <iframe
+              src="https://player.vimeo.com/video/{{ s.video_url.id }}?autoplay=1&dnt=1&playsinline=1"
+              title="{{ play_label }}"
+              allow="autoplay; fullscreen; picture-in-picture"
+              allowfullscreen
+            ></iframe>
+        {%- endcase -%}
+      </template>
+      <button class="gallery-card__play" type="button" ref="toggle" aria-label="{{ play_label }}">
+        <svg class="gallery-card__glyph gallery-card__glyph--play" viewBox="0 0 60 60" aria-hidden="true" focusable="false"><path d="M39 24.8C43 27.1 43 32.9 39 35.2L30 40.4C26 42.7 21 39.8 21 35.2V24.8C21 20.2 26 17.3 30 19.6Z"/></svg>
+        <svg class="gallery-card__glyph gallery-card__glyph--pause" viewBox="0 0 60 60" aria-hidden="true" focusable="false"><rect x="22" y="20" width="6" height="20" rx="2"/><rect x="32" y="20" width="6" height="20" rx="2"/></svg>
+      </button>
+    </video-player>
+  {%- endif -%}
+</li>
+
+{% schema %}
+{
+  "name": "t:blocks.gallery_card.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "username",
+      "label": "t:blocks.gallery_card.settings.username.label",
+      "default": "@Naturesip"
+    },
+    {
+      "type": "range",
+      "id": "rating",
+      "label": "t:blocks.gallery_card.settings.rating.label",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "default": 5
+    },
+    {
+      "type": "checkbox",
+      "id": "highlight",
+      "label": "t:blocks.gallery_card.settings.highlight.label",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "t:headers.media"
+    },
+    {
+      "type": "select",
+      "id": "media_type",
+      "label": "t:blocks.gallery_card.settings.media_type.label",
+      "options": [
+        {
+          "value": "image",
+          "label": "t:blocks.gallery_card.settings.media_type.options.image"
+        },
+        {
+          "value": "video",
+          "label": "t:blocks.gallery_card.settings.media_type.options.video"
+        }
+      ],
+      "default": "image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:settings.image",
+      "info": "t:blocks.gallery_card.settings.image.info"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "t:blocks.gallery_card.settings.video.label",
+      "visible_if": "{{ block.settings.media_type == 'video' }}"
+    },
+    {
+      "type": "video_url",
+      "id": "video_url",
+      "label": "t:blocks.gallery_card.settings.video_url.label",
+      "info": "t:blocks.gallery_card.settings.video_url.info",
+      "accept": [
+        "youtube",
+        "vimeo"
+      ],
+      "default": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+      "visible_if": "{{ block.settings.media_type == 'video' and block.settings.video == blank }}"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.gallery_card.name"
+    }
+  ]
+}
+{% endschema %}

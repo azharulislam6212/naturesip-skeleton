@@ -9,7 +9,6 @@
     display: grid;
     place-items: center;
     min-height: 25.75rem;
-    padding: clamp(3rem, 6vw, 4.5rem) clamp(1.25rem, 18vw, 16.5rem);
     overflow: hidden;
     border: 2px solid var(--newsletter-ink);
     border-radius: clamp(2.5rem, 7vw, 6.25rem);
@@ -37,7 +36,14 @@
     position: relative;
     z-index: 1;
     width: 100%;
+    min-width: 0;
     text-align: center;
+  }
+
+  .newsletter__content > .heading {
+    max-width: 100%;
+    overflow-wrap: break-word;
+    text-wrap: balance;
   }
 
   /* ---------- Decorations ---------- */
@@ -109,17 +115,21 @@
   }
 
   .newsletter .email-signup__consent {
+    align-items: flex-start;
     gap: 0.75rem;
     font-size: 0.875rem;
+    line-height: 1.5;
+    text-align: start;
   }
 
   .newsletter .email-signup__consent input {
     appearance: none;
     display: grid;
+    flex: none;
     place-items: center;
-    width: 1rem;
-    height: 1rem;
-    margin: 0;
+    width: 1.125rem;
+    height: 1.125rem;
+    margin: 0.09375rem 0 0;
     border: 2px solid var(--newsletter-ink);
     border-radius: 0.25rem;
     background-color: transparent;
@@ -131,6 +141,12 @@
   }
 
   /* ---------- Mobile ---------- */
+  @media (min-width: 750px) and (max-width: 1199px) {
+    .newsletter__card {
+      padding-inline: min(var(--padding-left), 12vw) min(var(--padding-right), 12vw);
+    }
+  }
+
   @media (max-width: 989px) {
     .newsletter__decor {
       display: none;

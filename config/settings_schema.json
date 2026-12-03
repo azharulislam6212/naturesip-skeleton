@@ -424,7 +424,7 @@
             "label": "t:options.case.capitalize"
           }
         ],
-        "default": "uppercase"
+        "default": "none"
       },
       {
         "type": "header",
@@ -516,7 +516,7 @@
             "label": "t:options.case.capitalize"
           }
         ],
-        "default": "uppercase"
+        "default": "none"
       },
       {
         "type": "header",
@@ -608,7 +608,7 @@
             "label": "t:options.case.capitalize"
           }
         ],
-        "default": "uppercase"
+        "default": "none"
       },
       {
         "type": "header",
@@ -700,7 +700,7 @@
             "label": "t:options.case.capitalize"
           }
         ],
-        "default": "uppercase"
+        "default": "none"
       },
       {
         "type": "header",

@@ -243,7 +243,7 @@
     "hero_slide": {
       "name": "Hero slide",
       "headers": {
-    "social": "Social",
+        "social": "Social",
         "can": "Can"
       },
       "settings": {
@@ -490,6 +490,26 @@
     },
     "marquee_tag": {
       "name": "Tag"
+    },
+    "content_card": {
+      "name": "Content card",
+      "settings": {
+        "decor_start": {
+          "label": "Left decoration image"
+        },
+        "decor_end": {
+          "label": "Right decoration image"
+        },
+        "decor_end_tint": {
+          "label": "Tint right decoration with accent gradient"
+        },
+        "waves": {
+          "label": "Show wave bands"
+        },
+        "card_shadow": {
+          "label": "Card shadow"
+        }
+      }
     }
   },
   "categories": {
@@ -1344,24 +1364,7 @@
       }
     },
     "newsletter": {
-      "name": "Newsletter",
-      "settings": {
-        "decor_start": {
-          "label": "Left decoration image"
-        },
-        "decor_end": {
-          "label": "Right decoration image"
-        },
-        "decor_end_tint": {
-          "label": "Tint right decoration with accent gradient"
-        },
-        "waves": {
-          "label": "Show wave bands"
-        },
-        "card_shadow": {
-          "label": "Card shadow"
-        }
-      }
+      "name": "Newsletter"
     },
     "gallery": {
       "name": "Gallery",

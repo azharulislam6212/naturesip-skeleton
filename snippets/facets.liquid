@@ -372,9 +372,18 @@
                                   elsif css_colours contains colour_key
                                     assign swatch_style = '--swatch-background: ' | append: colour_name | append: ';'
                                   endif
+                                  assign swatch_dark = false
+                                  if colour_name == 'black'
+                                    assign swatch_dark = true
+                                  elsif value.swatch.image == blank and value.swatch.color
+                                    assign swatch_brightness = value.swatch.color | color_brightness
+                                    if swatch_brightness < 30
+                                      assign swatch_dark = true
+                                    endif
+                                  endif
                                 -%}
                                 <span
-                                  class="swatch{% if swatch_style == blank %} swatch--blank{% endif %}"
+                                  class="swatch{% if swatch_style == blank %} swatch--blank{% endif %}{% if swatch_dark %} swatch--dark{% endif %}"
                                   {% if swatch_style != blank %}
                                     style="{{ swatch_style }}"
                                   {% endif %}

@@ -314,6 +314,11 @@
     padding-block-start: clamp(0.25rem, 2cqi, 0.5rem);
   }
 
+  .product-card--card .product-card__actions .button {
+    min-width: min(100%, 58cqi);
+    justify-content: center;
+  }
+
   .product-card--card .product-card__quick-view {
     width: clamp(2.5rem, 11.5cqi, 3.25rem);
     height: clamp(2.5rem, 11.5cqi, 3.25rem);

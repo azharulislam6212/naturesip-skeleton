@@ -747,7 +747,8 @@
     },
     "device": {
       "desktop": "Desktop",
-      "mobile": "Mobile"
+      "mobile": "Mobile",
+      "tablet": "Tablet"
     },
     "direction": {
       "column": "Vertical",

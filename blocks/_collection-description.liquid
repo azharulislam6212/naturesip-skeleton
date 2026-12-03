@@ -1,6 +1,14 @@
 {%- liquid
   assign s = block.settings
   assign description = closest.collection.description
+  assign collapsible = false
+  if s.collapse
+    assign word_limit = s.collapse_lines | times: 18
+    assign word_count = description | strip_html | strip | split: ' ' | size
+    if word_count > word_limit
+      assign collapsible = true
+    endif
+  endif
 -%}
 
 {%- if description != blank -%}
@@ -8,20 +16,21 @@
     {%- render 'split-text', html: description, mode: s.text_animation -%}
   {%- endcapture -%}
 
-  {%- if s.collapse -%}
-    <read-more
+  {%- if collapsible -%}
+    <div
       {% render 'text-attributes', settings: s, class: 'collection-description read-more' %}
       {% render 'animation-attributes', animation: s.animation, text: s.text_animation, delay: s.animation_delay %}
       {{ block.shopify_attributes }}
     >
-      <div class="read-more__content rte" id="ReadMore-{{ block.id }}" ref="content" style="--read-more-lines: {{ s.collapse_lines }};">
+      <input type="checkbox" class="read-more__state visually-hidden" id="ReadMore-{{ block.id }}">
+      <div class="read-more__content rte" style="--read-more-lines: {{ s.collapse_lines }};">
         {{- content -}}
       </div>
-      <button type="button" class="read-more__toggle" ref="toggle" aria-expanded="false" aria-controls="ReadMore-{{ block.id }}">
+      <label class="read-more__toggle" for="ReadMore-{{ block.id }}">
         <span class="read-more__label read-more__label--more">{{ 'general.read_more' | t }}</span>
         <span class="read-more__label read-more__label--less">{{ 'general.read_less' | t }}</span>
-      </button>
-    </read-more>
+      </label>
+    </div>
   {%- else -%}
     <div
       {% render 'text-attributes', settings: s, class: 'rte collection-description' %}
@@ -35,40 +44,35 @@
 
 {% stylesheet %}
 @layer components {
-  .read-more {
-    display: grid;
-    justify-items: inherit;
-    gap: 0.5rem;
-  }
-
   .read-more__content {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: var(--read-more-lines);
+    max-height: calc(var(--read-more-lines) * 1lh);
     overflow: hidden;
   }
 
-  .read-more[data-expanded] .read-more__content {
-    display: block;
-    -webkit-line-clamp: unset;
+  .read-more__content > * {
+    margin-block: 0;
+  }
+
+  .read-more__state:checked ~ .read-more__content {
+    max-height: none;
   }
 
   .read-more__toggle {
-    justify-self: var(--align-self, start);
-    padding: 0;
-    border: 0;
-    background: none;
-    color: inherit;
-    font: inherit;
+    display: inline-block;
+    margin-block-start: 0.5rem;
     font-weight: var(--font-body--weight-bold);
     text-decoration: underline;
     text-underline-offset: 0.2em;
     cursor: pointer;
   }
 
-  .read-more__toggle[hidden],
-  .read-more[data-expanded] .read-more__label--more,
-  .read-more:not([data-expanded]) .read-more__label--less {
+  .read-more__state:focus-visible ~ .read-more__toggle {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  .read-more__state:checked ~ .read-more__toggle .read-more__label--more,
+  .read-more__state:not(:checked) ~ .read-more__toggle .read-more__label--less {
     display: none;
   }
 }
@@ -161,7 +165,7 @@
           "label": "t:options.type_preset.custom"
         }
       ],
-      "default": "paragraph"
+      "default": "default"
     },
     {
       "type": "select",
@@ -293,7 +297,7 @@
           "label": "t:options.text_color.custom"
         }
       ],
-      "default": "custom"
+      "default": "scheme"
     },
     {
       "type": "color",

@@ -7,6 +7,17 @@
     assign image = collection.image
   endif
 
+  case s.overlay_direction
+    when 'down'
+      assign overlay_direction = 'to bottom'
+    when 'left'
+      assign overlay_direction = 'to left'
+    when 'right'
+      assign overlay_direction = 'to right'
+    else
+      assign overlay_direction = 'to top'
+  endcase
+
   case s.height
     when 'small'
       assign height = 360
@@ -44,6 +55,15 @@
     <div class="collection-banner__media" style="--banner-image-opacity: {{ s.image_opacity | divided_by: 100.0 }};" aria-hidden="true">
       {% render 'image', image: image, alt: '', sizes: '100vw', eager: true %}
     </div>
+
+    {%- if s.overlay -%}
+      <span
+        class="collection-banner__overlay"
+        data-overlay="{{ s.overlay_style }}"
+        style="--overlay: {{ s.overlay_opacity | divided_by: 100.0 }}; --overlay-color: {{ s.overlay_color }}; --overlay-direction: {{ overlay_direction }};"
+        aria-hidden="true"
+      ></span>
+    {%- endif -%}
   {%- endif -%}
 
   {%- if s.show_grid -%}
@@ -60,47 +80,13 @@
   {% render 'story-decor', image: s.decor_start, width: s.decor_start_width, x: s.decor_start_x, y: s.decor_start_y, class: 'collection-banner__decor collection-banner__decor--start' %}
   {% render 'story-decor', image: s.decor_end, width: s.decor_end_width, x: s.decor_end_x, y: s.decor_end_y, class: 'collection-banner__decor collection-banner__decor--end' %}
 
-  <div class="collection-banner__content">
-    {% content_for 'blocks' %}
-  </div>
+  {% content_for 'block', type: '_collection-banner-content', id: 'content' %}
 </section>
 
 {% schema %}
 {
   "name": "t:sections.collection_banner.name",
   "class": "section-wrapper",
-  "blocks": [
-    {
-      "type": "_collection-title"
-    },
-    {
-      "type": "_collection-description"
-    },
-    {
-      "type": "breadcrumbs"
-    },
-    {
-      "type": "heading"
-    },
-    {
-      "type": "text"
-    },
-    {
-      "type": "button"
-    },
-    {
-      "type": "group"
-    },
-    {
-      "type": "spacer"
-    },
-    {
-      "type": "custom-liquid"
-    },
-    {
-      "type": "@app"
-    }
-  ],
   "settings": [
     {
       "type": "header",
@@ -194,7 +180,7 @@
           "label": "t:options.alignment.flex_end"
         }
       ],
-      "default": "flex-end"
+      "default": "center"
     },
     {
       "type": "header",
@@ -221,6 +207,72 @@
       "step": 5,
       "unit": "%",
       "default": 100
+    },
+    {
+      "type": "checkbox",
+      "id": "overlay",
+      "label": "t:settings.overlay",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "overlay_color",
+      "label": "t:settings.overlay_color",
+      "default": "#000000",
+      "visible_if": "{{ section.settings.overlay }}"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "t:settings.overlay_opacity",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 60,
+      "visible_if": "{{ section.settings.overlay }}"
+    },
+    {
+      "type": "select",
+      "id": "overlay_style",
+      "label": "t:settings.overlay_style",
+      "options": [
+        {
+          "value": "solid",
+          "label": "t:options.overlay_style.solid"
+        },
+        {
+          "value": "gradient",
+          "label": "t:options.overlay_style.gradient"
+        }
+      ],
+      "default": "gradient",
+      "visible_if": "{{ section.settings.overlay }}"
+    },
+    {
+      "type": "select",
+      "id": "overlay_direction",
+      "label": "t:settings.overlay_direction",
+      "options": [
+        {
+          "value": "up",
+          "label": "t:options.overlay_direction.up"
+        },
+        {
+          "value": "down",
+          "label": "t:options.overlay_direction.down"
+        },
+        {
+          "value": "left",
+          "label": "t:options.overlay_direction.left"
+        },
+        {
+          "value": "right",
+          "label": "t:options.overlay_direction.right"
+        }
+      ],
+      "default": "right",
+      "visible_if": "{{ section.settings.overlay and section.settings.overlay_style == 'gradient' }}"
     },
     {
       "type": "header",
@@ -437,24 +489,27 @@
       "name": "t:sections.collection_banner.name",
       "category": "t:categories.sections.banners",
       "blocks": {
-        "title": {
-          "type": "_collection-title",
-          "settings": {}
-        },
-        "description": {
-          "type": "_collection-description",
-          "settings": {}
-        },
-        "breadcrumbs": {
-          "type": "breadcrumbs",
-          "settings": {}
+        "content": {
+          "type": "_collection-banner-content",
+          "static": true,
+          "blocks": {
+            "title": {
+              "type": "_collection-title"
+            },
+            "description": {
+              "type": "_collection-description"
+            },
+            "breadcrumbs": {
+              "type": "breadcrumbs"
+            }
+          },
+          "block_order": [
+            "title",
+            "description",
+            "breadcrumbs"
+          ]
         }
-      },
-      "block_order": [
-        "title",
-        "description",
-        "breadcrumbs"
-      ]
+      }
     }
   ],
   "enabled_on": {

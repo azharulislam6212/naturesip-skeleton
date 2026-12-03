@@ -1,35 +1,55 @@
 @layer sections {
   .collection-banner {
     --wave-height: calc(100vw * 166 / 1440);
+    --header-offset: 0px;
+    --wave-offset: 0px;
     min-height: var(--banner-height-mobile);
+    padding-block: calc(var(--padding-top-mobile, 0px) + var(--header-offset)) calc(var(--padding-bottom-mobile, 0px) + var(--wave-offset));
     align-content: var(--content-align, center);
     overflow: clip;
   }
 
+  :root:has(.header-wrapper[data-transparent]) .collection-banner {
+    --header-offset: var(--header-height, 0px);
+  }
+
   .collection-banner--wave {
-    padding-block-end: calc(var(--padding-bottom-mobile, 0px) + var(--wave-height) * 0.7);
+    --wave-offset: calc(var(--wave-height) * 0.25);
   }
 
   @media (min-width: 750px) {
     .collection-banner {
       min-height: var(--banner-height);
-    }
-
-    .collection-banner--wave {
-      padding-block-end: calc(var(--padding-bottom, 0px) + var(--wave-height) * 0.7);
+      padding-block: calc(var(--padding-top, 0px) + var(--header-offset)) calc(var(--padding-bottom, 0px) + var(--wave-offset));
     }
   }
 
-  .collection-banner > :is(.collection-banner__media, .collection-banner__grid, .collection-banner__wave, .collection-banner__decor) {
+  .collection-banner > :is(.collection-banner__media, .collection-banner__overlay, .collection-banner__grid, .collection-banner__wave, .collection-banner__decor) {
     position: absolute;
     grid-column: 1 / -1;
     pointer-events: none;
   }
 
   .collection-banner__media,
+  .collection-banner__overlay,
   .collection-banner__grid {
     inset: 0;
     z-index: -1;
+  }
+
+  .collection-banner__overlay {
+    background-color: var(--overlay-color, #000);
+    opacity: var(--overlay, 0);
+  }
+
+  .collection-banner__overlay[data-overlay='gradient'] {
+    background-color: transparent;
+    background-image: linear-gradient(
+      var(--overlay-direction, to top),
+      var(--overlay-color, #000) 0%,
+      color-mix(in srgb, var(--overlay-color, #000) 33%, transparent) 42%,
+      color-mix(in srgb, var(--overlay-color, #000) 33%, transparent) 100%
+    );
   }
 
   .collection-banner__media {

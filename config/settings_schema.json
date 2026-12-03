@@ -608,7 +608,7 @@
             "label": "t:options.case.capitalize"
           }
         ],
-        "default": "none"
+        "default": "uppercase"
       },
       {
         "type": "header",

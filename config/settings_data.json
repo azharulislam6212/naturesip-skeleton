@@ -12,6 +12,7 @@
     "type_heading_font": "rajdhani_n6",
     "type_body_font": "roboto_n5",
     "type_accent_font": "quantico_n7",
+    "display_m_case": "uppercase",
     "card_style": "card",
     "animations_text": "mask",
     "social_x_link": "https://x.com/shopify",

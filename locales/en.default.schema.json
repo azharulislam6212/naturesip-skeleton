@@ -306,6 +306,9 @@
     "page_title": {
       "name": "Page title"
     },
+    "collection_banner_content": {
+      "name": "Content"
+    },
     "collection_title": {
       "name": "Collection title",
       "settings": {
@@ -754,6 +757,16 @@
     "direction": {
       "column": "Vertical",
       "row": "Horizontal"
+    },
+    "overlay_direction": {
+      "up": "Up",
+      "down": "Down",
+      "left": "Left",
+      "right": "Right"
+    },
+    "overlay_style": {
+      "solid": "Solid",
+      "gradient": "Gradient"
     },
     "filter_layout": {
       "drawer": "Drawer",
@@ -1620,6 +1633,10 @@
     "open_by_default": "Open by default",
     "open_in_new_tab": "Open in new tab",
     "overlay": "Overlay",
+    "overlay_color": "Overlay color",
+    "overlay_direction": "Gradient direction",
+    "overlay_opacity": "Overlay opacity",
+    "overlay_style": "Overlay style",
     "padding_bottom": "Bottom",
     "padding_left": "Left",
     "padding_right": "Right",

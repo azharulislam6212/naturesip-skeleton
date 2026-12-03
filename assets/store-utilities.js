@@ -186,19 +186,6 @@ class TextScroll extends Component {
   }
 }
 
-class ReadMore extends Component {
-  mount() {
-    const { content, toggle } = this.refs;
-    if (!content || !toggle) return;
-    toggle.hidden = content.scrollHeight <= content.clientHeight + 1;
-    this.listen(toggle, 'click', () => {
-      const expanded = toggle.getAttribute('aria-expanded') !== 'true';
-      toggle.setAttribute('aria-expanded', String(expanded));
-      this.toggleAttribute('data-expanded', expanded);
-    });
-  }
-}
-
 defineElement('localization-form', LocalizationForm);
 defineElement('pickup-availability', PickupAvailability);
 defineElement('address-form', AddressForm);
@@ -206,4 +193,3 @@ defineElement('deferred-media', DeferredMedia);
 defineElement('video-player', VideoPlayer);
 defineElement('text-scroll', TextScroll);
 defineElement('share-copy', ShareCopy);
-defineElement('read-more', ReadMore);

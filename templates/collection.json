@@ -12,24 +12,31 @@
     "banner": {
       "type": "collection-banner",
       "blocks": {
-        "title": {
-          "type": "_collection-title",
-          "settings": {}
-        },
-        "description": {
-          "type": "_collection-description",
-          "settings": {}
-        },
-        "breadcrumbs": {
-          "type": "breadcrumbs",
-          "settings": {}
+        "content": {
+          "type": "_collection-banner-content",
+          "static": true,
+          "settings": {},
+          "blocks": {
+            "title": {
+              "type": "_collection-title",
+              "settings": {}
+            },
+            "description": {
+              "type": "_collection-description",
+              "settings": {}
+            },
+            "breadcrumbs": {
+              "type": "breadcrumbs",
+              "settings": {}
+            }
+          },
+          "block_order": [
+            "title",
+            "description",
+            "breadcrumbs"
+          ]
         }
       },
-      "block_order": [
-        "title",
-        "description",
-        "breadcrumbs"
-      ],
       "settings": {
         "height": "medium",
         "color_scheme": "scheme-2",
@@ -38,7 +45,7 @@
         "wave_outer": "#fef6f2",
         "wave_line": "#fac67a",
         "horizontal_alignment": "center",
-        "vertical_alignment": "flex-end"
+        "vertical_alignment": "center"
       }
     },
     "main": {

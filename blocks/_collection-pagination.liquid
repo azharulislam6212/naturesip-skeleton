@@ -1,0 +1,49 @@
+{% doc %}
+  Pagination for the main collection grid. Rendered by the section inside
+  its paginate tag, which passes the paginate object in.
+
+  @param {object} paginate - The paginate object.
+
+  @example
+  {% content_for 'block', type: '_collection-pagination', id: 'pagination', paginate: paginate %}
+{% enddoc %}
+
+<div class="collection-pagination" {{ block.shopify_attributes }}>
+  {% render 'pagination', paginate: paginate, type: block.settings.pagination_type, show_status: block.settings.show_status %}
+</div>
+
+{% schema %}
+{
+  "name": "t:blocks.collection_pagination.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "select",
+      "id": "pagination_type",
+      "label": "t:settings.pagination_type",
+      "options": [
+        {
+          "value": "numbered",
+          "label": "t:options.pagination_type.numbered"
+        },
+        {
+          "value": "load_more",
+          "label": "t:options.pagination_type.load_more"
+        },
+        {
+          "value": "infinite",
+          "label": "t:options.pagination_type.infinite"
+        }
+      ],
+      "default": "load_more"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_status",
+      "label": "t:blocks.collection_pagination.settings.show_status.label",
+      "default": false,
+      "visible_if": "{{ block.settings.pagination_type != 'numbered' }}"
+    }
+  ]
+}
+{% endschema %}

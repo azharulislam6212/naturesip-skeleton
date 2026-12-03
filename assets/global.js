@@ -33,6 +33,7 @@ const REGISTRY = {
   'video-player': { module: '@theme/store-utilities', load: 'visible' },
   'text-scroll': { module: '@theme/store-utilities', load: 'interaction' },
   'share-copy': { module: '@theme/store-utilities', load: 'visible' },
+  'read-more': { module: '@theme/store-utilities', load: 'visible' },
   'hero-slideshow': { module: '@theme/hero-slideshow', load: 'eager' },
   'scroll-media': { module: '@theme/scroll-media', load: 'visible' },
   'image-sequence': { module: '@theme/scroll-media', load: 'visible' },

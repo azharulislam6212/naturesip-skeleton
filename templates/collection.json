@@ -9,12 +9,68 @@
  */
 {
   "sections": {
+    "banner": {
+      "type": "collection-banner",
+      "blocks": {
+        "title": {
+          "type": "_collection-title",
+          "settings": {}
+        },
+        "description": {
+          "type": "_collection-description",
+          "settings": {}
+        },
+        "breadcrumbs": {
+          "type": "breadcrumbs",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "title",
+        "description",
+        "breadcrumbs"
+      ],
+      "settings": {
+        "height": "medium",
+        "color_scheme": "scheme-2",
+        "show_grid": true,
+        "show_wave": true,
+        "wave_outer": "#fef6f2",
+        "wave_line": "#fac67a",
+        "horizontal_alignment": "center",
+        "vertical_alignment": "flex-end"
+      }
+    },
     "main": {
       "type": "main-collection",
-      "settings": {}
+      "blocks": {
+        "filters": {
+          "type": "_collection-filters",
+          "static": true,
+          "settings": {
+            "enable_filtering": true,
+            "enable_sorting": true,
+            "filter_layout": "sidebar",
+            "show_view_toggle": true
+          }
+        },
+        "pagination": {
+          "type": "_collection-pagination",
+          "static": true,
+          "settings": {
+            "pagination_type": "load_more",
+            "show_status": false
+          }
+        }
+      },
+      "settings": {
+        "columns_desktop": 2,
+        "columns_tablet": 2
+      }
     }
   },
   "order": [
+    "banner",
     "main"
   ]
 }

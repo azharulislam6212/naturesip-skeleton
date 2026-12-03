@@ -306,6 +306,25 @@
     "page_title": {
       "name": "Page title"
     },
+    "collection_title": {
+      "name": "Collection title",
+      "settings": {
+        "heading": {
+          "info": "Leave empty to show the collection's title."
+        }
+      }
+    },
+    "collection_description": {
+      "name": "Collection description",
+      "settings": {
+        "collapse": {
+          "label": "Collapse long description"
+        },
+        "collapse_lines": {
+          "label": "Visible lines"
+        }
+      }
+    },
     "story_intro": {
       "name": "Intro",
       "settings": {
@@ -517,6 +536,30 @@
         },
         "card_shadow": {
           "label": "Card shadow"
+        }
+      }
+    },
+    "breadcrumbs": {
+      "name": "Breadcrumbs",
+      "settings": {
+        "text_size_mobile": {
+          "label": "Text size on mobile"
+        }
+      }
+    },
+    "collection_filters": {
+      "name": "Filters and sorting",
+      "settings": {
+        "show_view_toggle": {
+          "label": "Show grid/list view switch"
+        }
+      }
+    },
+    "collection_pagination": {
+      "name": "Pagination",
+      "settings": {
+        "show_status": {
+          "label": "Show progress"
         }
       }
     }
@@ -1091,6 +1134,11 @@
     "video_source": {
       "uploaded": "Uploaded",
       "external": "External URL"
+    },
+    "separator": {
+      "dot": "Dot",
+      "slash": "Slash",
+      "chevron": "Chevron"
     }
   },
   "sections": {
@@ -1426,6 +1474,37 @@
         "scroll_length": {
           "label": "Scroll length per card",
           "info": "How far visitors scroll before the next card flies away."
+        }
+      }
+    },
+    "collection_banner": {
+      "name": "Collection banner",
+      "settings": {
+        "use_collection_image": {
+          "label": "Use collection image"
+        },
+        "image": {
+          "label": "Fallback image",
+          "info": "Shown when the collection has no image or the collection image is turned off."
+        },
+        "decor_x": {
+          "label": "Decoration horizontal position"
+        },
+        "decor_y": {
+          "label": "Decoration vertical position"
+        },
+        "decor_rotate": {
+          "label": "Decoration rotation"
+        },
+        "show_grid": {
+          "label": "Show grid lines"
+        },
+        "wave_outer": {
+          "label": "Wave outer color",
+          "info": "Match the background of the section below."
+        },
+        "wave_line": {
+          "label": "Wave line color"
         }
       }
     }

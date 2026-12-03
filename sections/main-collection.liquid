@@ -1,34 +1,16 @@
 {{ 'component-facets.css' | asset_url | stylesheet_tag }}
 {{ 'section-main-collection.css' | asset_url | stylesheet_tag }}
 
-{%- liquid
-  assign s = section.settings
--%}
+{%- assign s = section.settings -%}
 
-<section class="section section-surface color-{{ s.color_scheme.id }} spacing-style" style="{%- render 'spacing-style', settings: s -%}">
+<section class="section section-surface main-collection color-{{ s.color_scheme.id }} spacing-style" style="{%- render 'spacing-style', settings: s -%}">
   {% render 'background', settings: s %}
-
-  {%- if s.show_banner -%}
-    <div class="collection-banner{% if s.show_image and collection.image %} collection-banner--image{% endif %}">
-      <div class="collection-banner__text" {% render 'animation-attributes' %}>
-        <h1 class="type-heading type-{{ s.title_size | replace: '_', '-' }}{% if s.decorated_title %} text-gradient text-stroke text-shadow{% endif %}">{{ collection.title | escape }}</h1>
-        {%- if s.show_description and collection.description != blank -%}
-          <div class="rte collection-banner__description">{{ collection.description }}</div>
-        {%- endif -%}
-      </div>
-      {%- if s.show_image and collection.image -%}
-        <div class="collection-banner__media media" style="--ratio: 1.5;">
-          {% render 'image', image: collection.image, sizes: '(min-width: 990px) 50vw, 100vw', eager: true %}
-        </div>
-      {%- endif -%}
-    </div>
-  {%- endif -%}
 
   {% content_for 'blocks' %}
 
-  {%- paginate collection.products by section.settings.products_per_page -%}
-    <div class="collection-layout collection-layout--{{ s.filter_layout }}">
-      {% render 'facets', results: collection, section_id: section.id, enable_filtering: s.enable_filtering, enable_sorting: s.enable_sorting, layout: s.filter_layout %}
+  {%- paginate collection.products by s.products_per_page -%}
+    <div class="collection-layout">
+      {% content_for 'block', type: '_collection-filters', id: 'filters', results: collection, paginate: paginate, section_id: section.id %}
 
       <div class="collection-results" data-facets-results data-pagination-results>
         {%- if collection.products.size > 0 -%}
@@ -49,7 +31,7 @@
               <li>{% render 'product-card', product: product, eager: eager, section_id: section.id %}</li>
             {%- endfor -%}
           </ul>
-          {% render 'pagination', paginate: paginate, type: s.pagination_type %}
+          {% content_for 'block', type: '_collection-pagination', id: 'pagination', paginate: paginate %}
         {%- else -%}
           <div class="empty-state">
             <p class="type-h5">{{ 'products.facets.no_results' | t }}</p>
@@ -85,70 +67,6 @@
   "settings": [
     {
       "type": "header",
-      "content": "t:headers.banner"
-    },
-    {
-      "type": "checkbox",
-      "id": "show_banner",
-      "label": "t:settings.show_banner",
-      "default": true
-    },
-    {
-      "type": "select",
-      "id": "title_size",
-      "label": "t:settings.title_size",
-      "options": [
-        {
-          "value": "display_xl",
-          "label": "t:options.type_preset.display_xl"
-        },
-        {
-          "value": "display_l",
-          "label": "t:options.type_preset.display_l"
-        },
-        {
-          "value": "display_m",
-          "label": "t:options.type_preset.display_m"
-        },
-        {
-          "value": "display_s",
-          "label": "t:options.type_preset.display_s"
-        },
-        {
-          "value": "h1",
-          "label": "t:options.type_preset.h1"
-        },
-        {
-          "value": "h2",
-          "label": "t:options.type_preset.h2"
-        },
-        {
-          "value": "h3",
-          "label": "t:options.type_preset.h3"
-        }
-      ],
-      "default": "display_s"
-    },
-    {
-      "type": "checkbox",
-      "id": "decorated_title",
-      "label": "t:settings.decorated_title",
-      "default": true
-    },
-    {
-      "type": "checkbox",
-      "id": "show_description",
-      "label": "t:settings.show_description",
-      "default": true
-    },
-    {
-      "type": "checkbox",
-      "id": "show_image",
-      "label": "t:settings.show_collection_image",
-      "default": false
-    },
-    {
-      "type": "header",
       "content": "t:headers.grid"
     },
     {
@@ -161,33 +79,13 @@
       "default": 24
     },
     {
-      "type": "select",
-      "id": "pagination_type",
-      "label": "t:settings.pagination_type",
-      "options": [
-        {
-          "value": "numbered",
-          "label": "t:options.pagination_type.numbered"
-        },
-        {
-          "value": "load_more",
-          "label": "t:options.pagination_type.load_more"
-        },
-        {
-          "value": "infinite",
-          "label": "t:options.pagination_type.infinite"
-        }
-      ],
-      "default": "load_more"
-    },
-    {
       "type": "range",
       "id": "columns_desktop",
       "label": "t:settings.columns_desktop",
       "min": 1,
       "max": 6,
       "step": 1,
-      "default": 4
+      "default": 2
     },
     {
       "type": "range",
@@ -196,7 +94,7 @@
       "min": 1,
       "max": 4,
       "step": 1,
-      "default": 3
+      "default": 2
     },
     {
       "type": "select",
@@ -213,38 +111,6 @@
         }
       ],
       "default": "2"
-    },
-    {
-      "type": "header",
-      "content": "t:headers.filters"
-    },
-    {
-      "type": "checkbox",
-      "id": "enable_filtering",
-      "label": "t:settings.enable_filtering",
-      "default": true
-    },
-    {
-      "type": "checkbox",
-      "id": "enable_sorting",
-      "label": "t:settings.enable_sorting",
-      "default": true
-    },
-    {
-      "type": "select",
-      "id": "filter_layout",
-      "label": "t:settings.filter_layout",
-      "options": [
-        {
-          "value": "sidebar",
-          "label": "t:options.filter_layout.sidebar"
-        },
-        {
-          "value": "drawer",
-          "label": "t:options.filter_layout.drawer"
-        }
-      ],
-      "default": "sidebar"
     },
     {
       "type": "header",

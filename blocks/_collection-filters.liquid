@@ -1,0 +1,66 @@
+{% doc %}
+  Filters, sorting, result count and grid/list view switch for the main
+  collection. Rendered by the section inside its paginate tag.
+
+  @param {object} results - The collection.
+  @param {object} paginate - The paginate object.
+  @param {string} section_id - Owning section id.
+
+  @example
+  {% content_for 'block', type: '_collection-filters', id: 'filters', results: collection, paginate: paginate, section_id: section.id %}
+{% enddoc %}
+
+{%- assign s = block.settings -%}
+{% render 'facets',
+  results: results,
+  paginate: paginate,
+  section_id: section_id,
+  enable_filtering: s.enable_filtering,
+  enable_sorting: s.enable_sorting,
+  layout: s.filter_layout,
+  show_view_toggle: s.show_view_toggle,
+  attributes: block.shopify_attributes
+%}
+
+{% schema %}
+{
+  "name": "t:blocks.collection_filters.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_filtering",
+      "label": "t:settings.enable_filtering",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sorting",
+      "label": "t:settings.enable_sorting",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "filter_layout",
+      "label": "t:settings.filter_layout",
+      "options": [
+        {
+          "value": "sidebar",
+          "label": "t:options.filter_layout.sidebar"
+        },
+        {
+          "value": "drawer",
+          "label": "t:options.filter_layout.drawer"
+        }
+      ],
+      "default": "sidebar"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_toggle",
+      "label": "t:blocks.collection_filters.settings.show_view_toggle.label",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

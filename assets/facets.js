@@ -33,10 +33,6 @@ class FacetsForm extends Component {
       this.#apply(/** @type {HTMLAnchorElement} */ (link).href);
     });
     this.listen(window, 'popstate', () => this.#apply(window.location.href, false));
-
-    const place = (/** @type {Event} */ event) => placeSwatchTooltip(/** @type {Element} */ (event.target));
-    this.listen(this.section, 'pointerover', place);
-    this.listen(this.section, 'focusin', place);
   }
 
   #urlFromForms() {
@@ -75,31 +71,6 @@ class FacetsForm extends Component {
       results?.removeAttribute('aria-busy');
     }
   }
-}
-
-/**
- * @param {Element} target
- */
-function placeSwatchTooltip(target) {
-  const swatch = target.closest?.('.facets__swatch');
-  const tip = /** @type {HTMLElement | null} */ (swatch?.querySelector('.facets__swatch-tooltip'));
-  if (!swatch || !tip) return;
-
-  tip.classList.add('is-floating');
-  tip.style.left = '0px';
-  tip.style.top = '0px';
-  const origin = tip.getBoundingClientRect();
-  const box = swatch.getBoundingClientRect();
-  const width = tip.offsetWidth;
-  const gutter = 8;
-
-  const centre = box.left + box.width / 2;
-  const x = Math.min(Math.max(centre - width / 2, gutter), window.innerWidth - width - gutter);
-  const y = box.bottom + 6;
-
-  tip.style.left = `${x - origin.left}px`;
-  tip.style.top = `${y - origin.top}px`;
-  tip.style.setProperty('--arrow-x', `${centre - x}px`);
 }
 
 class PriceRange extends Component {
@@ -145,6 +116,14 @@ class PriceRange extends Component {
     const top = Number(this.refs.maxRange.max) || 1;
     this.style.setProperty('--range-start', `${(min / top) * 100}%`);
     this.style.setProperty('--range-end', `${(max / top) * 100}%`);
+
+    const { summary } = this.refs;
+    if (!summary?.dataset.currency) return;
+    const format = new Intl.NumberFormat(document.documentElement.lang || undefined, {
+      style: 'currency',
+      currency: summary.dataset.currency,
+    });
+    summary.textContent = `${format.format(min)} - ${format.format(max)}`;
   }
 }
 

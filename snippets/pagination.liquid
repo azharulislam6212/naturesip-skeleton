@@ -6,6 +6,7 @@
   @param {object} paginate - The paginate object.
   @param {string} [type] - 'numbered' (default), 'load_more' or 'infinite'.
     load_more / infinite need a `[data-pagination-grid]` in the section.
+  @param {boolean} [show_status] - Show the "Showing x of y" line and progress bar. Default: true.
 
   @example
   {% render 'pagination', paginate: paginate, type: 'load_more' %}
@@ -67,12 +68,14 @@
       data-type="{{ type }}"
       data-next-url="{{ paginate.next.url }}"
     >
-      <p class="load-more__status" role="status">
+      <p class="load-more__status{% if show_status == false %} visually-hidden{% endif %}" role="status">
         {{ 'general.pagination.showing' | t: shown: shown, total: paginate.items }}
       </p>
-      <div class="load-more__progress" aria-hidden="true">
-        <span style="width: {{ progress }}%;"></span>
-      </div>
+      {%- unless show_status == false -%}
+        <div class="load-more__progress" aria-hidden="true">
+          <span style="width: {{ progress }}%;"></span>
+        </div>
+      {%- endunless -%}
       {%- if paginate.next -%}
         <a
           class="button button--secondary load-more__button"
@@ -83,6 +86,7 @@
           <span class="button__fill" aria-hidden="true"></span>
           <span class="button__fill button__fill--hover" aria-hidden="true"></span>
           <span class="button__label">{{ 'general.pagination.load_more' | t }}</span>
+          <span class="button__icon">{% render 'icon', name: 'diagonal' %}</span>
         </a>
         <span class="load-more__spinner" aria-hidden="true"></span>
       {%- endif -%}

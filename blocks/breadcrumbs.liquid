@@ -1,0 +1,324 @@
+{% doc %}
+  Breadcrumb trail from the home page to the current page. Product pages
+  reached from a collection show that collection in between.
+
+  @example
+  {% content_for 'block', type: 'breadcrumbs', id: 'breadcrumbs' %}
+{% enddoc %}
+
+{%- liquid
+  assign s = block.settings
+  assign current = page_title
+  case request.page_type
+    when 'collection'
+      assign current = closest.collection.title | default: collection.title
+    when 'product'
+      assign current = closest.product.title | default: product.title
+      assign parent = collection
+    when 'article'
+      assign current = article.title
+      assign parent = blog
+    when 'blog'
+      assign current = blog.title
+    when 'page'
+      assign current = page.title
+    when 'search'
+      assign current = 'search.title' | t
+    when 'cart'
+      assign current = 'cart.title' | t
+    when 'list-collections'
+      assign current = 'collections.title' | t
+  endcase
+-%}
+
+<nav
+  class="breadcrumbs breadcrumbs--{{ s.separator }}"
+  style="--breadcrumb-link: {{ s.link_color }}; --breadcrumb-text: {{ s.text_color }}; --breadcrumb-size: {{ s.text_size }}px; --breadcrumb-size-mobile: {{ s.text_size_mobile }}px; --breadcrumb-align: {{ s.alignment }};{% if s.uppercase %} --breadcrumb-case: uppercase;{% endif %}"
+  aria-label="{{ 'general.breadcrumbs.label' | t }}"
+  {% render 'animation-attributes', animation: s.animation, text: s.text_animation, delay: s.animation_delay %}
+  {{ block.shopify_attributes }}
+>
+  <ol class="breadcrumbs__list" role="list">
+    {%- capture items -%}
+      <li class="breadcrumbs__item">
+        <a class="breadcrumbs__link" href="{{ routes.root_url }}">{{ 'general.breadcrumbs.home' | t }}</a>
+      </li>
+      {%- if parent != blank and parent.url != blank -%}
+        <li class="breadcrumbs__item">
+          <a class="breadcrumbs__link" href="{{ parent.url }}">{{ parent.title | escape }}</a>
+        </li>
+      {%- endif -%}
+      {%- unless request.page_type == 'index' -%}
+        <li class="breadcrumbs__item" aria-current="page">{{ current | strip_html | escape }}</li>
+      {%- endunless -%}
+    {%- endcapture -%}
+    {%- render 'split-text', html: items, mode: s.text_animation -%}
+  </ol>
+</nav>
+
+{% stylesheet %}
+@layer components {
+  .breadcrumbs {
+    display: flex;
+    justify-content: var(--breadcrumb-align, center);
+    font-family: var(--font-body--family);
+    font-weight: var(--font-body--weight-bold);
+    font-size: var(--breadcrumb-size-mobile);
+    line-height: 1.3;
+    text-transform: var(--breadcrumb-case, none);
+  }
+
+  @media (min-width: 750px) {
+    .breadcrumbs {
+      font-size: var(--breadcrumb-size);
+    }
+  }
+
+  .breadcrumbs__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: inherit;
+    gap: 0.25em 0.75em;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--breadcrumb-text);
+  }
+
+  .breadcrumbs__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75em;
+  }
+
+  .breadcrumbs__item + .breadcrumbs__item::before {
+    content: '';
+    width: 0.3em;
+    height: 0.3em;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .breadcrumbs--slash .breadcrumbs__item + .breadcrumbs__item::before,
+  .breadcrumbs--chevron .breadcrumbs__item + .breadcrumbs__item::before {
+    content: '/';
+    width: auto;
+    height: auto;
+    border-radius: 0;
+    background: none;
+  }
+
+  .breadcrumbs--chevron .breadcrumbs__item + .breadcrumbs__item::before {
+    content: '›';
+    font-size: 1.2em;
+  }
+
+  .breadcrumbs__link {
+    color: var(--breadcrumb-link);
+    text-decoration: none;
+    background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
+    transition: background-size var(--duration-base) var(--ease-out);
+  }
+
+  .breadcrumbs__link:is(:hover, :focus-visible) {
+    background-size: 100% 1px;
+  }
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:blocks.breadcrumbs.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "select",
+      "id": "separator",
+      "label": "t:settings.separator",
+      "options": [
+        {
+          "value": "dot",
+          "label": "t:options.separator.dot"
+        },
+        {
+          "value": "slash",
+          "label": "t:options.separator.slash"
+        },
+        {
+          "value": "chevron",
+          "label": "t:options.separator.chevron"
+        }
+      ],
+      "default": "dot"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "t:settings.alignment",
+      "options": [
+        {
+          "value": "flex-start",
+          "label": "t:options.alignment.flex_start"
+        },
+        {
+          "value": "center",
+          "label": "t:options.alignment.center"
+        },
+        {
+          "value": "flex-end",
+          "label": "t:options.alignment.flex_end"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "range",
+      "id": "text_size",
+      "label": "t:settings.text_size",
+      "min": 12,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "text_size_mobile",
+      "label": "t:blocks.breadcrumbs.settings.text_size_mobile.label",
+      "min": 10,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "checkbox",
+      "id": "uppercase",
+      "label": "t:options.case.uppercase",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "link_color",
+      "label": "t:settings.link_color",
+      "default": "#FAC67A"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "t:settings.text_color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "header",
+      "content": "t:headers.animation"
+    },
+    {
+      "type": "select",
+      "id": "animation",
+      "label": "t:settings.animation",
+      "options": [
+        {
+          "value": "theme",
+          "label": "t:options.animation.theme"
+        },
+        {
+          "value": "none",
+          "label": "t:options.animation.none"
+        },
+        {
+          "value": "fade",
+          "label": "t:options.animation.fade"
+        },
+        {
+          "value": "rise",
+          "label": "t:options.animation.rise"
+        },
+        {
+          "value": "zoom",
+          "label": "t:options.animation.zoom"
+        },
+        {
+          "value": "slide-start",
+          "label": "t:options.animation.slide_start"
+        },
+        {
+          "value": "slide-end",
+          "label": "t:options.animation.slide_end"
+        },
+        {
+          "value": "fade-up",
+          "label": "t:options.animation.fade_up"
+        },
+        {
+          "value": "blur",
+          "label": "t:options.animation.blur"
+        },
+        {
+          "value": "clip-up",
+          "label": "t:options.animation.clip_up"
+        },
+        {
+          "value": "flip-up",
+          "label": "t:options.animation.flip_up"
+        },
+        {
+          "value": "reveal",
+          "label": "t:options.animation.reveal"
+        }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "select",
+      "id": "text_animation",
+      "label": "t:settings.text_animation",
+      "options": [
+        {
+          "value": "theme",
+          "label": "t:options.text_animation.theme"
+        },
+        {
+          "value": "none",
+          "label": "t:options.text_animation.none"
+        },
+        {
+          "value": "words",
+          "label": "t:options.text_animation.words"
+        },
+        {
+          "value": "chars",
+          "label": "t:options.text_animation.chars"
+        },
+        {
+          "value": "mask",
+          "label": "t:options.text_animation.mask"
+        },
+        {
+          "value": "blur",
+          "label": "t:options.text_animation.blur"
+        }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "range",
+      "id": "animation_delay",
+      "label": "t:settings.animation_delay",
+      "min": 0,
+      "max": 1000,
+      "step": 50,
+      "unit": "ms",
+      "default": 200,
+      "visible_if": "{{ block.settings.animation != 'none' }}"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.breadcrumbs.name",
+      "category": "t:categories.blocks.text"
+    }
+  ]
+}
+{% endschema %}

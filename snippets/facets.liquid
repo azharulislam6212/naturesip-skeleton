@@ -8,6 +8,9 @@
   @param {boolean} [enable_filtering] - Show filters. Default: true.
   @param {boolean} [enable_sorting] - Show the sort select. Default: true.
   @param {string} [layout] - 'sidebar' (desktop sidebar + mobile drawer) or 'drawer' (drawer everywhere).
+  @param {object} [paginate] - The paginate object; shows "Showing 1–12 of 40 results".
+  @param {boolean} [show_view_toggle] - Show the grid/list view switch.
+  @param {string} [attributes] - Extra attributes for the root element.
 
   @example
   {% render 'facets', results: collection, section_id: section.id %}
@@ -25,7 +28,7 @@
   endif
 -%}
 
-<facets-form class="facets facets--{{ layout | default: 'sidebar' }}">
+<facets-form class="facets facets--{{ layout | default: 'sidebar' }}" {{ attributes }}>
   <div class="facets__bar">
     {%- if enable_filtering != false and results.filters.size > 0 -%}
       <button class="button button--secondary button--small facets__open" type="button" data-hover="{{ settings.button_hover_effect }}" data-dialog-open="Facets-{{ section_id }}" aria-haspopup="dialog">
@@ -37,8 +40,31 @@
     {%- endif -%}
 
     <p class="facets__count" data-facets-count role="status">
-      {{ 'products.facets.product_count' | t: count: total }}
+      {%- if paginate and paginate.items > 0 -%}
+        {%- liquid
+          assign range_from = paginate.current_offset | plus: 1
+          assign range_to = paginate.current_offset | plus: paginate.page_size | at_most: paginate.items
+        -%}
+        {{ 'products.facets.showing_range' | t: from: range_from, to: range_to, count: paginate.items }}
+      {%- else -%}
+        {{ 'products.facets.product_count' | t: count: total }}
+      {%- endif -%}
     </p>
+
+    {%- if show_view_toggle -%}
+      <div class="facets__view" role="radiogroup" aria-label="{{ 'products.facets.view' | t }}">
+        <label class="facets__view-option">
+          <input class="visually-hidden" type="radio" name="View-{{ section_id }}" value="grid" checked>
+          {%- render 'icon', name: 'grid' -%}
+          <span class="visually-hidden">{{ 'products.facets.grid_view' | t }}</span>
+        </label>
+        <label class="facets__view-option">
+          <input class="visually-hidden" type="radio" name="View-{{ section_id }}" value="list">
+          {%- render 'icon', name: 'menu' -%}
+          <span class="visually-hidden">{{ 'products.facets.list_view' | t }}</span>
+        </label>
+      </div>
+    {%- endif -%}
 
     {%- if enable_sorting != false -%}
       <form class="facets__sort" data-facets>
@@ -61,6 +87,7 @@
             </option>
           {%- endfor -%}
         {%- endcapture -%}
+        <span class="facets__sort-label" aria-hidden="true">{{ sort_label }}:</span>
         {% render 'custom-select',
           id: sort_id,
           name: 'sort_by',
@@ -128,9 +155,9 @@
         data-lenis-prevent
       >
         <div class="drawer__inner">
-          <div class="drawer__header">
-            <h2 class="type-h5" id="FacetsTitle-{{ section_id }}">{{ 'products.facets.filters' | t }}</h2>
-            <button class="icon-button" type="button" data-dialog-close>
+          <div class="drawer__header facets__header">
+            <h2 class="facets__heading" id="FacetsTitle-{{ section_id }}">{{ 'products.facets.filters' | t }}</h2>
+            <button class="icon-button facets__close" type="button" data-dialog-close>
               {%- render 'icon', name: 'close' -%}
               <span class="visually-hidden">{{ 'accessibility.close' | t }}</span>
             </button>
@@ -158,11 +185,13 @@
                   continue
                 endif
               -%}
-              <details class="accordion" {% if forloop.index <= 2 or filter.active_values.size > 0 %}open{% endif %}>
-                <summary class="accordion__summary">
-                  {{ filter.label | escape }}
-                  {%- if filter.active_values.size > 0 %} ({{ filter.active_values.size }}){% endif -%}
-                  <span class="accordion__icon">{% render 'icon', name: 'plus' %}</span>
+              <details class="accordion facets__group" open>
+                <summary class="accordion__summary facets__summary">
+                  <span class="facets__title">
+                    {{- filter.label | escape -}}
+                    {%- if filter.active_values.size > 0 %} ({{ filter.active_values.size }}){% endif -%}
+                  </span>
+                  <span class="accordion__icon facets__toggle">{% render 'icon', name: 'chevron-down' %}</span>
                 </summary>
                 <div class="accordion__content">
                   {%- case filter.type -%}
@@ -207,6 +236,9 @@
                         assign max_id = filter.max_value.param_name | handleize | append: '-' | append: section_id
                       -%}
                       <price-range class="price-range" style="--range-start: {{ start_percent }}%; --range-end: {{ end_percent }}%;">
+                        <p class="price-range__summary" ref="summary" data-currency="{{ cart.currency.iso_code }}">
+                          {{- min_cents | default: 0 | money }} - {{ max_cents | default: filter.range_max | money -}}
+                        </p>
                         {%- if range_max > 0 -%}
                           <div class="price-range__slider">
                             <input
@@ -233,7 +265,7 @@
                         {%- endif -%}
                         <div class="facets__price">
                           <div class="field">
-                            <label class="field__label" for="{{ min_id }}">{{ 'products.facets.from' | t }}</label>
+                            <label class="field__label" for="{{ min_id }}">{{ 'products.facets.min_price' | t }}</label>
                             <div class="price-range__input">
                               <span class="price-range__currency" aria-hidden="true">{{ cart.currency.symbol }}</span>
                               <input
@@ -252,7 +284,7 @@
                             </div>
                           </div>
                           <div class="field">
-                            <label class="field__label" for="{{ max_id }}">{{ 'products.facets.to' | t }}</label>
+                            <label class="field__label" for="{{ max_id }}">{{ 'products.facets.max_price' | t }}</label>
                             <div class="price-range__input">
                               <span class="price-range__currency" aria-hidden="true">{{ cart.currency.symbol }}</span>
                               <input
@@ -279,7 +311,7 @@
                           <li>
                             <label class="checkbox">
                               <input type="checkbox" name="{{ value.param_name }}" value="{{ value.value }}" {% if value.active %}checked{% endif %} {% if value.count == 0 and value.active == false %}disabled{% endif %}>
-                              {{ value.label | escape }} ({{ value.count }})
+                              <span>{{ value.label | escape }} <span class="facets__value-count">({{ value.count }})</span></span>
                             </label>
                           </li>
                         {%- endfor -%}
@@ -326,10 +358,9 @@
                                   {% endif %}
                                   aria-hidden="true"
                                 ></span>
-                                <span class="facets__swatch-tooltip" aria-hidden="true">
+                                <span class="facets__swatch-label">
                                   {{- value.label | escape }} <span class="facets__swatch-count">({{ value.count }})</span>
                                 </span>
-                                <span class="visually-hidden">{{ value.label | escape }} ({{ value.count }})</span>
                               </label>
                             </li>
                           {%- endfor -%}

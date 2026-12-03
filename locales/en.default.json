@@ -216,7 +216,13 @@
       "copy_link": "Copy link",
       "link_copied": "Link copied",
       "telegram": "Share on Telegram"
-    }
+    },
+    "breadcrumbs": {
+      "label": "Breadcrumb",
+      "home": "Home"
+    },
+    "read_more": "Read more",
+    "read_less": "Read less"
   },
   "gift_cards": {
     "issued": {
@@ -291,7 +297,13 @@
       },
       "remove_filter": "Remove filter",
       "sort_by": "Sort by",
-      "to": "To"
+      "to": "To",
+      "showing_range": "Showing {{ from }}–{{ to }} of {{ count }} results",
+      "view": "View",
+      "grid_view": "Grid view",
+      "list_view": "List view",
+      "min_price": "Min price",
+      "max_price": "Max price"
     },
     "inventory": {
       "backorder": "Available on backorder",

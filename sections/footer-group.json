@@ -24,26 +24,15 @@
               "settings": {
                 "heading": "Save $5 on your next order",
                 "tag": "h2",
-                "type_preset": "custom",
-                "custom_font": "heading",
-                "custom_size": 40,
-                "custom_size_mobile": 28,
-                "custom_line_height": "tight",
-                "custom_case": "uppercase",
-                "text_color": "custom",
-                "custom_color": "#010507"
+                "type_preset": "h3",
+                "text_color": "scheme"
               }
             },
             "text": {
               "type": "text",
               "settings": {
                 "text": "<p>Our next-gen natural energy drink is here subscribe for tips, deals, and early access.</p>",
-                "type_preset": "custom",
-                "custom_font": "body",
-                "custom_size": 16,
-                "custom_size_mobile": 14,
-                "custom_line_height": "relaxed",
-                "custom_case": "uppercase",
+                "type_preset": "subheading",
                 "max_width_preset": "custom",
                 "max_width": 560,
                 "padding_top": 16,

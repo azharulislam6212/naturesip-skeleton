@@ -17,8 +17,10 @@ class FacetsForm extends Component {
     const apply = debounce(() => this.#apply(this.#urlFromForms()), 400);
 
     this.listen(this.section, 'input', (event) => {
-      const target = /** @type {HTMLElement} */ (event.target);
-      if (target.closest('form[data-facets]')) apply();
+      const target = /** @type {HTMLInputElement} */ (event.target);
+      if (!target.closest('form[data-facets]')) return;
+      if (target.name === 'sort_by') this.#syncSort(target);
+      apply();
     });
     this.listen(this.section, 'submit', (event) => {
       if (!/** @type {Element} */ (event.target).matches('form[data-facets]')) return;
@@ -35,11 +37,27 @@ class FacetsForm extends Component {
     this.listen(window, 'popstate', () => this.#apply(window.location.href, false));
   }
 
+  /** @param {HTMLInputElement} source */
+  #syncSort(source) {
+    for (const field of this.section.querySelectorAll('[name="sort_by"]')) {
+      if (field === source) continue;
+      if (field instanceof HTMLInputElement && field.type === 'radio') {
+        field.checked = field.value === source.value;
+      } else if (field instanceof HTMLSelectElement || field instanceof HTMLInputElement) {
+        if (field.value === source.value) continue;
+        field.value = source.value;
+        field.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    }
+  }
+
   #urlFromForms() {
     const params = new URLSearchParams();
     for (const form of this.section.querySelectorAll('form[data-facets]')) {
       for (const [key, value] of new FormData(/** @type {HTMLFormElement} */ (form))) {
-        if (value !== '' && !(key === 'page')) params.append(key, String(value));
+        if (value === '' || key === 'page') continue;
+        if (key === 'sort_by') params.set(key, String(value));
+        else params.append(key, String(value));
       }
     }
     return `${window.location.pathname}?${params.toString()}`;

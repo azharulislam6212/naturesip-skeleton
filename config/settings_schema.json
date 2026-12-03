@@ -1860,6 +1860,13 @@
       },
       {
         "type": "checkbox",
+        "id": "card_show_divider",
+        "label": "t:settings_schema.cards.show_divider",
+        "default": true,
+        "visible_if": "{{ settings.card_style == 'card' }}"
+      },
+      {
+        "type": "checkbox",
         "id": "card_show_second_image",
         "label": "t:settings_schema.cards.second_image",
         "default": true,

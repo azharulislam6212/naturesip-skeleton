@@ -1,13 +1,14 @@
 {% doc %}
-  Filters, sorting, result count and grid/list view switch for the main
+  Filters, sorting, result count and 2/3 column switch for the main
   collection. Rendered by the section inside its paginate tag.
 
   @param {object} results - The collection.
   @param {object} paginate - The paginate object.
   @param {string} section_id - Owning section id.
+  @param {number} [columns] - Desktop grid columns, preselects the column switch.
 
   @example
-  {% content_for 'block', type: '_collection-filters', id: 'filters', results: collection, paginate: paginate, section_id: section.id %}
+  {% content_for 'block', type: '_collection-filters', id: 'filters', results: collection, paginate: paginate, section_id: section.id, columns: section.settings.columns_desktop %}
 {% enddoc %}
 
 {%- assign s = block.settings -%}
@@ -18,7 +19,7 @@
   enable_filtering: s.enable_filtering,
   enable_sorting: s.enable_sorting,
   layout: s.filter_layout,
-  show_view_toggle: s.show_view_toggle,
+  columns: columns,
   attributes: block.shopify_attributes
 %}
 
@@ -54,12 +55,6 @@
         }
       ],
       "default": "sidebar"
-    },
-    {
-      "type": "checkbox",
-      "id": "show_view_toggle",
-      "label": "t:blocks.collection_filters.settings.show_view_toggle.label",
-      "default": true
     }
   ]
 }

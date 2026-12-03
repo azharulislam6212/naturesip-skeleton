@@ -299,9 +299,8 @@
       "sort_by": "Sort by",
       "to": "To",
       "showing_range": "Showing {{ from }}–{{ to }} of {{ count }} results",
-      "view": "View",
-      "grid_view": "Grid view",
-      "list_view": "List view",
+      "columns": "Grid columns",
+      "columns_count": "{{ count }} columns",
       "min_price": "Min price",
       "max_price": "Max price"
     },

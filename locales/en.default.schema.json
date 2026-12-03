@@ -551,12 +551,7 @@
       }
     },
     "collection_filters": {
-      "name": "Filters and sorting",
-      "settings": {
-        "show_view_toggle": {
-          "label": "Show grid/list view switch"
-        }
-      }
+      "name": "Filters and sorting"
     },
     "collection_pagination": {
       "name": "Pagination",
@@ -1934,6 +1929,7 @@
       "quick_action": "Quick action",
       "sale_badge": "Sale badge",
       "second_image": "Show second image on hover",
+      "show_divider": "Show wave divider",
       "show_rating": "Show rating",
       "show_swatches": "Show swatches",
       "show_vendor": "Show vendor",

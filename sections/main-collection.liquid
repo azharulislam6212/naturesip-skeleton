@@ -10,7 +10,7 @@
 
   {%- paginate collection.products by s.products_per_page -%}
     <div class="collection-layout">
-      {% content_for 'block', type: '_collection-filters', id: 'filters', results: collection, paginate: paginate, section_id: section.id %}
+      {% content_for 'block', type: '_collection-filters', id: 'filters', results: collection, paginate: paginate, section_id: section.id, columns: s.columns_desktop %}
 
       <div class="collection-results" data-facets-results data-pagination-results>
         {%- if collection.products.size > 0 -%}
@@ -110,7 +110,7 @@
           "label": "t:options.columns.two"
         }
       ],
-      "default": "2"
+      "default": "1"
     },
     {
       "type": "header",

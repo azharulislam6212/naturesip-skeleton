@@ -104,8 +104,9 @@
     {%- if product != blank -%}{% render 'product-badges', product: product %}{%- endif -%}
   </div>
 
-  {%- if card_style == 'card' -%}
+  {%- if card_style == 'card' and settings.card_show_divider -%}
     <svg class="product-card__divider" viewBox="0 0 456 10" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path class="product-card__divider-fill" d="M0 8L62.03 3.65C96.61 1.22 131.34 1.83 165.81 5.45C207.16 9.81 248.84 9.81 290.19 5.45C324.66 1.83 359.39 1.22 393.97 3.65L456 8V11H0Z"/>
       <path d="M0 8L62.03 3.65C96.61 1.22 131.34 1.83 165.81 5.45C207.16 9.81 248.84 9.81 290.19 5.45C324.66 1.83 359.39 1.22 393.97 3.65L456 8" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/>
     </svg>
   {%- endif -%}

@@ -1,6 +1,12 @@
 {{ 'section-footer.css' | asset_url | stylesheet_tag }}
 
 {%- assign s = section.settings -%}
+{% style %}
+  :root { --footer-overlap: min({{ s.radius }}px, 2.5rem); }
+  @media (min-width: 750px) {
+    :root { --footer-overlap: {{ s.radius }}px; }
+  }
+{% endstyle %}
 <div
   class="footer section-surface color-{{ s.color_scheme.id }} spacing-style"
   style="{%- render 'spacing-style', settings: s -%} --footer-line: {{ s.line_color }}; --footer-radius: {{ s.radius }}px;"

@@ -69,8 +69,8 @@
         "menu_pages": {
           "type": "_footer-menu",
           "settings": {
-            "heading": "Pages",
-            "menu": "main-menu",
+            "heading": "Quick links",
+            "menu": "footer",
             "style": "pill"
           }
         },

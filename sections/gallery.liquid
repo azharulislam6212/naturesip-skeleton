@@ -3,7 +3,7 @@
 {%- assign s = section.settings -%}
 <section
   class="section section-surface gallery{% if s.waves %} wave-edges{% endif %} color-{{ s.color_scheme.id }} spacing-style"
-  style="{%- render 'spacing-style', settings: s -%}" {% render 'shape-attributes', settings: s %}
+  style="{%- render 'spacing-style', settings: s -%}{% if s.waves %} --wave-space-top: {{ s.wave_space_top }}px; --wave-space-bottom: {{ s.wave_space_bottom }}px; --wave-space-top-mobile: {{ s.wave_space_top_mobile }}px; --wave-space-bottom-mobile: {{ s.wave_space_bottom_mobile }}px;{% endif %}" {% render 'shape-attributes', settings: s %}
 >
   {% render 'background', settings: s %}
 
@@ -436,6 +436,50 @@
       "unit": "px",
       "default": 32,
       "visible_if": "{{ section.settings.padding_device == 'mobile' }}"
+    },
+    {
+      "type": "range",
+      "id": "wave_space_top",
+      "label": "t:settings.wave_space_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 40,
+      "visible_if": "{{ section.settings.waves and section.settings.padding_device == 'desktop' }}"
+    },
+    {
+      "type": "range",
+      "id": "wave_space_bottom",
+      "label": "t:settings.wave_space_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 40,
+      "visible_if": "{{ section.settings.waves and section.settings.padding_device == 'desktop' }}"
+    },
+    {
+      "type": "range",
+      "id": "wave_space_top_mobile",
+      "label": "t:settings.wave_space_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 24,
+      "visible_if": "{{ section.settings.waves and section.settings.padding_device == 'mobile' }}"
+    },
+    {
+      "type": "range",
+      "id": "wave_space_bottom_mobile",
+      "label": "t:settings.wave_space_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 24,
+      "visible_if": "{{ section.settings.waves and section.settings.padding_device == 'mobile' }}"
     }
   ],
   "presets": [

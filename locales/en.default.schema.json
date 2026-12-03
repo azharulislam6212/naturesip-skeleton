@@ -1621,6 +1621,8 @@
     "video_description": "Video description",
     "video_url": "Video url",
     "view_all": "View all",
+    "wave_space_bottom": "Space below wave",
+    "wave_space_top": "Space above wave",
     "width": "Width",
     "width_mobile": "Mobile width",
     "wrap": "Wrap",

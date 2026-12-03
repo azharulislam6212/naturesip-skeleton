@@ -1,4 +1,13 @@
 @layer sections {
+  main > .shopify-section:last-child > .section-surface > .section-surface__background {
+    bottom: calc(var(--footer-overlap, 0px) * -1);
+  }
+
+  main > .shopify-section:last-child .wave-edges__wave--bottom {
+    bottom: calc(-1px - var(--footer-overlap, 0px));
+    border-block-end-width: calc(var(--wave-gap-bottom, 0px) + var(--footer-overlap, 0px));
+  }
+
   .footer {
     --footer-ink: #010507;
     --footer-purple: linear-gradient(270deg, #640d5f 0%, #67196f 54%, #69247c 100%);

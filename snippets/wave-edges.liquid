@@ -6,6 +6,8 @@
   @param {string} [outer] - Color outside the waves (match the neighbouring sections).
   @param {string} [line] - Color of the edge line.
 
+  Set --wave-space-top/-bottom (and -mobile) on the section for space outside the waves.
+
   @example
   {% render 'wave-edges', outer: section.settings.wave_outer, line: section.settings.wave_line %}
 {% enddoc %}
@@ -38,12 +40,20 @@
   .wave-edges {
     --wave-edge: calc(100vw * 153 / 1440);
     --wave-edge-space: calc(var(--wave-edge) * 0.25);
-    padding-block: calc(var(--padding-top-mobile, 0px) + var(--wave-edge-space)) calc(var(--padding-bottom-mobile, 0px) + var(--wave-edge-space));
+    --wave-gap-top: var(--wave-space-top-mobile, 0px);
+    --wave-gap-bottom: var(--wave-space-bottom-mobile, 0px);
+    padding-block:
+      calc(var(--wave-gap-top) + var(--wave-edge-space) + var(--padding-top-mobile, 0px))
+      calc(var(--wave-gap-bottom) + var(--wave-edge-space) + var(--padding-bottom-mobile, 0px));
   }
 
   @media (min-width: 750px) {
     .wave-edges {
-      padding-block: calc(var(--padding-top, 0px) + var(--wave-edge-space)) calc(var(--padding-bottom, 0px) + var(--wave-edge-space));
+      --wave-gap-top: var(--wave-space-top, 0px);
+      --wave-gap-bottom: var(--wave-space-bottom, 0px);
+      padding-block:
+        calc(var(--wave-gap-top) + var(--wave-edge-space) + var(--padding-top, 0px))
+        calc(var(--wave-gap-bottom) + var(--wave-edge-space) + var(--padding-bottom, 0px));
     }
   }
 
@@ -53,16 +63,19 @@
     grid-column: 1 / -1;
     z-index: 0;
     width: 100%;
+    box-sizing: content-box;
     height: var(--wave-edge, calc(100vw * 153 / 1440));
     pointer-events: none;
   }
 
   .wave-edges__wave--top {
     top: -1px;
+    border-block-start: var(--wave-gap-top, 0px) solid var(--wave-outer);
   }
 
   .wave-edges__wave--bottom {
     bottom: -1px;
+    border-block-end: var(--wave-gap-bottom, 0px) solid var(--wave-outer);
   }
 
   .wave-edges__line {

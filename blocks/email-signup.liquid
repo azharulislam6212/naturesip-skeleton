@@ -10,7 +10,7 @@
   assign form_id = 'Newsletter-' | append: block.id
   assign icon = s.button_icon | default: 'arrow'
 -%}
-<div class="email-signup spacing-style size-style" style="{%- render 'spacing-style', settings: block.settings -%} {% render 'size-style', settings: block.settings %}" {{ block.shopify_attributes }}>
+<div class="email-signup spacing-style size-style" style="{%- render 'spacing-style', settings: block.settings -%} {% render 'size-style', settings: block.settings %}" {% render 'animation-attributes', animation: s.animation, delay: s.animation_delay %} {{ block.shopify_attributes }}>
   {%- form 'customer', id: form_id, class: 'email-signup__form' -%}
     <input type="hidden" name="contact[tags]" value="newsletter">
     <div class="email-signup__row">
@@ -283,6 +283,77 @@
       "unit": "px",
       "default": 0,
       "visible_if": "{{ block.settings.padding_device == 'mobile' }}"
+    },
+    {
+      "type": "header",
+      "content": "t:headers.animation"
+    },
+    {
+      "type": "select",
+      "id": "animation",
+      "label": "t:settings.animation",
+      "options": [
+        {
+          "value": "theme",
+          "label": "t:options.animation.theme"
+        },
+        {
+          "value": "none",
+          "label": "t:options.animation.none"
+        },
+        {
+          "value": "fade",
+          "label": "t:options.animation.fade"
+        },
+        {
+          "value": "rise",
+          "label": "t:options.animation.rise"
+        },
+        {
+          "value": "zoom",
+          "label": "t:options.animation.zoom"
+        },
+        {
+          "value": "slide-start",
+          "label": "t:options.animation.slide_start"
+        },
+        {
+          "value": "slide-end",
+          "label": "t:options.animation.slide_end"
+        },
+        {
+          "value": "fade-up",
+          "label": "t:options.animation.fade_up"
+        },
+        {
+          "value": "blur",
+          "label": "t:options.animation.blur"
+        },
+        {
+          "value": "clip-up",
+          "label": "t:options.animation.clip_up"
+        },
+        {
+          "value": "flip-up",
+          "label": "t:options.animation.flip_up"
+        },
+        {
+          "value": "reveal",
+          "label": "t:options.animation.reveal"
+        }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "range",
+      "id": "animation_delay",
+      "label": "t:settings.animation_delay",
+      "min": 0,
+      "max": 1000,
+      "step": 50,
+      "unit": "ms",
+      "default": 0,
+      "visible_if": "{{ block.settings.animation != 'none' }}"
     }
   ],
   "presets": [

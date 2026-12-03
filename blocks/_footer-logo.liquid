@@ -19,16 +19,45 @@
         {% render 'image', image: s.image, alt: '', sizes: '100vw', max_width: 2400 %}
       </span>
     {%- else -%}
-      <fit-text class="footer-logo__fit" style="--logo-chars: {{ chars }};">
+      <div
+        class="footer-logo__fit"
+        data-fit-key="{{ text | append: '|' | append: settings.type_heading_font.family | handleize }}"
+        style="--logo-chars: {{ chars }};"
+      >
         <span
           class="footer-logo__text"
-          ref="text"
           style="--logo-gradient: {{ s.gradient }}; --logo-stroke: {{ s.stroke }};"
           {% render 'animation-attributes', text: 'chars' %}
         >
           {%- render 'split-text', html: text, mode: 'chars' -%}
         </span>
-      </fit-text>
+      </div>
+      <script>
+        (function (el) {
+          var text = el.firstElementChild;
+          var key = 'fit-text:' + el.dataset.fitKey;
+          function apply(ratio) {
+            el.style.setProperty('--fit-ratio', ratio);
+            el.setAttribute('data-fitted', '');
+          }
+          function fit() {
+            text.style.fontSize = '100px';
+            var width = text.getBoundingClientRect().width;
+            text.style.fontSize = '';
+            if (!width) return el.setAttribute('data-fitted', '');
+            var ratio = (100 / width).toFixed(5);
+            apply(ratio);
+            try { localStorage.setItem(key, ratio); } catch (e) {}
+          }
+          try {
+            var cached = localStorage.getItem(key);
+            if (cached) apply(cached);
+          } catch (e) {}
+          if (!document.fonts) return fit();
+          var style = getComputedStyle(text);
+          document.fonts.load(style.fontStyle + ' ' + style.fontWeight + ' 100px ' + style.fontFamily, text.textContent).then(fit, fit);
+        })(document.currentScript.previousElementSibling);
+      </script>
     {%- endif -%}
   </a>
 </div>

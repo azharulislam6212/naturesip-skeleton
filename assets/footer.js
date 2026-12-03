@@ -24,29 +24,4 @@ class FooterAccordion extends Component {
   }
 }
 
-class FitText extends Component {
-  /** @type {ResizeObserver | null} */
-  #observer = null;
-
-  mount() {
-    this.#observer = new ResizeObserver(() => this.#fit());
-    this.#observer.observe(this);
-    document.fonts?.ready.then(() => this.#fit());
-  }
-
-  unmount() {
-    this.#observer?.disconnect();
-  }
-
-  #fit() {
-    const { text } = this.refs;
-    if (!text) return;
-    text.style.fontSize = '100px';
-    const width = text.getBoundingClientRect().width;
-    text.style.fontSize = '';
-    if (width > 0) this.style.setProperty('--fit-size', `${(100 * this.clientWidth) / width}px`);
-  }
-}
-
 defineElement('footer-accordion', FooterAccordion);
-defineElement('fit-text', FitText);

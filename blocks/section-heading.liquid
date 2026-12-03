@@ -80,7 +80,7 @@
         {% render 'button', label: s.button_label, url: s.button_link, variant: s.button_style %}
       {%- endif -%}
       {%- if show_arrows -%}
-        <div class="section-heading__arrows section-heading__arrows--{{ s.arrow_style }}" data-slider-controls hidden>
+        <div class="section-heading__arrows section-heading__arrows--{{ s.arrow_style }}" data-slider-controls>
           <button class="icon-button" type="button" data-slider-step="-1" data-arrow>
             {%- render 'icon', name: icon_previous -%}
             <span class="visually-hidden">{{ 'accessibility.previous' | t }}</span>
@@ -119,10 +119,6 @@
   .section-heading__arrows {
     display: flex;
     gap: var(--space-2xs);
-  }
-
-  .section-heading__arrows[hidden] {
-    display: none;
   }
 
   .section-heading__arrows--diagonal [data-slider-step='-1'] svg {

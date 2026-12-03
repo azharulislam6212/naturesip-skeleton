@@ -61,10 +61,6 @@
     gap: 0.5rem;
   }
 
-  .featured-blog__arrows[hidden] {
-    display: none;
-  }
-
   .featured-blog__arrows .icon-button {
     --icon-size: 1.5rem;
     position: relative;

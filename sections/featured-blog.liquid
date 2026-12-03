@@ -37,16 +37,18 @@
       <span class="visually-hidden" ref="counter" aria-live="polite"></span>
     </slider-component>
 
-    <div class="featured-blog__arrows" data-slider-controls hidden>
-      <button class="icon-button" type="button" data-slider-step="-1" data-arrow>
-        {%- render 'icon', name: 'undo' -%}
-        <span class="visually-hidden">{{ 'accessibility.previous' | t }}</span>
-      </button>
-      <button class="icon-button" type="button" data-slider-step="1" data-arrow>
-        {%- render 'icon', name: 'redo' -%}
-        <span class="visually-hidden">{{ 'accessibility.next' | t }}</span>
-      </button>
-    </div>
+    {%- if section.blocks.size > 1 -%}
+      <div class="featured-blog__arrows" data-slider-controls {% render 'animation-attributes' %}>
+        <button class="icon-button" type="button" data-slider-step="-1" data-arrow>
+          {%- render 'icon', name: 'undo' -%}
+          <span class="visually-hidden">{{ 'accessibility.previous' | t }}</span>
+        </button>
+        <button class="icon-button" type="button" data-slider-step="1" data-arrow>
+          {%- render 'icon', name: 'redo' -%}
+          <span class="visually-hidden">{{ 'accessibility.next' | t }}</span>
+        </button>
+      </div>
+    {%- endif -%}
   {%- else -%}
     <div class="grid featured-blog__grid" {% render 'animation-attributes', animation: 'none', stagger: true %}>
       {{ blocks }}

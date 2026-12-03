@@ -282,8 +282,6 @@ export class SliderComponent extends Component {
     if (!(controls instanceof HTMLElement) || controls.hasAttribute('data-claimed')) return;
 
     controls.setAttribute('data-claimed', '');
-    controls.hidden = false;
-    this.setAttribute('data-external-controls', '');
     this.#externalButtons = /** @type {HTMLButtonElement[]} */ ([...controls.querySelectorAll('[data-slider-step]')]);
     for (const button of this.#externalButtons) {
       this.listen(button, 'click', () => this.step(Number(button.dataset.sliderStep)));

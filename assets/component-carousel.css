@@ -99,7 +99,11 @@
     }
   }
 
-  slider-component[data-external-controls] :is(.carousel-arrows, .carousel-bar--arrows-only) {
+  .shopify-section:has([data-slider-controls]) slider-component :is(.carousel-arrows, .carousel-bar--arrows-only) {
+    display: none;
+  }
+
+  .shopify-section:has(slider-component[data-scrollable='false']) [data-slider-controls] {
     display: none;
   }
 

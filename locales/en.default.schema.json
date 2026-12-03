@@ -534,8 +534,6 @@
     "heading_html": "<p>Heading</p>",
     "highlights_heading": "Features you'll <em>love</em>",
     "menu_heading": "Quick links",
-    "newsletter_heading": "Join the <em>club</em>",
-    "newsletter_text": "<p>Get early access to new flavors and members-only offers.</p>",
     "quote": "<p>My new favorite pick-me-up. Refreshing, energizing and no crash.</p>",
     "recommendations_heading": "You may also like",
     "section_heading": "Made for <em>every</em> day",
@@ -1201,8 +1199,6 @@
       "presets": {
         "faq": "FAQ",
         "icons_with_text": "Icons with text",
-        "image_with_text": "Image with text",
-        "newsletter": "Newsletter",
         "rich_text": "Rich text"
       }
     },

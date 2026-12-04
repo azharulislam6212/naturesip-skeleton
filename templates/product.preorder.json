@@ -1,0 +1,295 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "banner": {
+      "type": "page-banner",
+      "blocks": {
+        "media": {
+          "type": "_page-banner-media",
+          "static": true,
+          "settings": {}
+        },
+        "content": {
+          "type": "_page-banner-content",
+          "static": true,
+          "settings": {},
+          "blocks": {
+            "title": {
+              "type": "page-title",
+              "settings": {
+                "heading": "Product details",
+                "type_preset": "display_m",
+                "tag": "h2"
+              }
+            },
+            "breadcrumbs": {
+              "type": "breadcrumbs",
+              "settings": {
+                "show_parent": false
+              }
+            }
+          },
+          "block_order": [
+            "title",
+            "breadcrumbs"
+          ]
+        }
+      },
+      "settings": {}
+    },
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "media": {
+          "type": "_product-media",
+          "static": true,
+          "settings": {
+            "sticky": true,
+            "corner_radius": 32
+          },
+          "blocks": {
+            "feature_1": {
+              "type": "icon-text",
+              "settings": {
+                "icon": "bottles",
+                "frame": "none",
+                "title": "100% zesty flavor",
+                "title_size": "subheading",
+                "text": "",
+                "layout": "vertical",
+                "alignment": "center"
+              }
+            },
+            "feature_2": {
+              "type": "icon-text",
+              "settings": {
+                "icon": "sprout",
+                "frame": "none",
+                "title": "Natural energy",
+                "title_size": "subheading",
+                "text": "",
+                "layout": "vertical",
+                "alignment": "center"
+              }
+            },
+            "feature_3": {
+              "type": "icon-text",
+              "settings": {
+                "icon": "gut",
+                "frame": "none",
+                "title": "Gut your health",
+                "title_size": "subheading",
+                "text": "",
+                "layout": "vertical",
+                "alignment": "center"
+              }
+            },
+            "feature_4": {
+              "type": "icon-text",
+              "settings": {
+                "icon": "drinks",
+                "frame": "none",
+                "title": "Refreshing drink",
+                "title_size": "subheading",
+                "text": "",
+                "layout": "vertical",
+                "alignment": "center"
+              }
+            }
+          },
+          "block_order": [
+            "feature_1",
+            "feature_2",
+            "feature_3",
+            "feature_4"
+          ]
+        },
+        "details": {
+          "type": "_product-details",
+          "static": true,
+          "settings": {},
+          "blocks": {
+            "title": {
+              "type": "_product-title",
+              "settings": {
+                "type_preset": "h3"
+              }
+            },
+            "rating": {
+              "type": "_product-rating",
+              "settings": {
+                "show_count": true
+              }
+            },
+            "price": {
+              "type": "_product-price",
+              "settings": {
+                "size": 36,
+                "show_tax_note": false
+              }
+            },
+            "sku": {
+              "type": "_product-sku",
+              "settings": {}
+            },
+            "inventory": {
+              "type": "_product-inventory",
+              "settings": {}
+            },
+            "description": {
+              "type": "_product-description",
+              "settings": {
+                "collapse": true,
+                "collapse_lines": 4
+              }
+            },
+            "variant_picker": {
+              "type": "_product-variant-picker",
+              "settings": {
+                "swatch_style": "image"
+              }
+            },
+            "buy_buttons": {
+              "type": "_product-buy-buttons",
+              "settings": {
+                "show_dynamic_checkout": false,
+                "one_time_badge": "Most popular",
+                "subscription_badge": "Recommended"
+              }
+            },
+            "payment_icons": {
+              "type": "_product-payment-icons",
+              "settings": {}
+            },
+            "highlights": {
+              "type": "accordion",
+              "settings": {},
+              "blocks": {
+                "row_1": {
+                  "type": "_accordion-row",
+                  "settings": {
+                    "heading": "Ingredients",
+                    "icon": "leaf",
+                    "open": true
+                  },
+                  "blocks": {
+                    "text": {
+                      "type": "text",
+                      "settings": {
+                        "text": "<p>Use this row for ingredients, materials or specifications.</p>"
+                      }
+                    }
+                  },
+                  "block_order": [
+                    "text"
+                  ]
+                },
+                "row_2": {
+                  "type": "_accordion-row",
+                  "settings": {
+                    "heading": "Shipping & returns",
+                    "icon": "truck"
+                  },
+                  "blocks": {
+                    "text": {
+                      "type": "text",
+                      "settings": {
+                        "text": "<p>Share your delivery times and return policy.</p>"
+                      }
+                    }
+                  },
+                  "block_order": [
+                    "text"
+                  ]
+                }
+              },
+              "block_order": [
+                "row_1",
+                "row_2"
+              ]
+            },
+            "share": {
+              "type": "share",
+              "settings": {}
+            },
+            "siblings": {
+              "type": "_product-siblings",
+              "settings": {}
+            },
+            "pickup": {
+              "type": "_product-pickup-availability",
+              "settings": {}
+            },
+            "additional_products": {
+              "type": "_product-additional-products",
+              "settings": {}
+            }
+          },
+          "block_order": [
+            "title",
+            "rating",
+            "price",
+            "sku",
+            "inventory",
+            "description",
+            "variant_picker",
+            "siblings",
+            "buy_buttons",
+            "pickup",
+            "payment_icons",
+            "additional_products",
+            "highlights",
+            "share"
+          ]
+        }
+      },
+      "settings": {}
+    },
+    "recommendations": {
+      "type": "product-recommendations",
+      "blocks": {
+        "heading": {
+          "type": "section-heading",
+          "static": true,
+          "settings": {
+            "alignment": "center"
+          },
+          "blocks": {
+            "heading": {
+              "type": "heading",
+              "settings": {
+                "heading": "You may also like",
+                "type_preset": "display_m",
+                "text_color": "gradient",
+                "stroke": true,
+                "shadow": true,
+                "alignment": "center",
+                "alignment_mobile": "center"
+              }
+            }
+          },
+          "block_order": [
+            "heading"
+          ]
+        }
+      },
+      "settings": {
+        "color_scheme": "scheme-4",
+        "shape_bottom": "wave"
+      }
+    }
+  },
+  "order": [
+    "banner",
+    "main",
+    "recommendations"
+  ]
+}

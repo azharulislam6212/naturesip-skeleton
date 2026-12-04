@@ -1,8 +1,9 @@
 {% doc %}
   A product's badges, in this order, up to Theme settings > Badges > limit:
   sold out or sale (automatic), then pre-order, new, hot, best seller and
-  custom from "__badge:" product tags (__badge:new, __badge:best seller,
-  __badge:Any text). "New" can also come from the publish date or chosen
+  custom from "__badge:" or "__badge_" product tags (__badge:new,
+  __badge_pre-order, __badge:Any text). Pre-order also follows the
+  preorder-flag rules. "New" can also come from the publish date or chosen
   collections. Tags starting with "__" never show as filters.
 
   @param {object} product - The product.
@@ -16,9 +17,9 @@
   assign custom_labels = ''
   for tag in product.tags
     assign prefix = tag | slice: 0, 8 | downcase
-    if prefix != '__badge:'
+    unless prefix == '__badge:' or prefix == '__badge_'
       continue
-    endif
+    endunless
     assign label = tag | slice: 8, 200 | strip
     if label == blank
       continue
@@ -48,8 +49,21 @@
     assign badges = badges | append: 'sale,'
   endif
 
-  if settings.show_preorder_badge and tagged contains ',preorder,'
-    assign badges = badges | append: 'preorder,'
+  if settings.show_preorder_badge
+    assign is_preorder = false
+    if tagged contains ',preorder,'
+      assign is_preorder = true
+    else
+      capture preorder_flag
+        render 'preorder-flag', product: product
+      endcapture
+      if preorder_flag == 'true'
+        assign is_preorder = true
+      endif
+    endif
+    if is_preorder
+      assign badges = badges | append: 'preorder,'
+    endif
   endif
 
   if settings.show_new_badge

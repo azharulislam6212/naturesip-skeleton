@@ -1,7 +1,8 @@
 {% doc %}
   Prints "true" when a variant sells as a pre-order: the product uses a
   "preorder" template, has a true `theme.preorder` / `custom.preorder`
-  metafield or a "preorder" / "pre-order" tag, or the variant is out of stock
+  metafield, a "preorder" / "pre-order" tag (also as __badge:pre-order or
+  __badge_pre-order), or the variant is out of stock
   but set to keep selling. Read it with capture.
 
   @param {object} product - Product object.
@@ -25,7 +26,7 @@
       assign flag = true
     else
       for tag in product.tags
-        assign tag_name = tag | downcase
+        assign tag_name = tag | downcase | remove_first: '__badge:' | remove_first: '__badge_' | strip
         if tag_name == 'preorder' or tag_name == 'pre-order'
           assign flag = true
           break

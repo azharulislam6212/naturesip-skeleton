@@ -1,6 +1,7 @@
 {% doc %}
   Stock status from real inventory: in stock, low stock (below the threshold),
-  out of stock or available on backorder. Never shows invented numbers.
+  pre-order (see snippets/preorder-flag.liquid), out of stock or on backorder.
+  Never shows invented numbers.
 
   @example
   {% content_for 'block', type: '_product-inventory', id: 'inventory' %}
@@ -8,8 +9,13 @@
 
 {%- liquid
   assign variant = closest.product.selected_or_first_available_variant
+  capture is_preorder
+    render 'preorder-flag', product: closest.product, variant: variant
+  endcapture
   assign status = ''
-  if variant.inventory_management == 'shopify'
+  if is_preorder == 'true' and variant.available
+    assign status = 'preorder'
+  elsif variant.inventory_management == 'shopify'
     if variant.inventory_quantity > 0 and variant.inventory_quantity <= block.settings.low_stock_threshold
       assign status = 'low'
     elsif variant.inventory_quantity > 0
@@ -57,6 +63,12 @@
             {{ 'products.inventory.in_stock_count' | t: count: quantity }}
           {%- else -%}
             {{ 'products.inventory.in_stock' | t }}
+          {%- endif -%}
+        {%- when 'preorder' -%}
+          {%- if show_count -%}
+            {{ 'products.inventory.preorder_count' | t: count: quantity }}
+          {%- else -%}
+            {{ 'products.inventory.preorder' | t }}
           {%- endif -%}
         {%- when 'backorder' -%}
           {{ 'products.inventory.backorder' | t }}

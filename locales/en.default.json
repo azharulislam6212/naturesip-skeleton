@@ -252,7 +252,12 @@
         "one": "Hurry, only {{ count }} item left",
         "other": "Hurry, only {{ count }} items left"
       },
-      "out_of_stock": "Out of stock"
+      "out_of_stock": "Out of stock",
+      "preorder": "Available for pre-order",
+      "preorder_count": {
+        "one": "Pre-order, {{ count }} item left",
+        "other": "Pre-order, {{ count }} items left"
+      }
     },
     "media": {
       "open_zoom": "Open image {{ alt }} in zoom view",

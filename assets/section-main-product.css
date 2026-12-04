@@ -610,6 +610,10 @@
     --stock-color: var(--color-sale);
   }
 
+  .inventory--preorder {
+    --stock-color: #640d5f;
+  }
+
   .purchase-options {
     display: grid;
     gap: var(--space-sm);

@@ -44,7 +44,8 @@
     "main": {
       "type": "main-list-collections",
       "settings": {
-        "show_title": false
+        "show_title": false,
+        "image_ratio": "1"
       }
     }
   },

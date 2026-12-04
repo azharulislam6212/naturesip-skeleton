@@ -656,7 +656,8 @@
       display: contents;
     }
 
-    .facets--sidebar :is(.facets__bar, .facets__active) {
+    .facets--sidebar :is(.facets__bar, .facets__active),
+    .collection-layout:has(> .facets--sidebar) > .collection-results {
       grid-column: 2;
     }
 

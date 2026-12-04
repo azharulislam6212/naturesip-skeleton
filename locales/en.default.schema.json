@@ -1654,6 +1654,7 @@
     "product": "Product",
     "product_limit": "Product limit",
     "products_per_page": "Products per page",
+    "collections_per_page": "Collections per page",
     "quote": "Quote",
     "rating": "Rating",
     "recommendation_type": "Recommendation type",

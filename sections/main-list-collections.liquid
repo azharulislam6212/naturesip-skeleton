@@ -5,16 +5,33 @@
     {%- if s.show_title -%}
       <h1 class="type-heading type-{{ s.title_size | replace: '_', '-' }}">{{ 'collections.title' | t }}</h1>
     {%- endif -%}
-    {%- paginate collections by 24 -%}
-      <ul class="grid" role="list" style="--columns-desktop: {{ s.columns_desktop }}; --columns-tablet: 3; --columns-mobile: {{ s.columns_mobile }};" {% render 'animation-attributes', stagger: true %}>
-        {%- for item in collections -%}
-          <li>
-            {% render 'collection-card', collection: item, ratio: s.image_ratio, sizes: '(min-width: 990px) 25vw, 50vw' %}
-          </li>
-        {%- endfor -%}
-      </ul>
-      {% render 'pagination', paginate: paginate %}
-    {%- endpaginate -%}
+    {%- if collections.size == 0 -%}
+      {%- liquid
+        assign empty_title = 'collections.empty_title' | t
+        assign empty_text = 'collections.empty_text' | t
+        assign empty_label = 'collections.empty_button' | t
+      -%}
+      {% render 'empty-state', icon: 'grid', title: empty_title, text: empty_text, button_label: empty_label, button_url: routes.all_products_collection_url %}
+    {%- else -%}
+      {%- paginate collections by s.collections_per_page -%}
+        <div data-pagination-results>
+          <ul
+            class="grid"
+            role="list"
+            data-pagination-grid
+            style="--columns-desktop: {{ s.columns_desktop }}; --columns-tablet: {{ s.columns_tablet }}; --columns-mobile: {{ s.columns_mobile }}; --grid-gap: clamp(1rem, 2vw, 1.5rem); --grid-row-gap: clamp(2rem, 4vw, 3rem);"
+            {% render 'animation-attributes', animation: 'none', stagger: true %}
+          >
+            {%- for item in collections -%}
+              <li style="--animate-delay: calc(var(--stagger-index, 0) * 75ms);" {% render 'animation-attributes', animation: 'fade-up' %}>
+                {% render 'collection-card', collection: item, ratio: s.image_ratio, layout: 'list', index: forloop.index0, sizes: '(min-width: 990px) 25vw, (min-width: 750px) 33vw, 50vw' %}
+              </li>
+            {%- endfor -%}
+          </ul>
+          {% render 'pagination', paginate: paginate, type: s.pagination_type, show_status: s.show_status %}
+        </div>
+      {%- endpaginate -%}
+    {%- endif -%}
   </div>
 </section>
 
@@ -67,18 +84,71 @@
       "default": "h1"
     },
     {
+      "type": "header",
+      "content": "t:headers.grid"
+    },
+    {
+      "type": "range",
+      "id": "collections_per_page",
+      "label": "t:settings.collections_per_page",
+      "min": 4,
+      "max": 48,
+      "step": 4,
+      "default": 12
+    },
+    {
+      "type": "select",
+      "id": "pagination_type",
+      "label": "t:settings.pagination_type",
+      "options": [
+        {
+          "value": "numbered",
+          "label": "t:options.pagination_type.numbered"
+        },
+        {
+          "value": "load_more",
+          "label": "t:options.pagination_type.load_more"
+        },
+        {
+          "value": "infinite",
+          "label": "t:options.pagination_type.infinite"
+        }
+      ],
+      "default": "numbered"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_status",
+      "label": "t:blocks.collection_pagination.settings.show_status.label",
+      "default": false,
+      "visible_if": "{{ section.settings.pagination_type != 'numbered' }}"
+    },
+    {
+      "type": "header",
+      "content": "t:headers.columns"
+    },
+    {
       "type": "range",
       "id": "columns_desktop",
-      "label": "t:settings.columns_desktop",
-      "min": 2,
+      "label": "t:options.device.desktop",
+      "min": 1,
       "max": 6,
       "step": 1,
       "default": 4
     },
     {
+      "type": "range",
+      "id": "columns_tablet",
+      "label": "t:options.device.tablet",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 3
+    },
+    {
       "type": "select",
       "id": "columns_mobile",
-      "label": "t:settings.columns_mobile",
+      "label": "t:options.device.mobile",
       "options": [
         {
           "value": "1",

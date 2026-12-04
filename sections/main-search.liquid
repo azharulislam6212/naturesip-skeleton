@@ -22,7 +22,18 @@
   {%- if search.performed -%}
     {%- paginate search.results by section.settings.results_per_page -%}
       <div class="collection-layout collection-layout--{{ s.filter_layout }}">
-        {% render 'facets', results: search, section_id: section.id, enable_filtering: s.enable_filtering, enable_sorting: s.enable_sorting, layout: s.filter_layout %}
+        {%- liquid
+          assign has_active_filters = false
+          for filter in search.filters
+            if filter.active_values.size > 0 or filter.min_value.value != nil or filter.max_value.value != nil
+              assign has_active_filters = true
+              break
+            endif
+          endfor
+        -%}
+        {%- if search.results_count > 0 or has_active_filters -%}
+          {% render 'facets', results: search, section_id: section.id, enable_filtering: s.enable_filtering, enable_sorting: s.enable_sorting, layout: s.filter_layout %}
+        {%- endif -%}
         <div class="collection-results" data-facets-results data-pagination-results>
           {%- if search.results_count > 0 -%}
             <ul class="grid product-grid product-grid--mobile-2" role="list" data-pagination-grid {% render 'animation-attributes', animation: 'none', stagger: true %} style="--columns-desktop: {{ s.columns_desktop }}; --columns-tablet: 3; --columns-mobile: 2;">
@@ -48,9 +59,13 @@
             </ul>
             {% render 'pagination', paginate: paginate %}
           {%- else -%}
-            <div class="empty-state">
-              <p class="type-h5">{%- assign escaped_value = search.terms | escape -%}{{ 'search.no_results_html' | t: terms: escaped_value }}</p>
-            </div>
+            {%- liquid
+              assign escaped_value = search.terms | escape
+              assign empty_title = 'search.empty_title' | t
+              assign empty_text = 'search.empty_text_html' | t: terms: escaped_value
+              assign empty_label = 'cart.continue_shopping' | t
+            -%}
+            {% render 'empty-state', icon: 'search', title: empty_title, text: empty_text, button_label: empty_label, button_url: routes.all_products_collection_url %}
           {%- endif -%}
         </div>
       </div>

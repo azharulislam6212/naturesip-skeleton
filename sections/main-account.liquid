@@ -37,7 +37,12 @@
             </table>
             {% render 'pagination', paginate: paginate %}
           {%- else -%}
-            <p>{{ 'customer.account.no_orders' | t }}</p>
+            {%- liquid
+              assign empty_title = 'customer.account.no_orders_title' | t
+              assign empty_text = 'customer.account.no_orders' | t
+              assign empty_label = 'cart.continue_shopping' | t
+            -%}
+            {% render 'empty-state', icon: 'bag', title: empty_title, text: empty_text, button_label: empty_label, button_url: routes.all_products_collection_url, heading_tag: 'h3', compact: true %}
           {%- endif -%}
         {%- endpaginate -%}
       </div>

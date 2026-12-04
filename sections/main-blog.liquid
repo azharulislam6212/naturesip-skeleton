@@ -5,21 +5,30 @@
   {% render 'background', settings: s %}
   <div class="layout-stack" style="--gap: var(--space-xl);">
     <h1 class="type-heading type-{{ s.title_size | replace: '_', '-' }}">{{ blog.title | escape }}</h1>
-    {%- paginate blog.articles by 9 -%}
-      <ul class="grid" role="list" style="--columns-desktop: {{ s.columns_desktop }}; --columns-tablet: 2; --columns-mobile: 1;" {% render 'animation-attributes', stagger: true %}>
-        {%- for article in blog.articles -%}
-          <li>
-            {% render 'article-card',
-              article: article,
-              show_date: s.show_date,
-              show_excerpt: true,
-              sizes: '(min-width: 990px) 33vw, 100vw'
-            %}
-          </li>
-        {%- endfor -%}
-      </ul>
-      {% render 'pagination', paginate: paginate %}
-    {%- endpaginate -%}
+    {%- if blog.articles_count == 0 -%}
+      {%- liquid
+        assign empty_title = 'blog.empty_title' | t
+        assign empty_text = 'blog.empty_text' | t
+        assign empty_label = 'blog.empty_button' | t
+      -%}
+      {% render 'empty-state', icon: 'pen', title: empty_title, text: empty_text, button_label: empty_label, button_url: routes.root_url %}
+    {%- else -%}
+      {%- paginate blog.articles by 9 -%}
+        <ul class="grid" role="list" style="--columns-desktop: {{ s.columns_desktop }}; --columns-tablet: 2; --columns-mobile: 1;" {% render 'animation-attributes', stagger: true %}>
+          {%- for article in blog.articles -%}
+            <li>
+              {% render 'article-card',
+                article: article,
+                show_date: s.show_date,
+                show_excerpt: true,
+                sizes: '(min-width: 990px) 33vw, 100vw'
+              %}
+            </li>
+          {%- endfor -%}
+        </ul>
+        {% render 'pagination', paginate: paginate %}
+      {%- endpaginate -%}
+    {%- endif -%}
   </div>
 </section>
 

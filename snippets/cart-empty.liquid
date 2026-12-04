@@ -13,17 +13,19 @@
   assign continue_label = 'cart.continue_shopping' | t
   assign continue_url = continue_url | default: routes.all_products_collection_url
   assign suggestions = settings.cart_empty_collection.products
+  assign empty_title = 'cart.empty' | t
+  assign empty_text = 'cart.empty_text' | t
+  assign compact = false
+  if context == 'drawer'
+    assign compact = true
+  endif
 -%}
 
 <div class="cart-empty cart-empty--{{ context }}">
-  <div class="empty-state">
-    {%- if context == 'drawer' -%}{%- render 'icon', name: 'bag' -%}{%- endif -%}
-    <p class="{% if context == 'drawer' %}type-h5{% else %}type-h4{% endif %}">{{ 'cart.empty' | t }}</p>
-    {% render 'button', label: continue_label, url: continue_url, icon: 'arrow' %}
-    {%- if context == 'page' and shop.customer_accounts_enabled and customer == nil -%}
-      <p>{{ 'cart.login_prompt_html' | t: link: routes.account_login_url }}</p>
-    {%- endif -%}
-  </div>
+  {% render 'empty-state', icon: 'bag', title: empty_title, text: empty_text, button_label: continue_label, button_url: continue_url, compact: compact %}
+  {%- if context == 'page' and shop.customer_accounts_enabled and customer == nil -%}
+    <p class="cart-empty__login">{{ 'cart.login_prompt_html' | t: link: routes.account_login_url }}</p>
+  {%- endif -%}
 
   {%- if suggestions.size > 0 -%}
     <div class="cart-empty__suggestions">

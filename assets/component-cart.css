@@ -212,8 +212,13 @@
     gap: var(--space-lg);
   }
 
-  .cart-empty--drawer .empty-state {
+  .cart-empty--drawer .empty-panel {
     padding-block: var(--space-xl) 0;
+  }
+
+  .cart-empty__login {
+    margin: 0;
+    text-align: center;
   }
 
   .cart-empty__suggestions {

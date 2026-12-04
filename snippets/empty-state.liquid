@@ -1,0 +1,128 @@
+{% doc %}
+  Empty state: stacked brand tiles with an icon, a title, a short text and an
+  optional button. Pass already-translated strings.
+
+  @param {string} title - Heading text.
+  @param {string} [text] - Supporting text (HTML allowed).
+  @param {string} [icon] - Icon name for the front tile. Default: 'grid'.
+  @param {string} [button_label] - Button text; no button when blank.
+  @param {string} [button_url] - Button link.
+  @param {string} [button_attributes] - Extra raw attributes for the button.
+  @param {string} [heading_tag] - Heading element. Default: 'h2'.
+  @param {boolean} [compact] - Smaller version for drawers and account pages.
+
+  @example
+  {% render 'empty-state', icon: 'search', title: title, text: text, button_label: label, button_url: routes.root_url %}
+{% enddoc %}
+
+{%- liquid
+  assign tag = heading_tag | default: 'h2'
+  assign icon_name = icon | default: 'grid'
+-%}
+
+<div class="empty-panel{% if compact %} empty-panel--compact{% endif %}" {% render 'animation-attributes', animation: 'none', stagger: true %}>
+  <div class="empty-panel__art" aria-hidden="true" {% render 'animation-attributes', animation: 'zoom' %}>
+    <span class="empty-panel__tile"></span>
+    <span class="empty-panel__tile"></span>
+    <span class="empty-panel__tile">{% render 'icon', name: icon_name %}</span>
+  </div>
+  <{{ tag }} class="empty-panel__title type-heading {% if compact %}type-h5{% else %}type-h3{% endif %}" {% render 'animation-attributes', animation: 'fade-up' %}>
+    {{- title -}}
+  </{{ tag }}>
+  {%- if text != blank -%}
+    <p class="empty-panel__text" {% render 'animation-attributes', animation: 'fade-up' %}>{{ text }}</p>
+  {%- endif -%}
+  {%- if button_label != blank -%}
+    <div class="empty-panel__action" {% render 'animation-attributes', animation: 'fade-up' %}>
+      {% render 'button', label: button_label, url: button_url, icon: 'arrow', attributes: button_attributes %}
+    </div>
+  {%- endif -%}
+</div>
+
+{% stylesheet %}
+@layer components {
+  .empty-panel {
+    --empty-ease: cubic-bezier(0.25, 1, 0.5, 1);
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+    max-width: 32rem;
+    margin-inline: auto;
+    padding-block: clamp(2rem, 6vw, 4rem);
+    text-align: center;
+  }
+
+  .empty-panel--compact {
+    --art-size: 5.5rem;
+    gap: 0.75rem;
+    padding-block: 2rem;
+  }
+
+  .empty-panel__art {
+    display: grid;
+    width: var(--art-size, 7.5rem);
+    aspect-ratio: 1;
+    margin-block-end: 1rem;
+  }
+
+  .empty-panel__tile {
+    grid-area: 1 / 1;
+    display: grid;
+    place-items: center;
+    border: 1px solid #020714;
+    border-radius: calc(var(--art-size, 7.5rem) / 6);
+    background-color: #f9f2ec;
+    transition: rotate 0.6s var(--empty-ease), translate 0.6s var(--empty-ease);
+  }
+
+  .empty-panel__tile:nth-child(1) {
+    rotate: -12deg;
+    translate: -16% 3%;
+    background-image: linear-gradient(180deg, #e74e75, #ff6543);
+  }
+
+  .empty-panel__tile:nth-child(2) {
+    rotate: 10deg;
+    translate: 16% 2%;
+    background-image: var(--gradient-accent, linear-gradient(270deg, #640d5f, #69247c));
+  }
+
+  .empty-panel__tile:nth-child(3) {
+    position: relative;
+    z-index: 1;
+    background-color: rgb(255 255 255 / 0.35);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.6), 0 12px 24px -12px rgb(100 13 95 / 0.35);
+    color: #fff;
+    --icon-size: calc(var(--art-size, 7.5rem) * 0.3);
+  }
+
+  .empty-panel__art:hover .empty-panel__tile:nth-child(1) {
+    rotate: -18deg;
+    translate: -24% 3%;
+  }
+
+  .empty-panel__art:hover .empty-panel__tile:nth-child(2) {
+    rotate: 16deg;
+    translate: 24% 2%;
+  }
+
+  .empty-panel__title,
+  .empty-panel__text {
+    margin: 0;
+  }
+
+  .empty-panel__text {
+    color: var(--color-subtext, var(--color-foreground));
+  }
+
+  .empty-panel__action {
+    margin-block-start: 0.75rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .empty-panel__tile {
+      transition: none;
+    }
+  }
+}
+{% endstylesheet %}

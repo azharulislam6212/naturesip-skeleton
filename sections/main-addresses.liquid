@@ -19,6 +19,13 @@
       </div>
     </details>
 
+    {%- if customer.addresses_count == 0 -%}
+      {%- liquid
+        assign empty_title = 'customer.addresses.empty_title' | t
+        assign empty_text = 'customer.addresses.empty_text' | t
+      -%}
+      {% render 'empty-state', icon: 'pin', title: empty_title, text: empty_text, compact: true %}
+    {%- endif -%}
     {%- paginate customer.addresses by 20 -%}
       <ul class="customer__addresses" role="list">
         {%- for address in customer.addresses -%}

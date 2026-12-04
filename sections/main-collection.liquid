@@ -10,7 +10,9 @@
 
   {%- paginate collection.products by s.products_per_page -%}
     <div class="collection-layout">
-      {% content_for 'block', type: '_collection-filters', id: 'filters', results: collection, paginate: paginate, section_id: section.id, columns: s.columns_desktop %}
+      {%- if collection.all_products_count > 0 -%}
+        {% content_for 'block', type: '_collection-filters', id: 'filters', results: collection, paginate: paginate, section_id: section.id, columns: s.columns_desktop %}
+      {%- endif -%}
 
       <div class="collection-results" data-facets-results data-pagination-results>
         {%- if collection.products.size > 0 -%}
@@ -33,10 +35,21 @@
           </ul>
           {% content_for 'block', type: '_collection-pagination', id: 'pagination', paginate: paginate %}
         {%- else -%}
-          <div class="empty-state">
-            <p class="type-h5">{{ 'products.facets.no_results' | t }}</p>
-            <a class="link" href="{{ collection.url }}" data-facets-link>{{ 'products.facets.clear_all' | t }}</a>
-          </div>
+          {%- if collection.all_products_count > 0 -%}
+            {%- liquid
+              assign empty_title = 'products.facets.no_results_title' | t
+              assign empty_text = 'products.facets.no_results_text' | t
+              assign empty_label = 'products.facets.clear_all' | t
+            -%}
+            {% render 'empty-state', icon: 'filter', title: empty_title, text: empty_text, button_label: empty_label, button_url: collection.url, button_attributes: 'data-facets-link' %}
+          {%- else -%}
+            {%- liquid
+              assign empty_title = 'collections.empty_products_title' | t
+              assign empty_text = 'collections.empty_products_text' | t
+              assign empty_label = 'collections.empty_button' | t
+            -%}
+            {% render 'empty-state', icon: 'cart', title: empty_title, text: empty_text, button_label: empty_label, button_url: routes.all_products_collection_url %}
+          {%- endif -%}
         {%- endif -%}
       </div>
     </div>

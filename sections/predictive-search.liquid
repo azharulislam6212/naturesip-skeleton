@@ -2,7 +2,21 @@
   <div class="predictive-search__content" data-predictive-results>
     {%- assign resources = predictive_search.resources -%}
     {%- if predictive_search.terms != blank and resources.products.size == 0 and resources.collections.size == 0 and resources.pages.size == 0 and resources.articles.size == 0 -%}
-      <p class="predictive-search__empty">{%- assign escaped_value = predictive_search.terms | escape -%}{{ 'search.no_results_html' | t: terms: escaped_value }}</p>
+      {%- liquid
+        assign escaped_value = predictive_search.terms | escape
+        assign term_html = '<span class="predictive-empty__term">' | append: escaped_value | append: '</span>'
+      -%}
+      <div class="predictive-empty" role="status">
+        <span class="predictive-empty__badge" aria-hidden="true">{% render 'icon', name: 'search' %}</span>
+        <div class="predictive-empty__body">
+          <p class="predictive-empty__title">{{ 'search.no_results_html' | t: terms: term_html }}</p>
+          <p class="predictive-empty__hint">{{ 'search.no_results_hint' | t }}</p>
+        </div>
+        <a class="predictive-empty__link" href="{{ routes.all_products_collection_url }}">
+          {{- 'collections.empty_button' | t -}}
+          {%- render 'icon', name: 'arrow' -%}
+        </a>
+      </div>
     {%- else -%}
       <ul class="predictive-search__list" role="listbox" aria-label="{{ 'search.suggestions' | t }}">
         {%- for product in resources.products -%}

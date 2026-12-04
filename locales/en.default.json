@@ -42,7 +42,10 @@
       "other": "{{ count }} Min Read"
     },
     "success": "Thanks! Your comment has been posted.",
-    "success_moderated": "Thanks! Your comment will appear once it has been approved."
+    "success_moderated": "Thanks! Your comment will appear once it has been approved.",
+    "empty_title": "No stories yet",
+    "empty_text": "We're brewing up our first posts. Check back soon for recipes, news and more.",
+    "empty_button": "Back to home"
   },
   "cart": {
     "added": "Added to your cart",
@@ -71,7 +74,8 @@
     "taxes_and_shipping_at_checkout_html": "Taxes and <a href=\"{{ link }}\">shipping</a> calculated at checkout.",
     "taxes_included_shipping_at_checkout_html": "Taxes included. <a href=\"{{ link }}\">Shipping</a> calculated at checkout.",
     "title": "Your cart",
-    "updated": "Cart updated"
+    "updated": "Cart updated",
+    "empty_text": "Looks like you haven't added anything yet. Let's find something refreshing."
   },
   "collections": {
     "title": "Collections",
@@ -79,7 +83,16 @@
       "one": "{{ count }} product",
       "other": "{{ count }} products"
     },
-    "shop_now": "Shop now"
+    "shop_now": "Shop now",
+    "item_count": {
+      "one": "{{ count }} Item",
+      "other": "{{ count }} Items"
+    },
+    "empty_title": "No collections yet",
+    "empty_text": "We're mixing up something fresh. Check back soon, or explore every flavor we have right now.",
+    "empty_button": "Shop all products",
+    "empty_products_title": "This collection is empty",
+    "empty_products_text": "New flavors are on their way. In the meantime, explore the rest of our shop."
   },
   "contact": {
     "email": "Email",
@@ -101,7 +114,8 @@
       "view_addresses": {
         "one": "View address ({{ count }})",
         "other": "View addresses ({{ count }})"
-      }
+      },
+      "no_orders_title": "No orders yet"
     },
     "activate": {
       "decline": "Decline invitation",
@@ -125,7 +139,9 @@
       "set_default": "Set as default address",
       "title": "Addresses",
       "update": "Update address",
-      "zip": "Postal/ZIP code"
+      "zip": "Postal/ZIP code",
+      "empty_title": "No saved addresses",
+      "empty_text": "Add an address to make checkout faster next time."
     },
     "email": "Email",
     "first_name": "First name",
@@ -303,7 +319,9 @@
       "columns": "Grid columns",
       "columns_count": "{{ count }} columns",
       "min_price": "Min price",
-      "max_price": "Max price"
+      "max_price": "Max price",
+      "no_results_title": "No matching products",
+      "no_results_text": "Nothing fits these filters right now. Try removing a few to see more."
     },
     "inventory": {
       "backorder": "Available on backorder",
@@ -389,6 +407,7 @@
     "label": "Search our store",
     "no_results_html": "No results for “{{ terms }}”",
     "no_results_short": "No results",
+    "no_results_hint": "Check the spelling or try a different word.",
     "page": "Page",
     "product": "Product",
     "placeholder": "Search products, collections and more",
@@ -396,7 +415,9 @@
     "submit": "Search",
     "suggestions": "Search suggestions",
     "title": "Search",
-    "view_all": "View all results for “{{ terms }}”"
+    "view_all": "View all results for “{{ terms }}”",
+    "empty_title": "No results found",
+    "empty_text_html": "We couldn't find anything for “{{ terms }}”. Check the spelling or try a different word."
   },
   "sections": {
     "featured_collection": {

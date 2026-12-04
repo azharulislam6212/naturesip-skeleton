@@ -179,7 +179,7 @@
       "type": "checkbox",
       "id": "sticky",
       "label": "t:settings.sticky_gallery",
-      "default": false
+      "default": true
     },
     {
       "visible_if": "{{ block.settings.gallery_type == 'grid' }}",
@@ -351,10 +351,6 @@
     {
       "type": "header",
       "content": "t:headers.features"
-    },
-    {
-      "type": "paragraph",
-      "content": "t:settings.features_info"
     },
     {
       "type": "select",

@@ -51,7 +51,9 @@
         "media": {
           "type": "_product-media",
           "static": true,
-          "settings": {},
+          "settings": {
+            "sticky": true
+          },
           "blocks": {
             "feature_1": {
               "type": "icon-text",

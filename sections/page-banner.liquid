@@ -1,13 +1,37 @@
 {{ 'section-collection-banner.css' | asset_url | stylesheet_tag }}
 
-{%- assign s = section.settings -%}
+{%- liquid
+  assign s = section.settings
+
+  case s.height
+    when 'small'
+      assign height = 360
+    when 'large'
+      assign height = 640
+    when 'custom'
+      assign height = s.custom_height
+    else
+      assign height = 500
+  endcase
+
+  case s.height_mobile
+    when 'small'
+      assign height_mobile = 260
+    when 'large'
+      assign height_mobile = 440
+    when 'custom'
+      assign height_mobile = s.custom_height_mobile
+    else
+      assign height_mobile = 340
+  endcase
+-%}
 
 <section
   class="section section-surface collection-banner{% if s.show_wave %} collection-banner--wave{% endif %} color-{{ s.color_scheme.id }} spacing-style"
   style="
     {%- render 'spacing-style', settings: s -%}
-    --banner-height: {{ s.height }}px;
-    --banner-height-mobile: {{ s.height_mobile }}px;
+    --banner-height: {{ height }}px;
+    --banner-height-mobile: {{ height_mobile }}px;
     --wave-outer: {{ s.wave_outer }};
     --wave-line: {{ s.wave_line }};
     --decor-start-rotate: {{ s.decor_start_rotate }}deg;
@@ -48,24 +72,74 @@
       "content": "t:headers.size"
     },
     {
-      "type": "range",
+      "type": "select",
       "id": "height",
+      "label": "t:settings.height",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:options.size.small"
+        },
+        {
+          "value": "medium",
+          "label": "t:options.size.medium"
+        },
+        {
+          "value": "large",
+          "label": "t:options.size.large"
+        },
+        {
+          "value": "custom",
+          "label": "t:options.size.custom"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "range",
+      "id": "custom_height",
       "label": "t:settings.height",
       "min": 200,
       "max": 900,
       "step": 10,
       "unit": "px",
-      "default": 500
+      "default": 500,
+      "visible_if": "{{ section.settings.height == 'custom' }}"
+    },
+    {
+      "type": "select",
+      "id": "height_mobile",
+      "label": "t:settings.height_mobile",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:options.size.small"
+        },
+        {
+          "value": "medium",
+          "label": "t:options.size.medium"
+        },
+        {
+          "value": "large",
+          "label": "t:options.size.large"
+        },
+        {
+          "value": "custom",
+          "label": "t:options.size.custom"
+        }
+      ],
+      "default": "medium"
     },
     {
       "type": "range",
-      "id": "height_mobile",
+      "id": "custom_height_mobile",
       "label": "t:settings.height_mobile",
       "min": 160,
       "max": 700,
       "step": 10,
       "unit": "px",
-      "default": 340
+      "default": 340,
+      "visible_if": "{{ section.settings.height_mobile == 'custom' }}"
     },
     {
       "type": "header",

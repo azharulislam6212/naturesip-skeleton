@@ -21,15 +21,22 @@
   case s.height
     when 'small'
       assign height = 360
-      assign height_mobile = 260
     when 'large'
       assign height = 640
-      assign height_mobile = 440
     when 'custom'
       assign height = s.custom_height
-      assign height_mobile = s.custom_height_mobile
     else
       assign height = 500
+  endcase
+
+  case s.height_mobile
+    when 'small'
+      assign height_mobile = 260
+    when 'large'
+      assign height_mobile = 440
+    when 'custom'
+      assign height_mobile = s.custom_height_mobile
+    else
       assign height_mobile = 340
   endcase
 -%}
@@ -128,6 +135,30 @@
       "visible_if": "{{ section.settings.height == 'custom' }}"
     },
     {
+      "type": "select",
+      "id": "height_mobile",
+      "label": "t:settings.height_mobile",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:options.size.small"
+        },
+        {
+          "value": "medium",
+          "label": "t:options.size.medium"
+        },
+        {
+          "value": "large",
+          "label": "t:options.size.large"
+        },
+        {
+          "value": "custom",
+          "label": "t:options.size.custom"
+        }
+      ],
+      "default": "medium"
+    },
+    {
       "type": "range",
       "id": "custom_height_mobile",
       "label": "t:settings.height_mobile",
@@ -136,7 +167,7 @@
       "step": 10,
       "unit": "px",
       "default": 340,
-      "visible_if": "{{ section.settings.height == 'custom' }}"
+      "visible_if": "{{ section.settings.height_mobile == 'custom' }}"
     },
     {
       "type": "header",

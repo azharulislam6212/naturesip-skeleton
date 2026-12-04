@@ -1,7 +1,9 @@
 {% doc %}
-  Buy buttons: quantity, subscriptions (selling plans), gift card recipient
-  form, add to cart (or pre-order), accelerated checkout and a back in stock
-  request popup for sold out variants.
+  Buy buttons: quantity, purchase options (selling plans: subscriptions and
+  pre-orders), gift card recipient form, add to cart (or pre-order),
+  accelerated checkout and a back in stock request popup for sold out variants.
+  A selling plan without recurring deliveries is a deferred purchase: the
+  button switches to the pre-order label while it is selected.
 
   @example
   {% content_for 'block', type: '_product-buy-buttons', id: 'buy-buttons' %}
@@ -14,6 +16,28 @@
   assign selected_plan = product.selected_selling_plan
 -%}
 {%- capture is_preorder -%}{% render 'preorder-flag', product: product, variant: variant %}{%- endcapture -%}
+{%- liquid
+  assign is_preorder = is_preorder | strip
+
+  assign preorder_label = block.settings.preorder_label
+  if preorder_label == blank
+    assign preorder_label = 'products.preorder.button' | t
+  endif
+
+  assign base_label = 'products.product.add_to_cart' | t
+  if is_preorder == 'true'
+    assign base_label = preorder_label
+  endif
+
+  assign active_plan = selected_plan
+  if active_plan == nil and product.requires_selling_plan
+    assign active_plan = variant.selling_plan_allocations.first.selling_plan
+  endif
+  assign deferred = false
+  if active_plan and active_plan.recurring_deliveries == false
+    assign deferred = true
+  endif
+-%}
 
 {%- if product == blank -%}
   <div class="buy-buttons spacing-style" style="{%- render 'spacing-style', settings: block.settings -%}" {{ block.shopify_attributes }}>
@@ -39,7 +63,7 @@
           <legend class="visually-hidden">{{ 'products.selling_plans.legend' | t }}</legend>
           {%- unless product.requires_selling_plan -%}
             <label class="purchase-option">
-              <input type="radio" name="selling_plan" value="" {% if selected_plan == nil %}checked{% endif %}>
+              <input type="radio" name="selling_plan" value="" data-cta="{{ base_label | escape }}" {% if selected_plan == nil %}checked{% endif %}>
               <span class="purchase-option__body">
                 <span class="purchase-option__title">
                   {{ 'products.selling_plans.one_time' | t }}
@@ -68,9 +92,22 @@
                 assign checked = true
               endif
               assign plan_compare = allocation.compare_at_price | default: variant.compare_at_price
+              assign plan = allocation.selling_plan
+              assign plan_cta = base_label
+              assign due_today = nil
+              if plan.recurring_deliveries == false
+                assign plan_cta = preorder_label
+                if plan.checkout_charge.value_type == 'percentage'
+                  assign due_today = allocation.price | times: plan.checkout_charge.value | divided_by: 100
+                else
+                  assign due_today = plan.checkout_charge.value | at_most: allocation.price
+                endif
+              elsif product.requires_selling_plan
+                assign plan_cta = 'products.product.subscribe' | t
+              endif
             -%}
             <label class="purchase-option">
-              <input type="radio" name="selling_plan" value="{{ allocation.selling_plan.id }}" {% if checked %}checked{% endif %}>
+              <input type="radio" name="selling_plan" value="{{ plan.id }}" data-cta="{{ plan_cta | escape }}" {% if checked %}checked{% endif %}>
               <span class="purchase-option__body">
                 <span class="purchase-option__title">
                   {{ allocation.selling_plan.name | escape }}
@@ -83,8 +120,14 @@
                   {{ allocation.price | money }}
                   {%- if plan_compare > allocation.price %} <s>{{ plan_compare | money }}</s>{% endif -%}
                 </span>
+                {%- if due_today != nil and due_today < allocation.price -%}
+                  {%- assign due_money = due_today | money -%}
+                  <span class="purchase-option__note">{{ 'products.selling_plans.due_today' | t: amount: due_money }}</span>
+                {%- endif -%}
               </span>
-              {%- if forloop.first and block.settings.subscription_badge != blank -%}
+              {%- if plan.recurring_deliveries == false -%}
+                <span class="purchase-option__badge">{{ 'products.product.badge_preorder' | t }}</span>
+              {%- elsif forloop.first and block.settings.subscription_badge != blank -%}
                 <span class="purchase-option__badge">{{ block.settings.subscription_badge | escape }}</span>
               {%- endif -%}
             </label>
@@ -122,11 +165,10 @@
 
         {%- liquid
           if variant.available
-            assign add_label = 'products.product.add_to_cart' | t
-            if is_preorder == 'true'
-              assign add_label = 'products.preorder.button' | t
-            endif
-            if product.selling_plan_groups.size > 0 and product.requires_selling_plan
+            assign add_label = base_label
+            if deferred
+              assign add_label = preorder_label
+            elsif product.selling_plan_groups.size > 0 and product.requires_selling_plan
               assign add_label = 'products.product.subscribe' | t
             endif
             assign add_attributes = 'name="add" aria-disabled="false"'
@@ -224,6 +266,13 @@
     {
       "type": "header",
       "content": "t:headers.purchase_options"
+    },
+    {
+      "type": "text",
+      "id": "preorder_label",
+      "label": "t:settings.preorder_label",
+      "info": "t:settings.preorder_label_info",
+      "default": "t:defaults.preorder_label"
     },
     {
       "type": "text",

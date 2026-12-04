@@ -131,6 +131,7 @@
     {%- if settings.card_show_swatches -%}
       {%- for option in product.options_with_values -%}
         {%- capture is_swatch -%}{% render 'swatch-option', option: option %}{%- endcapture -%}
+        {%- assign is_swatch = is_swatch | strip -%}
         {%- if is_swatch == 'true' -%}
           {%- if settings.product_card_swatch_style == 'text' -%}
             <p class="product-card__swatch-count">

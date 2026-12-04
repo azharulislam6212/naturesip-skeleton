@@ -14,7 +14,12 @@
   {{ block.shopify_attributes }}
 >
   {%- if product != blank -%}
-    {% render 'price', product: product, variant: product.selected_or_first_available_variant, show_unit_price: true %}
+    <div class="product-price__row">
+      {% render 'price', product: product, variant: product.selected_or_first_available_variant, show_unit_price: true %}
+      {%- if block.settings.show_badges -%}
+        {% render 'product-badges', product: product, variant: product.selected_or_first_available_variant, class: 'product-badges' %}
+      {%- endif -%}
+    </div>
   {%- else -%}
     <div class="price"><span class="price__current">{{ 2900 | money }}</span></div>
   {%- endif -%}
@@ -57,6 +62,12 @@
       "step": 1,
       "unit": "px",
       "default": 28
+    },
+    {
+      "type": "checkbox",
+      "id": "show_badges",
+      "label": "t:settings.show_badges",
+      "default": true
     },
     {
       "type": "checkbox",

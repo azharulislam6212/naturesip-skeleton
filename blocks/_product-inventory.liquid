@@ -12,6 +12,7 @@
   capture is_preorder
     render 'preorder-flag', product: closest.product, variant: variant
   endcapture
+  assign is_preorder = is_preorder | strip
   assign status = ''
   if is_preorder == 'true' and variant.available
     assign status = 'preorder'

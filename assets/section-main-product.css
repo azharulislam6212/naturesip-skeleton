@@ -500,6 +500,19 @@
     gap: 0 var(--space-xs);
   }
 
+  .product-price__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-xs) var(--space-sm);
+  }
+
+  .product-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3xs);
+  }
+
   .product-price .price__current {
     font-family: var(--font-heading--family);
     font-weight: var(--font-heading--weight-bold);
@@ -734,6 +747,11 @@
     color: var(--color-subtext);
     font-size: 0.8125rem;
     font-weight: var(--font-body--weight);
+  }
+
+  .purchase-option__note {
+    color: var(--color-subtext);
+    font-size: 0.8125rem;
   }
 
   .buy-buttons,

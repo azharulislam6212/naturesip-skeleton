@@ -327,7 +327,8 @@
     },
     "selling_plans": {
       "legend": "Purchase options",
-      "one_time": "One-time purchase"
+      "one_time": "One-time purchase",
+      "due_today": "{{ amount }} due today"
     },
     "payment_icons": {
       "heading": "Accepted payment methods"

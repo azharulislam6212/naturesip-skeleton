@@ -46,7 +46,22 @@
         {%- endfor -%}
 
         {%- if item.selling_plan_allocation -%}
-          <p class="cart-item__meta">{{ item.selling_plan_allocation.selling_plan.name | escape }}</p>
+          {%- liquid
+            assign plan = item.selling_plan_allocation.selling_plan
+            assign due_today = nil
+            if plan.recurring_deliveries == false
+              if plan.checkout_charge.value_type == 'percentage'
+                assign due_today = item.final_line_price | times: plan.checkout_charge.value | divided_by: 100
+              else
+                assign due_today = plan.checkout_charge.value | times: item.quantity | at_most: item.final_line_price
+              endif
+            endif
+          -%}
+          <p class="cart-item__meta">{{ plan.name | escape }}</p>
+          {%- if due_today != nil and due_today < item.final_line_price -%}
+            {%- assign due_money = due_today | money -%}
+            <p class="cart-item__meta">{{ 'products.selling_plans.due_today' | t: amount: due_money }}</p>
+          {%- endif -%}
         {%- endif -%}
 
         <div class="price">

@@ -6,6 +6,7 @@
 
   @example
   {%- capture is_swatch -%}{% render 'swatch-option', option: option %}{%- endcapture -%}
+  {%- assign is_swatch = is_swatch | strip -%}
 {% enddoc %}
 
 {%- liquid

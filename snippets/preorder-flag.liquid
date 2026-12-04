@@ -1,45 +1,44 @@
 {% doc %}
-  Prints "true" when a variant sells as a pre-order: the product uses a
-  "preorder" template, has a true `theme.preorder` / `custom.preorder`
-  metafield, a "preorder" / "pre-order" tag (also as __badge:pre-order or
-  __badge_pre-order), or the variant is out of stock
-  but set to keep selling. Read it with capture.
+  Prints "true" when a variant sells as a stock-based pre-order (Theme settings >
+  Badges > Pre-order). Selling plan pre-orders are handled by the buy buttons.
+  Only variants that track inventory and keep selling when out of stock qualify: they are pre-order
+  once stock is 0 or below, or earlier when the product opts in with a
+  "preorder" template, a true `theme.preorder` / `custom.preorder` metafield
+  or a "preorder" / "pre-order" tag (also as __badge:pre-order or
+  __badge_pre-order). Read it with capture and strip.
 
   @param {object} product - Product object.
   @param {object} [variant] - Variant to check. Default: the selected or first available variant.
 
   @example
   {%- capture is_preorder -%}{% render 'preorder-flag', product: product, variant: variant %}{%- endcapture -%}
+  {%- assign is_preorder = is_preorder | strip -%}
 {% enddoc %}
 
 {%- liquid
   assign flag = false
-  if product != blank
-    assign mf_theme = product.metafields.theme.preorder.value | append: '' | strip | downcase
-    assign mf_custom = product.metafields.custom.preorder.value | append: '' | strip | downcase
+  assign check = variant | default: product.selected_or_first_available_variant
 
-    if product.template_suffix contains 'preorder'
+  if settings.preorder_continue_selling and check.inventory_management == 'shopify' and check.inventory_policy == 'continue'
+    if check.inventory_quantity <= 0
       assign flag = true
-    elsif mf_theme == 'true' or mf_theme == 'yes' or mf_theme == '1'
-      assign flag = true
-    elsif mf_custom == 'true' or mf_custom == 'yes' or mf_custom == '1'
+    elsif product.template_suffix contains 'preorder'
       assign flag = true
     else
-      for tag in product.tags
-        assign tag_name = tag | downcase | remove_first: '__badge:' | remove_first: '__badge_' | strip
-        if tag_name == 'preorder' or tag_name == 'pre-order'
-          assign flag = true
-          break
-        endif
-      endfor
-    endif
-
-    unless flag
-      assign check = variant | default: product.selected_or_first_available_variant
-      if check.inventory_management == 'shopify' and check.inventory_policy == 'continue' and check.inventory_quantity <= 0
+      assign mf_theme = product.metafields.theme.preorder.value | append: '' | strip | downcase
+      assign mf_custom = product.metafields.custom.preorder.value | append: '' | strip | downcase
+      if mf_theme == 'true' or mf_theme == 'yes' or mf_theme == '1' or mf_custom == 'true' or mf_custom == 'yes' or mf_custom == '1'
         assign flag = true
+      else
+        for tag in product.tags
+          assign tag_name = tag | downcase | remove_first: '__badge:' | remove_first: '__badge_' | strip
+          if tag_name == 'preorder' or tag_name == 'pre-order'
+            assign flag = true
+            break
+          endif
+        endfor
       endif
-    endunless
+    endif
   endif
 -%}
 {%- if flag -%}true{%- endif -%}

@@ -619,6 +619,7 @@
     "contact_heading": "Get in touch",
     "contact_text": "<p>We usually reply within one business day.</p>",
     "faq_heading": "Questions? <em>Answers.</em>",
+    "preorder_label": "Pre-order",
     "feature_text": "<p>Describe the benefit in one short sentence.</p>",
     "feature_title": "Feature",
     "follow_us": "Follow us",
@@ -1693,6 +1694,9 @@
     "show_social": "Show social",
     "show_stock_count": "Show stock count",
     "show_stock_bar": "Show stock bar",
+    "show_badges": "Show badges",
+    "preorder_label": "Pre-order button label",
+    "preorder_label_info": "Used for pre-order selling plans and out-of-stock items that continue selling.",
     "stock_bar_max": "Full bar at",
     "stock_bar_max_info": "Stock quantity that fills the bar completely.",
     "show_swatches": "Show swatches",
@@ -1944,7 +1948,9 @@
       "new_collections": "Products in these collections",
       "hot": "Hot (__badge:hot)",
       "best_seller": "Best seller (__badge:best seller)",
-      "preorder": "Pre-order (__badge:pre-order)",
+      "preorder": "Pre-order",
+      "preorder_continue_selling": "Pre-order when out of stock",
+      "preorder_continue_selling_info": "Variants that track quantity and continue selling when out of stock show as pre-order once stock reaches 0. Pre-order apps (selling plans) always show as pre-order.",
       "custom": "Custom (__badge:Any text)"
     },
     "blog_cards": {

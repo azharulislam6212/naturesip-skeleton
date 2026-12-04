@@ -2,11 +2,13 @@
   A product's badges, in this order, up to Theme settings > Badges > limit:
   sold out or sale (automatic), then pre-order, new, hot, best seller and
   custom from "__badge:" or "__badge_" product tags (__badge:new,
-  __badge_pre-order, __badge:Any text). Pre-order also follows the
-  preorder-flag rules. "New" can also come from the publish date or chosen
+  __badge:Any text). Pre-order follows snippets/preorder-flag.liquid for the
+  given variant. "New" can also come from the publish date or chosen
   collections. Tags starting with "__" never show as filters.
 
   @param {object} product - The product.
+  @param {object} [variant] - Variant for the pre-order check. Default: selected or first available.
+  @param {string} [class] - Wrapper class. Default: card overlay position.
 
   @example
   {% render 'product-badges', product: product %}
@@ -33,7 +35,7 @@
       when 'best-seller', 'bestseller'
         assign tagged = tagged | append: 'best_seller,'
       when 'pre-order', 'preorder'
-        assign tagged = tagged | append: 'preorder,'
+        continue
       else
         assign custom_labels = custom_labels | append: label | append: '|'
     endcase
@@ -50,18 +52,11 @@
   endif
 
   if settings.show_preorder_badge
-    assign is_preorder = false
-    if tagged contains ',preorder,'
-      assign is_preorder = true
-    else
-      capture preorder_flag
-        render 'preorder-flag', product: product
-      endcapture
-      if preorder_flag == 'true'
-        assign is_preorder = true
-      endif
-    endif
-    if is_preorder
+    capture preorder_flag
+      render 'preorder-flag', product: product, variant: variant
+    endcapture
+    assign preorder_flag = preorder_flag | strip
+    if preorder_flag == 'true'
       assign badges = badges | append: 'preorder,'
     endif
   endif
@@ -111,7 +106,13 @@
 -%}
 
 {%- if badges.size > 0 -%}
-  <div class="product-card__badges product-card__badges--{{ settings.badge_position }}">
+  {%- liquid
+    assign wrapper_class = class
+    if wrapper_class == blank
+      assign wrapper_class = 'product-card__badges product-card__badges--' | append: settings.badge_position
+    endif
+  -%}
+  <div class="{{ wrapper_class }}">
     {%- for type in badges limit: settings.badge_limit -%}
       {%- liquid
         assign icon_key = type | append: '_badge_icon'

@@ -13,6 +13,13 @@ class ProductForm extends Component {
       this.#submit(form);
     });
 
+    this.listen(form, 'change', (event) => {
+      const input = /** @type {HTMLInputElement} */ (event.target);
+      if (input.name !== 'selling_plan' || !input.dataset.cta) return;
+      const submit = form.querySelector('[type="submit"]:not([data-unavailable]) .button__label');
+      if (submit) submit.textContent = input.dataset.cta;
+    });
+
     this.listen(document, VariantChangeEvent.eventName, (event) => {
       if (event.detail.sectionId !== this.dataset.sectionId) return;
       const idInput = /** @type {HTMLInputElement | null} */ (form.querySelector('input[name="id"]'));

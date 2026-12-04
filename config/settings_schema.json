@@ -2840,6 +2840,13 @@
       },
       {
         "type": "checkbox",
+        "id": "preorder_continue_selling",
+        "label": "t:settings_schema.badges.preorder_continue_selling",
+        "info": "t:settings_schema.badges.preorder_continue_selling_info",
+        "default": true
+      },
+      {
+        "type": "checkbox",
         "id": "show_preorder_badge",
         "label": "t:settings_schema.badges.show",
         "default": true

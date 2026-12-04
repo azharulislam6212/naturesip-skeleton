@@ -21,32 +21,39 @@
         <ul class="pagination" role="list">
           {%- if paginate.previous -%}
             <li>
-              <a href="{{ paginate.previous.url }}" data-pagination-link>
+              <a class="pagination__item" href="{{ paginate.previous.url }}" data-pagination-link>
                 {%- render 'icon', name: 'chevron-left' -%}
                 <span class="visually-hidden">{{ 'general.pagination.previous' | t }}</span>
               </a>
             </li>
           {%- endif -%}
           {%- for part in paginate.parts -%}
+            {%- liquid
+              assign label = part.title
+              assign page_number = part.title | plus: 0
+              if page_number > 0 and page_number < 10
+                assign label = '0' | append: page_number
+              endif
+            -%}
             <li>
               {%- if part.is_link -%}
-                <a href="{{ part.url }}" data-pagination-link>
+                <a class="pagination__item" href="{{ part.url }}" data-pagination-link>
                   <span class="visually-hidden">{{ 'general.pagination.page' | t: number: part.title }}</span>
-                  <span aria-hidden="true">{{ part.title }}</span>
+                  <span aria-hidden="true">{{ label }}</span>
                 </a>
               {%- elsif part.title == paginate.current_page -%}
-                <span aria-current="page">
+                <span class="pagination__item" aria-current="page">
                   <span class="visually-hidden">{{ 'general.pagination.page' | t: number: part.title }}</span>
-                  <span aria-hidden="true">{{ part.title }}</span>
+                  <span aria-hidden="true">{{ label }}</span>
                 </span>
               {%- else -%}
-                <span>{{ part.title }}</span>
+                <span class="pagination__gap">{{ part.title }}</span>
               {%- endif -%}
             </li>
           {%- endfor -%}
           {%- if paginate.next -%}
             <li>
-              <a href="{{ paginate.next.url }}" data-pagination-link>
+              <a class="pagination__item" href="{{ paginate.next.url }}" data-pagination-link>
                 {%- render 'icon', name: 'chevron-right' -%}
                 <span class="visually-hidden">{{ 'general.pagination.next' | t }}</span>
               </a>
@@ -97,29 +104,106 @@
 {% stylesheet %}
 @layer components {
   .pagination {
+    --pagination-ring: linear-gradient(180deg, #fac67a, #fe8a80);
+    --pagination-ink: #010507;
+    --pagination-ease: cubic-bezier(0.25, 1, 0.5, 1);
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: var(--space-2xs);
+    align-items: center;
+    gap: 0.5rem;
     margin-block-start: var(--space-xl);
     padding: 0;
     list-style: none;
   }
 
-  .pagination a,
-  .pagination span {
+  .pagination__item {
+    position: relative;
+    isolation: isolate;
     display: grid;
     place-items: center;
-    min-width: 2.75rem;
+    width: 2.75rem;
     height: 2.75rem;
-    padding-inline: var(--space-2xs);
-    border-radius: var(--radius-input);
+    border-radius: 50%;
+    color: var(--pagination-ink);
+    font-size: 0.9375rem;
+    font-weight: var(--font-body--weight-bold);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
     text-decoration: none;
+    --icon-size: 1.125rem;
   }
 
-  .pagination [aria-current='page'] {
-    background-color: var(--color-foreground);
-    color: var(--color-background);
+  .pagination__item::before,
+  .pagination__item::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+  }
+
+  .pagination__item::before {
+    padding: 1px;
+    background: var(--pagination-ring);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  }
+
+  .pagination__item::after {
+    background: var(--pagination-ring);
+    opacity: 0;
+    scale: 0.6;
+    transition: opacity 0.45s var(--pagination-ease), scale 0.45s var(--pagination-ease);
+  }
+
+  .pagination__item .icon {
+    transition: translate 0.45s var(--pagination-ease);
+  }
+
+  .pagination__item[aria-current='page']::before {
+    background: var(--pagination-ink);
+  }
+
+  .pagination__item[aria-current='page']::after {
+    opacity: 1;
+    scale: 1;
+  }
+
+  @media (hover: hover) {
+    a.pagination__item:hover::after {
+      opacity: 1;
+      scale: 1;
+    }
+
+    .pagination li:first-child a.pagination__item:hover .icon {
+      translate: -2px 0;
+    }
+
+    .pagination li:last-child a.pagination__item:hover .icon {
+      translate: 2px 0;
+    }
+  }
+
+  a.pagination__item:focus-visible {
+    outline: 2px solid var(--pagination-ink);
+    outline-offset: 3px;
+  }
+
+  .pagination__gap {
+    display: grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 2.75rem;
+    color: var(--pagination-ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pagination__item::after,
+    .pagination__item .icon {
+      transition: none;
+    }
   }
 
   .pagination-component {

@@ -9,7 +9,9 @@
         {{ article.published_at | time_tag: format: 'date' }}
         {%- if s.show_author %} · {{ article.author | escape }}{% endif -%}
       </p>
-      <h1 class="type-heading type-{{ s.title_size | replace: '_', '-' }}">{{ article.title | escape }}</h1>
+      {%- if s.show_title -%}
+        <h1 class="type-heading type-{{ s.title_size | replace: '_', '-' }}">{{ article.title | escape }}</h1>
+      {%- endif -%}
     </header>
     {%- if article.image -%}
       <div class="media article__image" style="--ratio: {{ article.image.aspect_ratio }};">
@@ -74,8 +76,15 @@
   "class": "section-wrapper",
   "settings": [
     {
+      "type": "checkbox",
+      "id": "show_title",
+      "label": "t:settings.show_title",
+      "default": true
+    },
+    {
       "type": "select",
       "id": "title_size",
+      "visible_if": "{{ section.settings.show_title }}",
       "label": "t:settings.title_size",
       "options": [
         {

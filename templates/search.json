@@ -9,12 +9,47 @@
  */
 {
   "sections": {
+    "banner": {
+      "type": "page-banner",
+      "blocks": {
+        "media": {
+          "type": "_page-banner-media",
+          "static": true,
+          "settings": {}
+        },
+        "content": {
+          "type": "_page-banner-content",
+          "static": true,
+          "settings": {},
+          "blocks": {
+            "title": {
+              "type": "page-title",
+              "settings": {
+                "type_preset": "display_m"
+              }
+            },
+            "breadcrumbs": {
+              "type": "breadcrumbs",
+              "settings": {}
+            }
+          },
+          "block_order": [
+            "title",
+            "breadcrumbs"
+          ]
+        }
+      },
+      "settings": {}
+    },
     "main": {
       "type": "main-search",
-      "settings": {}
+      "settings": {
+        "show_title": false
+      }
     }
   },
   "order": [
+    "banner",
     "main"
   ]
 }

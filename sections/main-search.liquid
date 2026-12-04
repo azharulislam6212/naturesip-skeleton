@@ -7,7 +7,7 @@
   {% render 'background', settings: s %}
 
   <div class="search-header">
-    <h1 class="type-heading type-h2">{{ 'search.title' | t }}</h1>
+    <h1 class="type-heading type-h2{% unless s.show_title %} visually-hidden{% endunless %}">{{ 'search.title' | t }}</h1>
     <form class="search-form" action="{{ routes.search_url }}" method="get" role="search">
       <input type="hidden" name="options[prefix]" value="last">
       <label class="visually-hidden" for="MainSearch-{{ section.id }}">{{ 'search.label' | t }}</label>
@@ -78,6 +78,12 @@
   "name": "t:sections.main_search.name",
   "class": "section-wrapper",
   "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_title",
+      "label": "t:settings.show_title",
+      "default": true
+    },
     {
       "type": "select",
       "id": "pagination_type",

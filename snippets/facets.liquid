@@ -194,6 +194,7 @@
               <input type="hidden" name="sort_by" value="{{ sort_by | escape }}">
             {%- endif -%}
 
+            {%- assign values_limit = 12 -%}
             {%- for filter in results.filters -%}
               {%- liquid
                 assign shown_values = 0
@@ -207,7 +208,7 @@
                   continue
                 endif
               -%}
-              <details class="accordion facets__group" open>
+              <details class="accordion facets__group" data-facet-key="{{ filter.param_name | default: filter.label | escape }}" open>
                 <summary class="accordion__summary facets__summary">
                   <span class="facets__title">
                     {{- filter.label | escape -}}
@@ -346,11 +347,13 @@
                           assign is_colour_filter = true
                         endif
                       -%}
+                      {%- assign value_index = 0 -%}
                       {%- if is_colour_filter -%}
                         <ul class="facets__swatches" role="list">
                           {%- for value in filter.values -%}
                             {%- assign value_prefix = value.label | slice: 0, 2 -%}{%- if value_prefix == '__' -%}{%- continue -%}{%- endif -%}
-                            <li>
+                            {%- assign value_index = value_index | plus: 1 -%}
+                            <li{% if value_index > values_limit and value.active == false %} hidden{% endif %}>
                               <label class="facets__swatch">
                                 <input
                                   class="visually-hidden"
@@ -400,7 +403,8 @@
                       <ul class="facets__values" role="list">
                         {%- for value in filter.values -%}
                           {%- assign value_prefix = value.label | slice: 0, 2 -%}{%- if value_prefix == '__' -%}{%- continue -%}{%- endif -%}
-                          <li>
+                          {%- assign value_index = value_index | plus: 1 -%}
+                          <li{% if value_index > values_limit and value.active == false %} hidden{% endif %}>
                             <label class="checkbox">
                               <input
                                 type="checkbox"
@@ -417,6 +421,11 @@
                           </li>
                         {%- endfor -%}
                       </ul>
+                      {%- endif -%}
+                      {%- if shown_values > values_limit -%}
+                        <button type="button" class="facets__more" data-facets-more="{{ values_limit }}">
+                          {{- 'products.facets.view_more' | t -}}
+                        </button>
                       {%- endif -%}
                   {%- endcase -%}
                 </div>

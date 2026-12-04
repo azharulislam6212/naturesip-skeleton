@@ -29,12 +29,64 @@ class FacetsForm extends Component {
       this.#apply(this.#urlFromForms());
     });
     this.listen(this.section, 'click', (event) => {
+      const more = /** @type {Element} */ (event.target).closest('[data-facets-more]');
+      if (more instanceof HTMLElement) {
+        this.#showMore(more);
+        return;
+      }
       const link = /** @type {Element} */ (event.target).closest('a[data-facets-link]');
       if (!link) return;
       event.preventDefault();
       this.#apply(/** @type {HTMLAnchorElement} */ (link).href);
     });
     this.listen(window, 'popstate', () => this.#apply(window.location.href, false));
+  }
+
+  #groupState() {
+    /** @type {Map<string, { open: boolean, visible: number }>} */
+    const state = new Map();
+    for (const group of this.section.querySelectorAll('details[data-facet-key]')) {
+      const visible = group.querySelectorAll('.accordion__content > ul > li:not([hidden])').length;
+      state.set(group.getAttribute('data-facet-key') ?? '', { open: /** @type {HTMLDetailsElement} */ (group).open, visible });
+    }
+    return state;
+  }
+
+  /** @param {Map<string, { open: boolean, visible: number }>} state */
+  #restoreGroups(state) {
+    for (const group of this.section.querySelectorAll('details[data-facet-key]')) {
+      const saved = state.get(group.getAttribute('data-facet-key') ?? '');
+      if (!saved) continue;
+      /** @type {HTMLDetailsElement} */ (group).open = saved.open;
+
+      const items = group.querySelectorAll('.accordion__content > ul > li');
+      items.forEach((item, index) => {
+        if (index < saved.visible) /** @type {HTMLElement} */ (item).hidden = false;
+      });
+      if (!group.querySelector('.accordion__content > ul > li[hidden]')) group.querySelector('[data-facets-more]')?.remove();
+    }
+  }
+
+  /** @param {HTMLElement} button */
+  #showMore(button) {
+    const list = /** @type {HTMLElement | null} */ (button.previousElementSibling);
+    if (!list) return;
+    const hidden = [...list.querySelectorAll(':scope > li[hidden]')];
+    const step = Number(button.dataset.facetsMore) || 12;
+    const from = list.offsetHeight;
+
+    hidden.slice(0, step).forEach((item, index) => {
+      item.hidden = false;
+      item.classList.add('facets__item--reveal');
+      item.style.setProperty('--reveal-delay', `${index * 30}ms`);
+    });
+    if (hidden.length <= step) button.remove();
+
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    list.animate([{ height: `${from}px` }, { height: `${list.offsetHeight}px` }], {
+      duration: 450,
+      easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+    });
   }
 
   /** @param {HTMLInputElement} source */
@@ -77,7 +129,9 @@ class FacetsForm extends Component {
     results?.setAttribute('aria-busy', 'true');
     try {
       const html = await fetchSection(sectionId, url, { signal: this.#request.signal });
+      const state = this.#groupState();
       updateFromHTML(section, html, RESULT_PARTS);
+      this.#restoreGroups(state);
       if (push) window.history.pushState({}, '', url);
       this.dispatchEvent(new FilterUpdateEvent({ url, sectionId }));
       if (push && results && results.getBoundingClientRect().top < 0) {

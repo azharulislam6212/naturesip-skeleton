@@ -287,6 +287,7 @@
     "facets": {
       "apply": "Apply",
       "clear_all": "Clear all",
+      "view_more": "View more",
       "filter_button": "Filter",
       "filters": "Filters",
       "from": "From",

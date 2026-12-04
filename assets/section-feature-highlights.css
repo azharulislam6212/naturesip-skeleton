@@ -8,45 +8,6 @@
     z-index: 1;
   }
 
-  /* ---------- Hatched wave (decoration) ---------- */
-
-  .feature-highlights__waves {
-    position: absolute;
-    inset-inline: 0;
-    inset-block-start: var(--wave-top, 28%);
-    z-index: 0;
-    height: clamp(18rem, 36.8vw, 40rem);
-    pointer-events: none;
-  }
-
-  .feature-highlights__waves-art {
-    display: block;
-    width: 100%;
-    height: 100%;
-    overflow: visible;
-  }
-
-  .feature-highlights__band,
-  .feature-highlights__hatch {
-    opacity: var(--wave-opacity, 0.1);
-  }
-
-  .feature-highlights__hatch {
-    stroke-dasharray: 1.97 1.97;
-    animation: feature-highlights-hatch var(--wave-duration, 20s) linear infinite;
-  }
-
-  .feature-highlights__waves-motion {
-    animation: feature-highlights-bob calc(var(--wave-duration, 20s) / 2) ease-in-out infinite alternate;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .feature-highlights__hatch,
-    .feature-highlights__waves-motion {
-      animation: none;
-    }
-  }
-
   /* ---------- Layout ---------- */
   .feature-highlights__grid {
     display: grid;
@@ -152,11 +113,3 @@
   }
 }
 
-@keyframes feature-highlights-hatch {
-  to { stroke-dashoffset: -394; }
-}
-
-@keyframes feature-highlights-bob {
-  from { transform: translateY(-10px); }
-  to { transform: translateY(10px); }
-}

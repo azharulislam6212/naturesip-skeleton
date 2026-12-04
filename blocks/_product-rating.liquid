@@ -5,8 +5,30 @@
   {% content_for 'block', type: '_product-rating', id: 'rating' %}
 {% enddoc %}
 
+{%- liquid
+  assign target = block.settings.scroll_target | handleize
+  assign has_rating = closest.product.metafields.reviews.rating.value
+-%}
+
 <div class="product-rating spacing-style" style="{%- render 'spacing-style', settings: block.settings -%}" {{ block.shopify_attributes }}>
-  {% render 'rating', product: closest.product, show_count: block.settings.show_count %}
+  {%- capture stars -%}
+    {%- if has_rating != blank -%}
+      {% render 'rating', product: closest.product, show_count: block.settings.show_count %}
+    {%- elsif block.settings.show_empty -%}
+      <div class="rating">
+        <span class="rating__stars" role="img" aria-label="{{ 'products.rating.none' | t }}" style="--rating: 0; --rating-max: 5;"></span>
+        {%- if block.settings.show_count -%}
+          <span class="rating__count">{{ 'products.rating.none' | t }}</span>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  {%- endcapture -%}
+
+  {%- if target != blank and stars != blank -%}
+    <a class="product-rating__link" href="#{{ target }}">{{ stars }}</a>
+  {%- else -%}
+    {{ stars }}
+  {%- endif -%}
 </div>
 
 {% schema %}
@@ -19,6 +41,19 @@
       "id": "show_count",
       "label": "t:settings.show_count",
       "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_empty",
+      "label": "t:settings.show_empty_rating",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "scroll_target",
+      "label": "t:settings.scroll_target",
+      "info": "t:settings.scroll_target_info",
+      "default": "reviews"
     },
     {
       "type": "header",

@@ -1,5 +1,6 @@
 import { Component, defineElement } from '@theme/component';
 import { ContentUpdateEvent } from '@theme/events';
+import { isDesignMode } from '@theme/utilities';
 
 class ProductRecommendations extends Component {
   /** @type {IntersectionObserver | null} */
@@ -24,16 +25,20 @@ class ProductRecommendations extends Component {
     try {
       const response = await fetch(url);
       const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
-      const fresh = doc.querySelector('product-recommendations');
-      if (fresh?.querySelector('[data-has-products]')) {
+      const fresh = this.id ? doc.getElementById(this.id) : doc.querySelector('product-recommendations');
+      if (fresh?.querySelector('[data-has-products]') || (isDesignMode() && fresh?.children.length)) {
         this.replaceChildren(...[...fresh.childNodes].map((node) => document.importNode(node, true)));
         this.dispatchEvent(new ContentUpdateEvent({ root: this }));
       } else {
-        this.closest('.shopify-section')?.setAttribute('hidden', '');
+        this.#hide();
       }
     } catch {
-      this.closest('.shopify-section')?.setAttribute('hidden', '');
+      this.#hide();
     }
+  }
+
+  #hide() {
+    (this.closest('[data-recommendations-wrapper]') ?? this.closest('.shopify-section'))?.setAttribute('hidden', '');
   }
 }
 

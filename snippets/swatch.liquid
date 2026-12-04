@@ -2,7 +2,8 @@
   A swatch for an option value (Theme settings > Swatches). Its fill, first
   match wins:
 
-  @param {object} value - product_option_value.
+  @param {object} value - product_option_value, or a plain colour name.
+  @param {string} [color] - Fill to use before any other match (e.g. a colour metafield).
   @param {boolean} [unavailable] - Cross the swatch out.
 
   @example
@@ -10,10 +11,10 @@
 {% enddoc %}
 
 {%- liquid
-  assign fill = blank
+  assign fill = color | default: blank
   assign value_name = value.name | default: value
 
-  if settings.swatch_style == 'image' and value.variant.featured_image
+  if fill == blank and settings.swatch_style == 'image' and value.variant.featured_image
     assign image_url = value.variant.featured_image | image_url: width: 80
     assign fill = 'url(' | append: image_url | append: ')'
   endif

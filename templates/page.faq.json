@@ -41,15 +41,124 @@
       },
       "settings": {}
     },
-    "main": {
-      "type": "main-page",
+    "faq": {
+      "type": "custom-section",
+      "blocks": {
+        "accordion": {
+          "type": "accordion",
+          "settings": {},
+          "blocks": {
+            "row_1": {
+              "type": "_accordion-row",
+              "settings": {
+                "heading": "How long does shipping take for online orders?",
+                "open": false
+              },
+              "blocks": {
+                "text": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Shipping times vary based on your location and the shipping method selected. Typically, standard shipping takes 5-7 business days, while expedited options can deliver in 2-3 days.</p>"
+                  }
+                }
+              },
+              "block_order": [
+                "text"
+              ]
+            },
+            "row_2": {
+              "type": "_accordion-row",
+              "settings": {
+                "heading": "What ingredients are in your drinks?",
+                "open": true
+              },
+              "blocks": {
+                "text": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Every drink is made with real fruit juice, natural flavors and plant-based sweeteners. Full ingredient lists are on each product page.</p>"
+                  }
+                }
+              },
+              "block_order": [
+                "text"
+              ]
+            },
+            "row_3": {
+              "type": "_accordion-row",
+              "settings": {
+                "heading": "Do your drinks contain added sugar?",
+                "open": false
+              },
+              "blocks": {
+                "text": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>No. We sweeten with fruit and natural plant extracts, so every can stays low in sugar without artificial sweeteners.</p>"
+                  }
+                }
+              },
+              "block_order": [
+                "text"
+              ]
+            },
+            "row_4": {
+              "type": "_accordion-row",
+              "settings": {
+                "heading": "Can I return or exchange my order?",
+                "open": false
+              },
+              "blocks": {
+                "text": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Unopened products can be returned within 30 days of delivery. Contact us with your order number and we will take care of the rest.</p>"
+                  }
+                }
+              },
+              "block_order": [
+                "text"
+              ]
+            },
+            "row_5": {
+              "type": "_accordion-row",
+              "settings": {
+                "heading": "How should I store my drinks?",
+                "open": false
+              },
+              "blocks": {
+                "text": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Keep cans in a cool, dry place away from direct sunlight. For the best taste, serve chilled and enjoy within the date printed on the can.</p>"
+                  }
+                }
+              },
+              "block_order": [
+                "text"
+              ]
+            }
+          },
+          "block_order": [
+            "row_1",
+            "row_2",
+            "row_3",
+            "row_4",
+            "row_5"
+          ]
+        }
+      },
+      "block_order": [
+        "accordion"
+      ],
       "settings": {
-        "show_title": false
+        "section_width": "narrow",
+        "anchor_id": "faq"
       }
     }
   },
   "order": [
     "banner",
-    "main"
+    "faq"
   ]
 }

@@ -42,41 +42,6 @@
   {%- endif -%}
 {%- endif -%}
 
-{% stylesheet %}
-@layer components {
-  .read-more__content {
-    max-height: calc(var(--read-more-lines) * 1lh);
-    overflow: hidden;
-  }
-
-  .read-more__content > * {
-    margin-block: 0;
-  }
-
-  .read-more__state:checked ~ .read-more__content {
-    max-height: none;
-  }
-
-  .read-more__toggle {
-    display: inline-block;
-    margin-block-start: 0.5rem;
-    font-weight: var(--font-body--weight-bold);
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-    cursor: pointer;
-  }
-
-  .read-more__state:focus-visible ~ .read-more__toggle {
-    outline: 2px solid currentColor;
-    outline-offset: 2px;
-  }
-
-  .read-more__state:checked ~ .read-more__toggle .read-more__label--more,
-  .read-more__state:not(:checked) ~ .read-more__toggle .read-more__label--less {
-    display: none;
-  }
-}
-{% endstylesheet %}
 
 {% schema %}
 {

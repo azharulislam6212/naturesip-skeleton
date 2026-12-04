@@ -1,0 +1,68 @@
+{% doc %}
+  Sibling products: for shops that sell each colourway as its own product.
+  Siblings come from the `theme.sibling_products` metafield (list of
+  products) or `theme.siblings` (a collection or a collection handle). Each
+  sibling's name comes from its `theme.sibling_color` metafield (text or
+  colour), falling back to its title. Drawn like a variant picker colour
+  option; links carry `data-sibling-link` so quick view can swap in place.
+
+  @param {object} product - The product being shown.
+  @param {string} [style] - 'image' (default), 'swatch' or 'buttons'.
+  @param {string} [label] - Row label. Default: translated "Color".
+  @param {boolean} [show_selected] - Show the current colourway name. Default: true.
+
+  @example
+  {% render 'product-siblings', product: product, style: 'image' %}
+{% enddoc %}
+
+{%- liquid
+  assign siblings = product.metafields.theme.sibling_products.value
+  if siblings == blank
+    assign sibling_source = product.metafields.theme.siblings.value
+    if sibling_source.products != blank
+      assign siblings = sibling_source.products
+    elsif sibling_source != blank
+      assign siblings = collections[sibling_source].products
+    endif
+  endif
+  assign style = style | default: 'image'
+  assign row_label = label
+  if row_label == blank
+    assign row_label = 'products.siblings.label' | t
+  endif
+-%}
+
+{%- if siblings.size > 0 -%}
+  {%- liquid
+    assign has_current = false
+    for sibling in siblings
+      if sibling.id == product.id
+        assign has_current = true
+        break
+      endif
+    endfor
+    assign current_name = product.metafields.theme.sibling_color.value | default: product.title
+  -%}
+  <div class="product-siblings">
+    <p class="option-list__legend">
+      {{- row_label | escape -}}
+      {%- if show_selected != false -%}
+        <span class="option-list__value">: {{ current_name | escape }}</span>
+      {%- endif -%}
+    </p>
+    <nav class="option-list option-list--{{ style }}" aria-label="{{ 'products.siblings.label' | t | escape }}">
+      {%- unless has_current -%}
+        {% render 'product-sibling-link', sibling: product, current: true, style: style %}
+      {%- endunless -%}
+      {%- for sibling in siblings limit: 50 -%}
+        {%- liquid
+          assign is_current = false
+          if sibling.id == product.id
+            assign is_current = true
+          endif
+        -%}
+        {% render 'product-sibling-link', sibling: sibling, current: is_current, style: style %}
+      {%- endfor -%}
+    </nav>
+  </div>
+{%- endif -%}

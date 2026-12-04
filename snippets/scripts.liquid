@@ -40,6 +40,7 @@
       "@theme/cart-drawer": "{{ 'cart-drawer.js' | asset_url }}",
       "@theme/cart": "{{ 'cart.js' | asset_url }}",
       "@theme/product-form": "{{ 'product-form.js' | asset_url }}",
+      "@theme/back-in-stock": "{{ 'back-in-stock.js' | asset_url }}",
       "@theme/variant-picker": "{{ 'variant-picker.js' | asset_url }}",
       "@theme/media-gallery": "{{ 'media-gallery.js' | asset_url }}",
       "@theme/media-zoom": "{{ 'media-zoom.js' | asset_url }}",
@@ -109,7 +110,9 @@
       variantSelected: {{ 'products.product.variant_selected' | t: variant: '[variant]' | json }},
       searchResults: {{ 'search.results_count' | t: count: '[count]' | json }},
       searchNoResults: {{ 'search.no_results_short' | t | json }},
-      linkCopied: {{ 'general.share.link_copied' | t | json }}
+      linkCopied: {{ 'general.share.link_copied' | t | json }},
+      emailRequired: {{ 'products.back_in_stock.email_required' | t | json }},
+      emailInvalid: {{ 'products.back_in_stock.email_invalid' | t | json }}
     }
   };
 </script>

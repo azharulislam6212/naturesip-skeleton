@@ -14,6 +14,30 @@
   assign featured_id = product.selected_or_first_available_variant.featured_media.id | default: product.featured_media.id
   assign media_count = product.media.size
 
+  assign variant_media = ','
+  if s.filter_variant_media
+    for variant in product.variants
+      if variant.featured_media
+        assign variant_media = variant_media | append: variant.featured_media.id | append: ','
+      endif
+    endfor
+  endif
+  assign filter = false
+  assign group = ''
+  assign current_group = ''
+  if variant_media != ','
+    assign filter = true
+    for media in product.media
+      assign key = ',' | append: media.id | append: ','
+      if variant_media contains key
+        assign group = media.id | append: ''
+      endif
+      if media.id == featured_id
+        assign current_group = group
+      endif
+    endfor
+  endif
+
   case s.image_ratio
     when 'square'
       assign ratio = '1'
@@ -65,16 +89,28 @@
     class="media-gallery media-gallery--{{ s.gallery_type }} media-gallery--columns-{{ s.grid_columns }}{% if s.grid_first_full %} media-gallery--first-full{% endif %} media-gallery--thumbs-{{ thumbs }} media-gallery--mobile-{{ s.mobile_pagination }}"
     data-section-id="{{ section.id }}"
     data-zoom="{{ s.zoom }}"
+    {% if filter %}
+      data-filter
+    {% endif %}
     {% if zoom %}
       data-zoom-stylesheet="{{ 'photoswipe.css' | asset_url }}"
     {% endif %}
   >
     <div class="media-gallery__viewer">
       <ul class="media-gallery__track" ref="track" role="list">
+        {%- assign group = '' -%}
         {%- for media in product.media -%}
+          {%- if filter -%}
+            {%- assign key = ',' | append: media.id | append: ',' -%}
+            {%- if variant_media contains key -%}{%- assign group = media.id | append: '' -%}{%- endif -%}
+          {%- endif -%}
           <li
             class="media-gallery__item"
             data-media-id="{{ media.id }}"
+            {% if filter %}
+              data-group="{{ group }}"
+              {% if group != blank and group != current_group %}hidden{% endif %}
+            {% endif %}
             {% if media.id == featured_id %}
               data-featured
             {% endif %}
@@ -98,7 +134,7 @@
 
       {%- if media_count > 1 and s.mobile_pagination == 'counter' -%}
         <p class="media-gallery__counter" aria-hidden="true">
-          <span ref="counter">1</span> / {{ media_count }}
+          <span ref="counter">1</span> / <span ref="total">{{ media_count }}</span>
         </p>
       {%- endif -%}
     </div>
@@ -113,8 +149,18 @@
         {%- endif -%}
 
         <ul class="media-gallery__thumbnails" role="list" aria-label="{{ 'products.media.thumbnails' | t }}">
+          {%- assign group = '' -%}
           {%- for media in product.media -%}
-            <li>
+            {%- if filter -%}
+              {%- assign key = ',' | append: media.id | append: ',' -%}
+              {%- if variant_media contains key -%}{%- assign group = media.id | append: '' -%}{%- endif -%}
+            {%- endif -%}
+            <li
+              {% if filter %}
+                data-group="{{ group }}"
+                {% if group != blank and group != current_group %}hidden{% endif %}
+              {% endif %}
+            >
               <button
                 class="media-gallery__thumbnail"
                 type="button"
@@ -271,6 +317,13 @@
       "default": true
     },
     {
+      "type": "checkbox",
+      "id": "filter_variant_media",
+      "label": "t:settings.filter_variant_media",
+      "info": "t:settings.filter_variant_media_info",
+      "default": false
+    },
+    {
       "type": "range",
       "id": "thumb_size",
       "label": "t:settings.thumb_size",
@@ -326,7 +379,7 @@
       "max": 40,
       "step": 1,
       "unit": "px",
-      "default": 0
+      "default": 32
     },
     {
       "type": "select",

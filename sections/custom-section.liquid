@@ -7,6 +7,7 @@
 -%}
 
 <section
+  {% if s.anchor_id != blank %}id="{{ s.anchor_id | handleize }}"{% endif %}
   class="section section-surface color-{{ s.color_scheme.id }} spacing-style{% if s.section_width == 'full' %} section--full-width{% endif %}"
   style="{%- render 'spacing-style', settings: s -%} {% if s.min_height > 0 %}min-height: {{ s.min_height }}svh;{% endif %}"
   {% render 'shape-attributes', settings: s %}
@@ -165,6 +166,12 @@
       "step": 5,
       "unit": "%",
       "default": 0
+    },
+    {
+      "type": "text",
+      "id": "anchor_id",
+      "label": "t:settings.anchor_id",
+      "info": "t:settings.anchor_id_info"
     },
     {
       "type": "checkbox",

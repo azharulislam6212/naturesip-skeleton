@@ -421,3 +421,55 @@ div.pswp__img--placeholder,
   display: none;
 }
 }
+
+/* Theme */
+@layer components {
+  .pswp {
+    --pswp-bg: #fff;
+    --pswp-placeholder-bg: #f2f4f6;
+    --pswp-preloader-color: rgb(0 0 0 / 0.15);
+    --pswp-preloader-color-secondary: rgb(0 0 0 / 0.6);
+  }
+
+  .pswp__controls {
+    position: absolute;
+    inset-block-end: max(1rem, env(safe-area-inset-bottom));
+    inset-inline-start: 50%;
+    z-index: 10;
+    display: flex;
+    gap: 0.75rem;
+    translate: -50% 0;
+  }
+
+  .pswp__control {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background-color: #fff;
+    color: #000;
+    box-shadow: 0 0.25rem 1rem rgb(0 0 0 / 0.12);
+    cursor: pointer;
+    transition: scale var(--duration-fast, 0.2s) var(--ease-out, ease), background-color var(--duration-fast, 0.2s);
+  }
+
+  .pswp__control:hover {
+    scale: 1.08;
+  }
+
+  .pswp__control:focus-visible {
+    outline: 2px solid #000;
+    outline-offset: 2px;
+  }
+
+  .pswp--one-slide :is(.pswp__control--prev, .pswp__control--next) {
+    display: none;
+  }
+
+  [dir='rtl'] .pswp__control svg {
+    scale: -1 1;
+  }
+}

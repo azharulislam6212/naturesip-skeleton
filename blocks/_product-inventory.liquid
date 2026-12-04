@@ -24,29 +24,51 @@
   endif
 -%}
 
-<p
+{%- liquid
+  assign quantity = 0
+  if variant.inventory_management == 'shopify' and variant.inventory_quantity > 0
+    assign quantity = variant.inventory_quantity
+  endif
+  assign fill = quantity | times: 100.0 | divided_by: block.settings.bar_max | at_most: 100 | at_least: 4 | round
+  assign show_count = false
+  if block.settings.show_count and quantity > 0
+    assign show_count = true
+  endif
+-%}
+
+<div
   class="inventory inventory--{{ status | default: 'none' }} spacing-style"
   style="{%- render 'spacing-style', settings: block.settings -%}"
   data-variant-update="inventory-{{ block.id }}"
-  role="status"
   {{ block.shopify_attributes }}
 >
-  {%- case status -%}
-    {%- when 'low' -%}
+  {%- if status != blank -%}
+    <p class="inventory__status" role="status">
       <span class="inventory__dot" aria-hidden="true"></span>
-      {%- if block.settings.show_count -%}
-        {{ 'products.inventory.low_stock_count' | t: count: variant.inventory_quantity }}
-      {%- else -%}
-        {{ 'products.inventory.low_stock' | t }}
-      {%- endif -%}
-    {%- when 'in' -%}
-      <span class="inventory__dot" aria-hidden="true"></span>{{ 'products.inventory.in_stock' | t }}
-    {%- when 'backorder' -%}
-      <span class="inventory__dot" aria-hidden="true"></span>{{ 'products.inventory.backorder' | t }}
-    {%- when 'out' -%}
-      <span class="inventory__dot" aria-hidden="true"></span>{{ 'products.inventory.out_of_stock' | t }}
-  {%- endcase -%}
-</p>
+      {%- case status -%}
+        {%- when 'low' -%}
+          {%- if show_count -%}
+            {{ 'products.inventory.low_stock_count' | t: count: quantity }}
+          {%- else -%}
+            {{ 'products.inventory.low_stock' | t }}
+          {%- endif -%}
+        {%- when 'in' -%}
+          {%- if show_count -%}
+            {{ 'products.inventory.in_stock_count' | t: count: quantity }}
+          {%- else -%}
+            {{ 'products.inventory.in_stock' | t }}
+          {%- endif -%}
+        {%- when 'backorder' -%}
+          {{ 'products.inventory.backorder' | t }}
+        {%- when 'out' -%}
+          {{ 'products.inventory.out_of_stock' | t }}
+      {%- endcase -%}
+    </p>
+    {%- if block.settings.show_bar and quantity > 0 -%}
+      <span class="inventory__bar" style="--stock: {{ fill }}%;" aria-hidden="true"></span>
+    {%- endif -%}
+  {%- endif -%}
+</div>
 
 {% schema %}
 {
@@ -66,7 +88,24 @@
       "type": "checkbox",
       "id": "show_count",
       "label": "t:settings.show_stock_count",
-      "default": false
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_bar",
+      "label": "t:settings.show_stock_bar",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "bar_max",
+      "label": "t:settings.stock_bar_max",
+      "info": "t:settings.stock_bar_max_info",
+      "min": 10,
+      "max": 200,
+      "step": 10,
+      "default": 50,
+      "visible_if": "{{ block.settings.show_bar }}"
     },
     {
       "type": "header",

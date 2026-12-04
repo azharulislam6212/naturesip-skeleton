@@ -3890,8 +3890,7 @@
             "variant_picker": {
               "type": "_product-variant-picker",
               "settings": {
-                "picker_style": "image",
-                "show_swatches": true,
+                "swatch_style": "image",
                 "padding_device": "desktop",
                 "padding_top": 0,
                 "padding_bottom": 0,
@@ -3910,7 +3909,6 @@
                 "show_quantity": true,
                 "show_dynamic_checkout": false,
                 "show_gift_card_recipient": true,
-                "show_pickup": true,
                 "one_time_badge": "Most popular",
                 "subscription_badge": "Recommended",
                 "button_icon": "bag",

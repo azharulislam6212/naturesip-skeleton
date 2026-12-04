@@ -282,8 +282,16 @@
     color: var(--color-highlight);
   }
 
-  .rte > * + * {
+  .rte :is(p, div, ul, ol, blockquote, table, figure, img, h1, h2, h3, h4, h5, h6) + :is(p, div, ul, ol, blockquote, table, figure, img) {
     margin-block-start: 1em;
+  }
+
+  .rte * + :is(h1, h2, h3, h4, h5, h6) {
+    margin-block-start: 1.25em;
+  }
+
+  .rte :is(h1, h2, h3, h4, h5, h6) + * {
+    margin-block-start: 0.5em;
   }
 
   .rte :is(ul, ol) {
@@ -1164,19 +1172,19 @@
     cursor: not-allowed;
   }
 
-  .button[aria-busy='true'] .button__label {
-    opacity: 0.4;
+  .button[aria-busy='true'] :is(.button__label, .button__icon) {
+    opacity: 0;
   }
 
   .button[aria-busy='true']::after {
     content: '';
     position: absolute;
-    width: 1.125rem;
-    height: 1.125rem;
+    width: 1.25rem;
+    height: 1.25rem;
     border: 2px solid currentColor;
     border-inline-end-color: transparent;
     border-radius: 50%;
-    animation: spin 700ms linear infinite;
+    animation: button-spin 700ms linear infinite;
   }
 
   .link {
@@ -2094,7 +2102,10 @@
 @keyframes shimmer { to { background-position: -200% 0; } }
 @keyframes fade-in { from { opacity: 0; } }
 @keyframes fade-out { to { opacity: 0; } }
-@keyframes spin { to { rotate: 360deg; } }
+@keyframes button-spin {
+  from { transform: skewX(var(--button-skew, 0deg)) rotate(0deg); }
+  to { transform: skewX(var(--button-skew, 0deg)) rotate(360deg); }
+}
 @keyframes drawer-in { from { transform: translateX(100%); } }
 @keyframes drawer-out { to { transform: translateX(100%); } }
 @keyframes drawer-in-start { from { transform: translateX(-100%); } }

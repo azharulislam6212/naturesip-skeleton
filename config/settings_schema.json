@@ -2032,6 +2032,13 @@
         "default": "Color,Colour,Couleur,Farbe"
       },
       {
+        "type": "text",
+        "id": "size_option_name",
+        "label": "t:settings_schema.swatches.size_option_name",
+        "info": "t:settings_schema.swatches.size_option_name_info",
+        "default": "Size,Taille,Größe,Talla,Taglia"
+      },
+      {
         "type": "select",
         "id": "swatches_type",
         "label": "t:settings_schema.swatches.type",

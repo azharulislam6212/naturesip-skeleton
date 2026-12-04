@@ -1,3 +1,4 @@
+{{ 'component-hatched-waves.css' | asset_url | stylesheet_tag }}
 {{ 'section-main-product.css' | asset_url | stylesheet_tag }}
 
 {%- liquid
@@ -16,6 +17,9 @@
   data-section-id="{{ section.id }}"
 >
   {% render 'background', settings: s %}
+  {%- if s.show_waves -%}
+    {% render 'hatched-waves', id: section.id, position: s.wave_position, opacity: s.wave_opacity, speed: s.wave_speed %}
+  {%- endif -%}
 
   <div class="product product--{{ s.layout_size }} product--media-{{ s.media_position }}">
     {% content_for 'block', type: '_product-media', id: 'media' %}
@@ -154,6 +158,57 @@
       "unit": "%",
       "default": 100,
       "visible_if": "{{ section.settings.background_image != blank }}"
+    },
+    {
+      "type": "color_background",
+      "id": "background_gradient",
+      "label": "t:settings.background_gradient",
+      "info": "t:settings.background_gradient_info",
+      "default": "linear-gradient(180deg, rgba(255, 244, 240, 0) 0%, rgba(255, 229, 220, 1) 20%, rgba(255, 250, 240, 1) 80%, rgba(255, 244, 240, 0) 100%)"
+    },
+    {
+      "type": "header",
+      "content": "t:headers.waves"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_waves",
+      "label": "t:settings.show_waves",
+      "default": true
+    },
+    {
+      "visible_if": "{{ section.settings.show_waves }}",
+      "type": "range",
+      "id": "wave_position",
+      "label": "t:settings.wave_position",
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "unit": "%",
+      "default": 34
+    },
+    {
+      "visible_if": "{{ section.settings.show_waves }}",
+      "type": "range",
+      "id": "wave_opacity",
+      "label": "t:settings.wave_opacity",
+      "min": 4,
+      "max": 40,
+      "step": 1,
+      "unit": "%",
+      "default": 10
+    },
+    {
+      "visible_if": "{{ section.settings.show_waves }}",
+      "type": "range",
+      "id": "wave_speed",
+      "label": "t:settings.wave_speed",
+      "info": "t:settings.wave_speed_info",
+      "min": 5,
+      "max": 120,
+      "step": 5,
+      "unit": "s",
+      "default": 20
     },
     {
       "type": "header",

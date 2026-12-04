@@ -49,4 +49,93 @@
   .accordion__content {
     padding-block-start: 0.375rem;
   }
+
+  .accordion-block {
+    --faq-border: linear-gradient(180deg, #fac67a, #fe8a80);
+    --faq-shadow: #fac67a;
+    --faq-active: #010507;
+    --faq-divider: #fac67a;
+    --faq-icon: #640d5f;
+    --faq-pad: 1.25rem;
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .accordion-block .accordion {
+    border: 1px solid transparent;
+    border-radius: 1.25rem;
+    background:
+      linear-gradient(#fff, #fff) padding-box,
+      var(--faq-border) border-box;
+    box-shadow: 2px 2px 0 var(--faq-shadow);
+    color: var(--faq-active);
+    transition: box-shadow var(--duration-base) var(--ease-out);
+  }
+
+  .accordion-block .accordion[open] {
+    background:
+      linear-gradient(#fff, #fff) padding-box,
+      linear-gradient(var(--faq-active), var(--faq-active)) border-box;
+    box-shadow: 2px 2px 0 var(--faq-active);
+  }
+
+  .accordion-block .accordion__summary {
+    min-height: 0;
+    padding: var(--faq-pad);
+    font-family: var(--font-body--family);
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.45;
+    transition: padding var(--duration-base) var(--ease-out);
+  }
+
+  .accordion-block .accordion[open] .accordion__summary {
+    padding-block-end: 0.8125rem;
+  }
+
+  .accordion-block .accordion__title {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+  }
+
+  .accordion-block .accordion::details-content {
+    margin-inline: 0;
+    padding-inline: var(--faq-pad);
+  }
+
+  .accordion-block .accordion__content {
+    padding-block: 1.5rem 2rem;
+    border-block-start: 1px solid var(--faq-divider);
+    font-weight: 500;
+    line-height: 1.6;
+  }
+
+  .accordion__toggle {
+    flex: none;
+    width: 1.5rem;
+    height: 1.5rem;
+    color: var(--faq-icon);
+  }
+
+  .accordion__toggle-bar {
+    transform-origin: center;
+    transition: scale var(--duration-base) var(--ease-out);
+  }
+
+  .accordion[open] .accordion__toggle-bar {
+    scale: 1 0;
+  }
+
+  @media (min-width: 750px) {
+    .accordion-block {
+      --faq-pad: 1.75rem;
+      gap: 2rem;
+    }
+
+    .accordion-block .accordion__summary {
+      padding-block: 2.0625rem;
+      font-size: 1.125rem;
+    }
+  }
 }

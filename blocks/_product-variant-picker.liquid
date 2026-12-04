@@ -6,7 +6,15 @@
 {% enddoc %}
 
 <div class="product-variants spacing-style" style="{%- render 'spacing-style', settings: block.settings -%}" data-variant-update="picker-{{ block.id }}" {{ block.shopify_attributes }}>
-  {% render 'variant-picker', product: closest.product, section_id: section.id, style: block.settings.picker_style, show_swatches: block.settings.show_swatches %}
+  {% render 'variant-picker',
+    product: closest.product,
+    section_id: section.id,
+    color_style: block.settings.swatch_style,
+    size_style: block.settings.size_style,
+    other_style: block.settings.other_style,
+    alignment: block.settings.alignment,
+    show_selected: block.settings.show_selected
+  %}
 </div>
 
 {% schema %}
@@ -15,29 +23,85 @@
   "tag": null,
   "settings": [
     {
+      "type": "paragraph",
+      "content": "t:settings.variant_picker_info"
+    },
+    {
       "type": "select",
-      "id": "picker_style",
-      "label": "t:settings.picker_style",
+      "id": "size_style",
+      "label": "t:settings.size_options",
       "options": [
+        {
+          "value": "dropdown",
+          "label": "t:options.picker_style.dropdowns"
+        },
         {
           "value": "buttons",
           "label": "t:options.picker_style.buttons"
+        }
+      ],
+      "default": "buttons"
+    },
+    {
+      "type": "select",
+      "id": "other_style",
+      "label": "t:settings.other_options",
+      "options": [
+        {
+          "value": "dropdown",
+          "label": "t:options.picker_style.dropdowns"
+        },
+        {
+          "value": "buttons",
+          "label": "t:options.picker_style.buttons"
+        }
+      ],
+      "default": "buttons"
+    },
+    {
+      "type": "select",
+      "id": "swatch_style",
+      "label": "t:settings.swatches_type",
+      "options": [
+        {
+          "value": "swatch",
+          "label": "t:options.picker_style.swatch"
         },
         {
           "value": "image",
           "label": "t:options.picker_style.image"
         },
         {
+          "value": "buttons",
+          "label": "t:options.picker_style.buttons"
+        },
+        {
           "value": "dropdown",
-          "label": "t:options.picker_style.dropdown"
+          "label": "t:options.picker_style.dropdowns"
         }
       ],
-      "default": "buttons"
+      "default": "image"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "t:settings.alignment",
+      "options": [
+        {
+          "value": "start",
+          "label": "t:options.alignment.flex_start"
+        },
+        {
+          "value": "center",
+          "label": "t:options.alignment.center"
+        }
+      ],
+      "default": "start"
     },
     {
       "type": "checkbox",
-      "id": "show_swatches",
-      "label": "t:settings.show_swatches",
+      "id": "show_selected",
+      "label": "t:settings.show_selected_value",
       "default": true
     },
     {

@@ -573,6 +573,15 @@
           "label": "Show progress"
         }
       }
+    },
+    "product_pickup_availability": {
+      "name": "Pickup availability"
+    },
+    "product_additional_products": {
+      "name": "Additional products"
+    },
+    "product_siblings": {
+      "name": "Product siblings"
     }
   },
   "categories": {
@@ -678,7 +687,8 @@
     "card": "Card",
     "table": "Table",
     "frame": "Frame",
-    "size": "Size"
+    "size": "Size",
+    "carousel": "Carousel"
   },
   "options": {
     "alignment": {
@@ -851,7 +861,11 @@
       "sparkle": "Sparkle",
       "star": "Star",
       "sun": "Sun",
-      "truck": "Truck"
+      "truck": "Truck",
+      "bottles": "Bottles",
+      "sprout": "Sprout",
+      "gut": "Gut",
+      "drinks": "Drinks"
     },
     "image_animation": {
       "fade": "Fade",
@@ -908,7 +922,9 @@
     "picker_style": {
       "buttons": "Buttons",
       "dropdown": "Dropdown",
-      "image": "Variant images"
+      "image": "Variant image",
+      "swatch": "Swatch",
+      "dropdowns": "Dropdowns"
     },
     "quick_action": {
       "add": "Add to cart",
@@ -1676,6 +1692,9 @@
     "show_search": "Show search",
     "show_social": "Show social",
     "show_stock_count": "Show stock count",
+    "show_stock_bar": "Show stock bar",
+    "stock_bar_max": "Full bar at",
+    "stock_bar_max_info": "Stock quantity that fills the bar completely.",
     "show_swatches": "Show swatches",
     "show_tax_note": "Show tax note",
     "size": "Size",
@@ -1763,6 +1782,15 @@
     "thumb_radius": "Thumbnail radius",
     "thumb_size": "Thumbnail size",
     "thumbs_position": "Thumbnails position",
+    "anchor_id": "Section ID",
+    "anchor_id_info": "Lets links jump to this section, for example reviews.",
+    "collapse_description": "Collapse long description",
+    "visible_lines": "Visible lines",
+    "show_empty_rating": "Show stars without reviews",
+    "scroll_target": "Scroll to section ID",
+    "scroll_target_info": "Clicking the rating scrolls to the element with this ID. Use reviews with a custom section, or your review app's ID such as judgeme_product_reviews.",
+    "filter_variant_media": "Show selected variant's media only",
+    "filter_variant_media_info": "Media is grouped from each variant's image up to the next one. Media before the first variant image always shows.",
     "cart_free_shipping_info": "Set the free shipping amount in Theme settings > Cart. The bar stays hidden until it is set.",
     "cart_gift_wrap_info": "Choose the gift wrap product in Theme settings > Cart. Nothing shows until it is chosen.",
     "image_size": "Image size",
@@ -1858,7 +1886,21 @@
     "video_source": "Source",
     "video_autoplay": "Video autoplay",
     "video_autoplay_info": "Videos will be muted by default",
-    "video_looping": "Video looping"
+    "video_looping": "Video looping",
+    "variant_picker_info": "Color and size options are recognized by the option names set in Theme settings → Swatches.",
+    "size_options": "Size options",
+    "other_options": "Other options",
+    "swatches_type": "Swatches type",
+    "show_selected_value": "Show selected value",
+    "pickup_info": "Auto connects to your pickup locations. Shown when the variant can be picked up.",
+    "enable_back_in_stock": "Back in stock popup",
+    "enable_back_in_stock_info": "Shows a \"Notify me\" button on sold out variants. Requests reach you as contact form emails.",
+    "max_products": "Maximum products",
+    "per_view_desktop": "Products per view on desktop",
+    "per_view_mobile": "Products per view on mobile",
+    "siblings_info": "Links products sold as separate colorways. Fill the theme.sibling_products (product list) or theme.siblings (collection) metafield; theme.sibling_color names each colorway.",
+    "siblings_label_info": "Leave empty to use \"Color\".",
+    "card_style": "Card style"
   },
   "settings_schema": {
     "animations": {
@@ -2244,7 +2286,9 @@
         "swatches": "Swatches",
         "text": "Count (e.g. 4 colors)"
       },
-      "limit": "Swatches before \"+ more\""
+      "limit": "Swatches before \"+ more\"",
+      "size_option_name": "Size options",
+      "size_option_name_info": "Option names that use the variant picker's \"Size options\" style, separated by commas."
     },
     "icons": {
       "name": "Icons",

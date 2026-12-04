@@ -1,0 +1,36 @@
+{% doc %}
+  Animated hatched wave band drawn across a section background. Pair with
+  assets/component-hatched-waves.css. Decorative only.
+
+  @param {string} id - Unique id for the gradient (e.g. section.id).
+  @param {number} [position] - Distance from the top, in percent. Default: 29.
+  @param {number} [opacity] - Opacity, 0–100. Default: 10.
+  @param {number} [speed] - Loop duration in seconds. Default: 20.
+
+  @example
+  {% render 'hatched-waves', id: section.id, position: s.wave_position, opacity: s.wave_opacity, speed: s.wave_speed %}
+{% enddoc %}
+
+{%- liquid
+  assign gradient_id = 'HatchedWave-' | append: id
+  assign wave_path = 'M-184.128 149.699L-63.7612 111.94C12.2581 88.0933 95.0112 100.36 160.844 145.234C226.676 190.108 309.429 202.375 385.449 178.528C461.468 154.681 544.221 166.948 610.054 211.822C675.886 256.696 758.639 268.963 834.659 245.116C910.678 221.269 993.431 233.536 1059.26 278.41C1125.1 323.284 1207.85 335.551 1283.87 311.704C1359.89 287.857 1442.64 300.124 1508.47 344.998L1612.71 416.05'
+-%}
+
+<div
+  class="hatched-waves full-width"
+  style="--wave-top: {{ position | default: 29 }}%; --wave-opacity: {{ opacity | default: 10 | divided_by: 100.0 }}; --wave-duration: {{ speed | default: 20 }}s;"
+  aria-hidden="true"
+>
+  <svg class="hatched-waves__art" viewBox="0 0 1440 530" preserveAspectRatio="none" focusable="false">
+    <defs>
+      <linearGradient id="{{ gradient_id }}" x1="730.421" y1="174.064" x2="714.292" y2="282.875" gradientUnits="userSpaceOnUse">
+        <stop style="stop-color: var(--wave-start, #fac67a)"/>
+        <stop offset="1" style="stop-color: var(--wave-end, #fe8a80)"/>
+      </linearGradient>
+    </defs>
+    <g class="hatched-waves__motion" fill="none" stroke="url(#{{ gradient_id }})" stroke-width="200">
+      <path class="hatched-waves__band" d="{{ wave_path }}"/>
+      <path class="hatched-waves__hatch" d="{{ wave_path }}" transform="translate(-4.547 30.665)"/>
+    </g>
+  </svg>
+</div>

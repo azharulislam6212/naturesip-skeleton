@@ -1,0 +1,203 @@
+{% doc %}
+  Additional products: the product's complementary products (Search &
+  Discovery app) in a small carousel. Loaded after the page through the
+  product recommendations API; hidden when the product has none.
+
+  @example
+  {% content_for 'block', type: '_product-additional-products', id: 'additional-products' %}
+{% enddoc %}
+
+{%- liquid
+  assign product = closest.product
+  assign s = block.settings
+  assign per_view_mobile = s.per_view_mobile | default: 1.5
+  assign mobile_gaps = per_view_mobile | minus: 1
+-%}
+
+<div
+  class="complementary spacing-style"
+  style="
+    {%- render 'spacing-style', settings: s -%}
+    --grid-gap: var(--space-sm);
+    --columns-desktop: {{ s.per_view_desktop }};
+    --columns-tablet: {{ s.per_view_desktop }};
+    --slide-width-mobile: calc((100% - var(--grid-gap) * {{ mobile_gaps }}) / {{ per_view_mobile }});
+  "
+  data-recommendations-wrapper
+  {{ block.shopify_attributes }}
+>
+  <product-recommendations
+    id="Complementary-{{ block.id }}"
+    data-url="{{ routes.product_recommendations_url }}?product_id={{ product.id }}&limit={{ s.max_products }}&intent=complementary&section_id={{ section.id }}"
+  >
+    {%- if recommendations.performed? and recommendations.products_count > 0 -%}
+      <slider-component class="complementary__slider" data-has-products>
+        <div class="complementary__head">
+          <h2 class="complementary__heading">{{ 'products.complementary.heading' | t }}</h2>
+          {%- if recommendations.products_count > 1 -%}
+            <div class="complementary__arrows">
+              <button class="complementary__arrow" type="button" ref="previous" disabled>
+                {%- render 'icon', name: 'chevron-left' -%}
+                <span class="visually-hidden">{{ 'accessibility.previous' | t }}</span>
+              </button>
+              <button class="complementary__arrow" type="button" ref="next">
+                {%- render 'icon', name: 'chevron-right' -%}
+                <span class="visually-hidden">{{ 'accessibility.next' | t }}</span>
+              </button>
+            </div>
+          {%- endif -%}
+        </div>
+
+        <div class="slider__viewport">
+          <ul class="slider__track" ref="track" role="list">
+            {%- for item in recommendations.products -%}
+              {%- assign item_variant = item.selected_or_first_available_variant -%}
+              <li class="slider__slide">
+                <div class="complementary-card">
+                  <a class="complementary-card__media" href="{{ item.url }}" tabindex="-1" aria-hidden="true">
+                    {%- if item.featured_media != blank -%}
+                      {{ item.featured_media | image_url: width: 480 | image_tag: loading: 'lazy', alt: '', sizes: '(min-width: 990px) 14vw, 40vw', widths: '240, 360, 480' }}
+                    {%- else -%}
+                      {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                    {%- endif -%}
+                  </a>
+                  <a class="complementary-card__title" href="{{ item.url }}">{{ item.title | escape }}</a>
+                  <div class="complementary-card__footer">
+                    {% render 'price', product: item, variant: item_variant %}
+                    {%- if item.has_only_default_variant and item.available -%}
+                      {%- assign item_form_id = 'Complementary-' | append: block.id | append: '-' | append: item.id -%}
+                      <product-form class="complementary-card__form" data-section-id="complementary-{{ block.id }}">
+                        {%- form 'product', item, id: item_form_id, novalidate: 'novalidate' -%}
+                          <input type="hidden" name="id" value="{{ item_variant.id }}">
+                          <button class="complementary-card__add" type="submit" aria-label="{{ 'products.product.add_to_cart' | t }}: {{ item.title | escape }}">
+                            {%- render 'icon', name: 'plus' -%}
+                          </button>
+                        {%- endform -%}
+                      </product-form>
+                    {%- else -%}
+                      <a class="complementary-card__add" href="{{ item.url }}" aria-label="{{ 'products.product.choose_options' | t }}: {{ item.title | escape }}">
+                        {%- render 'icon', name: 'arrow' -%}
+                      </a>
+                    {%- endif -%}
+                  </div>
+                </div>
+              </li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      </slider-component>
+    {%- elsif request.design_mode and recommendations.performed? -%}
+      <p class="complementary__note">{{ 'products.complementary.editor_note' | t }}</p>
+    {%- endif -%}
+  </product-recommendations>
+</div>
+
+{% schema %}
+{
+  "name": "t:blocks.product_additional_products.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:headers.carousel"
+    },
+    {
+      "type": "range",
+      "id": "max_products",
+      "label": "t:settings.max_products",
+      "min": 1,
+      "max": 10,
+      "step": 1,
+      "default": 6
+    },
+    {
+      "type": "range",
+      "id": "per_view_desktop",
+      "label": "t:settings.per_view_desktop",
+      "min": 1,
+      "max": 4,
+      "step": 0.5,
+      "default": 2.5
+    },
+    {
+      "type": "range",
+      "id": "per_view_mobile",
+      "label": "t:settings.per_view_mobile",
+      "min": 1,
+      "max": 3,
+      "step": 0.5,
+      "default": 1.5
+    },
+    {
+      "type": "header",
+      "content": "t:headers.padding"
+    },
+    {
+      "type": "select",
+      "id": "padding_device",
+      "label": "t:settings.device",
+      "options": [
+        {
+          "value": "desktop",
+          "label": "t:options.device.desktop"
+        },
+        {
+          "value": "mobile",
+          "label": "t:options.device.mobile"
+        }
+      ],
+      "default": "desktop"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:settings.padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 0,
+      "visible_if": "{{ block.settings.padding_device == 'desktop' }}"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:settings.padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 0,
+      "visible_if": "{{ block.settings.padding_device == 'desktop' }}"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "t:settings.padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 0,
+      "visible_if": "{{ block.settings.padding_device == 'mobile' }}"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "t:settings.padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 0,
+      "visible_if": "{{ block.settings.padding_device == 'mobile' }}"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.product_additional_products.name",
+      "category": "t:categories.blocks.product"
+    }
+  ]
+}
+{% endschema %}

@@ -52,16 +52,18 @@
           "type": "_product-media",
           "static": true,
           "settings": {
-            "sticky": true
+            "sticky": true,
+            "corner_radius": 32
           },
           "blocks": {
             "feature_1": {
               "type": "icon-text",
               "settings": {
-                "icon": "leaf",
+                "icon": "bottles",
                 "frame": "none",
-                "title": "100% natural",
+                "title": "100% zesty flavor",
                 "title_size": "subheading",
+                "text": "",
                 "layout": "vertical",
                 "alignment": "center"
               }
@@ -69,10 +71,11 @@
             "feature_2": {
               "type": "icon-text",
               "settings": {
-                "icon": "bolt",
+                "icon": "sprout",
                 "frame": "none",
-                "title": "Clean energy",
+                "title": "Natural energy",
                 "title_size": "subheading",
+                "text": "",
                 "layout": "vertical",
                 "alignment": "center"
               }
@@ -80,10 +83,11 @@
             "feature_3": {
               "type": "icon-text",
               "settings": {
-                "icon": "drop",
+                "icon": "gut",
                 "frame": "none",
-                "title": "No added sugar",
+                "title": "Gut your health",
                 "title_size": "subheading",
+                "text": "",
                 "layout": "vertical",
                 "alignment": "center"
               }
@@ -91,10 +95,11 @@
             "feature_4": {
               "type": "icon-text",
               "settings": {
-                "icon": "sparkle",
+                "icon": "drinks",
                 "frame": "none",
-                "title": "Refreshing",
+                "title": "Refreshing drink",
                 "title_size": "subheading",
+                "text": "",
                 "layout": "vertical",
                 "alignment": "center"
               }
@@ -131,15 +136,25 @@
                 "show_tax_note": false
               }
             },
+            "sku": {
+              "type": "_product-sku",
+              "settings": {}
+            },
+            "inventory": {
+              "type": "_product-inventory",
+              "settings": {}
+            },
             "description": {
               "type": "_product-description",
-              "settings": {}
+              "settings": {
+                "collapse": true,
+                "collapse_lines": 4
+              }
             },
             "variant_picker": {
               "type": "_product-variant-picker",
               "settings": {
-                "picker_style": "image",
-                "show_swatches": true
+                "swatch_style": "image"
               }
             },
             "buy_buttons": {
@@ -163,17 +178,37 @@
                   "settings": {
                     "heading": "Ingredients",
                     "icon": "leaf",
-                    "content": "<p>Use this row for ingredients, materials or specifications.</p>",
                     "open": true
-                  }
+                  },
+                  "blocks": {
+                    "text": {
+                      "type": "text",
+                      "settings": {
+                        "text": "<p>Use this row for ingredients, materials or specifications.</p>"
+                      }
+                    }
+                  },
+                  "block_order": [
+                    "text"
+                  ]
                 },
                 "row_2": {
                   "type": "_accordion-row",
                   "settings": {
                     "heading": "Shipping & returns",
-                    "icon": "truck",
-                    "content": "<p>Share your delivery times and return policy.</p>"
-                  }
+                    "icon": "truck"
+                  },
+                  "blocks": {
+                    "text": {
+                      "type": "text",
+                      "settings": {
+                        "text": "<p>Share your delivery times and return policy.</p>"
+                      }
+                    }
+                  },
+                  "block_order": [
+                    "text"
+                  ]
                 }
               },
               "block_order": [
@@ -184,16 +219,33 @@
             "share": {
               "type": "share",
               "settings": {}
+            },
+            "siblings": {
+              "type": "_product-siblings",
+              "settings": {}
+            },
+            "pickup": {
+              "type": "_product-pickup-availability",
+              "settings": {}
+            },
+            "additional_products": {
+              "type": "_product-additional-products",
+              "settings": {}
             }
           },
           "block_order": [
             "title",
             "rating",
             "price",
+            "sku",
+            "inventory",
             "description",
             "variant_picker",
+            "siblings",
             "buy_buttons",
+            "pickup",
             "payment_icons",
+            "additional_products",
             "highlights",
             "share"
           ]

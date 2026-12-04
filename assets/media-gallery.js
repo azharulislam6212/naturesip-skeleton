@@ -3,6 +3,9 @@ import { VariantChangeEvent } from '@theme/events';
 import { openZoom, preloadZoom } from '@theme/media-zoom';
 
 const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+const DRAG_THRESHOLD = 5;
+const SWIPE_RATIO = 0.15;
+const FLICK_SPEED = 0.4;
 
 class MediaGallery extends Component {
   /** @type {IntersectionObserver | null} */
@@ -21,11 +24,15 @@ class MediaGallery extends Component {
     if (next) this.listen(next, 'click', () => this.#step(1));
 
     this.#setUpZoom();
+    this.#setUpDrag(track, true);
+    const list = thumbnails[0]?.closest('ul');
+    if (list) this.#setUpDrag(list, false);
 
     this.listen(document, VariantChangeEvent.eventName, (event) => {
       const { variant, sectionId } = event.detail;
       if (sectionId !== this.dataset.sectionId || !variant?.featured_media) return;
       const mediaId = String(variant.featured_media.id);
+      if (this.hasAttribute('data-filter')) this.#filter(mediaId);
       if (this.#isGrid()) this.#markFeatured(mediaId);
       this.select(mediaId);
     });
@@ -44,6 +51,7 @@ class MediaGallery extends Component {
       this.#markCurrent(/** @type {HTMLElement | undefined} */ (track.children[0])?.dataset.mediaId);
     }
 
+    if (this.hasAttribute('data-filter')) this.#updateTotal();
     if (this.querySelector('model-viewer')) this.#loadModelViewer();
   }
 
@@ -53,7 +61,7 @@ class MediaGallery extends Component {
 
   /** @returns {HTMLElement[]} */
   get slides() {
-    return /** @type {HTMLElement[]} */ ([...this.refs.track.children]);
+    return /** @type {HTMLElement[]} */ ([...this.refs.track.children]).filter((slide) => !slide.hidden);
   }
 
   /**
@@ -81,6 +89,21 @@ class MediaGallery extends Component {
     const index = slides.findIndex((slide) => slide.dataset.mediaId === this.#currentId);
     const target = slides[Math.min(Math.max(index + direction, 0), slides.length - 1)];
     if (target) this.select(target.dataset.mediaId);
+  }
+
+  /** @param {string} mediaId */
+  #filter(mediaId) {
+    const items = /** @type {HTMLElement[]} */ ([...this.querySelectorAll('[data-group]')]);
+    const group = items.find((item) => item.dataset.mediaId === mediaId)?.dataset.group;
+    if (group === undefined) return;
+    for (const item of items) item.hidden = item.dataset.group !== '' && item.dataset.group !== group;
+    this.#currentId = '';
+    this.#updateTotal();
+  }
+
+  #updateTotal() {
+    const { total } = this.refs;
+    if (total) total.textContent = String(this.slides.length);
   }
 
   #isGrid() {
@@ -150,7 +173,7 @@ class MediaGallery extends Component {
     if (mode !== 'hover') return;
 
     this.listen(this.refs.track, 'pointermove', (event) => {
-      if (!finePointer.matches || event.pointerType !== 'mouse') return;
+      if (!finePointer.matches || event.pointerType !== 'mouse' || this.hasAttribute('data-dragging')) return;
       const link = /** @type {HTMLElement | null} */ (/** @type {Element} */ (event.target).closest('[data-zoom-item]'));
       if (!link) return;
       const box = link.getBoundingClientRect();
@@ -162,6 +185,82 @@ class MediaGallery extends Component {
       const link = /** @type {Element} */ (event.target).closest('[data-zoom-item]');
       const into = /** @type {Node | null} */ (event.relatedTarget);
       if (link && !(into && link.contains(into))) link.removeAttribute('data-magnified');
+    });
+  }
+
+  /**
+   * Mouse drag for a native scroller; touch keeps native swiping.
+   * @param {HTMLElement} scroller
+   * @param {boolean} paged - Snap to the next slide on release instead of gliding.
+   */
+  #setUpDrag(scroller, paged) {
+    let dragged = false;
+    let snapTimer = 0;
+
+    this.listen(scroller, 'dragstart', (event) => event.preventDefault());
+    this.listen(scroller, 'click', (event) => {
+      if (!dragged) return;
+      event.preventDefault();
+      event.stopPropagation();
+    }, { capture: true });
+
+    this.listen(scroller, 'pointerdown', (/** @type {PointerEvent} */ event) => {
+      if (event.pointerType !== 'mouse' || event.button !== 0) return;
+      if (scroller.scrollWidth <= scroller.clientWidth + 1) return;
+
+      const startX = event.clientX;
+      const startScroll = scroller.scrollLeft;
+      const startIndex = this.slides.findIndex((slide) => slide.dataset.mediaId === this.#currentId);
+      let lastX = startX;
+      let lastTime = performance.now();
+      let speed = 0;
+      let moved = false;
+      dragged = false;
+
+      const controller = new AbortController();
+      const options = { signal: controller.signal };
+
+      window.addEventListener('pointermove', (move) => {
+        const dx = move.clientX - startX;
+        if (!moved) {
+          if (Math.abs(dx) < DRAG_THRESHOLD) return;
+          moved = true;
+          clearTimeout(snapTimer);
+          scroller.style.scrollSnapType = 'none';
+          for (const link of this.querySelectorAll('[data-magnified]')) link.removeAttribute('data-magnified');
+          scroller.style.scrollBehavior = 'auto';
+          this.toggleAttribute('data-dragging', true);
+        }
+        const now = performance.now();
+        speed = (move.clientX - lastX) / Math.max(now - lastTime, 1);
+        lastX = move.clientX;
+        lastTime = now;
+        scroller.scrollLeft = startScroll - dx;
+      }, options);
+
+      const end = () => {
+        controller.abort();
+        if (!moved) return;
+        dragged = true;
+        setTimeout(() => (dragged = false));
+        this.removeAttribute('data-dragging');
+        scroller.style.scrollBehavior = '';
+
+        if (paged) {
+          const slides = this.slides;
+          const dx = lastX - startX;
+          const flick = Math.abs(speed) > FLICK_SPEED;
+          let index = startIndex;
+          if (flick || Math.abs(dx) > scroller.clientWidth * SWIPE_RATIO) index -= Math.sign(dx);
+          const target = slides[Math.min(Math.max(index, 0), slides.length - 1)];
+          if (target) this.select(target.dataset.mediaId);
+        } else {
+          scroller.scrollBy({ left: -speed * 250, behavior: 'smooth' });
+        }
+        snapTimer = setTimeout(() => (scroller.style.scrollSnapType = ''), 600);
+      };
+      window.addEventListener('pointerup', end, options);
+      window.addEventListener('pointercancel', end, options);
     });
   }
 

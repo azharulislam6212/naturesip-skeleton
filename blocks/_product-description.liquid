@@ -5,15 +5,57 @@
   {% content_for 'block', type: '_product-description', id: 'description' %}
 {% enddoc %}
 
-<div class="product-description rte spacing-style" style="{%- render 'spacing-style', settings: block.settings -%}" {{ block.shopify_attributes }}>
-  {{ closest.product.description }}
-</div>
+{%- liquid
+  assign s = block.settings
+  assign description = closest.product.description
+  assign collapsible = false
+  if s.collapse
+    assign word_limit = s.collapse_lines | times: 12
+    assign word_count = description | strip_html | strip | split: ' ' | size
+    if word_count > word_limit
+      assign collapsible = true
+    endif
+  endif
+-%}
+
+{%- if description != blank -%}
+  <div class="product-description spacing-style{% if collapsible %} read-more{% else %} rte{% endif %}" style="{%- render 'spacing-style', settings: s -%}" {{ block.shopify_attributes }}>
+    {%- if collapsible -%}
+      <input type="checkbox" class="read-more__state visually-hidden" id="ReadMore-{{ block.id }}">
+      <div class="read-more__content rte" style="--read-more-lines: {{ s.collapse_lines }};">
+        {{- description -}}
+      </div>
+      <label class="read-more__toggle" for="ReadMore-{{ block.id }}">
+        <span class="read-more__label read-more__label--more">{{ 'general.read_more' | t }}</span>
+        <span class="read-more__label read-more__label--less">{{ 'general.read_less' | t }}</span>
+      </label>
+    {%- else -%}
+      {{ description }}
+    {%- endif -%}
+  </div>
+{%- endif -%}
 
 {% schema %}
 {
   "name": "t:blocks.product_description.name",
   "tag": null,
   "settings": [
+    {
+      "type": "checkbox",
+      "id": "collapse",
+      "label": "t:settings.collapse_description",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "collapse_lines",
+      "label": "t:settings.visible_lines",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 4,
+      "visible_if": "{{ block.settings.collapse }}"
+    },
     {
       "type": "header",
       "content": "t:headers.padding"

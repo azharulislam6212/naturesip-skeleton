@@ -13,25 +13,36 @@ class QuickViewDialog extends DialogComponent {
     this.listen(document, CartUpdateEvent.eventName, (event) => {
       if (event.detail.source === 'quick-add') this.close();
     });
+    this.listen(this, 'click', (event) => {
+      const link = /** @type {Element} */ (event.target).closest('a[data-sibling-link]');
+      if (!(link instanceof HTMLAnchorElement) || link.hasAttribute('aria-current')) return;
+      event.preventDefault();
+      this.#load(link.href);
+    });
   }
 
   /**
    * @param {string} productUrl
    * @param {HTMLElement} opener
    */
-  async show(productUrl, opener) {
+  show(productUrl, opener) {
+    this.refs.content.replaceChildren();
+    this.open(opener);
+    this.#load(productUrl);
+  }
+
+  /** @param {string} productUrl */
+  async #load(productUrl) {
     const content = this.refs.content;
     this.#request?.abort();
     this.#request = new AbortController();
 
-    content.replaceChildren();
     content.setAttribute('aria-busy', 'true');
-    this.open(opener);
     try {
       const html = await fetchSection('quick-view', productUrl, { signal: this.#request.signal });
       const doc = new DOMParser().parseFromString(html, 'text/html');
       const view = doc.querySelector('[data-quick-view-content]');
-      if (view) content.replaceChildren(document.importNode(view, true));
+      content.replaceChildren(...(view ? [document.importNode(view, true)] : []));
       this.dispatchEvent(new ContentUpdateEvent({ root: content }));
       content.querySelector('h2, [tabindex="-1"]')?.focus();
     } catch (error) {

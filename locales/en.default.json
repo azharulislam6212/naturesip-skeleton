@@ -243,10 +243,14 @@
     "inventory": {
       "backorder": "Available on backorder",
       "in_stock": "In stock",
+      "in_stock_count": {
+        "one": "In stock, {{ count }} item left",
+        "other": "In stock, {{ count }} items left"
+      },
       "low_stock": "Low stock",
       "low_stock_count": {
-        "one": "Only {{ count }} left",
-        "other": "Only {{ count }} left"
+        "one": "Hurry, only {{ count }} item left",
+        "other": "Hurry, only {{ count }} items left"
       },
       "out_of_stock": "Out of stock"
     },
@@ -260,7 +264,8 @@
       "available_at_html": "Pickup available at <strong>{{ location }}</strong>",
       "not_available": "Pickup currently unavailable",
       "unavailable_at_html": "Pickup currently unavailable at <strong>{{ location }}</strong>",
-      "view_locations": "Check availability at other stores"
+      "view_locations": "Check availability at other stores",
+      "view_store_info": "View store information"
     },
     "price": {
       "compare_price": "Regular price",
@@ -302,9 +307,14 @@
     "quantity": {
       "decrease": "Decrease quantity for {{ product }}",
       "increase": "Increase quantity for {{ product }}",
-      "label": "Quantity"
+      "label": "Quantity",
+      "min_of": "Minimum of {{ quantity }}",
+      "max_of": "Maximum of {{ quantity }}",
+      "multiples_of": "Increments of {{ quantity }}",
+      "in_cart": "{{ quantity }} in cart"
     },
     "rating": {
+      "none": "No reviews yet",
       "count": {
         "one": "{{ count }} review",
         "other": "{{ count }} reviews"
@@ -316,6 +326,36 @@
     },
     "payment_icons": {
       "heading": "Accepted payment methods"
+    },
+    "preorder": {
+      "button": "Pre-order",
+      "property_name": "Pre-order",
+      "property_value": "Yes",
+      "note": "Pre-order now. It ships as soon as it is back in stock."
+    },
+    "back_in_stock": {
+      "button": "Notify me when available",
+      "title": "Get notified",
+      "text": "Leave your email and we will let you know as soon as this item is back in stock.",
+      "email_label": "Email address",
+      "submit": "Notify me",
+      "success": "Thanks! We will email you when it is back.",
+      "email_required": "Enter your email address.",
+      "email_invalid": "Enter a valid email address.",
+      "subject": "Back in stock request: {{ product }}",
+      "product_label": "Product",
+      "variant_label": "Variant",
+      "link_label": "Link",
+      "body": "Please let me know when {{ product }} ({{ variant }}) is back in stock.",
+      "hint": "Get an email the moment it is back in stock.",
+      "privacy": "We only use your email for this request."
+    },
+    "complementary": {
+      "heading": "Pairs well with",
+      "editor_note": "No complementary products yet. Add them in the Search & Discovery app."
+    },
+    "siblings": {
+      "label": "Color"
     }
   },
   "search": {

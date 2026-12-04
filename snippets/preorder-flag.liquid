@@ -1,0 +1,44 @@
+{% doc %}
+  Prints "true" when a variant sells as a pre-order: the product uses a
+  "preorder" template, has a true `theme.preorder` / `custom.preorder`
+  metafield or a "preorder" / "pre-order" tag, or the variant is out of stock
+  but set to keep selling. Read it with capture.
+
+  @param {object} product - Product object.
+  @param {object} [variant] - Variant to check. Default: the selected or first available variant.
+
+  @example
+  {%- capture is_preorder -%}{% render 'preorder-flag', product: product, variant: variant %}{%- endcapture -%}
+{% enddoc %}
+
+{%- liquid
+  assign flag = false
+  if product != blank
+    assign mf_theme = product.metafields.theme.preorder.value | append: '' | strip | downcase
+    assign mf_custom = product.metafields.custom.preorder.value | append: '' | strip | downcase
+
+    if product.template_suffix contains 'preorder'
+      assign flag = true
+    elsif mf_theme == 'true' or mf_theme == 'yes' or mf_theme == '1'
+      assign flag = true
+    elsif mf_custom == 'true' or mf_custom == 'yes' or mf_custom == '1'
+      assign flag = true
+    else
+      for tag in product.tags
+        assign tag_name = tag | downcase
+        if tag_name == 'preorder' or tag_name == 'pre-order'
+          assign flag = true
+          break
+        endif
+      endfor
+    endif
+
+    unless flag
+      assign check = variant | default: product.selected_or_first_available_variant
+      if check.inventory_management == 'shopify' and check.inventory_policy == 'continue' and check.inventory_quantity <= 0
+        assign flag = true
+      endif
+    endunless
+  endif
+-%}
+{%- if flag -%}true{%- endif -%}

@@ -1,0 +1,59 @@
+{% doc %}
+  One colourway link in snippets/product-siblings, drawn with the variant
+  picker's tile, swatch or pill markup.
+
+  @param {object} sibling - The sibling product.
+  @param {boolean} [current] - The product being shown.
+  @param {string} [style] - 'image' (default), 'swatch' or 'buttons'.
+
+  @example
+  {% render 'product-sibling-link', sibling: sibling, current: false, style: 'image' %}
+{% enddoc %}
+
+{%- liquid
+  assign color_field = sibling.metafields.theme.sibling_color
+  assign sibling_name = sibling.title
+  assign sibling_color = blank
+  if color_field != blank
+    if color_field.type contains 'color'
+      assign sibling_color = color_field.value
+    else
+      assign sibling_name = color_field.value
+    endif
+  endif
+  assign sibling_unavailable = true
+  if sibling.available
+    assign sibling_unavailable = false
+  endif
+-%}
+
+<a
+  class="option{% if sibling_unavailable %} option--unavailable{% endif %}"
+  href="{{ sibling.url }}"
+  data-sibling-link
+  {% if current %}
+    aria-current="page"
+  {% endif %}
+>
+  {%- case style -%}
+    {%- when 'swatch' -%}
+      <span class="option__pill option__pill--swatch"{% unless settings.swatch_show_tooltip %} title="{{ sibling_name | escape }}"{% endunless %}>
+        {% render 'swatch', value: sibling_name, color: sibling_color, unavailable: sibling_unavailable %}
+        <span class="visually-hidden">{{ sibling_name | escape }}</span>
+      </span>
+    {%- when 'buttons' -%}
+      <span class="option__pill">{{ sibling_name | escape }}</span>
+    {%- else -%}
+      <span class="option__tile">
+        <span class="option__media">
+          {%- if sibling.featured_media != blank -%}
+            {{- sibling.featured_media | image_url: width: 192 | image_tag: loading: 'lazy', alt: '', class: 'option__image', sizes: '64px', widths: '96, 192' -}}
+          {%- else -%}
+            {% render 'swatch', value: sibling_name, color: sibling_color %}
+          {%- endif -%}
+        </span>
+        <span class="option__label">{{ sibling_name | escape }}</span>
+      </span>
+  {%- endcase -%}
+  {%- if sibling_unavailable -%}<span class="visually-hidden">, {{ 'products.product.sold_out' | t }}</span>{%- endif -%}
+</a>

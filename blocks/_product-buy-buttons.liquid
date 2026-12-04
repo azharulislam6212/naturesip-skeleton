@@ -1,6 +1,7 @@
 {% doc %}
   Buy buttons: quantity, subscriptions (selling plans), gift card recipient
-  form, add to cart, accelerated checkout and local pickup availability.
+  form, add to cart (or pre-order), accelerated checkout and a back in stock
+  request popup for sold out variants.
 
   @example
   {% content_for 'block', type: '_product-buy-buttons', id: 'buy-buttons' %}
@@ -12,6 +13,7 @@
   assign form_id = 'ProductForm-' | append: section.id | append: '-' | append: block.id
   assign selected_plan = product.selected_selling_plan
 -%}
+{%- capture is_preorder -%}{% render 'preorder-flag', product: product, variant: variant %}{%- endcapture -%}
 
 {%- if product == blank -%}
   <div class="buy-buttons spacing-style" style="{%- render 'spacing-style', settings: block.settings -%}" {{ block.shopify_attributes }}>
@@ -28,6 +30,9 @@
   <product-form class="buy-buttons__form" data-section-id="{{ section.id }}">
     {%- form 'product', product, id: form_id, novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
       <input type="hidden" name="id" value="{{ variant.id }}" {% if variant.available == false %}disabled{% endif %}>
+      {%- if is_preorder == 'true' and variant.available -%}
+        <input type="hidden" name="properties[{{ 'products.preorder.property_name' | t | escape }}]" value="{{ 'products.preorder.property_value' | t | escape }}">
+      {%- endif -%}
 
       {%- if product.selling_plan_groups.size > 0 -%}
         <fieldset class="purchase-options">
@@ -93,13 +98,24 @@
 
       <div class="buy-buttons__row">
         {%- if block.settings.show_quantity -%}
-          {%- assign quantity_id = 'Quantity-' | append: form_id -%}
+          {%- liquid
+            assign quantity_id = 'Quantity-' | append: form_id
+            assign rule = variant.quantity_rule
+            assign in_cart = cart.items | where: 'variant_id', variant.id | map: 'quantity' | sum
+            assign max_quantity = rule.max
+            if variant.inventory_management == 'shopify' and variant.inventory_policy == 'deny'
+              assign stock_left = variant.inventory_quantity | minus: in_cart | at_least: rule.min
+              if max_quantity == nil or stock_left < max_quantity
+                assign max_quantity = stock_left
+              endif
+            endif
+          -%}
           {% render 'quantity-input',
             id: quantity_id,
-            value: variant.quantity_rule.min,
-            min: variant.quantity_rule.min,
-            max: variant.quantity_rule.max,
-            step: variant.quantity_rule.increment,
+            value: rule.min,
+            min: rule.min,
+            max: max_quantity,
+            step: rule.increment,
             label: product.title
           %}
         {%- endif -%}
@@ -107,6 +123,9 @@
         {%- liquid
           if variant.available
             assign add_label = 'products.product.add_to_cart' | t
+            if is_preorder == 'true'
+              assign add_label = 'products.preorder.button' | t
+            endif
             if product.selling_plan_groups.size > 0 and product.requires_selling_plan
               assign add_label = 'products.product.subscribe' | t
             endif
@@ -129,6 +148,22 @@
         {% render 'button', label: add_label, type: 'submit', variant: add_variant, icon: block.settings.button_icon, size: 'large', class: 'buy-buttons__add', attributes: add_attributes %}
       </div>
 
+      {%- if block.settings.show_quantity -%}
+        {%- capture quantity_rules -%}
+          {%- if rule.increment > 1 -%}<span>{{ 'products.quantity.multiples_of' | t: quantity: rule.increment }}</span>{%- endif -%}
+          {%- if rule.min > 1 -%}<span>{{ 'products.quantity.min_of' | t: quantity: rule.min }}</span>{%- endif -%}
+          {%- if rule.max != nil -%}<span>{{ 'products.quantity.max_of' | t: quantity: rule.max }}</span>{%- endif -%}
+          {%- if in_cart > 0 -%}<span>{{ 'products.quantity.in_cart' | t: quantity: in_cart }}</span>{%- endif -%}
+        {%- endcapture -%}
+        {%- if quantity_rules != blank -%}
+          <p class="buy-buttons__rules">{{ quantity_rules }}</p>
+        {%- endif -%}
+      {%- endif -%}
+
+      {%- if is_preorder == 'true' and variant.available -%}
+        <p class="buy-buttons__preorder">{% render 'icon', name: 'calendar' %}{{ 'products.preorder.note' | t }}</p>
+      {%- endif -%}
+
       {%- if block.settings.show_dynamic_checkout and product.selling_plan_groups.size == 0 -%}
         <div class="buy-buttons__dynamic">{{ form | payment_button }}</div>
       {%- endif -%}
@@ -137,12 +172,8 @@
     {%- endform -%}
   </product-form>
 
-  {%- if block.settings.show_pickup -%}
-    <pickup-availability
-      class="pickup-availability"
-      data-variant-id="{{ variant.id }}"
-      data-section-id="{{ section.id }}"
-    ></pickup-availability>
+  {%- if block.settings.enable_back_in_stock and variant != blank and variant.available == false -%}
+    {% render 'back-in-stock', product: product, variant: variant, id: block.id %}
   {%- endif -%}
 
   <noscript>
@@ -185,8 +216,9 @@
     },
     {
       "type": "checkbox",
-      "id": "show_pickup",
-      "label": "t:settings.show_pickup",
+      "id": "enable_back_in_stock",
+      "label": "t:settings.enable_back_in_stock",
+      "info": "t:settings.enable_back_in_stock_info",
       "default": true
     },
     {

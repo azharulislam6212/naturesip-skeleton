@@ -128,6 +128,7 @@
     position: relative;
     z-index: 3;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-sm);
     justify-items: var(--content-justify, center);
     text-align: var(--content-text-align, center);

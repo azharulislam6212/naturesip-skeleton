@@ -1,0 +1,54 @@
+@layer components {
+  .hatched-waves {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: var(--wave-top, 28%);
+    z-index: 0;
+    height: clamp(18rem, 36.8vw, 40rem);
+    pointer-events: none;
+  }
+
+  .hatched-waves__art {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .hatched-waves__band,
+  .hatched-waves__hatch {
+    opacity: var(--wave-opacity, 0.1);
+  }
+
+  .hatched-waves__hatch {
+    stroke-dasharray: 1.97 1.97;
+    animation: hatched-waves-hatch var(--wave-duration, 20s) linear infinite;
+  }
+
+  .hatched-waves__motion {
+    animation: hatched-waves-bob calc(var(--wave-duration, 20s) / 2) ease-in-out infinite alternate;
+  }
+
+  @keyframes hatched-waves-hatch {
+    to {
+      stroke-dashoffset: -394;
+    }
+  }
+
+  @keyframes hatched-waves-bob {
+    from {
+      transform: translateY(-10px);
+    }
+
+    to {
+      transform: translateY(10px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hatched-waves__hatch,
+    .hatched-waves__motion {
+      animation: none;
+    }
+  }
+}

@@ -14,6 +14,7 @@
 {%- unless context == 'minimal' %}
   {{ 'component-carousel.css' | asset_url | stylesheet_tag }}
   {{ 'component-product-card.css' | asset_url | stylesheet_tag }}
+  {{ 'component-read-more.css' | asset_url | stylesheet_tag }}
 {%- endunless %}
 {%- if direction == 'rtl' %}
   {{ 'rtl.css' | asset_url | stylesheet_tag }}

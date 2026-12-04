@@ -1,0 +1,132 @@
+{% doc %}
+  Sibling products: links to the other colourways of this product when each
+  is sold as its own product (see snippets/product-siblings). Renders nothing
+  when the product has no siblings.
+
+  @example
+  {% content_for 'block', type: '_product-siblings', id: 'siblings' %}
+{% enddoc %}
+
+<div class="product-siblings-block spacing-style" style="{%- render 'spacing-style', settings: block.settings -%}" {{ block.shopify_attributes }}>
+  {% render 'product-siblings',
+    product: closest.product,
+    style: block.settings.style,
+    label: block.settings.label,
+    show_selected: block.settings.show_selected
+  %}
+</div>
+
+{% schema %}
+{
+  "name": "t:blocks.product_siblings.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:settings.siblings_info"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "t:settings.label",
+      "info": "t:settings.siblings_label_info"
+    },
+    {
+      "type": "select",
+      "id": "style",
+      "label": "t:settings.style",
+      "options": [
+        {
+          "value": "image",
+          "label": "t:options.picker_style.image"
+        },
+        {
+          "value": "swatch",
+          "label": "t:options.picker_style.swatch"
+        },
+        {
+          "value": "buttons",
+          "label": "t:options.picker_style.buttons"
+        }
+      ],
+      "default": "image"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_selected",
+      "label": "t:settings.show_selected_value",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:headers.padding"
+    },
+    {
+      "type": "select",
+      "id": "padding_device",
+      "label": "t:settings.device",
+      "options": [
+        {
+          "value": "desktop",
+          "label": "t:options.device.desktop"
+        },
+        {
+          "value": "mobile",
+          "label": "t:options.device.mobile"
+        }
+      ],
+      "default": "desktop"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:settings.padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 0,
+      "visible_if": "{{ block.settings.padding_device == 'desktop' }}"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:settings.padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 0,
+      "visible_if": "{{ block.settings.padding_device == 'desktop' }}"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "t:settings.padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 0,
+      "visible_if": "{{ block.settings.padding_device == 'mobile' }}"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "t:settings.padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 0,
+      "visible_if": "{{ block.settings.padding_device == 'mobile' }}"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.product_siblings.name",
+      "category": "t:categories.blocks.product"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,108 @@
+{% doc %}
+  Pickup availability: whether the selected variant can be picked up at a
+  nearby location, with a popup listing every pickup location. Hidden when
+  local pickup is off. Follows variant changes.
+
+  @example
+  {% content_for 'block', type: '_product-pickup-availability', id: 'pickup' %}
+{% enddoc %}
+
+{%- assign variant = closest.product.selected_or_first_available_variant -%}
+{%- if variant != blank -%}
+  <pickup-availability
+    class="pickup-availability spacing-style{% if block.settings.card_style %} pickup-availability--card{% endif %}"
+    style="{%- render 'spacing-style', settings: block.settings -%}"
+    data-variant-id="{{ variant.id }}"
+    data-section-id="{{ section.id }}"
+    {{ block.shopify_attributes }}
+  ></pickup-availability>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:blocks.product_pickup_availability.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:settings.pickup_info"
+    },
+    {
+      "type": "checkbox",
+      "id": "card_style",
+      "label": "t:settings.card_style",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:headers.padding"
+    },
+    {
+      "type": "select",
+      "id": "padding_device",
+      "label": "t:settings.device",
+      "options": [
+        {
+          "value": "desktop",
+          "label": "t:options.device.desktop"
+        },
+        {
+          "value": "mobile",
+          "label": "t:options.device.mobile"
+        }
+      ],
+      "default": "desktop"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:settings.padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 0,
+      "visible_if": "{{ block.settings.padding_device == 'desktop' }}"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:settings.padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 0,
+      "visible_if": "{{ block.settings.padding_device == 'desktop' }}"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "t:settings.padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 0,
+      "visible_if": "{{ block.settings.padding_device == 'mobile' }}"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "t:settings.padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 0,
+      "visible_if": "{{ block.settings.padding_device == 'mobile' }}"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.product_pickup_availability.name",
+      "category": "t:categories.blocks.product"
+    }
+  ]
+}
+{% endschema %}

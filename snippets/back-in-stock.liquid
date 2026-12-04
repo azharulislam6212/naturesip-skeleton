@@ -1,0 +1,100 @@
+{% doc %}
+  Back in stock request for a sold out variant: a button that opens a popup
+  with an email form. The request reaches the store through the contact form
+  (Settings > Notifications > Contact form) with the product, variant and
+  link attached. Submitted in place by <notify-form>.
+
+  @param {object} product - Product object.
+  @param {object} variant - The sold out variant.
+  @param {string} id - Unique suffix (e.g. block.id).
+
+  @example
+  {% render 'back-in-stock', product: product, variant: variant, id: block.id %}
+{% enddoc %}
+
+{%- liquid
+  assign dialog_id = 'NotifyDialog-' | append: id
+  assign form_id = 'NotifyForm-' | append: id
+  assign variant_url = shop.url | append: variant.url
+  assign variant_title = variant.title
+  if product.has_only_default_variant
+    assign variant_title = '-'
+  endif
+-%}
+
+<div class="back-in-stock">
+  <button type="button" class="back-in-stock__open" data-dialog-open="{{ dialog_id }}" aria-haspopup="dialog">
+    <span class="back-in-stock__bell" aria-hidden="true">{% render 'icon', name: 'bell' %}</span>
+    <span class="back-in-stock__text">
+      <strong>{{ 'products.back_in_stock.button' | t }}</strong>
+      <span>{{ 'products.back_in_stock.hint' | t }}</span>
+    </span>
+    <span class="back-in-stock__arrow" aria-hidden="true">{% render 'icon', name: 'arrow-up-right' %}</span>
+  </button>
+
+  <dialog-component>
+    <dialog id="{{ dialog_id }}" class="modal notify-modal" ref="dialog" aria-labelledby="{{ dialog_id }}-title" data-lenis-prevent>
+      <button class="icon-button modal__close notify-modal__close" type="button" ref="close">
+        {%- render 'icon', name: 'close' -%}
+        <span class="visually-hidden">{{ 'accessibility.close' | t }}</span>
+      </button>
+
+      <div class="notify-modal__hero" aria-hidden="true">
+        <span class="notify-modal__icon">{% render 'icon', name: 'bell' %}</span>
+      </div>
+
+      <div class="notify-modal__body">
+        <h2 class="type-heading type-h4" id="{{ dialog_id }}-title">{{ 'products.back_in_stock.title' | t }}</h2>
+        <p class="notify-modal__text">{{ 'products.back_in_stock.text' | t }}</p>
+
+        <div class="notify-modal__product">
+          {%- assign notify_image = variant.featured_image | default: product.featured_image -%}
+          {%- if notify_image != blank -%}
+            {{ notify_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '', sizes: '56px', widths: '112, 160' }}
+          {%- endif -%}
+          <p>
+            <strong>{{ product.title | escape }}</strong>
+            {%- unless product.has_only_default_variant -%}<span>{{ variant.title | escape }}</span>{%- endunless -%}
+          </p>
+        </div>
+
+        <notify-form>
+          {%- form 'contact', id: form_id, class: 'notify-modal__form', novalidate: 'novalidate' -%}
+            <input type="hidden" name="contact[subject]" value="{{ 'products.back_in_stock.subject' | t: product: product.title | escape }}">
+            <input type="hidden" name="contact[{{ 'products.back_in_stock.product_label' | t }}]" value="{{ product.title | escape }}">
+            <input type="hidden" name="contact[{{ 'products.back_in_stock.variant_label' | t }}]" value="{{ variant_title | escape }} ({{ variant.id }})">
+            <input type="hidden" name="contact[{{ 'products.back_in_stock.link_label' | t }}]" value="{{ variant_url }}">
+            <input type="hidden" name="contact[body]" value="{{ 'products.back_in_stock.body' | t: product: product.title, variant: variant_title | escape }}">
+
+            <div class="notify-modal__fields" ref="fields">
+              <label class="visually-hidden" for="{{ form_id }}-email">{{ 'products.back_in_stock.email_label' | t }}</label>
+              <input
+                class="input"
+                type="email"
+                id="{{ form_id }}-email"
+                name="contact[email]"
+                placeholder="{{ 'products.back_in_stock.email_label' | t | escape }}"
+                autocomplete="email"
+                autocapitalize="off"
+                spellcheck="false"
+                required
+                aria-describedby="{{ form_id }}-error"
+                ref="email"
+              >
+              {%- assign submit_label = 'products.back_in_stock.submit' | t -%}
+              {% render 'button', label: submit_label, type: 'submit', size: 'large', full_width: true, class: 'notify-modal__submit' %}
+            </div>
+
+            <p class="form-message form-message--error" id="{{ form_id }}-error" role="alert" ref="error" {% unless form.errors %}hidden{% endunless %}>
+              {%- if form.errors -%}{{ form.errors | default_errors }}{%- endif -%}
+            </p>
+            <p class="notify-modal__privacy">{% render 'icon', name: 'lock' %}{{ 'products.back_in_stock.privacy' | t }}</p>
+            <p class="notify-modal__success" role="status" tabindex="-1" ref="success" {% unless form.posted_successfully? %}hidden{% endunless %}>
+              {%- render 'icon', name: 'check' -%}{{ 'products.back_in_stock.success' | t }}
+            </p>
+          {%- endform -%}
+        </notify-form>
+      </div>
+    </dialog>
+  </dialog-component>
+</div>

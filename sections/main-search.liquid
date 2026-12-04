@@ -57,7 +57,7 @@
                 </li>
               {%- endfor -%}
             </ul>
-            {% render 'pagination', paginate: paginate %}
+            {% render 'pagination', paginate: paginate, type: s.pagination_type, show_status: s.show_status %}
           {%- else -%}
             {%- liquid
               assign escaped_value = search.terms | escape
@@ -78,6 +78,33 @@
   "name": "t:sections.main_search.name",
   "class": "section-wrapper",
   "settings": [
+    {
+      "type": "select",
+      "id": "pagination_type",
+      "label": "t:settings.pagination_type",
+      "options": [
+        {
+          "value": "numbered",
+          "label": "t:options.pagination_type.numbered"
+        },
+        {
+          "value": "load_more",
+          "label": "t:options.pagination_type.load_more"
+        },
+        {
+          "value": "infinite",
+          "label": "t:options.pagination_type.infinite"
+        }
+      ],
+      "default": "load_more"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_status",
+      "label": "t:blocks.collection_pagination.settings.show_status.label",
+      "default": false,
+      "visible_if": "{{ section.settings.pagination_type != 'numbered' }}"
+    },
     {
       "type": "range",
       "id": "results_per_page",

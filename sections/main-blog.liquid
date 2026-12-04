@@ -14,7 +14,7 @@
       {% render 'empty-state', icon: 'pen', title: empty_title, text: empty_text, button_label: empty_label, button_url: routes.root_url %}
     {%- else -%}
       {%- paginate blog.articles by 9 -%}
-        <ul class="grid" role="list" style="--columns-desktop: {{ s.columns_desktop }}; --columns-tablet: 2; --columns-mobile: 1;" {% render 'animation-attributes', stagger: true %}>
+        <ul class="grid" role="list" data-pagination-grid style="--columns-desktop: {{ s.columns_desktop }}; --columns-tablet: 2; --columns-mobile: 1;" {% render 'animation-attributes', stagger: true %}>
           {%- for article in blog.articles -%}
             <li>
               {% render 'article-card',
@@ -26,7 +26,7 @@
             </li>
           {%- endfor -%}
         </ul>
-        {% render 'pagination', paginate: paginate %}
+        {% render 'pagination', paginate: paginate, type: s.pagination_type, show_status: s.show_status %}
       {%- endpaginate -%}
     {%- endif -%}
   </div>
@@ -37,6 +37,33 @@
   "name": "t:sections.main_blog.name",
   "class": "section-wrapper",
   "settings": [
+    {
+      "type": "select",
+      "id": "pagination_type",
+      "label": "t:settings.pagination_type",
+      "options": [
+        {
+          "value": "numbered",
+          "label": "t:options.pagination_type.numbered"
+        },
+        {
+          "value": "load_more",
+          "label": "t:options.pagination_type.load_more"
+        },
+        {
+          "value": "infinite",
+          "label": "t:options.pagination_type.infinite"
+        }
+      ],
+      "default": "load_more"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_status",
+      "label": "t:blocks.collection_pagination.settings.show_status.label",
+      "default": false,
+      "visible_if": "{{ section.settings.pagination_type != 'numbered' }}"
+    },
     {
       "type": "select",
       "id": "title_size",

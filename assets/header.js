@@ -26,23 +26,29 @@ class HeaderComponent extends Component {
   }
 
   #publishHeight() {
-    this.#height = Math.round(this.offsetHeight);
-    document.documentElement.style.setProperty('--header-height', `${this.#height}px`);
+    const height = Math.round(this.offsetHeight);
+    const root = document.documentElement.style;
+    root.setProperty('--header-height', `${height}px`);
+    if (this.hasAttribute('data-scrolled') && this.#height) return;
+    this.#height = height;
+    root.setProperty('--header-base-height', `${height}px`);
   }
 
   /** @param {string} mode */
   #onScroll(mode) {
     const current = window.scrollY;
     const scrolled = current > this.#height;
-    if (scrolled !== this.hasAttribute('data-scrolled')) {
-      this.toggleAttribute('data-scrolled', scrolled);
-      this.#swapScheme(scrolled);
-    }
 
     const restoring = document.documentElement.hasAttribute('data-scroll-held');
     if (mode === 'scroll-up' && !restoring) {
       const hidden = scrolled && current > this.#lastScroll && !this.contains(document.activeElement);
       this.toggleAttribute('data-hidden', hidden);
+    }
+
+    const solid = scrolled && !(mode === 'scroll-up' && this.hasAttribute('data-hidden'));
+    if (solid !== this.hasAttribute('data-scrolled')) {
+      this.toggleAttribute('data-scrolled', solid);
+      this.#swapScheme(solid);
     }
     this.#lastScroll = current;
   }

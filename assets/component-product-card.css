@@ -12,6 +12,7 @@
   .product-card__media {
     --media-radius: calc(var(--radius-card) - var(--space-3xs));
     aspect-ratio: var(--card-ratio, 1);
+    isolation: isolate;
   }
 
   .product-card__media > :is(img, video, svg) {
@@ -260,6 +261,7 @@
     margin-block-start: calc(-1 * clamp(0.375rem, 2.2cqi, 0.625rem));
     color: var(--color-accent);
     overflow: visible;
+    pointer-events: none;
   }
 
   .product-card__divider-fill {

@@ -10,7 +10,7 @@
   }
 
   :root:has(.header-wrapper[data-transparent]) .collection-banner {
-    --header-offset: var(--header-height, 0px);
+    --header-offset: var(--header-base-height, var(--header-height, 0px));
   }
 
   .collection-banner--wave {

@@ -15,16 +15,25 @@
     position: relative;
     z-index: 20;
     display: block;
-    background-color: var(--color-background);
-    background-image: var(--gradient-background);
+    background: none;
     transition:
-      translate var(--duration-base) var(--ease-out),
-      background-color var(--duration-base),
-      box-shadow var(--duration-base);
+      translate 0.45s var(--ease-out),
+      box-shadow 0.45s var(--ease-out);
   }
 
-  .header-wrapper[data-transparent]:not([data-scrolled]) {
-    background: none;
+  .header-wrapper::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-color: var(--color-background);
+    background-image: var(--gradient-background);
+    transition: opacity 0.45s var(--ease-out);
+    pointer-events: none;
+  }
+
+  .header-wrapper[data-transparent]:not([data-scrolled])::before {
+    opacity: 0;
   }
 
   .header-wrapper--border {

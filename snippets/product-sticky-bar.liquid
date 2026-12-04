@@ -1,0 +1,83 @@
+{% doc %}
+  Sticky add to cart bar for the main product section. Slides up once the
+  main buy buttons scroll out of view. Products with variants get compact
+  option dropdowns that stay in sync with the main variant picker.
+
+  @param {object} product - Product object.
+  @param {string} section_id - Owning section id.
+  @param {string} [color_scheme] - Color scheme id.
+
+  @example
+  {% render 'product-sticky-bar', product: product, section_id: section.id, color_scheme: section.settings.sticky_color_scheme.id %}
+{% enddoc %}
+
+{%- liquid
+  assign variant = product.selected_or_first_available_variant
+  assign form_id = 'ProductForm-' | append: section_id | append: '-sticky'
+  assign quantity_id = 'Quantity-' | append: form_id
+  assign rule = variant.quantity_rule
+  assign media = variant.featured_media | default: product.featured_media
+
+  if variant.available
+    assign add_label = 'products.product.add_to_cart' | t
+    if product.requires_selling_plan
+      assign add_label = 'products.product.subscribe' | t
+    endif
+    assign add_attributes = 'name="add" aria-disabled="false"'
+  else
+    if variant == nil
+      assign add_label = 'products.product.unavailable' | t
+    else
+      assign add_label = 'products.product.sold_out' | t
+    endif
+    assign add_attributes = 'name="add" aria-disabled="true" data-unavailable'
+  endif
+-%}
+
+<product-sticky-bar class="product-sticky color-{{ color_scheme | default: 'scheme-1' }}" popover="manual">
+  <div class="product-sticky__inner page-width" data-variant-update="sticky-bar">
+    <div class="product-sticky__product">
+      {%- if media != blank -%}
+        <div class="product-sticky__media">
+          {{- media.preview_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: media.alt, sizes: '80px', widths: '80, 160' -}}
+        </div>
+      {%- endif -%}
+      <div class="product-sticky__info">
+        <p class="product-sticky__title">{{ product.title | escape }}</p>
+        {% render 'price', product: product, variant: variant %}
+      </div>
+    </div>
+
+    {%- unless product.has_only_default_variant -%}
+      <div class="product-sticky__options">
+        {% render 'variant-picker',
+          product: product,
+          section_id: form_id,
+          color_style: 'dropdown',
+          size_style: 'dropdown',
+          other_style: 'dropdown'
+        %}
+      </div>
+    {%- endunless -%}
+
+    <product-form class="product-sticky__form" data-section-id="{{ section_id }}">
+      {%- form 'product', product, id: form_id, novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+        <input type="hidden" name="id" value="{{ variant.id }}" {% if variant.available == false %}disabled{% endif %}>
+        {%- if product.requires_selling_plan -%}
+          {%- assign plan = product.selected_selling_plan | default: variant.selling_plan_allocations.first.selling_plan -%}
+          <input type="hidden" name="selling_plan" value="{{ plan.id }}">
+        {%- endif -%}
+        {% render 'quantity-input',
+          id: quantity_id,
+          value: rule.min,
+          min: rule.min,
+          max: rule.max,
+          step: rule.increment,
+          label: product.title
+        %}
+        {% render 'button', label: add_label, type: 'submit', icon: 'bag', class: 'product-sticky__add', attributes: add_attributes %}
+        <p class="form-message form-message--error" role="alert" ref="error" hidden></p>
+      {%- endform -%}
+    </product-form>
+  </div>
+</product-sticky-bar>

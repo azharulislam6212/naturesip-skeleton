@@ -19,6 +19,7 @@ const REGISTRY = {
   'product-form': { module: '@theme/product-form', load: 'interaction' },
   'notify-form': { module: '@theme/back-in-stock', load: 'interaction' },
   'variant-picker': { module: '@theme/variant-picker', load: 'interaction' },
+  'product-sticky-bar': { module: '@theme/product-sticky-bar', load: 'eager' },
   'media-gallery': { module: '@theme/media-gallery', load: 'visible' },
   'quantity-selector': { module: '@theme/quantity-selector', load: 'interaction' },
   'facets-form': { module: '@theme/facets', load: 'interaction' },

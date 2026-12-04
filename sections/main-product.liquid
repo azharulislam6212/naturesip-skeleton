@@ -30,6 +30,11 @@
     <div class="product-section__blocks">{{ section_blocks }}</div>
   {%- endif -%}
 
+  {%- if s.show_sticky_bar and product != blank -%}
+    {{ 'component-product-sticky-bar.css' | asset_url | stylesheet_tag }}
+    {% render 'product-sticky-bar', product: product, section_id: section.id, color_scheme: s.sticky_color_scheme.id %}
+  {%- endif -%}
+
   <script type="application/ld+json">
     {{ product | structured_data }}
   </script>
@@ -209,6 +214,23 @@
       "step": 5,
       "unit": "s",
       "default": 20
+    },
+    {
+      "type": "header",
+      "content": "t:headers.sticky_bar"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sticky_bar",
+      "label": "t:settings.show_sticky_bar",
+      "default": true
+    },
+    {
+      "visible_if": "{{ section.settings.show_sticky_bar }}",
+      "type": "color_scheme",
+      "id": "sticky_color_scheme",
+      "label": "t:settings.color_scheme",
+      "default": "scheme-6"
     },
     {
       "type": "header",

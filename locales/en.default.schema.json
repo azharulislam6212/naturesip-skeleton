@@ -689,7 +689,8 @@
     "table": "Table",
     "frame": "Frame",
     "size": "Size",
-    "carousel": "Carousel"
+    "carousel": "Carousel",
+    "sticky_bar": "Sticky add to cart"
   },
   "options": {
     "alignment": {
@@ -1694,6 +1695,7 @@
     "show_social": "Show social",
     "show_stock_count": "Show stock count",
     "show_stock_bar": "Show stock bar",
+    "show_sticky_bar": "Show sticky add to cart bar",
     "show_badges": "Show badges",
     "preorder_label": "Pre-order button label",
     "preorder_label_info": "Used for pre-order selling plans and out-of-stock items that continue selling.",

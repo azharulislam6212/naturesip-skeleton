@@ -1,0 +1,186 @@
+@layer components {
+  .product-sticky {
+    position: fixed;
+    inset: auto 0 0;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    border: 0;
+    border-block-start: 1px solid color-mix(in srgb, var(--color-foreground) 10%, transparent);
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    box-shadow: 0 -12px 32px -20px rgb(0 0 0 / 0.3);
+    visibility: hidden;
+    translate: 0 100%;
+    transition:
+      translate var(--duration-base) var(--ease-out),
+      visibility 0s linear var(--duration-base);
+  }
+
+  html[data-sticky-cart] .product-sticky {
+    visibility: visible;
+    translate: 0 0;
+    transition-delay: 0s;
+  }
+
+  html[data-sticky-cart] body {
+    padding-block-end: var(--sticky-cart-height, 0px);
+  }
+
+  html[data-sticky-cart] .scroll-top {
+    margin-block-end: var(--sticky-cart-height, 0px);
+  }
+
+  .product-sticky__inner {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    padding-block: var(--space-sm);
+  }
+
+  .product-sticky__product {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    gap: var(--space-sm);
+    min-width: 0;
+  }
+
+  .product-sticky__media {
+    flex: none;
+    width: 4.5rem;
+    aspect-ratio: 73 / 79;
+    overflow: hidden;
+    border: 1px solid var(--color-accent);
+    border-radius: 1.25rem;
+    background-color: #fff;
+  }
+
+  .product-sticky__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .product-sticky__info {
+    display: grid;
+    gap: var(--space-3xs);
+    max-width: 20rem;
+    min-width: 0;
+  }
+
+  .product-sticky__title {
+    display: -webkit-box;
+    margin: 0;
+    overflow: hidden;
+    font-family: var(--font-heading--family);
+    font-size: 1rem;
+    line-height: 1.5;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .product-sticky .price {
+    --price-size: 1rem;
+  }
+
+  .product-sticky__options .variant-picker {
+    display: flex;
+    gap: var(--space-xs);
+  }
+
+  .product-sticky__options .option-select {
+    width: 11rem;
+  }
+
+  .product-sticky__options .field__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .product-sticky__options .custom-select__button {
+    min-height: 3.125rem;
+    border: 2px solid var(--color-accent);
+    border-radius: 1rem;
+  }
+
+  .product-sticky__form form {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+  }
+
+  .product-sticky .quantity {
+    grid-template-columns: 3rem 3.25rem 3rem;
+    min-height: 3.125rem;
+    border: 2px solid var(--color-accent);
+    border-radius: 1rem;
+    color: var(--color-accent);
+  }
+
+  .product-sticky .quantity__input {
+    color: inherit;
+    font-size: 1.125rem;
+  }
+
+  .product-sticky__add {
+    flex: none;
+  }
+
+  .product-sticky .form-message {
+    position: absolute;
+    inset-inline-end: 0;
+    inset-block-end: calc(100% + var(--space-sm));
+    margin: 0;
+    padding: var(--space-2xs) var(--space-sm);
+    border-radius: var(--radius-input);
+    background-color: var(--color-background);
+    box-shadow: 0 8px 24px -12px rgb(0 0 0 / 0.3);
+    font-size: 0.875rem;
+  }
+
+  @media (max-width: 749px) {
+    .product-sticky__inner {
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      padding-block: var(--space-xs) max(var(--space-xs), env(safe-area-inset-bottom));
+    }
+
+    .product-sticky__product {
+      display: none;
+    }
+
+    .product-sticky__options,
+    .product-sticky__form {
+      flex: 1 1 100%;
+    }
+
+    .product-sticky__options .option-select {
+      flex: 1 1 0;
+      width: auto;
+      min-width: 0;
+    }
+
+    .product-sticky__form form {
+      gap: var(--space-xs);
+    }
+
+    .product-sticky .quantity {
+      flex: none;
+      grid-template-columns: 2.5rem 2.25rem 2.5rem;
+    }
+
+    .product-sticky__add {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+  }
+}

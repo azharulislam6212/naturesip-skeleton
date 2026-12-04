@@ -309,6 +309,12 @@
     "collection_banner_content": {
       "name": "Content"
     },
+    "page_banner_content": {
+      "name": "Content"
+    },
+    "page_banner_media": {
+      "name": "Media"
+    },
     "collection_title": {
       "name": "Collection title",
       "settings": {
@@ -1516,6 +1522,9 @@
           "label": "Wave line color"
         }
       }
+    },
+    "page_banner": {
+      "name": "Page banner"
     }
   },
   "settings": {

@@ -1,0 +1,39 @@
+<div class="collection-banner__content" {{ block.shopify_attributes }}>
+  {% content_for 'blocks' %}
+</div>
+
+{% schema %}
+{
+  "name": "t:blocks.page_banner_content.name",
+  "tag": null,
+  "blocks": [
+    {
+      "type": "page-title"
+    },
+    {
+      "type": "breadcrumbs"
+    },
+    {
+      "type": "heading"
+    },
+    {
+      "type": "text"
+    },
+    {
+      "type": "button"
+    },
+    {
+      "type": "group"
+    },
+    {
+      "type": "spacer"
+    },
+    {
+      "type": "custom-liquid"
+    },
+    {
+      "type": "@app"
+    }
+  ]
+}
+{% endschema %}

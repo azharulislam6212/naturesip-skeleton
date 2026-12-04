@@ -553,6 +553,13 @@
       "settings": {
         "text_size_mobile": {
           "label": "Text size on mobile"
+        },
+        "current_label": {
+          "label": "Current page text",
+          "info": "Leave blank to use the page title."
+        },
+        "show_parent": {
+          "label": "Show collection or blog link"
         }
       }
     },

@@ -29,6 +29,12 @@
     when 'list-collections'
       assign current = 'collections.title' | t
   endcase
+  if s.current_label != blank
+    assign current = s.current_label
+  endif
+  unless s.show_parent
+    assign parent = nil
+  endunless
 -%}
 
 <nav
@@ -132,6 +138,18 @@
   "name": "t:blocks.breadcrumbs.name",
   "tag": null,
   "settings": [
+    {
+      "type": "text",
+      "id": "current_label",
+      "label": "t:blocks.breadcrumbs.settings.current_label.label",
+      "info": "t:blocks.breadcrumbs.settings.current_label.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_parent",
+      "label": "t:blocks.breadcrumbs.settings.show_parent.label",
+      "default": true
+    },
     {
       "type": "select",
       "id": "separator",

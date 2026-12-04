@@ -74,12 +74,6 @@
             {% render 'header-drawer-menu', menu: menu, id: section.id %}
           </nav>
           <div class="drawer__footer drawer-nav__footer">
-            {%- if shop.customer_accounts_enabled -%}
-              <a class="drawer-nav__account" href="{{ routes.account_url }}">
-                {%- render 'icon', name: 'account' -%}
-                {%- if customer -%}{{ 'header.account' | t }}{%- else -%}{{ 'header.log_in' | t }}{%- endif -%}
-              </a>
-            {%- endif -%}
             {% render 'localization-form', id: 'HeaderDrawerLocalization', show_country: s.show_country, show_language: s.show_language, inline: true %}
           </div>
         </div>
@@ -139,10 +133,12 @@
       {%- endif -%}
 
       {%- if shop.customer_accounts_enabled and s.show_account -%}
-        <a class="icon-button header__icon hide-mobile" href="{{ routes.account_url }}">
-          {%- render 'icon', name: 'account-plus' -%}
-          <span class="visually-hidden">{%- if customer -%}{{ 'header.account' | t }}{%- else -%}{{ 'header.log_in' | t }}{%- endif -%}</span>
-        </a>
+        <shopify-account class="header__account" menu="{{ s.customer_account_menu.handle | default: 'customer-account-main-menu' }}">
+          <span class="icon-button header__icon" slot="signed-out-avatar">
+            {%- render 'icon', name: 'account-plus' -%}
+            <span class="visually-hidden">{{ 'header.log_in' | t }}</span>
+          </span>
+        </shopify-account>
       {%- endif -%}
 
       <a class="icon-button header__icon header__cart" href="{{ routes.cart_url }}" {{ cart_opener }}>
@@ -484,6 +480,13 @@
       "id": "show_account",
       "label": "t:settings.show_account",
       "default": true
+    },
+    {
+      "type": "link_list",
+      "id": "customer_account_menu",
+      "label": "t:settings.customer_account_menu",
+      "default": "customer-account-main-menu",
+      "visible_if": "{{ section.settings.show_account }}"
     },
     {
       "type": "select",

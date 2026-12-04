@@ -235,6 +235,29 @@
     }
   }
 
+  .header__account {
+    --shopify-account-avatar-size: 3rem;
+    --shopify-account-signed-in-avatar-size: 2.25rem;
+    --shopify-account-signed-in-avatar-color-background: var(--color-accent);
+    --shopify-account-signed-in-avatar-color-text: var(--color-on-accent, #fff);
+    --shopify-account-color-accent: var(--color-accent);
+    --shopify-account-color-background: var(--color-background);
+    --shopify-account-color-text: var(--color-foreground);
+    --shopify-account-font-body: var(--font-body--family);
+    --shopify-account-font-heading: var(--font-heading--family);
+    --shopify-account-radius-base: 0.75rem;
+    --shopify-account-dialog-position-top: var(--header-height, 4.5rem);
+    display: inline-grid;
+    place-items: center;
+  }
+
+  @media (max-width: 749px) {
+    .header__account {
+      --shopify-account-avatar-size: 2.5rem;
+      --shopify-account-signed-in-avatar-size: 2rem;
+    }
+  }
+
   .cart-count {
     position: absolute;
     inset-block-start: 0.375rem;
@@ -1116,14 +1139,6 @@
   .drawer-nav__footer {
     display: grid;
     gap: var(--space-sm);
-  }
-
-  .drawer-nav__account {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2xs);
-    font-weight: var(--font-body--weight-bold);
-    text-decoration: none;
   }
 
   .drawer-nav__footer .localization--inline form {

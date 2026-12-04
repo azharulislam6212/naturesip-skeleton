@@ -104,92 +104,10 @@
     "success": "Thanks for reaching out. We'll get back to you soon."
   },
   "customer": {
-    "account": {
-      "back": "Back to account",
-      "details": "Account details",
-      "log_out": "Log out",
-      "no_orders": "You haven't placed any orders yet.",
-      "orders": "Order history",
-      "title": "My account",
-      "view_addresses": {
-        "one": "View address ({{ count }})",
-        "other": "View addresses ({{ count }})"
-      },
-      "no_orders_title": "No orders yet"
-    },
-    "activate": {
-      "decline": "Decline invitation",
-      "submit": "Activate account",
-      "subtext": "Create a password to activate your account.",
-      "title": "Activate account"
-    },
     "addresses": {
-      "add": "Add a new address",
-      "address1": "Address",
-      "address2": "Apartment, suite, etc.",
-      "city": "City",
-      "company": "Company",
       "country": "Country/region",
-      "default": "Default",
-      "delete": "Delete",
-      "edit": "Edit",
-      "phone": "Phone",
       "province": "Province",
-      "save": "Add address",
-      "set_default": "Set as default address",
-      "title": "Addresses",
-      "update": "Update address",
-      "zip": "Postal/ZIP code",
-      "empty_title": "No saved addresses",
-      "empty_text": "Add an address to make checkout faster next time."
-    },
-    "email": "Email",
-    "first_name": "First name",
-    "last_name": "Last name",
-    "login": {
-      "create": "Create account",
-      "forgot": "Forgot your password?",
-      "guest_continue": "Continue",
-      "guest_title": "Continue as a guest",
-      "submit": "Sign in",
-      "title": "Log in"
-    },
-    "order": {
-      "billing_address": "Billing address",
-      "cancelled": "Order cancelled on {{ date }}. Reason: {{ reason }}",
-      "date": "Date",
-      "fulfilled_at": "Fulfilled {{ date }}",
-      "fulfillment_status": "Fulfillment status",
-      "number": "Order",
-      "payment_status": "Payment status",
-      "placed_on": "Placed on {{ date }}",
-      "price": "Price",
-      "product": "Product",
-      "quantity": "Quantity",
-      "shipping": "Shipping",
-      "shipping_address": "Shipping address",
-      "subtotal": "Subtotal",
-      "title": "Order {{ name }}",
-      "total": "Total",
-      "track": "Track shipment"
-    },
-    "password": "Password",
-    "password_confirm": "Confirm password",
-    "recover": {
-      "cancel": "Cancel",
-      "submit": "Send reset link",
-      "subtext": "We'll email you a link to reset your password.",
-      "success": "We've sent you an email with a link to update your password.",
-      "title": "Reset your password"
-    },
-    "register": {
-      "submit": "Create account",
-      "title": "Create account"
-    },
-    "reset": {
-      "submit": "Reset password",
-      "subtext": "Enter a new password.",
-      "title": "Reset account password"
+      "zip": "Postal/ZIP code"
     }
   },
   "footer": {
@@ -260,7 +178,6 @@
     }
   },
   "header": {
-    "account": "Account",
     "cart": "Cart",
     "cart_count": {
       "one": "{{ count }} item",

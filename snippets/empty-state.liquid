@@ -8,15 +8,13 @@
   @param {string} [button_label] - Button text; no button when blank.
   @param {string} [button_url] - Button link.
   @param {string} [button_attributes] - Extra raw attributes for the button.
-  @param {string} [heading_tag] - Heading element. Default: 'h2'.
-  @param {boolean} [compact] - Smaller version for drawers and account pages.
+  @param {boolean} [compact] - Smaller version for drawers.
 
   @example
   {% render 'empty-state', icon: 'search', title: title, text: text, button_label: label, button_url: routes.root_url %}
 {% enddoc %}
 
 {%- liquid
-  assign tag = heading_tag | default: 'h2'
   assign icon_name = icon | default: 'grid'
 -%}
 
@@ -26,9 +24,9 @@
     <span class="empty-panel__tile"></span>
     <span class="empty-panel__tile">{% render 'icon', name: icon_name %}</span>
   </div>
-  <{{ tag }} class="empty-panel__title type-heading {% if compact %}type-h5{% else %}type-h3{% endif %}" {% render 'animation-attributes', animation: 'fade-up' %}>
+  <h2 class="empty-panel__title type-heading {% if compact %}type-h5{% else %}type-h3{% endif %}" {% render 'animation-attributes', animation: 'fade-up' %}>
     {{- title -}}
-  </{{ tag }}>
+  </h2>
   {%- if text != blank -%}
     <p class="empty-panel__text" {% render 'animation-attributes', animation: 'fade-up' %}>{{ text }}</p>
   {%- endif -%}

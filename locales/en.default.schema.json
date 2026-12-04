@@ -1215,15 +1215,6 @@
     "main_404": {
       "name": "Main 404"
     },
-    "main_account": {
-      "name": "Main account"
-    },
-    "main_activate_account": {
-      "name": "Main activate account"
-    },
-    "main_addresses": {
-      "name": "Main addresses"
-    },
     "main_article": {
       "name": "Main article"
     },
@@ -1239,12 +1230,6 @@
     "main_list_collections": {
       "name": "Main list collections"
     },
-    "main_login": {
-      "name": "Main login"
-    },
-    "main_order": {
-      "name": "Main order"
-    },
     "main_page": {
       "name": "Main page"
     },
@@ -1253,12 +1238,6 @@
     },
     "main_product": {
       "name": "Main product"
-    },
-    "main_register": {
-      "name": "Main register"
-    },
-    "main_reset_password": {
-      "name": "Main reset password"
     },
     "main_search": {
       "name": "Main search"

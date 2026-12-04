@@ -11,7 +11,6 @@
   @param {string} [selected_label] - Text of the selected option, shown before JavaScript runs.
   @param {boolean} [searchable] - Add a search field that filters the options (long lists).
   @param {string} [search_placeholder] - Placeholder for the search field.
-  @param {string} [attributes] - Extra raw attributes for the native select.
   @param {string} [class] - Extra class names for <custom-select>.
 
   @example
@@ -35,7 +34,6 @@
     {% if name != blank %}
       name="{{ name }}"
     {% endif %}
-    {{ attributes }}
   >
     {{- options -}}
   </select>

@@ -21,6 +21,7 @@ const REGISTRY = {
   'variant-picker': { module: '@theme/variant-picker', load: 'interaction' },
   'product-sticky-bar': { module: '@theme/product-sticky-bar', load: 'eager' },
   'media-gallery': { module: '@theme/media-gallery', load: 'visible' },
+  'product-media-player': { module: '@theme/product-media', load: 'visible' },
   'quantity-selector': { module: '@theme/quantity-selector', load: 'interaction' },
   'facets-form': { module: '@theme/facets', load: 'interaction' },
   'price-range': { module: '@theme/facets', load: 'interaction' },

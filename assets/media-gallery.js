@@ -52,7 +52,6 @@ class MediaGallery extends Component {
     }
 
     if (this.hasAttribute('data-filter')) this.#updateTotal();
-    if (this.querySelector('model-viewer')) this.#loadModelViewer();
   }
 
   unmount() {
@@ -271,19 +270,6 @@ class MediaGallery extends Component {
     openZoom(items, items.indexOf(link), {
       stylesheet: this.dataset.zoomStylesheet,
       onChange: (index) => this.select(items[index]?.closest('[data-media-id]')?.getAttribute('data-media-id') ?? undefined),
-    });
-  }
-
-  #loadModelViewer() {
-    const shopify = /** @type {any} */ (window).Shopify;
-    shopify?.loadFeatures?.([{ name: 'model-viewer-ui', version: '1.0' }, { name: 'shopify-xr', version: '1.0' }], (/** @type {Error|undefined} */ error) => {
-      if (error) return;
-      for (const model of this.querySelectorAll('model-viewer')) {
-        if (!model.hasAttribute('data-ui')) {
-          model.setAttribute('data-ui', '');
-          new shopify.ModelViewerUI(model);
-        }
-      }
     });
   }
 }

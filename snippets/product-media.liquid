@@ -39,24 +39,44 @@
     {%- endif -%}
 
   {%- when 'video' -%}
-    <div class="media" style="--ratio: {{ frame_ratio }};">
-      {{ media | video_tag: image_size: '1600x', controls: true, playsinline: true, preload: 'metadata' }}
-    </div>
-
-  {%- when 'external_video' -%}
-    <deferred-media class="media deferred-media" style="--ratio: {{ frame_ratio }};">
+    {%- comment -%} Uploaded MP4: poster + play button; the native player takes over once started. {%- endcomment -%}
+    <product-media-player class="media media-player" data-type="video" style="--ratio: {{ frame_ratio }};">
       {% render 'image', image: media.preview_image, sizes: sizes, eager: eager, alt: '' %}
-      <button class="deferred-media__button" type="button" data-load>
+      {{ media | video_tag: image_size: '1600x', controls: true, playsinline: true, preload: 'none' }}
+      <button class="media-player__button" type="button" data-player-play>
         <span class="deferred-media__icon">{% render 'icon', name: 'play' %}</span>
         <span class="visually-hidden">{%- assign escaped_value = media.alt | escape -%}{{ 'products.media.play_video' | t: alt: escaped_value }}</span>
       </button>
-      <template>
-        {{ media | external_video_url: autoplay: true, rel: 0, playsinline: 1 | external_video_tag: loading: 'lazy' }}
-      </template>
-    </deferred-media>
+    </product-media-player>
+
+  {%- when 'external_video' -%}
+    {%- comment -%} YouTube / Vimeo: the embed is shown straight away with its own play button. {%- endcomment -%}
+    {%- liquid
+      if media.host == 'youtube'
+        assign embed_url = media | external_video_url: enablejsapi: 1, rel: 0, playsinline: 1, modestbranding: 1
+      else
+        assign embed_url = media | external_video_url: api: 1, playsinline: 1, dnt: 1
+      endif
+    -%}
+    <product-media-player class="media media-player" data-type="external" data-host="{{ media.host }}" data-active style="--ratio: {{ frame_ratio }};">
+      {% render 'image', image: media.preview_image, sizes: sizes, eager: eager, alt: '' %}
+      {{ embed_url | external_video_tag: loading: 'lazy', title: media.alt }}
+    </product-media-player>
 
   {%- when 'model' -%}
-    <div class="media media--model" style="--ratio: 1;">
-      {{ media | model_viewer_tag: image_size: '1200x', reveal: 'interaction', toggleable: true, data-model-id: media.id }}
-    </div>
+    {%- comment -%} 3D model: poster + 3D button; Shopify's model viewer and its UI load on demand. {%- endcomment -%}
+    <product-media-player class="media media-player media-player--model" data-type="model" data-lenis-prevent style="--ratio: 1;">
+      {% render 'image', image: media.preview_image, sizes: sizes, eager: eager, alt: '' %}
+      <button class="media-player__button" type="button" data-player-play>
+        <span class="deferred-media__icon">{% render 'icon', name: 'cube' %}</span>
+        <span class="visually-hidden">{%- assign escaped_value = media.alt | escape -%}{{ 'products.media.view_model' | t: alt: escaped_value }}</span>
+      </button>
+      <button class="icon-button media-player__close" type="button" data-player-close>
+        {%- render 'icon', name: 'close' -%}
+        <span class="visually-hidden">{{ 'products.media.close_model' | t }}</span>
+      </button>
+      <template>
+        {{ media | model_viewer_tag: image_size: '1200x', reveal: 'interaction', toggleable: true, data-model-id: media.id }}
+      </template>
+    </product-media-player>
 {%- endcase -%}

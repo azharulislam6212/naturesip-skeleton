@@ -262,6 +262,8 @@
     "media": {
       "open_zoom": "Open image {{ alt }} in zoom view",
       "play_video": "Play video: {{ alt }}",
+      "view_model": "View in 3D: {{ alt }}",
+      "close_model": "Close 3D model",
       "show_media": "Show media {{ index }} of {{ count }}",
       "thumbnails": "Product media thumbnails"
     },

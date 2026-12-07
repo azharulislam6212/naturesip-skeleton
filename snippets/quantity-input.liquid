@@ -11,6 +11,7 @@
   @param {number} [line] - Cart line number (cart forms).
   @param {string} [form] - Associated form id.
   @param {boolean} [circle_icons] - Use circled minus/plus icons.
+  @param {boolean} [pad] - Show the value with two digits (01, 02 … 10).
 
   @example
   {% render 'quantity-input', id: 'Quantity-main', min: 1 %}
@@ -22,6 +23,11 @@
   if circle_icons
     assign minus_icon = 'minus-circle'
     assign plus_icon = 'plus-circle'
+  endif
+
+  assign display_value = value | default: 1
+  if pad and display_value < 10
+    assign display_value = '0' | append: display_value
   endif
 -%}
 
@@ -36,7 +42,7 @@
     type="number"
     id="{{ id }}"
     name="{{ name | default: 'quantity' }}"
-    value="{{ value | default: 1 }}"
+    value="{{ display_value }}"
     min="{{ min | default: 1 }}"
     {% if max %}
       max="{{ max }}"
@@ -44,6 +50,9 @@
     step="{{ step | default: 1 }}"
     inputmode="numeric"
     ref="input"
+    {% if pad %}
+      data-pad
+    {% endif %}
     {% if line %}
       data-line="{{ line }}" data-line-quantity
     {% endif %}

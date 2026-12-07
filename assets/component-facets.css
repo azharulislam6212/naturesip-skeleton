@@ -122,6 +122,14 @@
     gap: var(--space-sm);
   }
 
+  /* Below the sidebar layout the bar and active filters stack in a block,
+     so give the active row its own breathing room. */
+  @media (max-width: 989px) {
+    .facets__active:not(:empty) {
+      margin-block-start: var(--space-sm);
+    }
+  }
+
   .facets__clear {
     flex-shrink: 0;
     white-space: nowrap;

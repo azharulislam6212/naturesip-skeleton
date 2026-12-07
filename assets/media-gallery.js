@@ -13,6 +13,14 @@ class MediaGallery extends Component {
 
   #currentId = '';
 
+  /** True while select() scrolls the track, so passing slides are not marked current. */
+  #scrolling = false;
+
+  #scrollTimer = 0;
+
+  /** Jump the thumbnail strip instead of gliding (first paint). */
+  #instant = false;
+
   mount() {
     const { track, thumbnails = [], previous, next } = this.refs;
     if (!track) return;
@@ -39,23 +47,26 @@ class MediaGallery extends Component {
 
     this.#observer = new IntersectionObserver((entries) => {
       for (const entry of entries) {
-        if (entry.isIntersecting) this.#markCurrent(/** @type {HTMLElement} */ (entry.target).dataset.mediaId);
+        if (entry.isIntersecting && !this.#scrolling) this.#markCurrent(/** @type {HTMLElement} */ (entry.target).dataset.mediaId);
       }
     }, { root: track, threshold: 0.6 });
     for (const slide of track.children) this.#observer.observe(slide);
 
     const current = thumbnails.find((thumbnail) => thumbnail.getAttribute('aria-current') === 'true');
+    this.#instant = true;
     if (current && current !== thumbnails[0]) {
       this.select(current.dataset.mediaId, 'instant');
     } else {
       this.#markCurrent(/** @type {HTMLElement | undefined} */ (track.children[0])?.dataset.mediaId);
     }
+    this.#instant = false;
 
     if (this.hasAttribute('data-filter')) this.#updateTotal();
   }
 
   unmount() {
     this.#observer?.disconnect();
+    clearTimeout(this.#scrollTimer);
   }
 
   /** @returns {HTMLElement[]} */
@@ -74,12 +85,41 @@ class MediaGallery extends Component {
 
     const scrollsSideways = track.scrollWidth > track.clientWidth + 1;
     if (scrollsSideways) {
+      this.#holdObserver(track);
       track.scrollTo({ left: slide.offsetLeft - track.offsetLeft, behavior });
     } else if (this.#isGrid()) {
       const box = slide.getBoundingClientRect();
       if (box.top < 0 || box.bottom > window.innerHeight) slide.scrollIntoView({ block: 'nearest', behavior });
     }
     this.#markCurrent(mediaId);
+  }
+
+  /**
+   * Jumping several slides (thumbnail click, variant change) scrolls past the
+   * slides in between; without this each of them would briefly become current
+   * and drag the thumbnail strip back and forth. When the scroll settles, the
+   * slide actually in view is marked, in case a swipe interrupted it.
+   * @param {HTMLElement} track
+   */
+  #holdObserver(track) {
+    this.#scrolling = true;
+    clearTimeout(this.#scrollTimer);
+    const release = (/** @type {Event | undefined} */ event) => {
+      if (!this.#scrolling) return;
+      this.#scrolling = false;
+      clearTimeout(this.#scrollTimer);
+      track.removeEventListener('scrollend', release);
+      // Timer fallback (no scrollend support): just hand back to the observer.
+      if (!event) return;
+      const left = track.scrollLeft;
+      let nearest = this.slides[0];
+      for (const slide of this.slides) {
+        if (Math.abs(slide.offsetLeft - track.offsetLeft - left) < Math.abs((nearest?.offsetLeft ?? 0) - track.offsetLeft - left)) nearest = slide;
+      }
+      this.#markCurrent(nearest?.dataset.mediaId);
+    };
+    track.addEventListener('scrollend', release, { once: true });
+    this.#scrollTimer = setTimeout(() => release(), 1200);
   }
 
   /** @param {number} direction - -1 previous, 1 next. */
@@ -142,17 +182,90 @@ class MediaGallery extends Component {
     const list = thumbnail.closest('ul');
     if (!list) return;
     const item = /** @type {HTMLElement} */ (thumbnail.parentElement);
+    const style = getComputedStyle(list);
+
+    // Swiper-like: scroll only when the active thumbnail is not fully in view,
+    // and only far enough to line it up with the edge it was hidden behind.
+    // Going forward it lands on the end edge (the cut-off thumbnail is left
+    // behind at the start); going back it lands on the start edge.
     if (list.scrollWidth > list.clientWidth + 1) {
+      const padStart = parseFloat(style.paddingLeft) || 0;
+      const padEnd = parseFloat(style.paddingRight) || 0;
       const start = item.offsetLeft - list.offsetLeft;
-      if (start < list.scrollLeft || start + item.offsetWidth > list.scrollLeft + list.clientWidth) {
-        list.scrollTo({ left: start - (list.clientWidth - item.offsetWidth) / 2, behavior: 'smooth' });
+      const end = start + item.offsetWidth;
+      if (start - padStart < list.scrollLeft) {
+        this.#glide(list, 'left', start - padStart);
+      } else if (end + padEnd > list.scrollLeft + list.clientWidth) {
+        this.#glide(list, 'left', end + padEnd - list.clientWidth);
       }
     } else if (list.scrollHeight > list.clientHeight + 1) {
+      const padStart = parseFloat(style.paddingTop) || 0;
+      const padEnd = parseFloat(style.paddingBottom) || 0;
       const start = item.offsetTop - list.offsetTop;
-      if (start < list.scrollTop || start + item.offsetHeight > list.scrollTop + list.clientHeight) {
-        list.scrollTo({ top: start - (list.clientHeight - item.offsetHeight) / 2, behavior: 'smooth' });
+      const end = start + item.offsetHeight;
+      if (start - padStart < list.scrollTop) {
+        this.#glide(list, 'top', start - padStart);
+      } else if (end + padEnd > list.scrollTop + list.clientHeight) {
+        this.#glide(list, 'top', end + padEnd - list.clientHeight);
       }
     }
+  }
+
+  /** @type {WeakMap<HTMLElement, number>} */
+  #glides = new WeakMap();
+
+  /**
+   * Swiper-style eased scroll (300ms, ease-out) of a thumbnail strip.
+   * @param {HTMLElement} scroller
+   * @param {'left' | 'top'} axis
+   * @param {number} target
+   */
+  #glide(scroller, axis, target) {
+    const key = axis === 'left' ? 'scrollLeft' : 'scrollTop';
+    const max = axis === 'left' ? scroller.scrollWidth - scroller.clientWidth : scroller.scrollHeight - scroller.clientHeight;
+    const to = Math.min(Math.max(target, 0), max);
+    const from = scroller[key];
+    cancelAnimationFrame(this.#glides.get(scroller) ?? 0);
+    if (Math.abs(to - from) < 1) return;
+
+    if (this.#instant || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      scroller[key] = to;
+      return;
+    }
+
+    const duration = 300;
+    const startTime = performance.now();
+    scroller.style.scrollBehavior = 'auto';
+    const frame = (/** @type {number} */ now) => {
+      const progress = Math.min((now - startTime) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      scroller[key] = from + (to - from) * eased;
+      if (progress < 1) {
+        this.#glides.set(scroller, requestAnimationFrame(frame));
+      } else {
+        scroller.style.scrollBehavior = '';
+      }
+    };
+    this.#glides.set(scroller, requestAnimationFrame(frame));
+  }
+
+  /**
+   * Nearest thumbnail start to a scroll position, so a released drag settles
+   * on whole thumbnails like Swiper.
+   * @param {HTMLElement} list
+   * @param {number} position
+   */
+  #snapPoint(list, position) {
+    const max = list.scrollWidth - list.clientWidth;
+    if (position >= max - 1) return max;
+    const pad = parseFloat(getComputedStyle(list).paddingLeft) || 0;
+    let best = 0;
+    for (const item of /** @type {HTMLElement[]} */ ([...list.children])) {
+      if (item.hidden) continue;
+      const point = item.offsetLeft - list.offsetLeft - pad;
+      if (Math.abs(point - position) < Math.abs(best - position)) best = point;
+    }
+    return Math.min(Math.max(best, 0), max);
   }
 
   #setUpZoom() {
@@ -225,6 +338,7 @@ class MediaGallery extends Component {
           if (Math.abs(dx) < DRAG_THRESHOLD) return;
           moved = true;
           clearTimeout(snapTimer);
+          cancelAnimationFrame(this.#glides.get(scroller) ?? 0);
           scroller.style.scrollSnapType = 'none';
           for (const link of this.querySelectorAll('[data-magnified]')) link.removeAttribute('data-magnified');
           scroller.style.scrollBehavior = 'auto';
@@ -254,7 +368,7 @@ class MediaGallery extends Component {
           const target = slides[Math.min(Math.max(index, 0), slides.length - 1)];
           if (target) this.select(target.dataset.mediaId);
         } else {
-          scroller.scrollBy({ left: -speed * 250, behavior: 'smooth' });
+          this.#glide(scroller, 'left', this.#snapPoint(scroller, scroller.scrollLeft - speed * 250));
         }
         snapTimer = setTimeout(() => (scroller.style.scrollSnapType = ''), 600);
       };

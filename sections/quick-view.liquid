@@ -6,14 +6,53 @@
 {%- assign is_preorder = is_preorder | strip -%}
 
 <div class="quick-view__layout" data-quick-view-content data-product-section data-section-id="{{ section.id }}" data-update-url="false">
-  <media-gallery class="media-gallery media-gallery--slider" data-section-id="{{ section.id }}">
-    <ul class="media-gallery__track" ref="track" role="list">
-      {%- for media in product.media limit: 8 -%}
-        <li class="media-gallery__item" data-media-id="{{ media.id }}">
-          {% render 'product-media', media: media, zoom: false, eager: forloop.first, sizes: '(min-width: 990px) 480px, 100vw' %}
-        </li>
-      {%- endfor -%}
-    </ul>
+  {%- assign featured_id = variant.featured_media.id | default: product.featured_media.id -%}
+  <media-gallery class="media-gallery media-gallery--slider media-gallery--mobile-thumbnails" data-section-id="{{ section.id }}">
+    <div class="media-gallery__viewer">
+      <ul class="media-gallery__track" ref="track" role="list">
+        {%- for media in product.media limit: 8 -%}
+          <li class="media-gallery__item" data-media-id="{{ media.id }}">
+            {% render 'product-media', media: media, zoom: false, eager: forloop.first, ratio: '1', sizes: '(min-width: 750px) 420px, 100vw' %}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+
+    {%- if product.media.size > 1 -%}
+      <div class="media-gallery__nav">
+        <button class="media-gallery__arrow" type="button" ref="previous" disabled>
+          <span class="visually-hidden">{{ 'accessibility.previous' | t }}</span>
+          {%- render 'icon', name: 'chevron-left' -%}
+        </button>
+
+        <ul class="media-gallery__thumbnails" role="list" aria-label="{{ 'products.media.thumbnails' | t }}">
+          {%- for media in product.media limit: 8 -%}
+            <li>
+              <button
+                class="media-gallery__thumbnail"
+                type="button"
+                ref="thumbnails[]"
+                data-media-id="{{ media.id }}"
+                aria-current="{% if media.id == featured_id %}true{% else %}false{% endif %}"
+              >
+                {{- media.preview_image | image_url: width: 240 | image_tag: loading: 'lazy', alt: '', sizes: '120px', widths: '120, 240' -}}
+                <span class="visually-hidden">{{ 'products.media.show_media' | t: index: forloop.index, count: forloop.length }}</span>
+                {%- if media.media_type == 'video' or media.media_type == 'external_video' -%}
+                  <span class="media-gallery__badge">{% render 'icon', name: 'play' %}</span>
+                {%- elsif media.media_type == 'model' -%}
+                  <span class="media-gallery__badge">{% render 'icon', name: 'cube' %}</span>
+                {%- endif -%}
+              </button>
+            </li>
+          {%- endfor -%}
+        </ul>
+
+        <button class="media-gallery__arrow" type="button" ref="next">
+          <span class="visually-hidden">{{ 'accessibility.next' | t }}</span>
+          {%- render 'icon', name: 'chevron-right' -%}
+        </button>
+      </div>
+    {%- endif -%}
   </media-gallery>
 
   <div class="quick-view__info">
@@ -35,7 +74,7 @@
           {%- endif -%}
           <div class="buy-buttons__row">
             {%- assign quantity_id = 'Quantity-' | append: form_id -%}
-            {% render 'quantity-input', id: quantity_id, value: variant.quantity_rule.min, min: variant.quantity_rule.min, max: variant.quantity_rule.max, step: variant.quantity_rule.increment, label: product.title %}
+            {% render 'quantity-input', id: quantity_id, value: variant.quantity_rule.min, min: variant.quantity_rule.min, max: variant.quantity_rule.max, step: variant.quantity_rule.increment, label: product.title, circle_icons: true, pad: true %}
             {%- liquid
               if variant.available
                 assign add_label = 'products.product.add_to_cart' | t
@@ -55,7 +94,10 @@
       </product-form>
     </div>
 
-    <a class="link" href="{{ product.url }}">{{ 'products.product.view_details' | t }}{% render 'icon', name: 'arrow' %}</a>
+    <a class="link quick-view__details" href="{{ product.url }}">
+      {{- 'products.product.view_details' | t -}}
+      {%- render 'icon', name: 'arrow' -%}
+    </a>
   </div>
 </div>
 

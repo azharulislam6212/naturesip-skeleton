@@ -161,7 +161,7 @@
     flex: none;
   }
 
-  .product-sticky .form-message {
+  .product-sticky .buy-buttons__error {
     position: absolute;
     inset-inline-end: 0;
     inset-block-end: calc(100% + var(--space-sm));

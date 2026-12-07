@@ -15,6 +15,8 @@ class ProductForm extends Component {
 
     this.listen(form, 'change', (event) => {
       const input = /** @type {HTMLInputElement} */ (event.target);
+      // A new quantity is a new attempt: drop the last add-to-cart error.
+      if (input.name === 'quantity') this.#setError('');
       if (input.name !== 'selling_plan' || !input.dataset.cta) return;
       const submit = form.querySelector('[type="submit"]:not([data-unavailable]) .button__label');
       if (submit) submit.textContent = input.dataset.cta;
@@ -64,6 +66,7 @@ class ProductForm extends Component {
       }
 
       applySections(result.sections);
+      this.#updateInCart(result);
       announce(t('addedToCart'));
       const source = this.closest('[data-quick-view]') ? 'quick-add' : 'product-form';
       this.dispatchEvent(new CartUpdateEvent({ cart: result, source, itemCount: -1 }));
@@ -75,11 +78,26 @@ class ProductForm extends Component {
     }
   }
 
+  /**
+   * Refresh the "X in cart" note for the variant just added. The add response
+   * carries the line's new total quantity.
+   * @param {{ variant_id?: number, quantity?: number }} item
+   */
+  #updateInCart(item) {
+    if (!item.variant_id || !item.quantity) return;
+    for (const note of document.querySelectorAll(`[data-in-cart][data-variant-id="${item.variant_id}"]`)) {
+      const template = note.getAttribute('data-template') ?? '';
+      note.textContent = template.replace('[quantity]', String(item.quantity));
+      note.removeAttribute('hidden');
+      note.parentElement?.removeAttribute('hidden');
+    }
+  }
+
   /** @param {string} message */
   #setError(message) {
     const error = this.refs.error;
     if (!error) return;
-    error.textContent = message;
+    (this.refs.errorText ?? error).textContent = message;
     error.toggleAttribute('hidden', !message);
   }
 }

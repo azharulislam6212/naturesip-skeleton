@@ -6,11 +6,35 @@ class QuantitySelector extends Component {
     if (!input) return;
     if (minus) this.listen(minus, 'click', () => this.#step(-1));
     if (plus) this.listen(plus, 'click', () => this.#step(1));
+    // Typing is free (any number, like Dawn); the cart decides whether it fits
+    // and the product form shows its error. Only an empty or invalid entry is
+    // put back to the minimum.
+    this.listen(input, 'input', () => this.#syncButtons());
     this.listen(input, 'change', () => {
+      this.#normalize();
       this.#format();
       this.#syncButtons();
     });
     this.#syncButtons();
+  }
+
+  /** Re-check value and buttons after the markup around it was re-rendered. */
+  sync() {
+    if (!this.refs.input) return;
+    this.#normalize();
+    this.#format();
+    this.#syncButtons();
+  }
+
+  #normalize() {
+    const input = /** @type {HTMLInputElement} */ (this.refs.input);
+    const min = Number(input.min || 1);
+    const value = Math.trunc(Number(input.value));
+    if (input.value.trim() === '' || !Number.isFinite(value) || value < min) {
+      input.value = String(min);
+    } else if (String(value) !== input.value) {
+      input.value = String(value);
+    }
   }
 
   /** Two-digit display (01, 02 …) when the input asks for it. */

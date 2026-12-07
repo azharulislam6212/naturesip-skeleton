@@ -77,7 +77,10 @@
           circle_icons: true
         %}
         {% render 'button', label: add_label, type: 'submit', icon: 'bag', class: 'product-sticky__add', attributes: add_attributes %}
-        <p class="form-message form-message--error" role="alert" ref="error" hidden></p>
+        <p class="buy-buttons__error" role="alert" ref="error" hidden>
+          {%- render 'icon', name: 'alert' -%}
+          <span ref="errorText"></span>
+        </p>
       {%- endform -%}
     </product-form>
 

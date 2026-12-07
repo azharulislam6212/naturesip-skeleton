@@ -50,6 +50,13 @@ class VariantPicker extends Component {
       if (!fresh) return;
 
       const freshProductUrl = fresh.querySelector('variant-picker')?.getAttribute('data-product-url');
+
+      // Like Dawn, a variant change keeps the quantity the shopper chose.
+      /** @type {Map<string, string>} */
+      const quantities = new Map();
+      for (const input of section.querySelectorAll('quantity-selector input[id]')) {
+        quantities.set(input.id, /** @type {HTMLInputElement} */ (input).value);
+      }
       if (freshProductUrl && freshProductUrl !== productUrl) {
         morph(section, fresh);
       } else {
@@ -58,6 +65,13 @@ class VariantPicker extends Component {
           const replacement = fresh.querySelector(`[data-variant-update="${key}"]`);
           if (replacement) morph(target, replacement);
         }
+      }
+
+      for (const selector of section.querySelectorAll('quantity-selector')) {
+        const input = selector.querySelector('input[id]');
+        const kept = input && quantities.get(input.id);
+        if (input instanceof HTMLInputElement && kept) input.value = kept;
+        /** @type {any} */ (selector).sync?.();
       }
 
       const variant = readJson(fresh, '[data-selected-variant]', null);

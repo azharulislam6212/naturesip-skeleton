@@ -145,13 +145,9 @@
             assign quantity_id = 'Quantity-' | append: form_id
             assign rule = variant.quantity_rule
             assign in_cart = cart.items | where: 'variant_id', variant.id | map: 'quantity' | sum
+            # Like Dawn: only the quantity rule caps the selector. Stock is
+            # checked by the cart, and the form shows its error.
             assign max_quantity = rule.max
-            if variant.inventory_management == 'shopify' and variant.inventory_policy == 'deny'
-              assign stock_left = variant.inventory_quantity | minus: in_cart | at_least: rule.min
-              if max_quantity == nil or stock_left < max_quantity
-                assign max_quantity = stock_left
-              endif
-            endif
           -%}
           {% render 'quantity-input',
             id: quantity_id,
@@ -192,16 +188,24 @@
         {% render 'button', label: add_label, type: 'submit', variant: add_variant, icon: block.settings.button_icon, size: 'large', class: 'buy-buttons__add', attributes: add_attributes %}
       </div>
 
+      <p class="buy-buttons__error" role="alert" ref="error" hidden>
+        {%- render 'icon', name: 'alert' -%}
+        <span ref="errorText"></span>
+      </p>
+
       {%- if block.settings.show_quantity -%}
         {%- capture quantity_rules -%}
           {%- if rule.increment > 1 -%}<span>{{ 'products.quantity.multiples_of' | t: quantity: rule.increment }}</span>{%- endif -%}
           {%- if rule.min > 1 -%}<span>{{ 'products.quantity.min_of' | t: quantity: rule.min }}</span>{%- endif -%}
           {%- if rule.max != nil -%}<span>{{ 'products.quantity.max_of' | t: quantity: rule.max }}</span>{%- endif -%}
-          {%- if in_cart > 0 -%}<span>{{ 'products.quantity.in_cart' | t: quantity: in_cart }}</span>{%- endif -%}
         {%- endcapture -%}
-        {%- if quantity_rules != blank -%}
-          <p class="buy-buttons__rules">{{ quantity_rules }}</p>
-        {%- endif -%}
+        {%- assign in_cart_template = 'products.quantity.in_cart' | t: quantity: '[quantity]' -%}
+        <p class="buy-buttons__rules"{% if quantity_rules == blank and in_cart == 0 %} hidden{% endif %}>
+          {{- quantity_rules -}}
+          <span data-in-cart data-variant-id="{{ variant.id }}" data-template="{{ in_cart_template | escape }}"{% if in_cart == 0 %} hidden{% endif %}>
+            {{- 'products.quantity.in_cart' | t: quantity: in_cart -}}
+          </span>
+        </p>
       {%- endif -%}
 
       {%- if is_preorder == 'true' and variant.available -%}
@@ -212,7 +216,6 @@
         <div class="buy-buttons__dynamic">{{ form | payment_button }}</div>
       {%- endif -%}
 
-      <p class="form-message form-message--error" role="alert" ref="error" hidden></p>
     {%- endform -%}
   </product-form>
 

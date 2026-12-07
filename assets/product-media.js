@@ -13,6 +13,15 @@ function loadModelStyles() {
 }
 
 /**
+ * model-viewer lowers its canvas resolution (down to 50%) whenever the frame
+ * rate dips, e.g. while the page is smooth-scrolling or animating, which makes
+ * the model look pixelated and blurry. Keep it rendering at full resolution.
+ */
+customElements.whenDefined('model-viewer').then((ModelViewer) => {
+  /** @type {any} */ (ModelViewer).minimumRenderScale = 1;
+});
+
+/**
  * Product gallery media that is not a plain image:
  * - data-type="video": uploaded MP4, poster + play button, then the native player.
  * - data-type="external": YouTube / Vimeo embed, shown straight away.
@@ -110,6 +119,8 @@ class ProductMediaPlayer extends Component {
       frame?.contentWindow?.postMessage(JSON.stringify(message), '*');
     } else if (type === 'model') {
       this.#ui?.pause?.();
+      // Shopify's own poster button is hidden; show ours again instead.
+      this.removeAttribute('data-active');
     }
   }
 

@@ -482,6 +482,11 @@
     background-color: color-mix(in srgb, var(--color-foreground) 6%, var(--color-background));
   }
 
+  /* Our cube button replaces Shopify's square poster button. */
+  .media-player--model .shopify-model-viewer-ui__button--poster {
+    display: none !important;
+  }
+
   /* Idle: poster and button only. */
   .media-player:not([data-active]) > :is(video, iframe, model-viewer, .shopify-model-viewer-ui) {
     display: none;

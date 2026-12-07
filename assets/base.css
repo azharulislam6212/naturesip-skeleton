@@ -1114,11 +1114,15 @@
     transition:
       opacity var(--duration-base) var(--ease-out),
       transform var(--duration-slow) var(--ease-out);
+    /* Keep the hover fill on its own layer from the start, so the browser
+       does not re-layer (and nudge) the label and icon when hover begins. */
+    will-change: opacity, transform;
   }
 
   .button__label,
   .button__icon {
     transform: skewX(var(--button-skew));
+    backface-visibility: hidden;
   }
 
   .button__icon {

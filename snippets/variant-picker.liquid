@@ -71,10 +71,7 @@
         -%}
         {%- capture option_tags -%}
           {%- for value in option.values -%}
-            {%- capture value_label -%}
-              {{- value | escape -}}
-              {%- unless value.available %} — {{ 'products.product.unavailable' | t }}{% endunless -%}
-            {%- endcapture -%}
+            {%- assign value_label = value | escape -%}
             {%- if value.selected -%}
               {%- assign selected_label = value_label -%}
             {%- endif -%}

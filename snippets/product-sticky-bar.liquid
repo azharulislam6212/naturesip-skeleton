@@ -73,11 +73,21 @@
           min: rule.min,
           max: rule.max,
           step: rule.increment,
-          label: product.title
+          label: product.title,
+          circle_icons: true
         %}
         {% render 'button', label: add_label, type: 'submit', icon: 'bag', class: 'product-sticky__add', attributes: add_attributes %}
         <p class="form-message form-message--error" role="alert" ref="error" hidden></p>
       {%- endform -%}
     </product-form>
+
+    {%- comment -%} Mobile only: one button that scrolls back up to the main buy area. {%- endcomment -%}
+    {%- assign jump_label = 'products.product.add_to_cart' | t -%}
+    {% render 'button',
+      label: jump_label,
+      icon: 'bag',
+      full_width: true,
+      class: 'product-sticky__jump'
+    %}
   </div>
 </product-sticky-bar>

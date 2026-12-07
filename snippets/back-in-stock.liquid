@@ -85,9 +85,19 @@
               {% render 'button', label: submit_label, type: 'submit', size: 'large', full_width: true, class: 'notify-modal__submit' %}
             </div>
 
-            <p class="form-message form-message--error" id="{{ form_id }}-error" role="alert" ref="error" {% unless form.errors %}hidden{% endunless %}>
-              {%- if form.errors -%}{{ form.errors | default_errors }}{%- endif -%}
-            </p>
+            {%- comment -%} Plain text, not default_errors: its <ul> inside a <p> breaks the markup. {%- endcomment -%}
+            <div class="form-message form-message--error" id="{{ form_id }}-error" role="alert" ref="error" {% unless form.errors %}hidden{% endunless %}>
+              {%- if form.errors -%}
+                {%- for field in form.errors -%}
+                  {%- if field == 'form' -%}
+                    {{- form.errors.messages[field] -}}
+                  {%- else -%}
+                    {{- form.errors.translated_fields[field] | capitalize }} {{ form.errors.messages[field] -}}
+                  {%- endif -%}
+                  {%- unless forloop.last %} {% endunless -%}
+                {%- endfor -%}
+              {%- endif -%}
+            </div>
             <p class="notify-modal__privacy">{% render 'icon', name: 'lock' %}{{ 'products.back_in_stock.privacy' | t }}</p>
             <p class="notify-modal__success" role="status" tabindex="-1" ref="success" {% unless form.posted_successfully? %}hidden{% endunless %}>
               {%- render 'icon', name: 'check' -%}{{ 'products.back_in_stock.success' | t }}

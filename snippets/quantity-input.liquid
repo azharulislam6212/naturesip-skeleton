@@ -10,15 +10,25 @@
   @param {string} [label] - Accessible label (product title for line items).
   @param {number} [line] - Cart line number (cart forms).
   @param {string} [form] - Associated form id.
+  @param {boolean} [circle_icons] - Use circled minus/plus icons.
 
   @example
   {% render 'quantity-input', id: 'Quantity-main', min: 1 %}
 {% enddoc %}
 
+{%- liquid
+  assign minus_icon = 'minus'
+  assign plus_icon = 'plus'
+  if circle_icons
+    assign minus_icon = 'minus-circle'
+    assign plus_icon = 'plus-circle'
+  endif
+-%}
+
 <quantity-selector class="quantity">
   <button class="quantity__button" type="button" ref="minus">
     <span class="visually-hidden">{{ 'products.quantity.decrease' | t: product: label }}</span>
-    {%- render 'icon', name: 'minus' -%}
+    {%- render 'icon', name: minus_icon -%}
   </button>
   <label class="visually-hidden" for="{{ id }}">{{ 'products.quantity.label' | t }}</label>
   <input
@@ -43,7 +53,7 @@
   >
   <button class="quantity__button" type="button" ref="plus">
     <span class="visually-hidden">{{ 'products.quantity.increase' | t: product: label }}</span>
-    {%- render 'icon', name: 'plus' -%}
+    {%- render 'icon', name: plus_icon -%}
   </button>
 </quantity-selector>
 

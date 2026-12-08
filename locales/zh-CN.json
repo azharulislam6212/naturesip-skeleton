@@ -1,0 +1,455 @@
+{
+  "accessibility": {
+    "back_to_top": "返回顶部",
+    "carousel": "轮播",
+    "close": "关闭",
+    "image_error": "无法加载图片。",
+    "new_window": "在新窗口中打开。",
+    "next": "下一个",
+    "pause_animation": "暂停或播放滚动文字",
+    "play_video": "播放视频",
+    "previous": "上一个",
+    "skip_to_content": "跳到内容",
+    "slide": "幻灯片",
+    "slide_position": "第 {{ index }} 张，共 {{ count }} 张",
+    "star_rating": "评分 {{ rating }}/{{ max }} 星",
+    "zoom": "缩放",
+    "slideshow_label": "幻灯片",
+    "hero_slideshow_label": "精选口味"
+  },
+  "blog": {
+    "comments": {
+      "one": "{{ count }} 条评论",
+      "other": "{{ count }} 条评论"
+    },
+    "email": "电子邮件",
+    "leave_comment": "发表评论",
+    "message": "留言",
+    "moderated": "评论在发布前会经过审核。",
+    "name": "姓名",
+    "post": "发布评论",
+    "read_time": {
+      "one": "阅读需 {{ count }} 分钟",
+      "other": "阅读需 {{ count }} 分钟"
+    },
+    "success": "谢谢！您的评论已发布。",
+    "success_moderated": "谢谢！您的评论将在审核通过后显示。",
+    "empty_title": "暂无文章",
+    "empty_text": "我们正在准备第一批文章。敬请期待食谱、资讯等更多内容。",
+    "empty_button": "返回首页"
+  },
+  "cart": {
+    "added": "已加入购物车",
+    "checkout": "结账",
+    "continue_shopping": "继续购物",
+    "duties_and_taxes_included_shipping_at_checkout_html": "已含关税和税费。<a href=\"{{ link }}\">运费</a>在结账时计算。",
+    "empty": "您的购物车是空的",
+    "empty_suggestions": "您可能会喜欢",
+    "error": "出现问题，请重试。",
+    "free_shipping_remaining_html": "再消费 <strong>{{ amount }}</strong> 即可免运费",
+    "free_shipping_unlocked": "您已享受免运费！",
+    "gift_wrap": "添加礼品包装",
+    "gift_wrap_price": "添加礼品包装，{{ price }}",
+    "item_removed": "已从购物车中移除商品",
+    "login_prompt_html": "已有账户？<a href=\"{{ link }}\">登录</a>以更快结账。",
+    "note": "为订单添加备注",
+    "note_saved": "订单备注已保存",
+    "remove_item": "移除 {{ title }}",
+    "shipping_estimate": "估算运费",
+    "shipping_estimate_submit": "计算",
+    "shipping_rates_none": "我们不配送至此地址。",
+    "shipping_rates_one": "您的地址有 1 种运费方案：",
+    "shipping_rates_other": "您的地址有 {{ count }} 种运费方案：",
+    "subtotal": "小计",
+    "summary": "订单摘要",
+    "taxes_and_shipping_at_checkout_html": "税费和<a href=\"{{ link }}\">运费</a>在结账时计算。",
+    "taxes_included_shipping_at_checkout_html": "已含税。<a href=\"{{ link }}\">运费</a>在结账时计算。",
+    "title": "您的购物车",
+    "updated": "购物车已更新",
+    "empty_text": "您似乎还没有添加任何商品。一起来找点清爽的吧。",
+    "view_cart": "查看购物车",
+    "checkout_now": "立即结账",
+    "drawer_title": "购物车",
+    "discount_applied": "已使用折扣 {{ code }}",
+    "discount_removed": "已移除折扣 {{ code }}",
+    "discount_invalid": "“{{ code }}”不适用于您购物车中的商品。",
+    "discount_error": "无法更新您的折扣，请重试。",
+    "extras_label": "购物车选项",
+    "upsell_heading": "您可能还喜欢",
+    "tax_note": {
+      "taxes_and_shipping": "税费和运费在结账时计算。",
+      "taxes_included": "已含税。运费在结账时计算。",
+      "duties_and_taxes_included": "已含关税和税费。运费在结账时计算。"
+    },
+    "estimator": {
+      "province_placeholder": "选择省份",
+      "country_required": "请选择国家/地区。",
+      "province_required": "请选择省份。",
+      "zip_invalid": "请输入有效的邮政编码。"
+    },
+    "panels": {
+      "shipping_tab": "配送",
+      "discount_tab": "折扣",
+      "note_tab": "备注",
+      "close": "关闭面板",
+      "shipping_text": "选择您的国家/地区，在结账前查看运费。",
+      "discount_heading": "折扣码",
+      "discount_text": "有优惠码吗？在下方输入即可为订单省钱。",
+      "discount_label": "折扣码",
+      "discount_placeholder": "输入折扣码",
+      "apply": "使用",
+      "applying": "正在使用折扣…",
+      "empty_code": "请输入折扣码。",
+      "already_applied": "折扣码 {{ code }} 已在使用中。",
+      "applied": "已使用折扣码 {{ code }}。",
+      "not_applicable_message": "“{{ code }}”不是此购物车的有效折扣码。请检查拼写或尝试其他折扣码。",
+      "removed": "已移除折扣码 {{ code }}。",
+      "not_applicable": "不适用",
+      "remove_code": "移除折扣码 {{ code }}",
+      "codes_applied": {
+        "one": "个折扣码已使用",
+        "other": "个折扣码已使用"
+      },
+      "note_heading": "订单备注",
+      "promo_default": "使用折扣码 {{ code }}，本单更优惠",
+      "promo_apply": "使用折扣码 {{ code }}",
+      "promo_applied": "折扣码 {{ code }} 已使用"
+    },
+    "items_label": "购物车中的商品",
+    "progress": {
+      "label": "购物车奖励进度",
+      "toggle": "奖励进度",
+      "offer_html": "订单满 {{ amount }} 免运费！",
+      "shop_now": "立即选购！",
+      "reward_remaining_html": "已享免运费！再消费 <strong>{{ amount }}</strong> 即可获得{{ reward }}。",
+      "all_unlocked_html": "您已获得免运费和{{ reward }}！",
+      "total": "合计：{{ amount }}",
+      "free_shipping": "免运费",
+      "unlocked": "已达成",
+      "value_text": "{{ total }}/{{ goal }}"
+    }
+  },
+  "collections": {
+    "title": "商品系列",
+    "product_count": {
+      "one": "{{ count }} 件商品",
+      "other": "{{ count }} 件商品"
+    },
+    "shop_now": "立即选购",
+    "item_count": {
+      "one": "{{ count }} 件",
+      "other": "{{ count }} 件"
+    },
+    "empty_title": "暂无商品系列",
+    "empty_text": "我们正在调配新品。请稍后再来，或先看看我们现有的所有口味。",
+    "empty_button": "查看所有商品",
+    "empty_products_title": "此商品系列为空",
+    "empty_products_text": "新口味即将上市。在此期间，请浏览我们商店的其他商品。"
+  },
+  "contact": {
+    "email": "电子邮件",
+    "error_heading": "请检查以下内容：",
+    "message": "留言",
+    "name": "姓名",
+    "phone": "电话号码",
+    "send": "发送消息",
+    "success": "感谢您的来信，我们会尽快回复您。"
+  },
+  "customer": {
+    "addresses": {
+      "country": "国家/地区",
+      "province": "省份",
+      "zip": "邮政编码"
+    }
+  },
+  "footer": {
+    "payment_methods": "付款方式"
+  },
+  "general": {
+    "meta": {
+      "page": "第 {{ page }} 页",
+      "tagged": "标签为“{{ tags }}”"
+    },
+    "network_error": "网络错误，请重试。",
+    "pagination": {
+      "label": "分页",
+      "load_more": "加载更多",
+      "next": "下一页",
+      "page": "第 {{ number }} 页",
+      "previous": "上一页",
+      "showing": "显示 {{ shown }} / {{ total }} 件商品"
+    },
+    "social": {
+      "x": "X",
+      "facebook": "Facebook",
+      "pinterest": "Pinterest",
+      "instagram": "Instagram",
+      "tiktok": "TikTok",
+      "threads": "Threads",
+      "youtube": "YouTube",
+      "vimeo": "Vimeo",
+      "snapchat": "Snapchat",
+      "linkedin": "LinkedIn",
+      "tumblr": "Tumblr",
+      "dribbble": "Dribbble"
+    },
+    "share": {
+      "facebook": "分享到 Facebook",
+      "x": "分享到 X",
+      "pinterest": "在 Pinterest 上收藏",
+      "whatsapp": "分享到 WhatsApp",
+      "email": "通过电子邮件分享",
+      "copy_link": "复制链接",
+      "link_copied": "链接已复制",
+      "telegram": "分享到 Telegram"
+    },
+    "breadcrumbs": {
+      "label": "面包屑导航",
+      "home": "首页"
+    },
+    "read_more": "阅读更多",
+    "read_less": "收起"
+  },
+  "gift_cards": {
+    "issued": {
+      "add_to_apple_wallet": "添加到 Apple Wallet",
+      "code": "礼品卡代码",
+      "disabled": "已停用",
+      "expired": "已于 {{ expiry }} 过期",
+      "expires_on": "{{ expires_on }} 到期",
+      "print": "打印此礼品卡",
+      "shop_link": "开始购物",
+      "title": "这是您的 {{ value }} 礼品卡"
+    },
+    "recipient": {
+      "checkbox": "我想将此作为礼物发送",
+      "email": "收件人电子邮件",
+      "message": "留言（可选）",
+      "name": "收件人姓名（可选）",
+      "send_on": "发送日期（可选）"
+    }
+  },
+  "header": {
+    "cart": "购物车",
+    "cart_count": {
+      "one": "{{ count }} 件商品",
+      "other": "{{ count }} 件商品"
+    },
+    "collection": "商品系列",
+    "log_in": "登录",
+    "menu": "菜单",
+    "more": "更多",
+    "products_count": {
+      "one": "{{ count }} 件商品",
+      "other": "{{ count }} 件商品"
+    },
+    "search": "搜索",
+    "view_all": "全部{{ title }}"
+  },
+  "localization": {
+    "country_label": "国家/地区",
+    "language_label": "语言",
+    "update": "更新",
+    "search_placeholder": "搜索国家/地区"
+  },
+  "newsletter": {
+    "email_label": "电子邮件地址",
+    "subscribe": "订阅",
+    "success": "感谢订阅！"
+  },
+  "onboarding": {
+    "product_title": "示例商品标题",
+    "collection_title": "示例商品系列",
+    "article_title": "示例博客文章"
+  },
+  "password": {
+    "admin_link_html": "您是店主吗？<a href=\"/admin\" class=\"link\">在此登录</a>",
+    "enter": "进入",
+    "owner_login": "使用密码进入",
+    "password": "密码"
+  },
+  "products": {
+    "facets": {
+      "apply": "应用",
+      "clear_all": "全部清除",
+      "view_more": "查看更多",
+      "filter_button": "筛选",
+      "filters": "筛选条件",
+      "from": "从",
+      "no_results": "未找到商品。请尝试移除部分筛选条件。",
+      "product_count": {
+        "one": "{{ count }} 件商品",
+        "other": "{{ count }} 件商品"
+      },
+      "remove_filter": "移除筛选条件",
+      "sort_by": "排序方式",
+      "to": "至",
+      "showing_range": "显示第 {{ from }}–{{ to }} 条，共 {{ count }} 条结果",
+      "columns": "网格列数",
+      "columns_count": "{{ count }} 列",
+      "min_price": "最低价格",
+      "max_price": "最高价格",
+      "no_results_title": "没有匹配的商品",
+      "no_results_text": "目前没有符合这些筛选条件的商品。移除一些条件即可查看更多。"
+    },
+    "inventory": {
+      "backorder": "可延期交货",
+      "in_stock": "有现货",
+      "in_stock_count": {
+        "one": "有现货，仅剩 {{ count }} 件",
+        "other": "有现货，仅剩 {{ count }} 件"
+      },
+      "low_stock": "库存紧张",
+      "low_stock_count": {
+        "one": "抓紧时间，仅剩 {{ count }} 件",
+        "other": "抓紧时间，仅剩 {{ count }} 件"
+      },
+      "out_of_stock": "缺货",
+      "preorder": "可预订",
+      "preorder_count": {
+        "one": "预订中，仅剩 {{ count }} 件",
+        "other": "预订中，仅剩 {{ count }} 件"
+      }
+    },
+    "media": {
+      "open_zoom": "以放大视图打开图片 {{ alt }}",
+      "play_video": "播放视频：{{ alt }}",
+      "view_model": "以 3D 查看：{{ alt }}",
+      "close_model": "关闭 3D 模型",
+      "show_media": "显示第 {{ index }} 个媒体，共 {{ count }} 个",
+      "thumbnails": "商品媒体缩略图"
+    },
+    "pickup": {
+      "available_at_html": "可在 <strong>{{ location }}</strong> 取货",
+      "not_available": "目前无法取货",
+      "unavailable_at_html": "目前无法在 <strong>{{ location }}</strong> 取货",
+      "view_locations": "查看其他门店的库存情况",
+      "view_store_info": "查看门店信息"
+    },
+    "price": {
+      "compare_price": "原价",
+      "duties_and_taxes_included": "已含关税和税费。",
+      "duties_included": "已含关税。",
+      "from_price_html": "{{ price }} 起",
+      "regular_price": "原价",
+      "sale_price": "促销价",
+      "shipping_policy_html": "<a href=\"{{ link }}\">运费</a>在结账时计算。",
+      "taxes_included": "已含税。",
+      "unit_price_html": "{{ price }} / {{ unit }}"
+    },
+    "product": {
+      "add_to_cart": "加入购物车",
+      "add_to_cart_short": "加入",
+      "badge_best_seller": "畅销",
+      "badge_hot": "热门",
+      "badge_new": "新品",
+      "badge_preorder": "预订",
+      "choose_options": "选择选项",
+      "more_values": "+{{ count }}",
+      "on_sale": "促销",
+      "option_count": {
+        "one": "{{ count }} {{ option }}",
+        "other": "{{ count }} {{ option }}"
+      },
+      "quick_add": "快速添加",
+      "quick_view": "快速查看",
+      "quick_view_for": "快速查看：{{ product }}",
+      "save_amount": "节省 {{ amount }}",
+      "save_percent": "节省 {{ percent }}%",
+      "sku": "SKU：{{ sku }}",
+      "sold_out": "已售罄",
+      "subscribe": "订阅",
+      "unavailable": "不可购买",
+      "variant_selected": "已选择 {{ variant }}",
+      "view_details": "查看完整详情"
+    },
+    "quantity": {
+      "decrease": "减少 {{ product }} 的数量",
+      "increase": "增加 {{ product }} 的数量",
+      "label": "数量",
+      "min_of": "最少 {{ quantity }}",
+      "max_of": "最多 {{ quantity }}",
+      "multiples_of": "以 {{ quantity }} 为单位",
+      "in_cart": "购物车中有 {{ quantity }} 件"
+    },
+    "rating": {
+      "none": "暂无评价",
+      "count": {
+        "one": "{{ count }} 条评价",
+        "other": "{{ count }} 条评价"
+      }
+    },
+    "selling_plans": {
+      "legend": "购买选项",
+      "one_time": "一次性购买",
+      "due_today": "今日应付 {{ amount }}"
+    },
+    "payment_icons": {
+      "heading": "接受的付款方式"
+    },
+    "preorder": {
+      "button": "预订",
+      "property_name": "预订",
+      "property_value": "是",
+      "note": "立即预订。到货后将尽快发货。"
+    },
+    "back_in_stock": {
+      "button": "到货时通知我",
+      "title": "获取到货通知",
+      "text": "留下您的电子邮件地址，此商品一到货我们就会通知您。",
+      "email_label": "电子邮件地址",
+      "submit": "通知我",
+      "success": "谢谢！到货后我们会发送电子邮件通知您。",
+      "email_required": "请输入您的电子邮件地址。",
+      "email_invalid": "请输入有效的电子邮件地址。",
+      "subject": "到货通知请求：{{ product }}",
+      "product_label": "商品",
+      "variant_label": "款式",
+      "link_label": "链接",
+      "body": "{{ product }}（{{ variant }}）到货时请通知我。",
+      "hint": "到货后第一时间收到电子邮件通知。",
+      "privacy": "您的电子邮件地址仅用于此请求。"
+    },
+    "complementary": {
+      "heading": "搭配推荐",
+      "editor_note": "暂无搭配商品。请在 Search & Discovery 应用中添加。"
+    },
+    "siblings": {
+      "label": "颜色"
+    }
+  },
+  "search": {
+    "article": "文章",
+    "collection": "商品系列",
+    "label": "搜索我们的商店",
+    "no_results_html": "未找到“{{ terms }}”的结果",
+    "no_results_short": "无结果",
+    "no_results_hint": "请检查拼写或尝试其他关键词。",
+    "page": "页面",
+    "product": "商品",
+    "placeholder": "搜索商品、商品系列等",
+    "results_count": "{{ count }} 条结果",
+    "submit": "搜索",
+    "suggestions": "搜索建议",
+    "title": "搜索",
+    "view_all": "查看“{{ terms }}”的所有结果",
+    "empty_title": "未找到结果",
+    "empty_text_html": "我们没有找到与“{{ terms }}”相关的内容。请检查拼写或尝试其他关键词。"
+  },
+  "sections": {
+    "featured_collection": {
+      "view_all": "查看全部"
+    },
+    "comparison": {
+      "yes": "是",
+      "no": "否",
+      "feature": "特点"
+    }
+  },
+  "templates": {
+    "404": {
+      "subtext": "您要查找的页面不存在或已被移动。",
+      "title": "找不到页面"
+    }
+  }
+}

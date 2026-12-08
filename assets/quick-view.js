@@ -59,7 +59,10 @@ class QuickViewButton extends Component {
     if (!button) return;
     this.listen(button, 'click', () => {
       const dialog = /** @type {QuickViewDialog | null} */ (document.querySelector('quick-view-dialog'));
-      if (dialog && this.dataset.productUrl) dialog.show(this.dataset.productUrl, button);
+      const url = this.dataset.productUrl;
+      if (!url) return;
+      if (dialog) dialog.show(url, button);
+      else window.location.assign(url);
     });
   }
 }

@@ -1,40 +1,194 @@
 {%- comment -%}
   Cart drawer (overlay group). Re-rendered through the Cart API `sections`
-  parameter after every cart change; <cart-drawer> only opens/closes it.
+  parameter after every cart change. <cart-drawer> (assets/cart-drawer.js)
+  opens/closes it, runs the footer panels and the milestone discount code,
+  loads the upsell (sections/cart-upsell.liquid) and keeps UI state across
+  re-renders.
 {%- endcomment -%}
 
 {%- if settings.cart_type == 'drawer' -%}
   {{ 'component-cart.css' | asset_url | stylesheet_tag }}
+  {{ 'component-cart-drawer.css' | asset_url | stylesheet_tag }}
   <cart-drawer data-cart-section="{{ section.id }}">
     <dialog
-      class="drawer cart-drawer color-{{ section.settings.color_scheme.id }}"
+      class="drawer cart-drawer"
       id="CartDrawer"
       ref="dialog"
       aria-labelledby="CartDrawerTitle"
       data-lenis-prevent
     >
-      <div class="drawer__inner">
-        <div class="drawer__header">
-          <h2 class="type-h5" id="CartDrawerTitle">
-            {{ 'cart.title' | t }}
-            {%- if cart.item_count > 0 %} <span class="cart-drawer__count">({{ cart.item_count }})</span>{% endif -%}
+      <div class="drawer__inner cart-drawer__inner">
+        <div class="cart-drawer__header">
+          <h2 class="cart-drawer__title" id="CartDrawerTitle">
+            {{- 'cart.drawer_title' | t -}}
+            {%- if cart.item_count > 0 -%}
+              <span class="visually-hidden"> ({{ 'header.cart_count' | t: count: cart.item_count }})</span>
+            {%- endif -%}
           </h2>
-          <button class="icon-button" type="button" ref="close">
+          <button
+            class="cart-drawer__close"
+            type="button"
+            ref="close"
+            aria-label="{{ 'accessibility.close' | t | escape }}"
+          >
             {%- render 'icon', name: 'close' -%}
-            <span class="visually-hidden">{{ 'accessibility.close' | t }}</span>
           </button>
         </div>
 
         {%- if cart.item_count > 0 -%}
-          <cart-items class="drawer__body cart-items">
-            {% render 'cart-line-items', context: 'drawer' %}
-          </cart-items>
-          <div class="drawer__footer">
-            {% render 'cart-summary', context: 'drawer', show_note: settings.cart_note, show_dynamic_checkout: section.settings.show_dynamic_checkout %}
+          <div class="cart-drawer__body">
+            {%- if settings.cart_free_shipping -%}
+              {% render 'cart-drawer-progress',
+                section_id: section.id,
+                discount_threshold: settings.cart_discount_threshold,
+                discount_label: settings.cart_discount_label,
+                discount_code: settings.cart_discount_code,
+                shop_url: settings.cart_shop_link
+              %}
+            {%- endif -%}
+
+            <cart-items class="cart-drawer__items">
+              {% render 'cart-drawer-items' %}
+            </cart-items>
+
+            {%- comment -%} Upsell and gift wrap sit together at the bottom of the scroll area. {%- endcomment -%}
+            <div class="cart-drawer__bottom">
+            {%- if settings.cart_upsell -%}
+              {%- liquid
+                # Recommendations (Shopify Search & Discovery) for the newest
+                # three products in the cart; the gift wrap product is skipped.
+                assign upsell_products = ''
+                assign upsell_count = 0
+                for item in cart.items
+                  if item.product_id == settings.cart_gift_wrap_product.id
+                    continue
+                  endif
+                  assign item_product_id = item.product_id | append: ''
+                  assign upsell_list = upsell_products | split: ','
+                  if upsell_list contains item_product_id
+                    continue
+                  endif
+                  if upsell_products == ''
+                    assign upsell_products = item_product_id
+                  else
+                    assign upsell_products = upsell_products | append: ',' | append: item_product_id
+                  endif
+                  assign upsell_count = upsell_count | plus: 1
+                  if upsell_count >= 3
+                    break
+                  endif
+                endfor
+                assign upsell_key = cart.items | map: 'product_id' | join: '-'
+                assign upsell_intent = settings.cart_upsell_intent | default: 'complementary'
+              -%}
+              {%- if upsell_products != '' -%}
+                <div
+                  class="cart-drawer__upsell"
+                  data-upsell
+                  data-url="{{ routes.product_recommendations_url }}?limit=10&section_id=cart-upsell"
+                  data-products="{{ upsell_products }}"
+                  data-intent="{{ upsell_intent }}"
+                  data-key="{{ upsell_intent }}:{{ upsell_products }}:{{ upsell_key }}"
+                >
+                  <div data-upsell-content data-morph-skip></div>
+                </div>
+              {%- endif -%}
+            {%- endif -%}
+
+            {%- capture gift_wrap -%}{% render 'cart-gift-wrap', context: 'drawer' %}{%- endcapture -%}
+            {%- assign gift_wrap = gift_wrap | strip -%}
+            {%- if gift_wrap != blank -%}
+              <div class="cart-drawer__gift">{{ gift_wrap }}</div>
+            {%- endif -%}
+            </div>
+          </div>
+
+          <div class="cart-drawer__footer" data-cart-footer>
+            {% render 'cart-drawer-panels', part: 'tabs' %}
+
+            <div class="cart-drawer__summary">
+              <div class="cart-drawer__sheets">
+                {% render 'cart-drawer-panels', part: 'panels' %}
+              </div>
+
+              <div class="cart-drawer__totals">
+            {%- for discount_code in cart.discount_codes -%}
+              {%- unless discount_code.applicable -%}
+                <p class="cart-drawer__discount-note" role="status">
+                  {%- render 'icon', name: 'alert' -%}
+                  <span>{{ 'cart.discount_invalid' | t: code: discount_code.code }}</span>
+                </p>
+              {%- endunless -%}
+            {%- endfor -%}
+
+            {%- if cart.cart_level_discount_applications.size > 0 -%}
+              <ul class="cart-drawer__discounts" role="list">
+                {%- for discount in cart.cart_level_discount_applications -%}
+                  <li>
+                    {%- render 'icon', name: 'tag' -%}
+                    <span>{{ discount.title | escape }}</span>
+                    <span class="cart-drawer__discount-amount">&minus;{{ discount.total_allocated_amount | money }}</span>
+                  </li>
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+
+            <div class="cart-drawer__subtotal">
+              <span>{{ 'cart.subtotal' | t }}</span>
+              <span class="cart-drawer__subtotal-amount">
+                {%- if settings.currency_code_enabled -%}
+                  {{ cart.total_price | money_with_currency }}
+                {%- else -%}
+                  {{ cart.total_price | money }}
+                {%- endif -%}
+              </span>
+            </div>
+            <p class="cart-drawer__tax">
+              {%- if cart.duties_included and cart.taxes_included -%}
+                {{ 'cart.tax_note.duties_and_taxes_included' | t }}
+              {%- elsif cart.taxes_included -%}
+                {{ 'cart.tax_note.taxes_included' | t }}
+              {%- else -%}
+                {{ 'cart.tax_note.taxes_and_shipping' | t }}
+              {%- endif -%}
+            </p>
+
+            <form
+              class="cart-drawer__actions"
+              id="CartForm-drawer"
+              action="{{ routes.cart_url }}"
+              method="post"
+              novalidate
+            >
+              {%- liquid
+                assign checkout_label = 'cart.checkout_now' | t
+                assign view_cart_label = 'cart.view_cart' | t
+              -%}
+              {% render 'button',
+                label: checkout_label,
+                type: 'submit',
+                icon: 'arrow-up-right',
+                full_width: true,
+                attributes: 'name="checkout"'
+              %}
+              {% render 'button',
+                label: view_cart_label,
+                url: routes.cart_url,
+                variant: 'secondary',
+                icon: 'arrow-up-right',
+                full_width: true
+              %}
+            </form>
+
+            {%- if settings.cart_dynamic_checkout and additional_checkout_buttons -%}
+              <div class="cart-drawer__dynamic">{{ content_for_additional_checkout_buttons }}</div>
+            {%- endif -%}
+              </div>
+            </div>
           </div>
         {%- else -%}
-          <div class="drawer__body">
-            {% render 'cart-empty', context: 'drawer', continue_url: section.settings.empty_link %}
+          <div class="cart-drawer__body cart-drawer__body--empty">
+            {% render 'cart-empty', context: 'drawer', continue_url: settings.cart_empty_link %}
           </div>
         {%- endif -%}
       </div>
@@ -50,24 +204,6 @@
       "custom.overlay"
     ]
   },
-  "settings": [
-    {
-      "type": "color_scheme",
-      "id": "color_scheme",
-      "label": "t:settings.color_scheme",
-      "default": "scheme-1"
-    },
-    {
-      "type": "checkbox",
-      "id": "show_dynamic_checkout",
-      "label": "t:settings.show_dynamic_checkout",
-      "default": true
-    },
-    {
-      "type": "url",
-      "id": "empty_link",
-      "label": "t:settings.empty_cart_link"
-    }
-  ]
+  "settings": []
 }
 {% endschema %}

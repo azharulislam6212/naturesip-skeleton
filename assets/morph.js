@@ -14,7 +14,7 @@ export function morph(from, to, { childrenOnly = false } = {}) {
 /** @param {Node} from @param {Node} to @returns {Node} the node now in the DOM */
 function morphNode(from, to) {
   if (!isSameKind(from, to)) {
-    const clone = document.importNode(to, true);
+    const clone = importClean(to);
     from.parentNode?.replaceChild(clone, from);
     return clone;
   }
@@ -27,6 +27,10 @@ function morphNode(from, to) {
   const fromEl = /** @type {Element} */ (from);
   const toEl = /** @type {Element} */ (to);
   if (fromEl.hasAttribute('data-morph-skip')) return from;
+  // DOMParser runs without scripts, so a fetched <noscript> holds real
+  // elements (e.g. a fallback <select name="id" form="…">). Copied into the
+  // live page they would join forms; leave <noscript> as it is.
+  if (fromEl.localName === 'noscript') return from;
 
   syncAttributes(fromEl, toEl);
   syncFormState(fromEl, toEl);
@@ -45,7 +49,7 @@ function morphChildren(from, to) {
     if (match) {
       current = morphNode(match, next).nextSibling;
     } else {
-      from.insertBefore(document.importNode(next, true), current);
+      from.insertBefore(importClean(next), current);
     }
   }
 
@@ -54,6 +58,20 @@ function morphChildren(from, to) {
     current = current.nextSibling;
     stale.remove();
   }
+}
+
+/**
+ * Import a fetched node, emptying any <noscript>: DOMParser parsed their
+ * content as real elements, which must not reach the live page.
+ * @param {Node} node
+ */
+function importClean(node) {
+  const clone = document.importNode(node, true);
+  if (clone instanceof Element) {
+    if (clone.localName === 'noscript') clone.replaceChildren();
+    for (const noscript of clone.querySelectorAll('noscript')) noscript.replaceChildren();
+  }
+  return clone;
 }
 
 /** @param {ChildNode | null} start @param {Node} wanted */

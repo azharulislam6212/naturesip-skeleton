@@ -1,0 +1,160 @@
+{% doc %}
+  Small product carousel for the cart drawer: the empty cart suggestions and
+  the "Complete your order" upsell. Uses <slider-component>
+  (assets/carousel.js) with the theme's brand arrows. Products with one
+  variant get a quick add button (<product-form>); products with options
+  open the quick view (<quick-view-button>); sold out products link to the
+  product. Without products it shows placeholder cards.
+
+  @param {string} id - Unique id prefix.
+  @param {string} heading - Visible heading.
+  @param {string} [icon] - Icon before the heading.
+  @param {object[]} [products] - Products to show. Blank: placeholder cards.
+  @param {number} [limit] - Most cards. Default: 4.
+  @param {boolean} [exclude_cart] - Skip products already in the cart.
+  @param {boolean} [available_only] - Skip sold out products.
+  @param {boolean} [arrows] - Always render the arrows (the cart drawer merges
+    several carousels and removes them when one card is left).
+
+  @example
+  {% render 'cart-drawer-carousel', id: 'CartUpsell', heading: heading, products: recommendations.products, exclude_cart: true %}
+{% enddoc %}
+
+{%- liquid
+  assign limit = limit | default: 4
+  assign in_cart = cart.items | map: 'product_id'
+
+  assign slide_count = 0
+  if products != blank
+    for item in products
+      if exclude_cart and in_cart contains item.id
+        continue
+      endif
+      if available_only and item.available == false
+        continue
+      endif
+      assign slide_count = slide_count | plus: 1
+      if slide_count >= limit
+        break
+      endif
+    endfor
+  else
+    assign slide_count = limit
+  endif
+  assign heading_id = id | append: '-heading'
+-%}
+
+{%- if slide_count > 0 -%}
+  <section class="cart-carousel" aria-labelledby="{{ heading_id }}" data-has-products>
+    <slider-component class="cart-carousel__slider">
+      <div class="cart-carousel__head">
+        <h3 class="cart-carousel__heading" id="{{ heading_id }}">
+          {%- if icon != blank -%}{%- render 'icon', name: icon -%}{%- endif -%}
+          <span>{{ heading }}</span>
+        </h3>
+        {%- if slide_count > 1 or arrows -%}
+          <div class="carousel-arrows carousel-arrows--brand cart-carousel__arrows">
+            <button class="carousel-arrow" type="button" ref="previous" data-arrow disabled>
+              {%- render 'icon', name: 'arrow-left' -%}
+              <span class="visually-hidden">{{ 'accessibility.previous' | t }}</span>
+            </button>
+            <button class="carousel-arrow" type="button" ref="next" data-arrow>
+              {%- render 'icon', name: 'arrow' -%}
+              <span class="visually-hidden">{{ 'accessibility.next' | t }}</span>
+            </button>
+          </div>
+        {%- endif -%}
+      </div>
+
+      <div class="slider__viewport">
+        <ul class="slider__track" ref="track" role="list">
+          {%- if products != blank -%}
+            {%- assign shown = 0 -%}
+            {%- for item in products -%}
+              {%- if exclude_cart and in_cart contains item.id -%}{%- continue -%}{%- endif -%}
+              {%- if available_only and item.available == false -%}{%- continue -%}{%- endif -%}
+              {%- assign shown = shown | plus: 1 -%}
+              {%- assign item_variant = item.selected_or_first_available_variant -%}
+              {%- assign item_title = item.title | escape -%}
+              <li class="slider__slide" data-product-id="{{ item.id }}">
+                <div class="cart-carousel-card">
+                  <a class="cart-carousel-card__media" href="{{ item.url }}" tabindex="-1" aria-hidden="true">
+                    {%- if item.featured_media != blank -%}
+                      {{ item.featured_media | image_url: width: 360 | image_tag: loading: 'lazy', alt: '', sizes: '160px', widths: '180, 280, 360' }}
+                    {%- else -%}
+                      {{ 'product-1' | placeholder_svg_tag: 'cart-carousel-card__placeholder' }}
+                    {%- endif -%}
+                  </a>
+                  <a class="cart-carousel-card__title" href="{{ item.url }}">{{ item_title }}</a>
+                  <div class="cart-carousel-card__footer">
+                    <span class="cart-carousel-card__price">
+                      {%- if item.price_varies -%}
+                        {%- assign min_price = item.price_min | money -%}
+                        {{ 'products.price.from_price_html' | t: price: min_price }}
+                      {%- else -%}
+                        {{ item.price | money }}
+                      {%- endif -%}
+                    </span>
+                    {%- if item.has_only_default_variant and item.available -%}
+                      {%- assign item_form_id = id | append: '-' | append: item.id -%}
+                      <product-form class="cart-carousel-card__form" data-section-id="{{ id }}">
+                        {%- form 'product', item, id: item_form_id, novalidate: 'novalidate' -%}
+                          <input type="hidden" name="id" value="{{ item_variant.id }}">
+                          <button
+                            class="cart-carousel-card__add"
+                            type="submit"
+                            aria-label="{{ 'products.product.add_to_cart' | t | escape }}: {{ item_title }}"
+                          >
+                            {%- render 'icon', name: 'plus' -%}
+                          </button>
+                        {%- endform -%}
+                        <p class="cart-carousel-card__error" ref="error" role="alert" hidden></p>
+                      </product-form>
+                    {%- elsif item.available -%}
+                      <quick-view-button class="cart-carousel-card__form" data-product-url="{{ item.url }}">
+                        <button
+                          class="cart-carousel-card__add"
+                          type="button"
+                          aria-haspopup="dialog"
+                          aria-label="{{ 'products.product.choose_options' | t | escape }}: {{ item_title }}"
+                        >
+                          {%- render 'icon', name: 'plus' -%}
+                        </button>
+                      </quick-view-button>
+                    {%- else -%}
+                      <a
+                        class="cart-carousel-card__add"
+                        href="{{ item.url }}"
+                        aria-label="{{ 'products.product.choose_options' | t | escape }}: {{ item_title }}"
+                      >
+                        {%- render 'icon', name: 'arrow-up-right' -%}
+                      </a>
+                    {%- endif -%}
+                  </div>
+                </div>
+              </li>
+              {%- if shown >= limit -%}{%- break -%}{%- endif -%}
+            {%- endfor -%}
+          {%- else -%}
+            {%- assign placeholder_title = 'onboarding.product_title' | t -%}
+            {%- for i in (1..limit) -%}
+              {%- assign placeholder_index = i | modulo: 6 | plus: 1 -%}
+              {%- assign placeholder_name = 'product-' | append: placeholder_index -%}
+              <li class="slider__slide">
+                <div class="cart-carousel-card cart-carousel-card--placeholder">
+                  <div class="cart-carousel-card__media">
+                    {{ placeholder_name | placeholder_svg_tag: 'cart-carousel-card__placeholder' }}
+                  </div>
+                  <p class="cart-carousel-card__title">{{ placeholder_title }}</p>
+                  <div class="cart-carousel-card__footer">
+                    <span class="cart-carousel-card__price">{{ 1999 | money }}</span>
+                  </div>
+                </div>
+              </li>
+            {%- endfor -%}
+          {%- endif -%}
+        </ul>
+      </div>
+    </slider-component>
+  </section>
+{%- endif -%}

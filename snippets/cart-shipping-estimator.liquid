@@ -21,20 +21,50 @@
     <div class="accordion__content">
       <shipping-estimator>
         <form class="cart-estimator__form" ref="form" novalidate>
+          {%- comment -%} Same fields and rules as the cart drawer (snippets/cart-drawer-panels.liquid): every country, not only those in the store's shipping zones, so a country you don't ship to gets Shopify's own "no rates" answer. {%- endcomment -%}
           <address-form class="cart-estimator__fields">
             <div class="field">
               <label class="field__label" for="EstimateCountry-{{ context }}">{{ 'customer.addresses.country' | t }}</label>
-              <select class="select" id="EstimateCountry-{{ context }}" name="country" autocomplete="country" data-address-country data-default="{{ default_country | escape }}">
-                {{ country_option_tags }}
+              <select
+                class="select"
+                id="EstimateCountry-{{ context }}"
+                name="country"
+                autocomplete="country"
+                required
+                aria-describedby="EstimateCountry-{{ context }}-error"
+                data-address-country
+                data-default="{{ default_country | escape }}"
+              >
+                {{ all_country_option_tags }}
               </select>
+              <p class="field__error" id="EstimateCountry-{{ context }}-error" data-error-for="country" hidden></p>
             </div>
             <div class="field" ref="provinceWrapper" hidden>
               <label class="field__label" for="EstimateProvince-{{ context }}">{{ 'customer.addresses.province' | t }}</label>
-              <select class="select" id="EstimateProvince-{{ context }}" name="province" autocomplete="address-level1" data-address-province></select>
+              <select
+                class="select"
+                id="EstimateProvince-{{ context }}"
+                name="province"
+                autocomplete="address-level1"
+                aria-describedby="EstimateProvince-{{ context }}-error"
+                data-address-province
+                data-placeholder="{{ 'cart.estimator.province_placeholder' | t | escape }}"
+              ></select>
+              <p class="field__error" id="EstimateProvince-{{ context }}-error" data-error-for="province" hidden></p>
             </div>
             <div class="field">
               <label class="field__label" for="EstimateZip-{{ context }}">{{ 'customer.addresses.zip' | t }}</label>
-              <input class="input" id="EstimateZip-{{ context }}" type="text" name="zip" autocomplete="postal-code" autocapitalize="characters">
+              <input
+                class="input"
+                id="EstimateZip-{{ context }}"
+                type="text"
+                name="zip"
+                autocomplete="postal-code"
+                autocapitalize="characters"
+                maxlength="12"
+                aria-describedby="EstimateZip-{{ context }}-error"
+              >
+              <p class="field__error" id="EstimateZip-{{ context }}-error" data-error-for="zip" hidden></p>
             </div>
           </address-form>
           {%- assign submit_label = 'cart.shipping_estimate_submit' | t -%}

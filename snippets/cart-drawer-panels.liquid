@@ -1,0 +1,248 @@
+{% doc %}
+  Cart drawer footer tabs (Shipping, Discount, Note) and the panels they open.
+  A panel slides up from behind the totals and covers the footer above them;
+  subtotal and checkout stay in view. <cart-drawer> (assets/cart-drawer.js)
+  opens and closes the panels, applies and removes discount codes, and keeps
+  the open panel across re-renders. Shipping and note keep what the shopper
+  typed when the cart re-renders (data-morph-skip).
+
+  Shown tabs follow Theme settings > Cart: Shipping rate calculator,
+  Discount code field and Order note.
+
+  @param {string} part - 'tabs' or 'panels'.
+
+  @example
+  {% render 'cart-drawer-panels', part: 'tabs' %}
+{% enddoc %}
+
+{%- liquid
+  assign show_shipping = settings.cart_shipping_estimator
+  assign show_discount = settings.cart_discount_field
+  assign show_note = settings.cart_note
+  assign applied_codes = cart.discount_codes | map: 'code' | join: ','
+-%}
+
+{%- if part == 'tabs' -%}
+  {%- if show_shipping or show_discount or show_note -%}
+    <div class="cart-tabs" role="group" aria-label="{{ 'cart.extras_label' | t | escape }}">
+      {%- if show_shipping -%}
+        <button class="cart-tabs__tab" type="button" aria-expanded="false" aria-controls="CartPanel-shipping" data-panel-open="shipping">
+          {%- render 'icon', name: 'truck' -%}
+          <span>{{ 'cart.panels.shipping_tab' | t }}</span>
+        </button>
+      {%- endif -%}
+      {%- if show_discount -%}
+        <button class="cart-tabs__tab" type="button" aria-expanded="false" aria-controls="CartPanel-discount" data-panel-open="discount">
+          {%- render 'icon', name: 'tag' -%}
+          <span>{{ 'cart.panels.discount_tab' | t }}</span>
+          {%- if cart.discount_codes.size > 0 -%}
+            <span class="cart-tabs__badge">
+              {{- cart.discount_codes.size -}}
+              <span class="visually-hidden"> {{ 'cart.panels.codes_applied' | t: count: cart.discount_codes.size }}</span>
+            </span>
+          {%- endif -%}
+        </button>
+      {%- endif -%}
+      {%- if show_note -%}
+        <button class="cart-tabs__tab" type="button" aria-expanded="false" aria-controls="CartPanel-note" data-panel-open="note">
+          {%- render 'icon', name: 'pen' -%}
+          <span>{{ 'cart.panels.note_tab' | t }}</span>
+          {%- if cart.note != blank -%}<span class="cart-tabs__dot" aria-hidden="true"></span>{%- endif -%}
+        </button>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+{%- else -%}
+  {%- if show_shipping -%}
+    {%- assign default_country = localization.country.name | default: shop.address.country -%}
+    <div class="cart-panel" id="CartPanel-shipping" role="region" aria-labelledby="CartPanel-shipping-title" data-panel="shipping" inert>
+      <div class="cart-panel__head">
+        <h3 class="cart-panel__title" id="CartPanel-shipping-title" tabindex="-1">
+          {%- render 'icon', name: 'truck' -%}
+          {{ 'cart.shipping_estimate' | t }}
+        </h3>
+        <button class="cart-panel__close" type="button" data-panel-close aria-label="{{ 'cart.panels.close' | t | escape }}">
+          {%- render 'icon', name: 'close' -%}
+        </button>
+      </div>
+      <div class="cart-panel__body" data-morph-skip>
+        <p class="cart-panel__text">{{ 'cart.panels.shipping_text' | t }}</p>
+        <shipping-estimator class="cart-panel__estimator">
+          <form class="cart-estimator__form" ref="form" novalidate>
+            {%- comment -%} Every country, not only those in the store's shipping zones: a country you don't ship to then gets Shopify's own "no rates" answer. {%- endcomment -%}
+            <address-form class="cart-estimator__fields">
+              <div class="field">
+                <label class="field__label" for="EstimateCountry-drawer">{{ 'customer.addresses.country' | t }}</label>
+                <select
+                  class="select"
+                  id="EstimateCountry-drawer"
+                  name="country"
+                  autocomplete="country"
+                  required
+                  aria-describedby="EstimateCountry-drawer-error"
+                  data-address-country
+                  data-default="{{ default_country | escape }}"
+                >
+                  {{ all_country_option_tags }}
+                </select>
+                <p class="field__error" id="EstimateCountry-drawer-error" data-error-for="country" hidden></p>
+              </div>
+              <div class="field" ref="provinceWrapper" hidden>
+                <label class="field__label" for="EstimateProvince-drawer">{{ 'customer.addresses.province' | t }}</label>
+                <select
+                  class="select"
+                  id="EstimateProvince-drawer"
+                  name="province"
+                  autocomplete="address-level1"
+                  aria-describedby="EstimateProvince-drawer-error"
+                  data-address-province
+                  data-placeholder="{{ 'cart.estimator.province_placeholder' | t | escape }}"
+                ></select>
+                <p class="field__error" id="EstimateProvince-drawer-error" data-error-for="province" hidden></p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="EstimateZip-drawer">{{ 'customer.addresses.zip' | t }}</label>
+                <input
+                  class="input"
+                  id="EstimateZip-drawer"
+                  type="text"
+                  name="zip"
+                  autocomplete="postal-code"
+                  autocapitalize="characters"
+                  maxlength="12"
+                  aria-describedby="EstimateZip-drawer-error"
+                >
+                <p class="field__error" id="EstimateZip-drawer-error" data-error-for="zip" hidden></p>
+              </div>
+            </address-form>
+            {%- assign submit_label = 'cart.shipping_estimate_submit' | t -%}
+            {% render 'button', label: submit_label, type: 'submit', size: 'small', icon: 'none', full_width: true %}
+          </form>
+          <div class="cart-estimator__results" ref="results" role="status" aria-live="polite"></div>
+        </shipping-estimator>
+      </div>
+    </div>
+  {%- endif -%}
+
+  {%- if show_discount -%}
+    <div class="cart-panel" id="CartPanel-discount" role="region" aria-labelledby="CartPanel-discount-title" data-panel="discount" inert>
+      <div class="cart-panel__head">
+        <h3 class="cart-panel__title" id="CartPanel-discount-title" tabindex="-1">
+          {%- render 'icon', name: 'tag' -%}
+          {{ 'cart.panels.discount_heading' | t }}
+        </h3>
+        <button class="cart-panel__close" type="button" data-panel-close aria-label="{{ 'cart.panels.close' | t | escape }}">
+          {%- render 'icon', name: 'close' -%}
+        </button>
+      </div>
+      <div class="cart-panel__body">
+        <p class="cart-panel__text" id="CartDiscountHelp">{{ 'cart.panels.discount_text' | t }}</p>
+        <form class="cart-discount" data-discount-form data-discount-codes="{{ applied_codes | escape }}" novalidate>
+          <div class="cart-discount__field">
+            {%- render 'icon', name: 'tag' -%}
+            <label class="visually-hidden" for="CartDiscountCode">{{ 'cart.panels.discount_label' | t }}</label>
+            <input
+              class="input cart-discount__input"
+              id="CartDiscountCode"
+              type="text"
+              name="discount"
+              placeholder="{{ 'cart.panels.discount_placeholder' | t | escape }}"
+              autocomplete="off"
+              autocapitalize="characters"
+              spellcheck="false"
+              aria-describedby="CartDiscountHelp CartDiscountMessage"
+              required
+            >
+          </div>
+          {%- assign apply_label = 'cart.panels.apply' | t -%}
+          {% render 'button', label: apply_label, type: 'submit', size: 'small', icon: 'none' %}
+        </form>
+        <p class="cart-discount__message" id="CartDiscountMessage" role="status" aria-live="polite" data-discount-message></p>
+
+        {%- assign promo_code = settings.cart_discount_promo_code | strip -%}
+        {%- if promo_code != blank -%}
+          {%- liquid
+            assign promo_applied = false
+            for discount_code in cart.discount_codes
+              assign applied_lower = discount_code.code | downcase
+              assign promo_lower = promo_code | downcase
+              if applied_lower == promo_lower
+                assign promo_applied = true
+              endif
+            endfor
+            assign promo_text = settings.cart_discount_promo_text | strip
+            if promo_text == blank
+              assign promo_text = 'cart.panels.promo_default' | t: code: promo_code
+            else
+              assign promo_text = promo_text | escape
+            endif
+          -%}
+          <div class="cart-promo{% if promo_applied %} cart-promo--applied{% endif %}">
+            {%- render 'icon', name: 'sparkle' -%}
+            <div class="cart-promo__text">
+              <p class="cart-promo__message">{{ promo_text }}</p>
+              <span class="cart-promo__code">{{ promo_code | escape }}</span>
+            </div>
+            {%- if promo_applied -%}
+              <span class="cart-promo__status">
+                {%- render 'icon', name: 'check' -%}
+                <span class="visually-hidden">{{ 'cart.panels.promo_applied' | t: code: promo_code }}</span>
+              </span>
+            {%- else -%}
+              <button
+                class="cart-promo__apply"
+                type="button"
+                data-discount-promo="{{ promo_code | escape }}"
+                aria-label="{{ 'cart.panels.promo_apply' | t: code: promo_code | escape }}"
+              >
+                {{- 'cart.panels.apply' | t -}}
+              </button>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+
+        {%- if cart.discount_codes.size > 0 -%}
+          <ul class="cart-discount__codes" role="list">
+            {%- for discount_code in cart.discount_codes -%}
+              <li class="cart-discount__code{% unless discount_code.applicable %} cart-discount__code--invalid{% endunless %}">
+                {%- render 'icon', name: 'tag' -%}
+                <span>{{ discount_code.code | escape }}</span>
+                {%- unless discount_code.applicable -%}
+                  <span class="cart-discount__invalid">{{ 'cart.panels.not_applicable' | t }}</span>
+                {%- endunless -%}
+                <button
+                  class="cart-discount__remove"
+                  type="button"
+                  data-discount-remove="{{ discount_code.code | escape }}"
+                  aria-label="{{ 'cart.panels.remove_code' | t: code: discount_code.code | escape }}"
+                >
+                  {%- render 'icon', name: 'close' -%}
+                </button>
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </div>
+    </div>
+  {%- endif -%}
+
+  {%- if show_note -%}
+    <div class="cart-panel" id="CartPanel-note" role="region" aria-labelledby="CartPanel-note-title" data-panel="note" inert>
+      <div class="cart-panel__head">
+        <h3 class="cart-panel__title" id="CartPanel-note-title" tabindex="-1">
+          {%- render 'icon', name: 'pen' -%}
+          {{ 'cart.panels.note_heading' | t }}
+        </h3>
+        <button class="cart-panel__close" type="button" data-panel-close aria-label="{{ 'cart.panels.close' | t | escape }}">
+          {%- render 'icon', name: 'close' -%}
+        </button>
+      </div>
+      <div class="cart-panel__body" data-morph-skip>
+        <label class="cart-panel__text" for="CartNote-drawer">{{ 'cart.note' | t }}</label>
+        <cart-note>
+          <textarea class="textarea" id="CartNote-drawer" name="note" form="CartForm-drawer">{{ cart.note }}</textarea>
+        </cart-note>
+      </div>
+    </div>
+  {%- endif -%}
+{%- endif -%}

@@ -1,0 +1,455 @@
+{
+  "accessibility": {
+    "back_to_top": "回到頂端",
+    "carousel": "輪播",
+    "close": "關閉",
+    "image_error": "無法載入圖片。",
+    "new_window": "在新視窗中開啟。",
+    "next": "下一個",
+    "pause_animation": "暫停或播放捲動文字",
+    "play_video": "播放影片",
+    "previous": "上一個",
+    "skip_to_content": "跳至內容",
+    "slide": "投影片",
+    "slide_position": "第 {{ index }} 張，共 {{ count }} 張",
+    "star_rating": "評分 {{ rating }}/{{ max }} 顆星",
+    "zoom": "縮放",
+    "slideshow_label": "幻燈片",
+    "hero_slideshow_label": "精選口味"
+  },
+  "blog": {
+    "comments": {
+      "one": "{{ count }} 則留言",
+      "other": "{{ count }} 則留言"
+    },
+    "email": "電子郵件",
+    "leave_comment": "留言",
+    "message": "訊息",
+    "moderated": "留言在發佈前會經過審核。",
+    "name": "姓名",
+    "post": "發佈留言",
+    "read_time": {
+      "one": "閱讀時間 {{ count }} 分鐘",
+      "other": "閱讀時間 {{ count }} 分鐘"
+    },
+    "success": "謝謝！你的留言已發佈。",
+    "success_moderated": "謝謝！你的留言將在核准後顯示。",
+    "empty_title": "尚無文章",
+    "empty_text": "我們正在準備第一批文章。敬請期待食譜、最新消息等更多內容。",
+    "empty_button": "返回首頁"
+  },
+  "cart": {
+    "added": "已加入購物車",
+    "checkout": "結帳",
+    "continue_shopping": "繼續購物",
+    "duties_and_taxes_included_shipping_at_checkout_html": "已含關稅和稅金。<a href=\"{{ link }}\">運費</a>將於結帳時計算。",
+    "empty": "你的購物車是空的",
+    "empty_suggestions": "你可能會喜歡",
+    "error": "發生錯誤，請再試一次。",
+    "free_shipping_remaining_html": "再消費 <strong>{{ amount }}</strong> 即可享免運費",
+    "free_shipping_unlocked": "你已享有免運費！",
+    "gift_wrap": "加購禮品包裝",
+    "gift_wrap_price": "加購禮品包裝，{{ price }}",
+    "item_removed": "已從購物車移除商品",
+    "login_prompt_html": "已有帳號？<a href=\"{{ link }}\">登入</a>以更快結帳。",
+    "note": "為訂單新增備註",
+    "note_saved": "訂單備註已儲存",
+    "remove_item": "移除 {{ title }}",
+    "shipping_estimate": "估算運費",
+    "shipping_estimate_submit": "計算",
+    "shipping_rates_none": "我們不寄送至此地址。",
+    "shipping_rates_one": "你的地址有 1 種運費方案：",
+    "shipping_rates_other": "你的地址有 {{ count }} 種運費方案：",
+    "subtotal": "小計",
+    "summary": "訂單摘要",
+    "taxes_and_shipping_at_checkout_html": "稅金和<a href=\"{{ link }}\">運費</a>將於結帳時計算。",
+    "taxes_included_shipping_at_checkout_html": "已含稅。<a href=\"{{ link }}\">運費</a>將於結帳時計算。",
+    "title": "你的購物車",
+    "updated": "購物車已更新",
+    "empty_text": "你似乎還沒加入任何商品。一起來找點清爽的吧。",
+    "view_cart": "查看購物車",
+    "checkout_now": "立即結帳",
+    "drawer_title": "購物車",
+    "discount_applied": "已套用折扣 {{ code }}",
+    "discount_removed": "已移除折扣 {{ code }}",
+    "discount_invalid": "「{{ code }}」不適用於你購物車中的商品。",
+    "discount_error": "無法更新你的折扣，請再試一次。",
+    "extras_label": "購物車選項",
+    "upsell_heading": "你可能也會喜歡",
+    "tax_note": {
+      "taxes_and_shipping": "稅金和運費將於結帳時計算。",
+      "taxes_included": "已含稅。運費將於結帳時計算。",
+      "duties_and_taxes_included": "已含關稅和稅金。運費將於結帳時計算。"
+    },
+    "estimator": {
+      "province_placeholder": "選擇州/省",
+      "country_required": "請選擇國家/地區。",
+      "province_required": "請選擇州/省。",
+      "zip_invalid": "請輸入有效的郵遞區號。"
+    },
+    "panels": {
+      "shipping_tab": "運送",
+      "discount_tab": "折扣",
+      "note_tab": "備註",
+      "close": "關閉面板",
+      "shipping_text": "選擇你的國家/地區，在結帳前查看運費。",
+      "discount_heading": "折扣碼",
+      "discount_text": "有優惠碼嗎？在下方輸入即可為訂單省錢。",
+      "discount_label": "折扣碼",
+      "discount_placeholder": "輸入折扣碼",
+      "apply": "套用",
+      "applying": "正在套用折扣…",
+      "empty_code": "請輸入折扣碼。",
+      "already_applied": "折扣碼 {{ code }} 已套用。",
+      "applied": "已套用折扣碼 {{ code }}。",
+      "not_applicable_message": "「{{ code }}」不是此購物車的有效折扣碼。請檢查拼字或改用其他折扣碼。",
+      "removed": "已移除折扣碼 {{ code }}。",
+      "not_applicable": "不適用",
+      "remove_code": "移除折扣碼 {{ code }}",
+      "codes_applied": {
+        "one": "個折扣碼已套用",
+        "other": "個折扣碼已套用"
+      },
+      "note_heading": "訂單備註",
+      "promo_default": "使用折扣碼 {{ code }}，本次訂單更划算",
+      "promo_apply": "套用折扣碼 {{ code }}",
+      "promo_applied": "折扣碼 {{ code }} 已套用"
+    },
+    "items_label": "購物車中的商品",
+    "progress": {
+      "label": "購物車獎勵進度",
+      "toggle": "獎勵進度",
+      "offer_html": "訂單滿 {{ amount }} 免運費！",
+      "shop_now": "立即選購！",
+      "reward_remaining_html": "已享免運費！再消費 <strong>{{ amount }}</strong> 即可獲得{{ reward }}。",
+      "all_unlocked_html": "你已獲得免運費和{{ reward }}！",
+      "total": "總計：{{ amount }}",
+      "free_shipping": "免運費",
+      "unlocked": "已達成",
+      "value_text": "{{ total }}/{{ goal }}"
+    }
+  },
+  "collections": {
+    "title": "商品系列",
+    "product_count": {
+      "one": "{{ count }} 件商品",
+      "other": "{{ count }} 件商品"
+    },
+    "shop_now": "立即選購",
+    "item_count": {
+      "one": "{{ count }} 件",
+      "other": "{{ count }} 件"
+    },
+    "empty_title": "尚無商品系列",
+    "empty_text": "我們正在調配新品。請稍後再來，或先看看我們現有的所有口味。",
+    "empty_button": "查看所有商品",
+    "empty_products_title": "此商品系列沒有商品",
+    "empty_products_text": "新口味即將推出。在此期間，歡迎逛逛商店的其他商品。"
+  },
+  "contact": {
+    "email": "電子郵件",
+    "error_heading": "請檢查以下內容：",
+    "message": "訊息",
+    "name": "姓名",
+    "phone": "電話號碼",
+    "send": "傳送訊息",
+    "success": "感謝你的來信，我們會盡快回覆你。"
+  },
+  "customer": {
+    "addresses": {
+      "country": "國家/地區",
+      "province": "州/省",
+      "zip": "郵遞區號"
+    }
+  },
+  "footer": {
+    "payment_methods": "付款方式"
+  },
+  "general": {
+    "meta": {
+      "page": "第 {{ page }} 頁",
+      "tagged": "標籤為「{{ tags }}」"
+    },
+    "network_error": "網路錯誤，請再試一次。",
+    "pagination": {
+      "label": "分頁",
+      "load_more": "載入更多",
+      "next": "下一頁",
+      "page": "第 {{ number }} 頁",
+      "previous": "上一頁",
+      "showing": "顯示 {{ shown }} / {{ total }} 件商品"
+    },
+    "social": {
+      "x": "X",
+      "facebook": "Facebook",
+      "pinterest": "Pinterest",
+      "instagram": "Instagram",
+      "tiktok": "TikTok",
+      "threads": "Threads",
+      "youtube": "YouTube",
+      "vimeo": "Vimeo",
+      "snapchat": "Snapchat",
+      "linkedin": "LinkedIn",
+      "tumblr": "Tumblr",
+      "dribbble": "Dribbble"
+    },
+    "share": {
+      "facebook": "分享到 Facebook",
+      "x": "分享到 X",
+      "pinterest": "在 Pinterest 上釘選",
+      "whatsapp": "分享到 WhatsApp",
+      "email": "透過電子郵件分享",
+      "copy_link": "複製連結",
+      "link_copied": "已複製連結",
+      "telegram": "分享到 Telegram"
+    },
+    "breadcrumbs": {
+      "label": "導覽路徑",
+      "home": "首頁"
+    },
+    "read_more": "閱讀更多",
+    "read_less": "收合"
+  },
+  "gift_cards": {
+    "issued": {
+      "add_to_apple_wallet": "加入 Apple 錢包",
+      "code": "禮品卡代碼",
+      "disabled": "已停用",
+      "expired": "已於 {{ expiry }} 到期",
+      "expires_on": "{{ expires_on }} 到期",
+      "print": "列印此禮品卡",
+      "shop_link": "開始購物",
+      "title": "這是你的 {{ value }} 禮品卡"
+    },
+    "recipient": {
+      "checkbox": "我想將此當作禮物寄送",
+      "email": "收件人電子郵件",
+      "message": "訊息（選填）",
+      "name": "收件人姓名（選填）",
+      "send_on": "寄送日期（選填）"
+    }
+  },
+  "header": {
+    "cart": "購物車",
+    "cart_count": {
+      "one": "{{ count }} 件商品",
+      "other": "{{ count }} 件商品"
+    },
+    "collection": "商品系列",
+    "log_in": "登入",
+    "menu": "選單",
+    "more": "更多",
+    "products_count": {
+      "one": "{{ count }} 件商品",
+      "other": "{{ count }} 件商品"
+    },
+    "search": "搜尋",
+    "view_all": "所有{{ title }}"
+  },
+  "localization": {
+    "country_label": "國家/地區",
+    "language_label": "語言",
+    "update": "更新",
+    "search_placeholder": "搜尋國家/地區"
+  },
+  "newsletter": {
+    "email_label": "電子郵件地址",
+    "subscribe": "訂閱",
+    "success": "感謝訂閱！"
+  },
+  "onboarding": {
+    "product_title": "範例商品標題",
+    "collection_title": "範例商品系列",
+    "article_title": "範例網誌文章"
+  },
+  "password": {
+    "admin_link_html": "你是商店擁有者嗎？<a href=\"/admin\" class=\"link\">在此登入</a>",
+    "enter": "進入",
+    "owner_login": "使用密碼進入",
+    "password": "密碼"
+  },
+  "products": {
+    "facets": {
+      "apply": "套用",
+      "clear_all": "全部清除",
+      "view_more": "查看更多",
+      "filter_button": "篩選",
+      "filters": "篩選條件",
+      "from": "從",
+      "no_results": "找不到商品。請嘗試移除部分篩選條件。",
+      "product_count": {
+        "one": "{{ count }} 件商品",
+        "other": "{{ count }} 件商品"
+      },
+      "remove_filter": "移除篩選條件",
+      "sort_by": "排序方式",
+      "to": "至",
+      "showing_range": "顯示第 {{ from }}–{{ to }} 筆，共 {{ count }} 筆結果",
+      "columns": "格線欄數",
+      "columns_count": "{{ count }} 欄",
+      "min_price": "最低價格",
+      "max_price": "最高價格",
+      "no_results_title": "沒有相符的商品",
+      "no_results_text": "目前沒有符合這些篩選條件的商品。移除部分條件即可查看更多。"
+    },
+    "inventory": {
+      "backorder": "可延後交貨",
+      "in_stock": "有現貨",
+      "in_stock_count": {
+        "one": "有現貨，僅剩 {{ count }} 件",
+        "other": "有現貨，僅剩 {{ count }} 件"
+      },
+      "low_stock": "庫存不多",
+      "low_stock_count": {
+        "one": "把握機會，僅剩 {{ count }} 件",
+        "other": "把握機會，僅剩 {{ count }} 件"
+      },
+      "out_of_stock": "缺貨",
+      "preorder": "可預購",
+      "preorder_count": {
+        "one": "預購中，僅剩 {{ count }} 件",
+        "other": "預購中，僅剩 {{ count }} 件"
+      }
+    },
+    "media": {
+      "open_zoom": "以放大檢視開啟圖片 {{ alt }}",
+      "play_video": "播放影片：{{ alt }}",
+      "view_model": "以 3D 檢視：{{ alt }}",
+      "close_model": "關閉 3D 模型",
+      "show_media": "顯示第 {{ index }} 個媒體，共 {{ count }} 個",
+      "thumbnails": "商品媒體縮圖"
+    },
+    "pickup": {
+      "available_at_html": "可於 <strong>{{ location }}</strong> 取貨",
+      "not_available": "目前無法取貨",
+      "unavailable_at_html": "目前無法於 <strong>{{ location }}</strong> 取貨",
+      "view_locations": "查看其他門市的庫存",
+      "view_store_info": "查看門市資訊"
+    },
+    "price": {
+      "compare_price": "原價",
+      "duties_and_taxes_included": "已含關稅和稅金。",
+      "duties_included": "已含關稅。",
+      "from_price_html": "{{ price }} 起",
+      "regular_price": "原價",
+      "sale_price": "特價",
+      "shipping_policy_html": "<a href=\"{{ link }}\">運費</a>將於結帳時計算。",
+      "taxes_included": "已含稅。",
+      "unit_price_html": "{{ price }} / {{ unit }}"
+    },
+    "product": {
+      "add_to_cart": "加入購物車",
+      "add_to_cart_short": "加入",
+      "badge_best_seller": "暢銷",
+      "badge_hot": "熱門",
+      "badge_new": "新品",
+      "badge_preorder": "預購",
+      "choose_options": "選擇選項",
+      "more_values": "+{{ count }}",
+      "on_sale": "特價",
+      "option_count": {
+        "one": "{{ count }} {{ option }}",
+        "other": "{{ count }} {{ option }}"
+      },
+      "quick_add": "快速加入",
+      "quick_view": "快速檢視",
+      "quick_view_for": "快速檢視：{{ product }}",
+      "save_amount": "省下 {{ amount }}",
+      "save_percent": "省下 {{ percent }}%",
+      "sku": "SKU：{{ sku }}",
+      "sold_out": "已售完",
+      "subscribe": "訂閱",
+      "unavailable": "無法購買",
+      "variant_selected": "已選擇 {{ variant }}",
+      "view_details": "查看完整詳細資訊"
+    },
+    "quantity": {
+      "decrease": "減少 {{ product }} 的數量",
+      "increase": "增加 {{ product }} 的數量",
+      "label": "數量",
+      "min_of": "最少 {{ quantity }}",
+      "max_of": "最多 {{ quantity }}",
+      "multiples_of": "以 {{ quantity }} 為單位",
+      "in_cart": "購物車中有 {{ quantity }} 件"
+    },
+    "rating": {
+      "none": "尚無評論",
+      "count": {
+        "one": "{{ count }} 則評論",
+        "other": "{{ count }} 則評論"
+      }
+    },
+    "selling_plans": {
+      "legend": "購買選項",
+      "one_time": "單次購買",
+      "due_today": "今日應付 {{ amount }}"
+    },
+    "payment_icons": {
+      "heading": "接受的付款方式"
+    },
+    "preorder": {
+      "button": "預購",
+      "property_name": "預購",
+      "property_value": "是",
+      "note": "立即預購。到貨後將盡快出貨。"
+    },
+    "back_in_stock": {
+      "button": "到貨時通知我",
+      "title": "取得到貨通知",
+      "text": "留下你的電子郵件，此商品一到貨我們就會通知你。",
+      "email_label": "電子郵件地址",
+      "submit": "通知我",
+      "success": "謝謝！到貨後我們會寄電子郵件通知你。",
+      "email_required": "請輸入你的電子郵件地址。",
+      "email_invalid": "請輸入有效的電子郵件地址。",
+      "subject": "到貨通知請求：{{ product }}",
+      "product_label": "商品",
+      "variant_label": "款式",
+      "link_label": "連結",
+      "body": "{{ product }}（{{ variant }}）到貨時請通知我。",
+      "hint": "到貨後第一時間收到電子郵件通知。",
+      "privacy": "你的電子郵件地址僅用於此請求。"
+    },
+    "complementary": {
+      "heading": "推薦搭配",
+      "editor_note": "尚無搭配商品。請在 Search & Discovery 應用程式中新增。"
+    },
+    "siblings": {
+      "label": "顏色"
+    }
+  },
+  "search": {
+    "article": "文章",
+    "collection": "商品系列",
+    "label": "搜尋我們的商店",
+    "no_results_html": "找不到「{{ terms }}」的結果",
+    "no_results_short": "沒有結果",
+    "no_results_hint": "請檢查拼字或嘗試其他關鍵字。",
+    "page": "頁面",
+    "product": "商品",
+    "placeholder": "搜尋商品、商品系列等",
+    "results_count": "{{ count }} 筆結果",
+    "submit": "搜尋",
+    "suggestions": "搜尋建議",
+    "title": "搜尋",
+    "view_all": "查看「{{ terms }}」的所有結果",
+    "empty_title": "找不到結果",
+    "empty_text_html": "我們找不到與「{{ terms }}」相關的內容。請檢查拼字或嘗試其他關鍵字。"
+  },
+  "sections": {
+    "featured_collection": {
+      "view_all": "查看全部"
+    },
+    "comparison": {
+      "yes": "是",
+      "no": "否",
+      "feature": "特色"
+    }
+  },
+  "templates": {
+    "404": {
+      "subtext": "你要找的頁面不存在或已移動。",
+      "title": "找不到頁面"
+    }
+  }
+}

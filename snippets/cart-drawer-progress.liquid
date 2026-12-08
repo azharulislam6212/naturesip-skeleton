@@ -1,0 +1,150 @@
+{% doc %}
+  Cart drawer reward progress: one bar with a free shipping milestone (Theme
+  settings > Cart > Free shipping threshold) and an optional discount
+  milestone further along. The milestone only shows progress; the discount
+  itself is the discount code from Theme settings > Cart, applied and
+  removed by <cart-drawer> (assets/cart-drawer.js). Progress uses the
+  subtotal before cart-level discounts, so the code cannot push the cart
+  back under its own milestone.
+  The chevron collapses the bar; <cart-drawer> keeps that state across
+  re-renders.
+
+  @param {string} section_id - Section id (keeps ids unique).
+  @param {number} [discount_threshold] - Cart total for the discount milestone, in the store currency. 0 or blank hides it.
+  @param {string} [discount_label] - Discount milestone label, e.g. '7% Off'.
+  @param {string} [discount_code] - Code <cart-drawer> applies at the discount milestone and removes below it.
+  @param {string} [shop_url] - "Shop now" link. Default: all products.
+
+  @example
+  {% render 'cart-drawer-progress', section_id: section.id, discount_threshold: 200, discount_label: '7% Off' %}
+{% enddoc %}
+
+{%- liquid
+  assign shipping_goal = settings.cart_free_shipping_threshold | default: 0 | times: 100
+  assign reward_goal = discount_threshold | default: 0 | times: 100
+  if reward_goal <= shipping_goal or discount_label == blank
+    assign reward_goal = 0
+  endif
+
+  assign goal = shipping_goal
+  if reward_goal > 0
+    assign goal = reward_goal
+  endif
+-%}
+
+{%- if goal > 0 -%}
+  {%- liquid
+    assign total = cart.items_subtotal_price
+    assign progress = total | times: 100 | divided_by: goal | at_most: 100
+    assign progress_ratio = total | times: 1.0 | divided_by: goal | at_most: 1
+    assign shipping_ratio = shipping_goal | times: 1.0 | divided_by: goal
+    assign shipping_reached = false
+    if shipping_goal > 0 and total >= shipping_goal
+      assign shipping_reached = true
+    endif
+    assign reward_reached = false
+    if reward_goal > 0 and total >= reward_goal
+      assign reward_reached = true
+    endif
+
+    assign shop_url = shop_url | default: routes.all_products_collection_url
+    assign total_money = total | money
+    assign goal_money = goal | money
+    assign shipping_money = shipping_goal | money
+    assign reward_name = discount_label | escape
+    assign panel_id = 'CartProgress-' | append: section_id
+    assign unlocked_label = 'cart.progress.unlocked' | t
+  -%}
+
+  {%- liquid
+    assign code = discount_code | strip
+    assign applied_codes = cart.discount_codes | map: 'code' | join: ','
+  -%}
+  <div
+    class="cart-progress"
+    data-cart-progress
+    {% if reward_goal > 0 and code != blank %}
+      data-cart-discount
+      data-discount-code="{{ code | escape }}"
+      data-discount-eligible="{{ reward_reached }}"
+      data-discount-codes="{{ applied_codes | escape }}"
+    {% endif %}
+  >
+    <div class="cart-progress__head">
+      <button
+        class="cart-progress__toggle"
+        type="button"
+        aria-expanded="true"
+        aria-controls="{{ panel_id }}"
+        aria-label="{{ 'cart.progress.toggle' | t | escape }}"
+        data-cart-progress-toggle
+      >
+        {%- render 'icon', name: 'chevron-up-circle' -%}
+      </button>
+      <p class="cart-progress__text">
+        {%- if shipping_goal > 0 and shipping_reached == false -%}
+          {{ 'cart.progress.offer_html' | t: amount: shipping_money }}
+          <a class="cart-progress__link" href="{{ shop_url }}">{{ 'cart.progress.shop_now' | t }}</a>
+        {%- elsif reward_goal > 0 and reward_reached == false -%}
+          {%- assign reward_remaining = reward_goal | minus: total | money -%}
+          {{ 'cart.progress.reward_remaining_html' | t: amount: reward_remaining, reward: reward_name }}
+        {%- elsif reward_goal > 0 -%}
+          {{ 'cart.progress.all_unlocked_html' | t: reward: reward_name }}
+        {%- else -%}
+          {{ 'cart.free_shipping_unlocked' | t }}
+        {%- endif -%}
+      </p>
+    </div>
+
+    <div class="cart-progress__panel" id="{{ panel_id }}">
+      <div
+        class="cart-progress__track"
+        role="progressbar"
+        aria-label="{{ 'cart.progress.label' | t | escape }}"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="{{ progress }}"
+        aria-valuetext="{{ 'cart.progress.value_text' | t: total: total_money, goal: goal_money | escape }}"
+        style="--progress-ratio: {{ progress_ratio }}; --shipping-ratio: {{ shipping_ratio }};"
+        {% if total <= 0 %}
+          data-empty
+        {% endif %}
+      >
+        <span class="cart-progress__fill"></span>
+        {%- if shipping_goal > 0 and reward_goal > 0 -%}
+          <span class="cart-progress__marker cart-progress__marker--shipping{% if shipping_reached %} is-reached{% endif %}">
+            {%- render 'icon', name: 'truck' -%}
+          </span>
+        {%- endif -%}
+        <span class="cart-progress__marker cart-progress__marker--end{% if reward_reached or reward_goal == 0 and shipping_reached %} is-reached{% endif %}">
+          {%- if reward_goal > 0 -%}
+            {%- render 'icon', name: 'tag' -%}
+          {%- else -%}
+            {%- render 'icon', name: 'truck' -%}
+          {%- endif -%}
+        </span>
+      </div>
+
+      <ul class="cart-progress__labels" role="list" style="--shipping-ratio: {{ shipping_ratio }};">
+        <li class="cart-progress__label cart-progress__label--total">
+          {{- 'cart.progress.total' | t: amount: total_money -}}
+        </li>
+        {%- if shipping_goal > 0 and reward_goal > 0 -%}
+          <li class="cart-progress__label cart-progress__label--shipping">
+            {{- 'cart.progress.free_shipping' | t -}}
+            {%- if shipping_reached %}<span class="visually-hidden">, {{ unlocked_label }}</span>{% endif -%}
+          </li>
+        {%- endif -%}
+        <li class="cart-progress__label cart-progress__label--end">
+          {%- if reward_goal > 0 -%}
+            {{- reward_name -}}
+            {%- if reward_reached %}<span class="visually-hidden">, {{ unlocked_label }}</span>{% endif -%}
+          {%- else -%}
+            {{- 'cart.progress.free_shipping' | t -}}
+            {%- if shipping_reached %}<span class="visually-hidden">, {{ unlocked_label }}</span>{% endif -%}
+          {%- endif -%}
+        </li>
+      </ul>
+    </div>
+  </div>
+{%- endif -%}

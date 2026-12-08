@@ -19,9 +19,23 @@ export class DialogComponent extends Component {
     if (!dialog) return;
 
     if (trigger) this.listen(trigger, 'click', (event) => this.open(event.currentTarget));
+
+    // A backdrop click must start and end on the backdrop. Picking an option
+    // from a native <select> list can end with a click that reports the
+    // dialog as its target; without this check it closed the dialog.
+    let pressedBackdrop = false;
+    this.listen(dialog, 'pointerdown', (event) => {
+      pressedBackdrop = event.target === dialog && this.#outside(event);
+    });
     this.listen(dialog, 'click', (event) => {
       const target = /** @type {Element} */ (event.target);
-      if (target === dialog || target.closest('[ref="close"], [data-dialog-close]')) this.close();
+      if (target.closest('[ref="close"], [data-dialog-close]')) {
+        this.close();
+        return;
+      }
+      const backdrop = target === dialog && pressedBackdrop && this.#outside(/** @type {MouseEvent} */ (event));
+      pressedBackdrop = false;
+      if (backdrop) this.close();
     });
     this.listen(dialog, 'cancel', (event) => {
       event.preventDefault();
@@ -51,13 +65,26 @@ export class DialogComponent extends Component {
     await this.#finishAnimations();
     this.dialog.close();
     this.dialog.removeAttribute('data-closing');
-    document.documentElement.classList.remove('scroll-lock');
+    // A dialog opened from another (quick view over the cart drawer): the
+    // page underneath stays locked while that one is still open.
+    const underneath = /** @type {HTMLDialogElement | null} */ (document.querySelector('dialog:modal'));
+    if (!underneath) document.documentElement.classList.remove('scroll-lock');
     this.#returnFocus?.setAttribute('aria-expanded', 'false');
-    this.#returnFocus?.focus({ preventScroll: true });
+    if (this.#returnFocus?.isConnected) this.#returnFocus.focus({ preventScroll: true });
+    else underneath?.focus({ preventScroll: true });
     this.dispatchEvent(new DialogToggleEvent({ open: false, id: this.dialog.id }));
   }
 
   afterOpen() {}
+
+  /**
+   * Whether a pointer event lies outside the dialog's box (on the backdrop).
+   * @param {MouseEvent} event
+   */
+  #outside(event) {
+    const rect = this.dialog.getBoundingClientRect();
+    return event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom;
+  }
 
   #finishAnimations() {
     const animations = this.dialog.getAnimations({ subtree: true });

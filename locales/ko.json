@@ -1,0 +1,455 @@
+{
+  "accessibility": {
+    "back_to_top": "맨 위로",
+    "carousel": "캐러셀",
+    "close": "닫기",
+    "image_error": "이미지를 불러올 수 없습니다.",
+    "new_window": "새 창에서 열립니다.",
+    "next": "다음",
+    "pause_animation": "스크롤 텍스트 일시 정지 또는 재생",
+    "play_video": "동영상 재생",
+    "previous": "이전",
+    "skip_to_content": "콘텐츠로 건너뛰기",
+    "slide": "슬라이드",
+    "slide_position": "슬라이드 {{ index }}/{{ count }}",
+    "star_rating": "별 {{ max }}개 중 {{ rating }}개",
+    "zoom": "확대",
+    "slideshow_label": "슬라이드쇼",
+    "hero_slideshow_label": "추천 맛"
+  },
+  "blog": {
+    "comments": {
+      "one": "댓글 {{ count }}개",
+      "other": "댓글 {{ count }}개"
+    },
+    "email": "이메일",
+    "leave_comment": "댓글 남기기",
+    "message": "메시지",
+    "moderated": "댓글은 게시 전에 검토됩니다.",
+    "name": "이름",
+    "post": "댓글 게시",
+    "read_time": {
+      "one": "{{ count }}분 분량",
+      "other": "{{ count }}분 분량"
+    },
+    "success": "감사합니다! 댓글이 게시되었습니다.",
+    "success_moderated": "감사합니다! 댓글은 승인 후 표시됩니다.",
+    "empty_title": "아직 게시물이 없습니다",
+    "empty_text": "첫 게시물을 준비하고 있습니다. 곧 레시피, 소식 등을 확인하세요.",
+    "empty_button": "홈으로 돌아가기"
+  },
+  "cart": {
+    "added": "장바구니에 추가됨",
+    "checkout": "결제하기",
+    "continue_shopping": "계속 쇼핑하기",
+    "duties_and_taxes_included_shipping_at_checkout_html": "관세 및 세금 포함. <a href=\"{{ link }}\">배송비</a>는 결제 시 계산됩니다.",
+    "empty": "장바구니가 비어 있습니다",
+    "empty_suggestions": "이런 상품은 어떠세요",
+    "error": "문제가 발생했습니다. 다시 시도해 주세요.",
+    "free_shipping_remaining_html": "<strong>{{ amount }}</strong> 더 구매하면 무료 배송",
+    "free_shipping_unlocked": "무료 배송 혜택을 받았습니다!",
+    "gift_wrap": "선물 포장 추가",
+    "gift_wrap_price": "{{ price }}에 선물 포장 추가",
+    "item_removed": "장바구니에서 상품을 삭제했습니다",
+    "login_prompt_html": "계정이 있으신가요? <a href=\"{{ link }}\">로그인</a>하면 더 빠르게 결제할 수 있습니다.",
+    "note": "주문 메모 추가",
+    "note_saved": "주문 메모가 저장되었습니다",
+    "remove_item": "{{ title }} 삭제",
+    "shipping_estimate": "배송비 계산",
+    "shipping_estimate_submit": "계산",
+    "shipping_rates_none": "이 주소로는 배송하지 않습니다.",
+    "shipping_rates_one": "입력한 주소에 대한 배송 요금이 1개 있습니다:",
+    "shipping_rates_other": "입력한 주소에 대한 배송 요금이 {{ count }}개 있습니다:",
+    "subtotal": "소계",
+    "summary": "주문 요약",
+    "taxes_and_shipping_at_checkout_html": "세금 및 <a href=\"{{ link }}\">배송비</a>는 결제 시 계산됩니다.",
+    "taxes_included_shipping_at_checkout_html": "세금 포함. <a href=\"{{ link }}\">배송비</a>는 결제 시 계산됩니다.",
+    "title": "장바구니",
+    "updated": "장바구니가 업데이트되었습니다",
+    "empty_text": "아직 아무것도 담지 않으셨네요. 상쾌한 상품을 찾아볼까요?",
+    "view_cart": "장바구니 보기",
+    "checkout_now": "지금 결제하기",
+    "drawer_title": "장바구니",
+    "discount_applied": "할인 {{ code }} 적용됨",
+    "discount_removed": "할인 {{ code }} 삭제됨",
+    "discount_invalid": "'{{ code }}'은(는) 장바구니에 담긴 상품에 사용할 수 없습니다.",
+    "discount_error": "할인을 업데이트할 수 없습니다. 다시 시도해 주세요.",
+    "extras_label": "장바구니 옵션",
+    "upsell_heading": "함께 보면 좋은 상품",
+    "tax_note": {
+      "taxes_and_shipping": "세금 및 배송비는 결제 시 계산됩니다.",
+      "taxes_included": "세금 포함. 배송비는 결제 시 계산됩니다.",
+      "duties_and_taxes_included": "관세 및 세금 포함. 배송비는 결제 시 계산됩니다."
+    },
+    "estimator": {
+      "province_placeholder": "시/도 선택",
+      "country_required": "국가를 선택하세요.",
+      "province_required": "시/도를 선택하세요.",
+      "zip_invalid": "올바른 우편번호를 입력하세요."
+    },
+    "panels": {
+      "shipping_tab": "배송",
+      "discount_tab": "할인",
+      "note_tab": "메모",
+      "close": "패널 닫기",
+      "shipping_text": "국가를 선택하면 결제 전에 배송 요금을 확인할 수 있습니다.",
+      "discount_heading": "할인 코드",
+      "discount_text": "프로모션 코드가 있으신가요? 아래에 입력하면 주문 금액을 할인받을 수 있습니다.",
+      "discount_label": "할인 코드",
+      "discount_placeholder": "할인 코드 입력",
+      "apply": "적용",
+      "applying": "할인 적용 중…",
+      "empty_code": "할인 코드를 입력하세요.",
+      "already_applied": "할인 코드 {{ code }}이(가) 이미 적용되어 있습니다.",
+      "applied": "할인 코드 {{ code }}이(가) 적용되었습니다.",
+      "not_applicable_message": "'{{ code }}'은(는) 이 장바구니에 유효한 코드가 아닙니다. 철자를 확인하거나 다른 코드를 사용해 보세요.",
+      "removed": "할인 코드 {{ code }}이(가) 삭제되었습니다.",
+      "not_applicable": "적용 불가",
+      "remove_code": "할인 코드 {{ code }} 삭제",
+      "codes_applied": {
+        "one": "개 코드 적용됨",
+        "other": "개 코드 적용됨"
+      },
+      "note_heading": "주문 메모",
+      "promo_default": "코드 {{ code }}로 이번 주문을 할인받으세요",
+      "promo_apply": "코드 {{ code }} 적용",
+      "promo_applied": "코드 {{ code }} 적용됨"
+    },
+    "items_label": "장바구니 상품",
+    "progress": {
+      "label": "장바구니 혜택 진행 상황",
+      "toggle": "혜택 진행 상황",
+      "offer_html": "{{ amount }} 이상 주문 시 무료 배송!",
+      "shop_now": "지금 쇼핑하기!",
+      "reward_remaining_html": "무료 배송 달성! <strong>{{ amount }}</strong> 더 구매하면 {{ reward }}.",
+      "all_unlocked_html": "무료 배송과 {{ reward }} 혜택을 받았습니다!",
+      "total": "합계: {{ amount }}",
+      "free_shipping": "무료 배송",
+      "unlocked": "달성",
+      "value_text": "{{ goal }} 중 {{ total }}"
+    }
+  },
+  "collections": {
+    "title": "컬렉션",
+    "product_count": {
+      "one": "상품 {{ count }}개",
+      "other": "상품 {{ count }}개"
+    },
+    "shop_now": "지금 쇼핑하기",
+    "item_count": {
+      "one": "{{ count }}개",
+      "other": "{{ count }}개"
+    },
+    "empty_title": "아직 컬렉션이 없습니다",
+    "empty_text": "새로운 것을 준비하고 있습니다. 곧 다시 방문하시거나 지금 있는 모든 맛을 둘러보세요.",
+    "empty_button": "모든 상품 보기",
+    "empty_products_title": "이 컬렉션은 비어 있습니다",
+    "empty_products_text": "새로운 맛이 곧 출시됩니다. 그동안 스토어의 다른 상품을 둘러보세요."
+  },
+  "contact": {
+    "email": "이메일",
+    "error_heading": "다음 사항을 확인해 주세요:",
+    "message": "메시지",
+    "name": "이름",
+    "phone": "전화번호",
+    "send": "메시지 보내기",
+    "success": "문의해 주셔서 감사합니다. 곧 답변드리겠습니다."
+  },
+  "customer": {
+    "addresses": {
+      "country": "국가/지역",
+      "province": "시/도",
+      "zip": "우편번호"
+    }
+  },
+  "footer": {
+    "payment_methods": "결제 수단"
+  },
+  "general": {
+    "meta": {
+      "page": "{{ page }}페이지",
+      "tagged": "'{{ tags }}' 태그"
+    },
+    "network_error": "네트워크 오류입니다. 다시 시도해 주세요.",
+    "pagination": {
+      "label": "페이지 매기기",
+      "load_more": "더 보기",
+      "next": "다음 페이지",
+      "page": "{{ number }}페이지",
+      "previous": "이전 페이지",
+      "showing": "상품 {{ total }}개 중 {{ shown }}개 표시"
+    },
+    "social": {
+      "x": "X",
+      "facebook": "Facebook",
+      "pinterest": "Pinterest",
+      "instagram": "Instagram",
+      "tiktok": "TikTok",
+      "threads": "Threads",
+      "youtube": "YouTube",
+      "vimeo": "Vimeo",
+      "snapchat": "Snapchat",
+      "linkedin": "LinkedIn",
+      "tumblr": "Tumblr",
+      "dribbble": "Dribbble"
+    },
+    "share": {
+      "facebook": "Facebook에 공유",
+      "x": "X에 공유",
+      "pinterest": "Pinterest에 핀하기",
+      "whatsapp": "WhatsApp에 공유",
+      "email": "이메일로 공유",
+      "copy_link": "링크 복사",
+      "link_copied": "링크가 복사되었습니다",
+      "telegram": "Telegram에 공유"
+    },
+    "breadcrumbs": {
+      "label": "이동 경로",
+      "home": "홈"
+    },
+    "read_more": "더 읽기",
+    "read_less": "접기"
+  },
+  "gift_cards": {
+    "issued": {
+      "add_to_apple_wallet": "Apple Wallet에 추가",
+      "code": "기프트 카드 코드",
+      "disabled": "비활성화됨",
+      "expired": "{{ expiry }}에 만료됨",
+      "expires_on": "{{ expires_on }}에 만료",
+      "print": "이 기프트 카드 인쇄",
+      "shop_link": "쇼핑 시작하기",
+      "title": "{{ value }} 기프트 카드입니다"
+    },
+    "recipient": {
+      "checkbox": "선물로 보내고 싶습니다",
+      "email": "받는 사람 이메일",
+      "message": "메시지(선택 사항)",
+      "name": "받는 사람 이름(선택 사항)",
+      "send_on": "보낼 날짜(선택 사항)"
+    }
+  },
+  "header": {
+    "cart": "장바구니",
+    "cart_count": {
+      "one": "{{ count }}개",
+      "other": "{{ count }}개"
+    },
+    "collection": "컬렉션",
+    "log_in": "로그인",
+    "menu": "메뉴",
+    "more": "더 보기",
+    "products_count": {
+      "one": "상품 {{ count }}개",
+      "other": "상품 {{ count }}개"
+    },
+    "search": "검색",
+    "view_all": "{{ title }} 전체"
+  },
+  "localization": {
+    "country_label": "국가/지역",
+    "language_label": "언어",
+    "update": "업데이트",
+    "search_placeholder": "국가 검색"
+  },
+  "newsletter": {
+    "email_label": "이메일 주소",
+    "subscribe": "구독하기",
+    "success": "구독해 주셔서 감사합니다!"
+  },
+  "onboarding": {
+    "product_title": "예시 상품명",
+    "collection_title": "예시 컬렉션",
+    "article_title": "예시 블로그 게시물"
+  },
+  "password": {
+    "admin_link_html": "스토어 소유자이신가요? <a href=\"/admin\" class=\"link\">여기에서 로그인</a>",
+    "enter": "입장",
+    "owner_login": "비밀번호로 입장",
+    "password": "비밀번호"
+  },
+  "products": {
+    "facets": {
+      "apply": "적용",
+      "clear_all": "모두 지우기",
+      "view_more": "더 보기",
+      "filter_button": "필터",
+      "filters": "필터",
+      "from": "최소",
+      "no_results": "상품을 찾을 수 없습니다. 일부 필터를 해제해 보세요.",
+      "product_count": {
+        "one": "상품 {{ count }}개",
+        "other": "상품 {{ count }}개"
+      },
+      "remove_filter": "필터 해제",
+      "sort_by": "정렬 기준",
+      "to": "최대",
+      "showing_range": "결과 {{ count }}개 중 {{ from }}–{{ to }}",
+      "columns": "그리드 열",
+      "columns_count": "{{ count }}열",
+      "min_price": "최저 가격",
+      "max_price": "최고 가격",
+      "no_results_title": "일치하는 상품이 없습니다",
+      "no_results_text": "현재 이 필터에 맞는 상품이 없습니다. 일부 필터를 해제하면 더 많이 볼 수 있습니다."
+    },
+    "inventory": {
+      "backorder": "이월 주문 가능",
+      "in_stock": "재고 있음",
+      "in_stock_count": {
+        "one": "재고 있음, {{ count }}개 남음",
+        "other": "재고 있음, {{ count }}개 남음"
+      },
+      "low_stock": "재고 적음",
+      "low_stock_count": {
+        "one": "서두르세요, {{ count }}개만 남았습니다",
+        "other": "서두르세요, {{ count }}개만 남았습니다"
+      },
+      "out_of_stock": "품절",
+      "preorder": "예약 주문 가능",
+      "preorder_count": {
+        "one": "예약 주문, {{ count }}개 남음",
+        "other": "예약 주문, {{ count }}개 남음"
+      }
+    },
+    "media": {
+      "open_zoom": "이미지 {{ alt }} 확대 보기로 열기",
+      "play_video": "동영상 재생: {{ alt }}",
+      "view_model": "3D로 보기: {{ alt }}",
+      "close_model": "3D 모델 닫기",
+      "show_media": "미디어 {{ index }}/{{ count }} 보기",
+      "thumbnails": "상품 미디어 썸네일"
+    },
+    "pickup": {
+      "available_at_html": "<strong>{{ location }}</strong>에서 픽업 가능",
+      "not_available": "현재 픽업 불가",
+      "unavailable_at_html": "현재 <strong>{{ location }}</strong>에서 픽업 불가",
+      "view_locations": "다른 매장의 재고 확인",
+      "view_store_info": "매장 정보 보기"
+    },
+    "price": {
+      "compare_price": "정가",
+      "duties_and_taxes_included": "관세 및 세금 포함.",
+      "duties_included": "관세 포함.",
+      "from_price_html": "{{ price }}부터",
+      "regular_price": "정가",
+      "sale_price": "할인가",
+      "shipping_policy_html": "<a href=\"{{ link }}\">배송비</a>는 결제 시 계산됩니다.",
+      "taxes_included": "세금 포함.",
+      "unit_price_html": "{{ price }} / {{ unit }}"
+    },
+    "product": {
+      "add_to_cart": "장바구니에 담기",
+      "add_to_cart_short": "담기",
+      "badge_best_seller": "베스트셀러",
+      "badge_hot": "인기",
+      "badge_new": "신상품",
+      "badge_preorder": "예약 주문",
+      "choose_options": "옵션 선택",
+      "more_values": "+{{ count }}",
+      "on_sale": "세일",
+      "option_count": {
+        "one": "{{ count }} {{ option }}",
+        "other": "{{ count }} {{ option }}"
+      },
+      "quick_add": "빠른 추가",
+      "quick_view": "빠른 보기",
+      "quick_view_for": "빠른 보기: {{ product }}",
+      "save_amount": "{{ amount }} 절약",
+      "save_percent": "{{ percent }}% 할인",
+      "sku": "SKU: {{ sku }}",
+      "sold_out": "품절",
+      "subscribe": "정기 구독",
+      "unavailable": "구매 불가",
+      "variant_selected": "{{ variant }} 선택됨",
+      "view_details": "전체 상세 정보 보기"
+    },
+    "quantity": {
+      "decrease": "{{ product }} 수량 줄이기",
+      "increase": "{{ product }} 수량 늘리기",
+      "label": "수량",
+      "min_of": "최소 {{ quantity }}",
+      "max_of": "최대 {{ quantity }}",
+      "multiples_of": "{{ quantity }}개 단위",
+      "in_cart": "장바구니에 {{ quantity }}개"
+    },
+    "rating": {
+      "none": "아직 리뷰가 없습니다",
+      "count": {
+        "one": "리뷰 {{ count }}개",
+        "other": "리뷰 {{ count }}개"
+      }
+    },
+    "selling_plans": {
+      "legend": "구매 옵션",
+      "one_time": "1회 구매",
+      "due_today": "오늘 결제 금액 {{ amount }}"
+    },
+    "payment_icons": {
+      "heading": "사용 가능한 결제 수단"
+    },
+    "preorder": {
+      "button": "예약 주문",
+      "property_name": "예약 주문",
+      "property_value": "예",
+      "note": "지금 예약 주문하세요. 재입고되는 즉시 발송됩니다."
+    },
+    "back_in_stock": {
+      "button": "입고 시 알림 받기",
+      "title": "알림 받기",
+      "text": "이메일을 남겨 주시면 이 상품이 재입고되는 즉시 알려 드립니다.",
+      "email_label": "이메일 주소",
+      "submit": "알림 받기",
+      "success": "감사합니다! 재입고되면 이메일로 알려 드리겠습니다.",
+      "email_required": "이메일 주소를 입력하세요.",
+      "email_invalid": "올바른 이메일 주소를 입력하세요.",
+      "subject": "재입고 알림 요청: {{ product }}",
+      "product_label": "상품",
+      "variant_label": "옵션",
+      "link_label": "링크",
+      "body": "{{ product }}({{ variant }})이(가) 재입고되면 알려 주세요.",
+      "hint": "재입고되는 즉시 이메일을 받아보세요.",
+      "privacy": "이메일은 이 요청에만 사용됩니다."
+    },
+    "complementary": {
+      "heading": "함께 즐기기 좋은 상품",
+      "editor_note": "아직 보완 상품이 없습니다. Search & Discovery 앱에서 추가하세요."
+    },
+    "siblings": {
+      "label": "색상"
+    }
+  },
+  "search": {
+    "article": "게시물",
+    "collection": "컬렉션",
+    "label": "스토어 검색",
+    "no_results_html": "'{{ terms }}'에 대한 결과가 없습니다",
+    "no_results_short": "결과 없음",
+    "no_results_hint": "철자를 확인하거나 다른 단어로 검색해 보세요.",
+    "page": "페이지",
+    "product": "상품",
+    "placeholder": "상품, 컬렉션 등 검색",
+    "results_count": "결과 {{ count }}개",
+    "submit": "검색",
+    "suggestions": "추천 검색어",
+    "title": "검색",
+    "view_all": "'{{ terms }}'에 대한 모든 결과 보기",
+    "empty_title": "결과를 찾을 수 없습니다",
+    "empty_text_html": "'{{ terms }}'에 대한 결과를 찾지 못했습니다. 철자를 확인하거나 다른 단어로 검색해 보세요."
+  },
+  "sections": {
+    "featured_collection": {
+      "view_all": "모두 보기"
+    },
+    "comparison": {
+      "yes": "예",
+      "no": "아니요",
+      "feature": "특징"
+    }
+  },
+  "templates": {
+    "404": {
+      "subtext": "찾으시는 페이지가 존재하지 않거나 이동되었습니다.",
+      "title": "페이지를 찾을 수 없습니다"
+    }
+  }
+}

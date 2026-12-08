@@ -3544,6 +3544,71 @@
         "visible_if": "{{ settings.cart_free_shipping }}"
       },
       {
+        "type": "number",
+        "id": "cart_discount_threshold",
+        "label": "t:settings_schema.cart.discount_threshold",
+        "info": "t:settings_schema.cart.discount_threshold_info",
+        "default": 200,
+        "visible_if": "{{ settings.cart_free_shipping }}"
+      },
+      {
+        "type": "text",
+        "id": "cart_discount_label",
+        "label": "t:settings_schema.cart.discount_label",
+        "default": "7% Off",
+        "visible_if": "{{ settings.cart_free_shipping }}"
+      },
+      {
+        "type": "text",
+        "id": "cart_discount_code",
+        "label": "t:settings_schema.cart.discount_code",
+        "info": "t:settings_schema.cart.discount_code_info",
+        "visible_if": "{{ settings.cart_free_shipping }}"
+      },
+      {
+        "type": "url",
+        "id": "cart_shop_link",
+        "label": "t:settings_schema.cart.shop_link",
+        "visible_if": "{{ settings.cart_free_shipping }}"
+      },
+      {
+        "type": "header",
+        "content": "t:settings_schema.cart.drawer"
+      },
+      {
+        "type": "checkbox",
+        "id": "cart_dynamic_checkout",
+        "label": "t:settings.show_dynamic_checkout",
+        "default": false,
+        "visible_if": "{{ settings.cart_type == 'drawer' }}"
+      },
+      {
+        "type": "url",
+        "id": "cart_empty_link",
+        "label": "t:settings.empty_cart_link",
+        "visible_if": "{{ settings.cart_type == 'drawer' }}"
+      },
+      {
+        "type": "checkbox",
+        "id": "cart_upsell",
+        "label": "t:settings_schema.cart.upsell",
+        "info": "t:settings_schema.cart.upsell_info",
+        "default": true,
+        "visible_if": "{{ settings.cart_type == 'drawer' }}"
+      },
+      {
+        "type": "select",
+        "id": "cart_upsell_intent",
+        "label": "t:settings_schema.cart.upsell_intent",
+        "info": "t:settings_schema.cart.upsell_intent_info",
+        "options": [
+          { "value": "complementary", "label": "t:settings_schema.cart.upsell_intent_complementary" },
+          { "value": "related", "label": "t:settings_schema.cart.upsell_intent_related" }
+        ],
+        "default": "complementary",
+        "visible_if": "{{ settings.cart_type == 'drawer' and settings.cart_upsell }}"
+      },
+      {
         "type": "header",
         "content": "t:settings_schema.cart.extras"
       },
@@ -3551,13 +3616,34 @@
         "type": "checkbox",
         "id": "cart_note",
         "label": "t:settings_schema.cart.note",
-        "default": true
+        "default": false
       },
       {
         "type": "checkbox",
         "id": "cart_shipping_estimator",
         "label": "t:settings_schema.cart.shipping_estimator",
         "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "cart_discount_field",
+        "label": "t:settings_schema.cart.discount_field",
+        "info": "t:settings_schema.cart.discount_field_info",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "cart_discount_promo_code",
+        "label": "t:settings_schema.cart.discount_promo_code",
+        "info": "t:settings_schema.cart.discount_promo_code_info",
+        "visible_if": "{{ settings.cart_discount_field }}"
+      },
+      {
+        "type": "text",
+        "id": "cart_discount_promo_text",
+        "label": "t:settings_schema.cart.discount_promo_text",
+        "info": "t:settings_schema.cart.discount_promo_text_info",
+        "visible_if": "{{ settings.cart_discount_field and settings.cart_discount_promo_code != blank }}"
       },
       {
         "type": "checkbox",

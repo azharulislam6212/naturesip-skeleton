@@ -17,9 +17,21 @@
     assign show_wrap = true
   endif
 -%}
-{%- if show_wrap and wrap.available -%}
+{%- if show_wrap and wrap != blank -%}
   {%- liquid
-    assign wrap_variant = wrap.selected_or_first_available_variant
+    # The first variant that can be bought; the first variant only when none
+    # can (then the option shows as sold out). No `default` filter here: it
+    # can treat a variant as empty and always fall back to the first one.
+    assign wrap_variant = nil
+    for candidate in wrap.variants
+      if candidate.available
+        assign wrap_variant = candidate
+        break
+      endif
+    endfor
+    if wrap_variant == nil
+      assign wrap_variant = wrap.variants.first
+    endif
     assign wrap_line = nil
     for item in cart.items
       if item.variant_id == wrap_variant.id
@@ -34,11 +46,23 @@
       assign wrap_label = 'cart.gift_wrap' | t
     endif
   -%}
-  <cart-gift-wrap class="cart-gift-wrap" data-variant-id="{{ wrap_variant.id }}" data-line-key="{{ wrap_line.key }}">
+  {%- comment -%} Sold out: still shown, so the option doesn't vanish, but it can only be removed. {%- endcomment -%}
+  {%- assign wrap_unavailable = false -%}
+  {%- unless wrap_variant.available or wrap_line -%}{%- assign wrap_unavailable = true -%}{%- endunless -%}
+  <cart-gift-wrap class="cart-gift-wrap{% if wrap_unavailable %} cart-gift-wrap--unavailable{% endif %}" data-variant-id="{{ wrap_variant.id }}" data-line-key="{{ wrap_line.key }}">
     <label class="checkbox" for="CartGiftWrap-{{ context }}">
-      <input id="CartGiftWrap-{{ context }}" type="checkbox" ref="input" {% if wrap_line %}checked{% endif %}>
+      <input
+        id="CartGiftWrap-{{ context }}"
+        type="checkbox"
+        ref="input"
+        {% if wrap_line %}checked{% endif %}
+        {% if wrap_unavailable %}disabled aria-describedby="CartGiftWrapNote-{{ context }}"{% endif %}
+      >
       {%- render 'icon', name: 'gift' -%}
       <span>{{ wrap_label }}</span>
     </label>
+    {%- if wrap_unavailable -%}
+      <p class="cart-gift-wrap__note" id="CartGiftWrapNote-{{ context }}">{{ 'products.product.sold_out' | t }}</p>
+    {%- endif -%}
   </cart-gift-wrap>
 {%- endif -%}

@@ -1194,6 +1194,9 @@
     "cart_drawer": {
       "name": "Cart drawer"
     },
+    "cart_upsell": {
+      "name": "Cart upsell"
+    },
     "collection_list": {
       "name": "Collection list"
     },
@@ -1997,6 +2000,25 @@
       "free_shipping_show": "Show free shipping progress",
       "free_shipping_threshold": "Free shipping from",
       "free_shipping_threshold_info": "Order total in your store's currency, matching your free shipping rate.",
+      "discount_threshold": "Discount milestone from",
+      "discount_threshold_info": "Second milestone on the cart drawer bar, in your store's currency. Must be above the free shipping amount; 0 hides it. Create the matching automatic discount in Shopify admin.",
+      "discount_label": "Discount milestone label",
+      "discount_code": "Discount code",
+      "discount_code_info": "Applied to the cart automatically once it reaches the discount milestone, and removed if it drops below. Create the code in Shopify admin > Discounts.",
+      "shop_link": "\"Shop now\" link",
+      "drawer": "Cart drawer",
+      "upsell": "Show \"You may also like\" products",
+      "upsell_info": "Product recommendations from the Shopify Search & Discovery app for the newest items in the cart. Products already in the cart are skipped.",
+      "discount_field": "Discount code field",
+      "discount_field_info": "Cart drawer: a Discount tab where customers apply and remove codes.",
+      "upsell_intent": "Recommended products",
+      "upsell_intent_info": "Set them per product in the Shopify Search & Discovery app > Product recommendations. Complementary: the ones you set come first, then related products fill in.",
+      "upsell_intent_complementary": "Complementary products",
+      "upsell_intent_related": "Related products",
+      "discount_promo_code": "Promo code to offer",
+      "discount_promo_code_info": "Shown in the Discount tab with a one-click Apply button. Create the code in Shopify admin > Discounts.",
+      "discount_promo_text": "Promo code message",
+      "discount_promo_text_info": "Optional, e.g. \"10% off your first order\". Leave empty for the default text.",
       "extras": "Cart extras",
       "note": "Order note",
       "shipping_estimator": "Shipping rate calculator",
@@ -2005,7 +2027,7 @@
       "gift_wrap_product_info": "A product for the wrapping (free or paid). Customers add it with one checkbox.",
       "empty": "Empty cart",
       "empty_collection": "Products to suggest",
-      "empty_collection_info": "Shown when the cart is empty.",
+      "empty_collection_info": "Shown when the cart is empty. Sold out products are skipped. If the collection is empty, products from the whole store are shown.",
       "empty_limit": "Products shown"
     },
     "collection_cards": {

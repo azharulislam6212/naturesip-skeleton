@@ -69,7 +69,22 @@ class AddressForm extends Component {
     const option = country.selectedOptions[0];
     /** @type {[string, string][]} */
     const provinces = JSON.parse(option?.dataset.provinces || '[]');
-    province.replaceChildren(...provinces.map(([value, label]) => new Option(label, value, false, value === selected)));
+    const options = provinces.map(([value, label]) => new Option(label, value, false, value === selected));
+
+    // data-placeholder: start on a "Select…" option so a choice is required.
+    const placeholderText = province.dataset.placeholder;
+    if (placeholderText && provinces.length) {
+      const placeholder = new Option(placeholderText, '', false, !provinces.some(([value]) => value === selected));
+      placeholder.disabled = true;
+      options.unshift(placeholder);
+    }
+    // A country without provinces: the field is hidden and left out of the form.
+    if (placeholderText) {
+      province.disabled = provinces.length === 0;
+      province.required = provinces.length > 0;
+    }
+
+    province.replaceChildren(...options);
     provinceWrapper?.toggleAttribute('hidden', provinces.length === 0);
   }
 }

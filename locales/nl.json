@@ -1,0 +1,455 @@
+{
+  "accessibility": {
+    "back_to_top": "Terug naar boven",
+    "carousel": "Carrousel",
+    "close": "Sluiten",
+    "image_error": "De afbeelding kon niet worden geladen.",
+    "new_window": "Opent in een nieuw venster.",
+    "next": "Volgende",
+    "pause_animation": "Lopende tekst pauzeren of afspelen",
+    "play_video": "Video afspelen",
+    "previous": "Vorige",
+    "skip_to_content": "Naar inhoud gaan",
+    "slide": "Dia",
+    "slide_position": "Dia {{ index }} van {{ count }}",
+    "star_rating": "Beoordeeld met {{ rating }} van {{ max }} sterren",
+    "zoom": "Zoomen",
+    "slideshow_label": "Diavoorstelling",
+    "hero_slideshow_label": "Uitgelichte smaken"
+  },
+  "blog": {
+    "comments": {
+      "one": "{{ count }} reactie",
+      "other": "{{ count }} reacties"
+    },
+    "email": "E-mail",
+    "leave_comment": "Laat een reactie achter",
+    "message": "Bericht",
+    "moderated": "Reacties worden gecontroleerd voordat ze worden gepubliceerd.",
+    "name": "Naam",
+    "post": "Reactie plaatsen",
+    "read_time": {
+      "one": "{{ count }} min. leestijd",
+      "other": "{{ count }} min. leestijd"
+    },
+    "success": "Bedankt! Je reactie is geplaatst.",
+    "success_moderated": "Bedankt! Je reactie verschijnt zodra deze is goedgekeurd.",
+    "empty_title": "Nog geen verhalen",
+    "empty_text": "We werken aan onze eerste berichten. Kom snel terug voor recepten, nieuws en meer.",
+    "empty_button": "Terug naar home"
+  },
+  "cart": {
+    "added": "Toegevoegd aan je winkelwagen",
+    "checkout": "Afrekenen",
+    "continue_shopping": "Verder winkelen",
+    "duties_and_taxes_included_shipping_at_checkout_html": "Inclusief invoerrechten en belastingen. <a href=\"{{ link }}\">Verzendkosten</a> worden berekend bij het afrekenen.",
+    "empty": "Je winkelwagen is leeg",
+    "empty_suggestions": "Misschien vind je dit leuk",
+    "error": "Er is iets misgegaan. Probeer het opnieuw.",
+    "free_shipping_remaining_html": "Besteed nog <strong>{{ amount }}</strong> voor gratis verzending",
+    "free_shipping_unlocked": "Je hebt gratis verzending ontgrendeld!",
+    "gift_wrap": "Cadeauverpakking toevoegen",
+    "gift_wrap_price": "Cadeauverpakking toevoegen voor {{ price }}",
+    "item_removed": "Artikel verwijderd uit je winkelwagen",
+    "login_prompt_html": "Heb je een account? <a href=\"{{ link }}\">Log in</a> om sneller af te rekenen.",
+    "note": "Voeg een opmerking toe aan je bestelling",
+    "note_saved": "Opmerking bij bestelling opgeslagen",
+    "remove_item": "{{ title }} verwijderen",
+    "shipping_estimate": "Verzendkosten berekenen",
+    "shipping_estimate_submit": "Berekenen",
+    "shipping_rates_none": "We verzenden niet naar dit adres.",
+    "shipping_rates_one": "Er is één verzendtarief voor je adres:",
+    "shipping_rates_other": "Er zijn {{ count }} verzendtarieven voor je adres:",
+    "subtotal": "Subtotaal",
+    "summary": "Overzicht van bestelling",
+    "taxes_and_shipping_at_checkout_html": "Belastingen en <a href=\"{{ link }}\">verzendkosten</a> worden berekend bij het afrekenen.",
+    "taxes_included_shipping_at_checkout_html": "Inclusief belastingen. <a href=\"{{ link }}\">Verzendkosten</a> worden berekend bij het afrekenen.",
+    "title": "Je winkelwagen",
+    "updated": "Winkelwagen bijgewerkt",
+    "empty_text": "Het lijkt erop dat je nog niets hebt toegevoegd. Laten we iets verfrissends zoeken.",
+    "view_cart": "Winkelwagen bekijken",
+    "checkout_now": "Nu afrekenen",
+    "drawer_title": "Winkelwagen",
+    "discount_applied": "Korting {{ code }} toegepast",
+    "discount_removed": "Korting {{ code }} verwijderd",
+    "discount_invalid": "‘{{ code }}’ is niet geldig voor de artikelen in je winkelwagen.",
+    "discount_error": "We konden je korting niet bijwerken. Probeer het opnieuw.",
+    "extras_label": "Winkelwagenopties",
+    "upsell_heading": "Misschien vind je dit ook leuk",
+    "tax_note": {
+      "taxes_and_shipping": "Belastingen en verzendkosten worden berekend bij het afrekenen.",
+      "taxes_included": "Inclusief belastingen. Verzendkosten worden berekend bij het afrekenen.",
+      "duties_and_taxes_included": "Inclusief invoerrechten en belastingen. Verzendkosten worden berekend bij het afrekenen."
+    },
+    "estimator": {
+      "province_placeholder": "Selecteer een provincie",
+      "country_required": "Kies een land.",
+      "province_required": "Kies een provincie.",
+      "zip_invalid": "Voer een geldige postcode in."
+    },
+    "panels": {
+      "shipping_tab": "Verzending",
+      "discount_tab": "Korting",
+      "note_tab": "Opmerking",
+      "close": "Paneel sluiten",
+      "shipping_text": "Kies je land om de verzendtarieven te zien voordat je afrekent.",
+      "discount_heading": "Kortingscode",
+      "discount_text": "Heb je een promotiecode? Voer hem hieronder in om te besparen op je bestelling.",
+      "discount_label": "Kortingscode",
+      "discount_placeholder": "Kortingscode invoeren",
+      "apply": "Toepassen",
+      "applying": "Korting toepassen…",
+      "empty_code": "Voer een kortingscode in.",
+      "already_applied": "Kortingscode {{ code }} is al toegepast.",
+      "applied": "Kortingscode {{ code }} toegepast.",
+      "not_applicable_message": "‘{{ code }}’ is geen geldige code voor deze winkelwagen. Controleer de spelling of probeer een andere code.",
+      "removed": "Kortingscode {{ code }} verwijderd.",
+      "not_applicable": "Niet van toepassing",
+      "remove_code": "Kortingscode {{ code }} verwijderen",
+      "codes_applied": {
+        "one": "code toegepast",
+        "other": "codes toegepast"
+      },
+      "note_heading": "Opmerking bij bestelling",
+      "promo_default": "Bespaar op deze bestelling met code {{ code }}",
+      "promo_apply": "Code {{ code }} toepassen",
+      "promo_applied": "Code {{ code }} is toegepast"
+    },
+    "items_label": "Artikelen in je winkelwagen",
+    "progress": {
+      "label": "Voortgang naar winkelwagenbeloningen",
+      "toggle": "Voortgang beloningen",
+      "offer_html": "Gratis verzending bij bestellingen boven {{ amount }}!",
+      "shop_now": "Shop nu!",
+      "reward_remaining_html": "Gratis verzending ontgrendeld! Besteed nog <strong>{{ amount }}</strong> voor {{ reward }}.",
+      "all_unlocked_html": "Je hebt gratis verzending en {{ reward }} ontgrendeld!",
+      "total": "Totaal: {{ amount }}",
+      "free_shipping": "Gratis verzending",
+      "unlocked": "ontgrendeld",
+      "value_text": "{{ total }} van {{ goal }}"
+    }
+  },
+  "collections": {
+    "title": "Collecties",
+    "product_count": {
+      "one": "{{ count }} product",
+      "other": "{{ count }} producten"
+    },
+    "shop_now": "Shop nu",
+    "item_count": {
+      "one": "{{ count }} artikel",
+      "other": "{{ count }} artikelen"
+    },
+    "empty_title": "Nog geen collecties",
+    "empty_text": "We mixen iets nieuws. Kom snel terug of ontdek alle smaken die we nu hebben.",
+    "empty_button": "Alle producten bekijken",
+    "empty_products_title": "Deze collectie is leeg",
+    "empty_products_text": "Er komen nieuwe smaken aan. Ontdek in de tussentijd de rest van onze winkel."
+  },
+  "contact": {
+    "email": "E-mail",
+    "error_heading": "Controleer het volgende:",
+    "message": "Bericht",
+    "name": "Naam",
+    "phone": "Telefoonnummer",
+    "send": "Bericht versturen",
+    "success": "Bedankt voor je bericht. We nemen snel contact met je op."
+  },
+  "customer": {
+    "addresses": {
+      "country": "Land/regio",
+      "province": "Provincie",
+      "zip": "Postcode"
+    }
+  },
+  "footer": {
+    "payment_methods": "Betaalmethoden"
+  },
+  "general": {
+    "meta": {
+      "page": "Pagina {{ page }}",
+      "tagged": "getagd met ‘{{ tags }}’"
+    },
+    "network_error": "Netwerkfout. Probeer het opnieuw.",
+    "pagination": {
+      "label": "Paginering",
+      "load_more": "Meer laden",
+      "next": "Volgende pagina",
+      "page": "Pagina {{ number }}",
+      "previous": "Vorige pagina",
+      "showing": "{{ shown }} van {{ total }} producten"
+    },
+    "social": {
+      "x": "X",
+      "facebook": "Facebook",
+      "pinterest": "Pinterest",
+      "instagram": "Instagram",
+      "tiktok": "TikTok",
+      "threads": "Threads",
+      "youtube": "YouTube",
+      "vimeo": "Vimeo",
+      "snapchat": "Snapchat",
+      "linkedin": "LinkedIn",
+      "tumblr": "Tumblr",
+      "dribbble": "Dribbble"
+    },
+    "share": {
+      "facebook": "Delen op Facebook",
+      "x": "Delen op X",
+      "pinterest": "Pinnen op Pinterest",
+      "whatsapp": "Delen op WhatsApp",
+      "email": "Delen via e-mail",
+      "copy_link": "Link kopiëren",
+      "link_copied": "Link gekopieerd",
+      "telegram": "Delen op Telegram"
+    },
+    "breadcrumbs": {
+      "label": "Kruimelpad",
+      "home": "Home"
+    },
+    "read_more": "Meer lezen",
+    "read_less": "Minder lezen"
+  },
+  "gift_cards": {
+    "issued": {
+      "add_to_apple_wallet": "Toevoegen aan Apple Wallet",
+      "code": "Cadeaukaartcode",
+      "disabled": "Uitgeschakeld",
+      "expired": "Verlopen op {{ expiry }}",
+      "expires_on": "Verloopt op {{ expires_on }}",
+      "print": "Deze cadeaukaart afdrukken",
+      "shop_link": "Begin met winkelen",
+      "title": "Hier is je cadeaukaart van {{ value }}"
+    },
+    "recipient": {
+      "checkbox": "Ik wil dit als cadeau versturen",
+      "email": "E-mailadres ontvanger",
+      "message": "Bericht (optioneel)",
+      "name": "Naam ontvanger (optioneel)",
+      "send_on": "Versturen op (optioneel)"
+    }
+  },
+  "header": {
+    "cart": "Winkelwagen",
+    "cart_count": {
+      "one": "{{ count }} artikel",
+      "other": "{{ count }} artikelen"
+    },
+    "collection": "Collectie",
+    "log_in": "Inloggen",
+    "menu": "Menu",
+    "more": "Meer",
+    "products_count": {
+      "one": "{{ count }} product",
+      "other": "{{ count }} producten"
+    },
+    "search": "Zoeken",
+    "view_all": "Alle {{ title }}"
+  },
+  "localization": {
+    "country_label": "Land/regio",
+    "language_label": "Taal",
+    "update": "Bijwerken",
+    "search_placeholder": "Landen zoeken"
+  },
+  "newsletter": {
+    "email_label": "E-mailadres",
+    "subscribe": "Abonneren",
+    "success": "Bedankt voor je inschrijving!"
+  },
+  "onboarding": {
+    "product_title": "Voorbeeld producttitel",
+    "collection_title": "Voorbeeldcollectie",
+    "article_title": "Voorbeeld blogbericht"
+  },
+  "password": {
+    "admin_link_html": "Ben je de eigenaar van de winkel? <a href=\"/admin\" class=\"link\">Log hier in</a>",
+    "enter": "Binnengaan",
+    "owner_login": "Binnengaan met wachtwoord",
+    "password": "Wachtwoord"
+  },
+  "products": {
+    "facets": {
+      "apply": "Toepassen",
+      "clear_all": "Alles wissen",
+      "view_more": "Meer bekijken",
+      "filter_button": "Filteren",
+      "filters": "Filters",
+      "from": "Van",
+      "no_results": "Geen producten gevonden. Verwijder enkele filters.",
+      "product_count": {
+        "one": "{{ count }} product",
+        "other": "{{ count }} producten"
+      },
+      "remove_filter": "Filter verwijderen",
+      "sort_by": "Sorteren op",
+      "to": "Tot",
+      "showing_range": "{{ from }}–{{ to }} van {{ count }} resultaten",
+      "columns": "Rasterkolommen",
+      "columns_count": "{{ count }} kolommen",
+      "min_price": "Minimumprijs",
+      "max_price": "Maximumprijs",
+      "no_results_title": "Geen overeenkomende producten",
+      "no_results_text": "Er past op dit moment niets bij deze filters. Verwijder er een paar om meer te zien."
+    },
+    "inventory": {
+      "backorder": "Beschikbaar via nabestelling",
+      "in_stock": "Op voorraad",
+      "in_stock_count": {
+        "one": "Op voorraad, nog {{ count }} artikel",
+        "other": "Op voorraad, nog {{ count }} artikelen"
+      },
+      "low_stock": "Beperkte voorraad",
+      "low_stock_count": {
+        "one": "Snel, nog maar {{ count }} artikel",
+        "other": "Snel, nog maar {{ count }} artikelen"
+      },
+      "out_of_stock": "Niet op voorraad",
+      "preorder": "Beschikbaar voor pre-order",
+      "preorder_count": {
+        "one": "Pre-order, nog {{ count }} artikel",
+        "other": "Pre-order, nog {{ count }} artikelen"
+      }
+    },
+    "media": {
+      "open_zoom": "Afbeelding {{ alt }} openen in zoomweergave",
+      "play_video": "Video afspelen: {{ alt }}",
+      "view_model": "Bekijken in 3D: {{ alt }}",
+      "close_model": "3D-model sluiten",
+      "show_media": "Media {{ index }} van {{ count }} tonen",
+      "thumbnails": "Miniaturen van productmedia"
+    },
+    "pickup": {
+      "available_at_html": "Afhalen mogelijk bij <strong>{{ location }}</strong>",
+      "not_available": "Afhalen momenteel niet mogelijk",
+      "unavailable_at_html": "Afhalen momenteel niet mogelijk bij <strong>{{ location }}</strong>",
+      "view_locations": "Beschikbaarheid in andere winkels bekijken",
+      "view_store_info": "Winkelinformatie bekijken"
+    },
+    "price": {
+      "compare_price": "Normale prijs",
+      "duties_and_taxes_included": "Inclusief invoerrechten en belastingen.",
+      "duties_included": "Inclusief invoerrechten.",
+      "from_price_html": "Vanaf {{ price }}",
+      "regular_price": "Normale prijs",
+      "sale_price": "Aanbiedingsprijs",
+      "shipping_policy_html": "<a href=\"{{ link }}\">Verzendkosten</a> worden berekend bij het afrekenen.",
+      "taxes_included": "Inclusief belastingen.",
+      "unit_price_html": "{{ price }} / {{ unit }}"
+    },
+    "product": {
+      "add_to_cart": "Toevoegen aan winkelwagen",
+      "add_to_cart_short": "Toevoegen",
+      "badge_best_seller": "Bestseller",
+      "badge_hot": "Populair",
+      "badge_new": "Nieuw",
+      "badge_preorder": "Pre-order",
+      "choose_options": "Opties kiezen",
+      "more_values": "+{{ count }}",
+      "on_sale": "Aanbieding",
+      "option_count": {
+        "one": "{{ count }} {{ option }}",
+        "other": "{{ count }} {{ option }}"
+      },
+      "quick_add": "Snel toevoegen",
+      "quick_view": "Snel bekijken",
+      "quick_view_for": "Snel bekijken: {{ product }}",
+      "save_amount": "Bespaar {{ amount }}",
+      "save_percent": "Bespaar {{ percent }}%",
+      "sku": "SKU: {{ sku }}",
+      "sold_out": "Uitverkocht",
+      "subscribe": "Abonneren",
+      "unavailable": "Niet beschikbaar",
+      "variant_selected": "{{ variant }} geselecteerd",
+      "view_details": "Alle details bekijken"
+    },
+    "quantity": {
+      "decrease": "Aantal verlagen voor {{ product }}",
+      "increase": "Aantal verhogen voor {{ product }}",
+      "label": "Aantal",
+      "min_of": "Minimaal {{ quantity }}",
+      "max_of": "Maximaal {{ quantity }}",
+      "multiples_of": "Per {{ quantity }}",
+      "in_cart": "{{ quantity }} in winkelwagen"
+    },
+    "rating": {
+      "none": "Nog geen beoordelingen",
+      "count": {
+        "one": "{{ count }} beoordeling",
+        "other": "{{ count }} beoordelingen"
+      }
+    },
+    "selling_plans": {
+      "legend": "Aankoopopties",
+      "one_time": "Eenmalige aankoop",
+      "due_today": "{{ amount }} vandaag te betalen"
+    },
+    "payment_icons": {
+      "heading": "Geaccepteerde betaalmethoden"
+    },
+    "preorder": {
+      "button": "Pre-order",
+      "property_name": "Pre-order",
+      "property_value": "Ja",
+      "note": "Bestel nu vooraf. We verzenden zodra het weer op voorraad is."
+    },
+    "back_in_stock": {
+      "button": "Laat het me weten als het beschikbaar is",
+      "title": "Ontvang een melding",
+      "text": "Laat je e-mailadres achter en we laten het je weten zodra dit artikel weer op voorraad is.",
+      "email_label": "E-mailadres",
+      "submit": "Stuur me een melding",
+      "success": "Bedankt! We mailen je zodra het terug is.",
+      "email_required": "Voer je e-mailadres in.",
+      "email_invalid": "Voer een geldig e-mailadres in.",
+      "subject": "Verzoek om voorraadmelding: {{ product }}",
+      "product_label": "Product",
+      "variant_label": "Variant",
+      "link_label": "Link",
+      "body": "Laat het me weten wanneer {{ product }} ({{ variant }}) weer op voorraad is.",
+      "hint": "Ontvang een e-mail zodra het weer op voorraad is.",
+      "privacy": "We gebruiken je e-mailadres alleen voor dit verzoek."
+    },
+    "complementary": {
+      "heading": "Past goed bij",
+      "editor_note": "Nog geen aanvullende producten. Voeg ze toe in de app Search & Discovery."
+    },
+    "siblings": {
+      "label": "Kleur"
+    }
+  },
+  "search": {
+    "article": "Artikel",
+    "collection": "Collectie",
+    "label": "Zoek in onze winkel",
+    "no_results_html": "Geen resultaten voor ‘{{ terms }}’",
+    "no_results_short": "Geen resultaten",
+    "no_results_hint": "Controleer de spelling of probeer een ander woord.",
+    "page": "Pagina",
+    "product": "Product",
+    "placeholder": "Zoek producten, collecties en meer",
+    "results_count": "{{ count }} resultaten",
+    "submit": "Zoeken",
+    "suggestions": "Zoeksuggesties",
+    "title": "Zoeken",
+    "view_all": "Alle resultaten voor ‘{{ terms }}’ bekijken",
+    "empty_title": "Geen resultaten gevonden",
+    "empty_text_html": "We konden niets vinden voor ‘{{ terms }}’. Controleer de spelling of probeer een ander woord."
+  },
+  "sections": {
+    "featured_collection": {
+      "view_all": "Alles bekijken"
+    },
+    "comparison": {
+      "yes": "Ja",
+      "no": "Nee",
+      "feature": "Kenmerk"
+    }
+  },
+  "templates": {
+    "404": {
+      "subtext": "De pagina die je zoekt bestaat niet of is verplaatst.",
+      "title": "Pagina niet gevonden"
+    }
+  }
+}

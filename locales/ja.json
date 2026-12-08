@@ -1,0 +1,455 @@
+{
+  "accessibility": {
+    "back_to_top": "ページトップへ戻る",
+    "carousel": "カルーセル",
+    "close": "閉じる",
+    "image_error": "画像を読み込めませんでした。",
+    "new_window": "新しいウィンドウで開きます。",
+    "next": "次へ",
+    "pause_animation": "スクロールテキストを一時停止または再生",
+    "play_video": "動画を再生",
+    "previous": "前へ",
+    "skip_to_content": "コンテンツにスキップ",
+    "slide": "スライド",
+    "slide_position": "スライド {{ index }}/{{ count }}",
+    "star_rating": "{{ max }}つ星中{{ rating }}の評価",
+    "zoom": "ズーム",
+    "slideshow_label": "スライドショー",
+    "hero_slideshow_label": "注目のフレーバー"
+  },
+  "blog": {
+    "comments": {
+      "one": "{{ count }}件のコメント",
+      "other": "{{ count }}件のコメント"
+    },
+    "email": "メールアドレス",
+    "leave_comment": "コメントを残す",
+    "message": "メッセージ",
+    "moderated": "コメントは公開前に確認されます。",
+    "name": "名前",
+    "post": "コメントを投稿",
+    "read_time": {
+      "one": "{{ count }}分で読めます",
+      "other": "{{ count }}分で読めます"
+    },
+    "success": "ありがとうございます！コメントが投稿されました。",
+    "success_moderated": "ありがとうございます！コメントは承認後に表示されます。",
+    "empty_title": "まだ記事がありません",
+    "empty_text": "最初の記事を準備中です。レシピやニュースなどをお楽しみに。",
+    "empty_button": "ホームに戻る"
+  },
+  "cart": {
+    "added": "カートに追加しました",
+    "checkout": "ご購入手続きへ",
+    "continue_shopping": "買い物を続ける",
+    "duties_and_taxes_included_shipping_at_checkout_html": "関税・税込。<a href=\"{{ link }}\">配送料</a>はご購入手続き時に計算されます。",
+    "empty": "カートは空です",
+    "empty_suggestions": "おすすめ商品",
+    "error": "問題が発生しました。もう一度お試しください。",
+    "free_shipping_remaining_html": "あと<strong>{{ amount }}</strong>で送料無料",
+    "free_shipping_unlocked": "送料無料になりました！",
+    "gift_wrap": "ギフトラッピングを追加",
+    "gift_wrap_price": "ギフトラッピングを追加（{{ price }}）",
+    "item_removed": "カートから商品を削除しました",
+    "login_prompt_html": "アカウントをお持ちですか？<a href=\"{{ link }}\">ログイン</a>するとご購入手続きがスムーズになります。",
+    "note": "注文にメモを追加",
+    "note_saved": "注文メモを保存しました",
+    "remove_item": "{{ title }}を削除",
+    "shipping_estimate": "配送料を見積もる",
+    "shipping_estimate_submit": "計算する",
+    "shipping_rates_none": "この住所には配送できません。",
+    "shipping_rates_one": "ご住所への配送料は1件です：",
+    "shipping_rates_other": "ご住所への配送料は{{ count }}件です：",
+    "subtotal": "小計",
+    "summary": "注文概要",
+    "taxes_and_shipping_at_checkout_html": "税金と<a href=\"{{ link }}\">配送料</a>はご購入手続き時に計算されます。",
+    "taxes_included_shipping_at_checkout_html": "税込。<a href=\"{{ link }}\">配送料</a>はご購入手続き時に計算されます。",
+    "title": "カート",
+    "updated": "カートを更新しました",
+    "empty_text": "まだ何も追加されていないようです。さわやかな一品を探しましょう。",
+    "view_cart": "カートを見る",
+    "checkout_now": "今すぐ購入手続きへ",
+    "drawer_title": "ショッピングカート",
+    "discount_applied": "割引 {{ code }} を適用しました",
+    "discount_removed": "割引 {{ code }} を削除しました",
+    "discount_invalid": "「{{ code }}」はカート内の商品には使用できません。",
+    "discount_error": "割引を更新できませんでした。もう一度お試しください。",
+    "extras_label": "カートのオプション",
+    "upsell_heading": "こちらもおすすめ",
+    "tax_note": {
+      "taxes_and_shipping": "税金と配送料はご購入手続き時に計算されます。",
+      "taxes_included": "税込。配送料はご購入手続き時に計算されます。",
+      "duties_and_taxes_included": "関税・税込。配送料はご購入手続き時に計算されます。"
+    },
+    "estimator": {
+      "province_placeholder": "都道府県を選択",
+      "country_required": "国を選択してください。",
+      "province_required": "都道府県を選択してください。",
+      "zip_invalid": "有効な郵便番号を入力してください。"
+    },
+    "panels": {
+      "shipping_tab": "配送",
+      "discount_tab": "割引",
+      "note_tab": "メモ",
+      "close": "パネルを閉じる",
+      "shipping_text": "国を選択すると、ご購入手続き前に配送料を確認できます。",
+      "discount_heading": "割引コード",
+      "discount_text": "プロモーションコードをお持ちですか？下に入力すると、ご注文が割引になります。",
+      "discount_label": "割引コード",
+      "discount_placeholder": "割引コードを入力",
+      "apply": "適用",
+      "applying": "割引を適用中…",
+      "empty_code": "割引コードを入力してください。",
+      "already_applied": "割引コード {{ code }} はすでに適用されています。",
+      "applied": "割引コード {{ code }} を適用しました。",
+      "not_applicable_message": "「{{ code }}」はこのカートでは有効なコードではありません。スペルを確認するか、別のコードをお試しください。",
+      "removed": "割引コード {{ code }} を削除しました。",
+      "not_applicable": "適用対象外",
+      "remove_code": "割引コード {{ code }} を削除",
+      "codes_applied": {
+        "one": "件のコードを適用済み",
+        "other": "件のコードを適用済み"
+      },
+      "note_heading": "注文メモ",
+      "promo_default": "コード {{ code }} でこのご注文がお得に",
+      "promo_apply": "コード {{ code }} を適用",
+      "promo_applied": "コード {{ code }} を適用済み"
+    },
+    "items_label": "カート内の商品",
+    "progress": {
+      "label": "カート特典までの進捗",
+      "toggle": "特典の進捗",
+      "offer_html": "{{ amount }}以上のご注文で送料無料！",
+      "shop_now": "今すぐショッピング！",
+      "reward_remaining_html": "送料無料になりました！あと<strong>{{ amount }}</strong>で{{ reward }}。",
+      "all_unlocked_html": "送料無料と{{ reward }}を獲得しました！",
+      "total": "合計：{{ amount }}",
+      "free_shipping": "送料無料",
+      "unlocked": "達成",
+      "value_text": "{{ goal }}中{{ total }}"
+    }
+  },
+  "collections": {
+    "title": "コレクション",
+    "product_count": {
+      "one": "{{ count }}点の商品",
+      "other": "{{ count }}点の商品"
+    },
+    "shop_now": "今すぐショッピング",
+    "item_count": {
+      "one": "{{ count }}点",
+      "other": "{{ count }}点"
+    },
+    "empty_title": "まだコレクションがありません",
+    "empty_text": "新しいものを準備中です。またお越しいただくか、今あるすべてのフレーバーをご覧ください。",
+    "empty_button": "すべての商品を見る",
+    "empty_products_title": "このコレクションには商品がありません",
+    "empty_products_text": "新しいフレーバーが近日登場予定です。それまでの間、ストアのほかの商品をご覧ください。"
+  },
+  "contact": {
+    "email": "メールアドレス",
+    "error_heading": "以下をご確認ください：",
+    "message": "メッセージ",
+    "name": "名前",
+    "phone": "電話番号",
+    "send": "メッセージを送信",
+    "success": "お問い合わせありがとうございます。近日中にご連絡いたします。"
+  },
+  "customer": {
+    "addresses": {
+      "country": "国/地域",
+      "province": "都道府県",
+      "zip": "郵便番号"
+    }
+  },
+  "footer": {
+    "payment_methods": "決済方法"
+  },
+  "general": {
+    "meta": {
+      "page": "{{ page }}ページ",
+      "tagged": "「{{ tags }}」のタグ付き"
+    },
+    "network_error": "ネットワークエラーです。もう一度お試しください。",
+    "pagination": {
+      "label": "ページ送り",
+      "load_more": "さらに読み込む",
+      "next": "次のページ",
+      "page": "{{ number }}ページ",
+      "previous": "前のページ",
+      "showing": "{{ total }}点中{{ shown }}点を表示"
+    },
+    "social": {
+      "x": "X",
+      "facebook": "Facebook",
+      "pinterest": "Pinterest",
+      "instagram": "Instagram",
+      "tiktok": "TikTok",
+      "threads": "Threads",
+      "youtube": "YouTube",
+      "vimeo": "Vimeo",
+      "snapchat": "Snapchat",
+      "linkedin": "LinkedIn",
+      "tumblr": "Tumblr",
+      "dribbble": "Dribbble"
+    },
+    "share": {
+      "facebook": "Facebookでシェア",
+      "x": "Xでシェア",
+      "pinterest": "Pinterestでピン",
+      "whatsapp": "WhatsAppでシェア",
+      "email": "メールでシェア",
+      "copy_link": "リンクをコピー",
+      "link_copied": "リンクをコピーしました",
+      "telegram": "Telegramでシェア"
+    },
+    "breadcrumbs": {
+      "label": "パンくずリスト",
+      "home": "ホーム"
+    },
+    "read_more": "続きを読む",
+    "read_less": "閉じる"
+  },
+  "gift_cards": {
+    "issued": {
+      "add_to_apple_wallet": "Apple Walletに追加",
+      "code": "ギフトカードコード",
+      "disabled": "無効",
+      "expired": "{{ expiry }}に有効期限切れ",
+      "expires_on": "有効期限：{{ expires_on }}",
+      "print": "このギフトカードを印刷",
+      "shop_link": "ショッピングを始める",
+      "title": "{{ value }}のギフトカードです"
+    },
+    "recipient": {
+      "checkbox": "ギフトとして贈る",
+      "email": "受取人のメールアドレス",
+      "message": "メッセージ（任意）",
+      "name": "受取人の名前（任意）",
+      "send_on": "送信日（任意）"
+    }
+  },
+  "header": {
+    "cart": "カート",
+    "cart_count": {
+      "one": "{{ count }}点",
+      "other": "{{ count }}点"
+    },
+    "collection": "コレクション",
+    "log_in": "ログイン",
+    "menu": "メニュー",
+    "more": "その他",
+    "products_count": {
+      "one": "{{ count }}点の商品",
+      "other": "{{ count }}点の商品"
+    },
+    "search": "検索",
+    "view_all": "{{ title }}をすべて見る"
+  },
+  "localization": {
+    "country_label": "国/地域",
+    "language_label": "言語",
+    "update": "更新",
+    "search_placeholder": "国を検索"
+  },
+  "newsletter": {
+    "email_label": "メールアドレス",
+    "subscribe": "登録する",
+    "success": "ご登録ありがとうございます！"
+  },
+  "onboarding": {
+    "product_title": "商品タイトルの例",
+    "collection_title": "コレクションの例",
+    "article_title": "ブログ記事の例"
+  },
+  "password": {
+    "admin_link_html": "ストアのオーナーですか？<a href=\"/admin\" class=\"link\">こちらからログイン</a>",
+    "enter": "入る",
+    "owner_login": "パスワードを使用して入る",
+    "password": "パスワード"
+  },
+  "products": {
+    "facets": {
+      "apply": "適用",
+      "clear_all": "すべてクリア",
+      "view_more": "さらに表示",
+      "filter_button": "絞り込み",
+      "filters": "フィルター",
+      "from": "最小",
+      "no_results": "商品が見つかりません。フィルターをいくつか外してみてください。",
+      "product_count": {
+        "one": "{{ count }}点の商品",
+        "other": "{{ count }}点の商品"
+      },
+      "remove_filter": "フィルターを外す",
+      "sort_by": "並び替え",
+      "to": "最大",
+      "showing_range": "{{ count }}件中{{ from }}–{{ to }}件を表示",
+      "columns": "グリッドの列数",
+      "columns_count": "{{ count }}列",
+      "min_price": "最低価格",
+      "max_price": "最高価格",
+      "no_results_title": "該当する商品がありません",
+      "no_results_text": "現在、この条件に合う商品はありません。フィルターをいくつか外してみてください。"
+    },
+    "inventory": {
+      "backorder": "取り寄せ可能",
+      "in_stock": "在庫あり",
+      "in_stock_count": {
+        "one": "在庫あり、残り{{ count }}点",
+        "other": "在庫あり、残り{{ count }}点"
+      },
+      "low_stock": "在庫わずか",
+      "low_stock_count": {
+        "one": "お早めに、残り{{ count }}点のみ",
+        "other": "お早めに、残り{{ count }}点のみ"
+      },
+      "out_of_stock": "在庫切れ",
+      "preorder": "予約受付中",
+      "preorder_count": {
+        "one": "予約受付中、残り{{ count }}点",
+        "other": "予約受付中、残り{{ count }}点"
+      }
+    },
+    "media": {
+      "open_zoom": "画像 {{ alt }} をズーム表示で開く",
+      "play_video": "動画を再生：{{ alt }}",
+      "view_model": "3Dで見る：{{ alt }}",
+      "close_model": "3Dモデルを閉じる",
+      "show_media": "メディア {{ index }}/{{ count }} を表示",
+      "thumbnails": "商品メディアのサムネイル"
+    },
+    "pickup": {
+      "available_at_html": "<strong>{{ location }}</strong>で受け取り可能",
+      "not_available": "現在、店舗受け取りはご利用いただけません",
+      "unavailable_at_html": "現在、<strong>{{ location }}</strong>での受け取りはご利用いただけません",
+      "view_locations": "ほかの店舗の在庫を確認",
+      "view_store_info": "店舗情報を見る"
+    },
+    "price": {
+      "compare_price": "通常価格",
+      "duties_and_taxes_included": "関税・税込。",
+      "duties_included": "関税込み。",
+      "from_price_html": "{{ price }}から",
+      "regular_price": "通常価格",
+      "sale_price": "セール価格",
+      "shipping_policy_html": "<a href=\"{{ link }}\">配送料</a>はご購入手続き時に計算されます。",
+      "taxes_included": "税込。",
+      "unit_price_html": "{{ price }} / {{ unit }}"
+    },
+    "product": {
+      "add_to_cart": "カートに追加",
+      "add_to_cart_short": "追加",
+      "badge_best_seller": "ベストセラー",
+      "badge_hot": "人気",
+      "badge_new": "新着",
+      "badge_preorder": "予約",
+      "choose_options": "オプションを選択",
+      "more_values": "+{{ count }}",
+      "on_sale": "セール",
+      "option_count": {
+        "one": "{{ count }} {{ option }}",
+        "other": "{{ count }} {{ option }}"
+      },
+      "quick_add": "クイック追加",
+      "quick_view": "クイックビュー",
+      "quick_view_for": "クイックビュー：{{ product }}",
+      "save_amount": "{{ amount }}お得",
+      "save_percent": "{{ percent }}%オフ",
+      "sku": "SKU：{{ sku }}",
+      "sold_out": "売り切れ",
+      "subscribe": "定期購入",
+      "unavailable": "購入不可",
+      "variant_selected": "{{ variant }}を選択しました",
+      "view_details": "詳細をすべて見る"
+    },
+    "quantity": {
+      "decrease": "{{ product }}の数量を減らす",
+      "increase": "{{ product }}の数量を増やす",
+      "label": "数量",
+      "min_of": "最小{{ quantity }}",
+      "max_of": "最大{{ quantity }}",
+      "multiples_of": "{{ quantity }}単位",
+      "in_cart": "カートに{{ quantity }}点"
+    },
+    "rating": {
+      "none": "まだレビューはありません",
+      "count": {
+        "one": "{{ count }}件のレビュー",
+        "other": "{{ count }}件のレビュー"
+      }
+    },
+    "selling_plans": {
+      "legend": "購入オプション",
+      "one_time": "1回限りの購入",
+      "due_today": "本日のお支払い：{{ amount }}"
+    },
+    "payment_icons": {
+      "heading": "ご利用いただける決済方法"
+    },
+    "preorder": {
+      "button": "予約注文",
+      "property_name": "予約注文",
+      "property_value": "はい",
+      "note": "今すぐ予約注文できます。再入荷次第発送いたします。"
+    },
+    "back_in_stock": {
+      "button": "入荷時に通知する",
+      "title": "入荷通知を受け取る",
+      "text": "メールアドレスを入力いただければ、この商品が再入荷した際にお知らせします。",
+      "email_label": "メールアドレス",
+      "submit": "通知を受け取る",
+      "success": "ありがとうございます！再入荷した際にメールでお知らせします。",
+      "email_required": "メールアドレスを入力してください。",
+      "email_invalid": "有効なメールアドレスを入力してください。",
+      "subject": "再入荷のリクエスト：{{ product }}",
+      "product_label": "商品",
+      "variant_label": "バリエーション",
+      "link_label": "リンク",
+      "body": "{{ product }}（{{ variant }}）が再入荷したらお知らせください。",
+      "hint": "再入荷したらすぐにメールでお知らせします。",
+      "privacy": "メールアドレスはこのリクエストにのみ使用します。"
+    },
+    "complementary": {
+      "heading": "こちらと相性抜群",
+      "editor_note": "関連商品はまだありません。Search & Discoveryアプリで追加してください。"
+    },
+    "siblings": {
+      "label": "カラー"
+    }
+  },
+  "search": {
+    "article": "記事",
+    "collection": "コレクション",
+    "label": "ストア内を検索",
+    "no_results_html": "「{{ terms }}」の検索結果はありません",
+    "no_results_short": "結果なし",
+    "no_results_hint": "スペルを確認するか、別のキーワードをお試しください。",
+    "page": "ページ",
+    "product": "商品",
+    "placeholder": "商品やコレクションなどを検索",
+    "results_count": "{{ count }}件の結果",
+    "submit": "検索",
+    "suggestions": "検索候補",
+    "title": "検索",
+    "view_all": "「{{ terms }}」の検索結果をすべて見る",
+    "empty_title": "結果が見つかりません",
+    "empty_text_html": "「{{ terms }}」に一致するものは見つかりませんでした。スペルを確認するか、別のキーワードをお試しください。"
+  },
+  "sections": {
+    "featured_collection": {
+      "view_all": "すべて見る"
+    },
+    "comparison": {
+      "yes": "はい",
+      "no": "いいえ",
+      "feature": "特徴"
+    }
+  },
+  "templates": {
+    "404": {
+      "subtext": "お探しのページは存在しないか、移動した可能性があります。",
+      "title": "ページが見つかりません"
+    }
+  }
+}

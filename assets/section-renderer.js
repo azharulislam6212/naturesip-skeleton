@@ -78,3 +78,25 @@ export function cartSectionIds() {
   }
   return [...ids];
 }
+
+/**
+ * Re-read the cart from Shopify and re-render the cart sections. Used after a
+ * failed cart request: Shopify can still change the cart on an error (an add
+ * above the stock fills the line up to what is left, then answers 422), so
+ * the drawer and count must be brought back in line with the real cart.
+ * @returns {Promise<any | null>} The cart, or null if it could not be read.
+ */
+export async function refreshCart() {
+  try {
+    const sectionsUrl = new URL(window.location.pathname, window.location.origin);
+    sectionsUrl.searchParams.set('sections', cartSectionIds().join(','));
+    const [cartResponse, sectionsResponse] = await Promise.all([
+      fetch(`${window.Theme.routes.cart}.js`, { headers: { Accept: 'application/json' } }),
+      fetch(sectionsUrl),
+    ]);
+    if (sectionsResponse.ok) applySections(await sectionsResponse.json());
+    return cartResponse.ok ? await cartResponse.json() : null;
+  } catch {
+    return null;
+  }
+}

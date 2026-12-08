@@ -1,6 +1,6 @@
 import { Component, defineElement } from '@theme/component';
 import { CartErrorEvent, CartUpdateEvent } from '@theme/events';
-import { applySections, cartSectionIds } from '@theme/section-renderer';
+import { applySections, cartSectionIds, refreshCart } from '@theme/section-renderer';
 import { announce, debounce, jsonRequest, t } from '@theme/utilities';
 
 class CartItems extends Component {
@@ -18,16 +18,19 @@ class CartItems extends Component {
       const remove = /** @type {Element} */ (event.target).closest('[data-line-remove]');
       if (!remove) return;
       event.preventDefault();
-      this.#change(Number(remove.getAttribute('data-line-remove')), 0);
+      if (remove.getAttribute('aria-busy') === 'true') return;
+      this.#change(Number(remove.getAttribute('data-line-remove')), 0, remove);
     });
   }
 
   /**
    * @param {number} line 1-based line index
    * @param {number} quantity
+   * @param {Element} [trigger] Control that shows a spinner while the request runs
    */
-  async #change(line, quantity) {
+  async #change(line, quantity, trigger) {
     this.setAttribute('aria-busy', 'true');
+    trigger?.setAttribute('aria-busy', 'true');
     try {
       const response = await fetch(`${window.Theme.routes.cartChange}.js`, jsonRequest({
         line,
@@ -39,8 +42,11 @@ class CartItems extends Component {
 
       if (!response.ok || cart.status) {
         const message = cart.description || cart.message || t('cartError');
+        // Re-render first (it would wipe the message), then show the error.
+        const fresh = await refreshCart();
         this.#showError(message);
         this.dispatchEvent(new CartErrorEvent({ message, source: 'cart-items' }));
+        if (fresh) this.dispatchEvent(new CartUpdateEvent({ cart: fresh, source: 'cart-items', itemCount: fresh.item_count }));
         return;
       }
 
@@ -51,6 +57,7 @@ class CartItems extends Component {
       this.#showError(t('cartError'));
     } finally {
       this.removeAttribute('aria-busy');
+      trigger?.removeAttribute('aria-busy');
     }
   }
 
@@ -80,6 +87,8 @@ async function updateCart(route, body, source, from) {
     const message = cart.description || cart.message || t('cartError');
     from.dispatchEvent(new CartErrorEvent({ message, source }));
     announce(message);
+    const fresh = await refreshCart();
+    if (fresh) from.dispatchEvent(new CartUpdateEvent({ cart: fresh, source, itemCount: fresh.item_count }));
     return;
   }
   applySections(cart.sections);
@@ -129,14 +138,90 @@ class CartGiftWrap extends Component {
 const RATES_POLL_DELAY = 500;
 const RATES_POLL_TRIES = 20;
 
+const ESTIMATE_FIELDS = ['country', 'province', 'zip'];
+
 class ShippingEstimator extends Component {
   mount() {
     const { form } = this.refs;
     if (!form) return;
     this.listen(form, 'submit', (event) => {
       event.preventDefault();
+      if (this.getAttribute('aria-busy') === 'true') return;
+      if (!this.#validate()) return;
       this.#estimate(new FormData(/** @type {HTMLFormElement} */ (form)));
     });
+    // Fixing a field clears its error; a new country clears the old results.
+    this.listen(form, 'input', (event) => this.#clearField(/** @type {HTMLInputElement} */ (event.target).name));
+    this.listen(form, 'change', (event) => {
+      const name = /** @type {HTMLInputElement} */ (event.target).name;
+      this.#clearField(name);
+      if (name === 'country') {
+        this.#clearField('province');
+        this.refs.results?.replaceChildren();
+      }
+    });
+  }
+
+  /** @param {string} name */
+  #field(name) {
+    const form = /** @type {HTMLFormElement} */ (this.refs.form);
+    const field = form.elements.namedItem(name);
+    return field instanceof HTMLInputElement || field instanceof HTMLSelectElement ? field : null;
+  }
+
+  /**
+   * Show a message under a field (an element with data-error-for="name").
+   * @param {string} name
+   * @param {string} message
+   * @returns {boolean} Whether the field had a place for it
+   */
+  #setFieldError(name, message) {
+    const field = this.#field(name);
+    const output = this.querySelector(`[data-error-for="${name}"]`);
+    if (!field || !output) return false;
+    field.setAttribute('aria-invalid', 'true');
+    output.textContent = message;
+    output.removeAttribute('hidden');
+    return true;
+  }
+
+  /** @param {string} name */
+  #clearField(name) {
+    if (!ESTIMATE_FIELDS.includes(name)) return;
+    this.#field(name)?.removeAttribute('aria-invalid');
+    const output = this.querySelector(`[data-error-for="${name}"]`);
+    if (output) {
+      output.textContent = '';
+      output.setAttribute('hidden', '');
+    }
+  }
+
+  /** Check the address before asking Shopify; focus the first problem. */
+  #validate() {
+    for (const name of ESTIMATE_FIELDS) this.#clearField(name);
+    /** @type {string[]} */
+    const invalid = [];
+    const country = this.#field('country');
+    if (country && !country.value) {
+      this.#setFieldError('country', t('estimateCountryRequired'));
+      invalid.push('country');
+    }
+    const province = this.#field('province');
+    if (province && !province.disabled && province.required && !province.value) {
+      this.#setFieldError('province', t('estimateProvinceRequired'));
+      invalid.push('province');
+    }
+    const zip = this.#field('zip');
+    if (zip && zip.value.trim().length > 12) {
+      this.#setFieldError('zip', t('estimateZipInvalid'));
+      invalid.push('zip');
+    }
+    if (invalid.length) {
+      this.#field(invalid[0])?.focus();
+      this.refs.results?.replaceChildren();
+      return false;
+    }
+    return true;
   }
 
   /** @param {FormData} data */
@@ -199,15 +284,38 @@ class ShippingEstimator extends Component {
     results.replaceChildren(heading, list);
   }
 
-  /** @param {Record<string, string[] | string>} errors Shopify's errors, per field */
+  /**
+   * Shopify's errors, per field (e.g. { zip: ['is not valid for Bangladesh'] }).
+   * Each goes under its field when the form has a place for it, labelled with
+   * the field's own label; the rest are listed in the results.
+   * @param {Record<string, string[] | string>} errors
+   */
   #showErrors(errors) {
-    const messages = Object.entries(errors).flatMap(([field, value]) =>
-      (Array.isArray(value) ? value : [value]).map((message) => `${field} ${message}`)
-    );
+    /** @type {string[]} */
+    const general = [];
+    /** @type {string | null} */
+    let first = null;
+    for (const [name, value] of Object.entries(errors ?? {})) {
+      const messages = (Array.isArray(value) ? value : [value]).filter(Boolean).map(String);
+      if (!messages.length) continue;
+      const field = this.#field(name);
+      const label = (field?.labels?.[0]?.textContent ?? name).trim();
+      const text = messages.map((message) => `${label} ${message}`).join('. ');
+      if (this.#setFieldError(name, text)) first ??= name;
+      else general.push(text);
+    }
+
+    if (first && !general.length) {
+      this.refs.results.replaceChildren();
+      this.#field(first)?.focus();
+      return;
+    }
     const error = document.createElement('p');
     error.className = 'cart-estimator__error';
-    error.textContent = messages.length ? messages.join('. ') : t('cartError');
+    error.setAttribute('role', 'alert');
+    error.textContent = general.length ? general.join('. ') : t('cartError');
     this.refs.results.replaceChildren(error);
+    if (first) this.#field(first)?.focus();
   }
 }
 

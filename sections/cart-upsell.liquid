@@ -1,0 +1,30 @@
+{%- comment -%}
+  "Complete your order" for the cart drawer. Not added to templates: the cart
+  drawer loads it through the product recommendations endpoint
+  (?product_id=…&intent=complementary|related&section_id=cart-upsell), so the
+  products are the ones set in the Shopify Search & Discovery app. <cart-drawer>
+  merges the results for several cart products and moves them into the drawer.
+  Products already in the cart are skipped.
+{%- endcomment -%}
+
+<div class="cart-upsell">
+  {%- if recommendations.performed? and recommendations.products_count > 0 -%}
+    {%- assign upsell_heading = 'cart.upsell_heading' | t -%}
+    {% render 'cart-drawer-carousel',
+      id: 'CartUpsell',
+      heading: upsell_heading,
+      icon: 'sparkle',
+      products: recommendations.products,
+      limit: 10,
+      exclude_cart: true,
+      arrows: true
+    %}
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.cart_upsell.name",
+  "settings": []
+}
+{% endschema %}

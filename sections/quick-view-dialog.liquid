@@ -1,4 +1,5 @@
-{%- if settings.card_quick_action != 'none' -%}
+{%- comment -%} Also needed by the cart drawer carousels: their + opens it for products with options. {%- endcomment -%}
+{%- if settings.card_quick_action != 'none' or settings.cart_type == 'drawer' -%}
   {{ 'section-main-product.css' | asset_url | stylesheet_tag }}
   <quick-view-dialog>
     <dialog class="modal quick-view color-{{ section.settings.color_scheme.id }}" ref="dialog" aria-label="{{ 'products.product.quick_view' | t }}" data-lenis-prevent>

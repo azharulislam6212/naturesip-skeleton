@@ -202,7 +202,7 @@
         {%- assign in_cart_template = 'products.quantity.in_cart' | t: quantity: '[quantity]' -%}
         <p class="buy-buttons__rules"{% if quantity_rules == blank and in_cart == 0 %} hidden{% endif %}>
           {{- quantity_rules -}}
-          <span data-in-cart data-variant-id="{{ variant.id }}" data-template="{{ in_cart_template | escape }}"{% if in_cart == 0 %} hidden{% endif %}>
+          <span data-in-cart data-variant-id="{{ variant.id }}" data-quantity="{{ in_cart }}" data-template="{{ in_cart_template | escape }}"{% if in_cart == 0 %} hidden{% endif %}>
             {{- 'products.quantity.in_cart' | t: quantity: in_cart -}}
           </span>
         </p>

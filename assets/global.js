@@ -121,6 +121,26 @@ new MutationObserver((records) => {
   }
 }).observe(document.body, { childList: true, subtree: true });
 
+// A product form submitted before <product-form> has loaded (a quick tap, a
+// keyboard Enter) would post natively and leave for the cart page. Hold the
+// submit, load the module, then submit again through the component.
+document.addEventListener(
+  'submit',
+  (event) => {
+    const form = event.target;
+    if (!(form instanceof HTMLFormElement)) return;
+    const owner = form.closest('product-form');
+    if (!owner || customElements.get('product-form')) return;
+    event.preventDefault();
+    const submitter = /** @type {SubmitEvent} */ (event).submitter;
+    load('product-form');
+    customElements.whenDefined('product-form').then(() => {
+      requestAnimationFrame(() => form.requestSubmit(submitter instanceof HTMLElement && submitter.closest('form') === form ? submitter : undefined));
+    });
+  },
+  { capture: true }
+);
+
 document.addEventListener('shopify:section:load', (event) => {
   if (event.target instanceof Element) scan(event.target);
 });

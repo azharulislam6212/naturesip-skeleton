@@ -1,0 +1,119 @@
+{% doc %}
+  Cart drawer line items. Quantity and remove controls are enhanced by
+  <cart-items> (assets/cart.js), which also fills the error message below.
+  Quantity fields join the drawer checkout form (CartForm-drawer).
+
+  @example
+  {% render 'cart-drawer-items' %}
+{% enddoc %}
+
+<ul class="cart-drawer__list" role="list" aria-label="{{ 'cart.items_label' | t | escape }}">
+  {%- for item in cart.items -%}
+    {%- liquid
+      assign line = forloop.index
+      assign title_id = 'CartDrawerItemTitle-' | append: line
+      assign escaped_title = item.product.title | escape
+      assign quantity_id = 'Quantity-drawer-' | append: line
+      assign remove_label = 'cart.remove_item' | t: title: item.title
+    -%}
+    <li class="cart-drawer-item" id="CartItem-drawer-{{ line }}">
+      <a class="cart-drawer-item__media" href="{{ item.url }}" tabindex="-1" aria-hidden="true">
+        {%- if item.image -%}
+          {{ item.image | image_url: width: 240 | image_tag: loading: 'lazy', sizes: '100px', widths: '100, 200, 240', alt: '' }}
+        {%- else -%}
+          {{ 'product-1' | placeholder_svg_tag: 'cart-drawer-item__placeholder' }}
+        {%- endif -%}
+      </a>
+
+      <div class="cart-drawer-item__details">
+        {%- unless item.product.has_only_default_variant -%}
+          <p class="cart-drawer-item__options">
+            {%- for option in item.options_with_values -%}
+              {%- unless forloop.first -%}<span class="cart-drawer-item__dot" aria-hidden="true"></span>{%- endunless -%}
+              <span>
+                {%- if forloop.first -%}
+                  {{ option.value | escape }}
+                {%- else -%}
+                  {{ option.name | escape }}: {{ option.value | escape }}
+                {%- endif -%}
+              </span>
+              {%- unless forloop.last %}<span class="visually-hidden">,</span>{% endunless -%}
+            {%- endfor -%}
+          </p>
+        {%- endunless -%}
+
+        <div class="cart-drawer-item__main">
+          <a class="cart-drawer-item__title" id="{{ title_id }}" href="{{ item.url }}">{{ escaped_title }}</a>
+
+          <div class="cart-drawer-item__price">
+            {%- if item.original_line_price != item.final_line_price -%}
+              <span class="visually-hidden">{{ 'products.price.sale_price' | t }}</span>
+              <span>{{ item.final_line_price | money }}</span>
+              <span class="visually-hidden">{{ 'products.price.regular_price' | t }}</span>
+              <s class="cart-drawer-item__compare">{{ item.original_line_price | money }}</s>
+            {%- else -%}
+              <span>{{ item.final_line_price | money }}</span>
+            {%- endif -%}
+            {%- if item.unit_price_measurement -%}
+              {%- assign item_unit_price = item.unit_price | money -%}
+              <span class="cart-drawer-item__unit">{{ 'products.price.unit_price_html' | t: price: item_unit_price, unit: item.unit_price_measurement.reference_unit }}</span>
+            {%- endif -%}
+          </div>
+        </div>
+
+        {%- for property in item.properties -%}
+          {%- assign first_character = property.first | slice: 0 -%}
+          {%- if property.last != blank and first_character != '_' -%}
+            <p class="cart-drawer-item__meta">
+              {{ property.first | escape }}:
+              {%- if property.last contains '/uploads/' -%}
+                <a href="{{ property.last }}" target="_blank" rel="noopener">
+                  {{- property.last | split: '/' | last -}}
+                  <span class="visually-hidden"> ({{ 'accessibility.new_window' | t }})</span>
+                </a>
+              {%- else -%}
+                {{ property.last | escape }}
+              {%- endif -%}
+            </p>
+          {%- endif -%}
+        {%- endfor -%}
+
+        {%- if item.selling_plan_allocation -%}
+          <p class="cart-drawer-item__meta">{{ item.selling_plan_allocation.selling_plan.name | escape }}</p>
+        {%- endif -%}
+
+        {%- for discount in item.line_level_discount_allocations -%}
+          <p class="cart-drawer-item__discount">
+            {%- render 'icon', name: 'tag' -%}
+            {{ discount.discount_application.title | escape }} (&minus;{{ discount.amount | money }})
+          </p>
+        {%- endfor -%}
+
+        <div class="cart-drawer-item__controls">
+          {% render 'quantity-input',
+            id: quantity_id,
+            name: 'updates[]',
+            value: item.quantity,
+            min: 0,
+            max: item.variant.quantity_rule.max,
+            step: item.variant.quantity_rule.increment,
+            label: escaped_title,
+            line: line,
+            form: 'CartForm-drawer',
+            circle_icons: true,
+            pad: true
+          %}
+          <a
+            class="cart-drawer-item__remove"
+            href="{{ item.url_to_remove }}"
+            data-line-remove="{{ line }}"
+            aria-label="{{ remove_label | escape }}"
+          >
+            {%- render 'icon', name: 'trash' -%}
+          </a>
+        </div>
+      </div>
+    </li>
+  {%- endfor -%}
+</ul>
+<p class="cart-drawer__error" role="alert" data-cart-error hidden></p>

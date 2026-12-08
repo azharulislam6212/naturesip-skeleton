@@ -207,6 +207,26 @@
     color: var(--color-sale);
   }
 
+  /* Field messages, as in the cart drawer's shipping panel. */
+  .cart-estimator .field__error {
+    display: flex;
+    gap: 0.375rem;
+    margin: 0.25rem 0 0;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.4;
+    color: #8c1d18;
+  }
+
+  .cart-estimator .field__error[hidden] {
+    display: none;
+  }
+
+  .cart-estimator :is(.input, .select)[aria-invalid='true'] {
+    border-color: #b3261e;
+    box-shadow: 0 0 0 1px #b3261e;
+  }
+
   .cart-empty {
     display: grid;
     gap: var(--space-lg);

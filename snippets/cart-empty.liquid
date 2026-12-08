@@ -1,6 +1,8 @@
 {% doc %}
-  Empty cart: a message, a way back to shopping and, when chosen in Theme
-  settings > Cart > Empty cart, a few products from a collection.
+  Empty cart: a message, a way back to shopping and a few products from the
+  collection chosen in Theme settings > Cart > Empty cart. An empty or missing
+  collection falls back to all products; placeholder cards only when the
+  store has no products.
 
   @param {string} context - 'page' or 'drawer'.
   @param {string} [continue_url] - Where "Continue shopping" goes. Default: all products.
@@ -13,6 +15,11 @@
   assign continue_label = 'cart.continue_shopping' | t
   assign continue_url = continue_url | default: routes.all_products_collection_url
   assign suggestions = settings.cart_empty_collection.products
+  # No collection chosen, or an empty one (e.g. a Best Sellers collection
+  # without products): suggest products from the whole store instead.
+  if suggestions.size == 0
+    assign suggestions = collections.all.products
+  endif
   assign empty_title = 'cart.empty' | t
   assign empty_text = 'cart.empty_text' | t
   assign compact = false
@@ -27,14 +34,33 @@
     <p class="cart-empty__login">{{ 'cart.login_prompt_html' | t: link: routes.account_login_url }}</p>
   {%- endif -%}
 
-  {%- if suggestions.size > 0 -%}
-    <div class="cart-empty__suggestions">
-      <p class="cart-empty__heading type-subheading">{{ 'cart.empty_suggestions' | t }}</p>
-      <ul class="cart-empty__grid" role="list">
+  {%- if context == 'drawer' -%}
+    {%- assign suggestions_heading = 'cart.empty_suggestions' | t -%}
+    {% render 'cart-drawer-carousel',
+      id: 'CartSuggest',
+      heading: suggestions_heading,
+      products: suggestions,
+      limit: settings.cart_empty_limit,
+      available_only: true
+    %}
+  {%- else -%}
+  {%- comment -%} No collection chosen (or an empty one): placeholder cards keep the grid in place. {%- endcomment -%}
+  <div class="cart-empty__suggestions">
+    <p class="cart-empty__heading type-subheading">{{ 'cart.empty_suggestions' | t }}</p>
+    <ul class="cart-empty__grid" role="list">
+      {%- if suggestions.size > 0 -%}
         {%- for product in suggestions limit: settings.cart_empty_limit -%}
           <li>{% render 'product-card', product: product, section_id: context, sizes: '(min-width: 990px) 20vw, 50vw' %}</li>
         {%- endfor -%}
-      </ul>
-    </div>
+      {%- else -%}
+        {%- for i in (1..settings.cart_empty_limit) -%}
+          {%- assign placeholder_index = i | modulo: 6 | plus: 1 -%}
+          {%- assign placeholder_name = 'product-' | append: placeholder_index -%}
+          {%- assign placeholder_id = context | append: '-placeholder-' | append: i -%}
+          <li>{% render 'product-card', section_id: placeholder_id, placeholder: placeholder_name, sizes: '(min-width: 990px) 20vw, 50vw' %}</li>
+        {%- endfor -%}
+      {%- endif -%}
+    </ul>
+  </div>
   {%- endif -%}
 </div>

@@ -75,7 +75,68 @@
     "taxes_included_shipping_at_checkout_html": "Taxes included. <a href=\"{{ link }}\">Shipping</a> calculated at checkout.",
     "title": "Your cart",
     "updated": "Cart updated",
-    "empty_text": "Looks like you haven't added anything yet. Let's find something refreshing."
+    "empty_text": "Looks like you haven't added anything yet. Let's find something refreshing.",
+    "view_cart": "View cart",
+    "checkout_now": "Checkout now",
+    "drawer_title": "Shopping Cart",
+    "discount_applied": "Discount {{ code }} applied",
+    "discount_removed": "Discount {{ code }} removed",
+    "discount_invalid": "“{{ code }}” isn’t valid for the items in your cart.",
+    "discount_error": "We couldn't update your discount. Please try again.",
+    "extras_label": "Cart options",
+    "upsell_heading": "You may also like",
+    "tax_note": {
+      "taxes_and_shipping": "Taxes and shipping calculated at checkout.",
+      "taxes_included": "Taxes included. Shipping calculated at checkout.",
+      "duties_and_taxes_included": "Duties and taxes included. Shipping calculated at checkout."
+    },
+    "estimator": {
+      "province_placeholder": "Select a province",
+      "country_required": "Choose a country.",
+      "province_required": "Choose a province.",
+      "zip_invalid": "Enter a valid postal code."
+    },
+    "panels": {
+      "shipping_tab": "Shipping",
+      "discount_tab": "Discount",
+      "note_tab": "Note",
+      "close": "Close panel",
+      "shipping_text": "Choose your country to see shipping rates before checkout.",
+      "discount_heading": "Discount code",
+      "discount_text": "Have a promo code? Enter it below to apply savings to your order.",
+      "discount_label": "Discount code",
+      "discount_placeholder": "Enter discount code",
+      "apply": "Apply",
+      "applying": "Applying discount…",
+      "empty_code": "Enter a discount code.",
+      "already_applied": "Discount code {{ code }} is already applied.",
+      "applied": "Discount code {{ code }} applied.",
+      "not_applicable_message": "“{{ code }}” isn’t a valid code for this cart. Check the spelling or try another code.",
+      "removed": "Discount code {{ code }} removed.",
+      "not_applicable": "Not applicable",
+      "remove_code": "Remove discount code {{ code }}",
+      "codes_applied": {
+        "one": "code applied",
+        "other": "codes applied"
+      },
+      "note_heading": "Order note",
+      "promo_default": "Save on this order with code {{ code }}",
+      "promo_apply": "Apply code {{ code }}",
+      "promo_applied": "Code {{ code }} is applied"
+    },
+    "items_label": "Items in your cart",
+    "progress": {
+      "label": "Progress towards cart rewards",
+      "toggle": "Reward progress",
+      "offer_html": "Free shipping on orders over {{ amount }}!",
+      "shop_now": "Shop now!",
+      "reward_remaining_html": "Free shipping unlocked! Spend <strong>{{ amount }}</strong> more for {{ reward }}.",
+      "all_unlocked_html": "You've unlocked free shipping and {{ reward }}!",
+      "total": "Total: {{ amount }}",
+      "free_shipping": "Free Shipping",
+      "unlocked": "unlocked",
+      "value_text": "{{ total }} of {{ goal }}"
+    }
   },
   "collections": {
     "title": "Collections",

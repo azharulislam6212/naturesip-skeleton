@@ -78,6 +78,13 @@ export function readJson(root, selector, fallback) {
  */
 export function t(key, values = {}) {
   let text = window.Theme?.strings?.[key] ?? key;
+  // Liquid's `t` HTML-escapes the strings (don't → don&#39;t). They are
+  // used as plain text here, so turn the entities back into characters.
+  if (text.includes('&')) {
+    const decoder = document.createElement('textarea');
+    decoder.innerHTML = text;
+    text = decoder.value;
+  }
   for (const [name, value] of Object.entries(values)) {
     text = text.replaceAll(`[${name}]`, String(value));
   }

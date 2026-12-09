@@ -7,7 +7,19 @@
   {% content_for 'block', type: '_details-accordion', id: 'row' %}
 {% enddoc %}
 
-{%- assign s = block.settings -%}
+{%- liquid
+  assign s = block.settings
+  # Heading typography: the theme's presets (as in the Heading block), or custom.
+  assign preset = s.type_preset | default: 'custom'
+  case preset
+    when 'subheading'
+      assign heading_class = 'type-subheading'
+    when 'custom'
+      assign heading_class = 'type-custom'
+    else
+      assign heading_class = 'type-heading type-' | append: preset | replace: '_', '-'
+  endcase
+-%}
 
 <details
   class="details-accordion"
@@ -22,7 +34,22 @@
       {%- elsif s.icon != 'none' -%}
         {% render 'icon', name: s.icon, class: 'details-accordion__icon' %}
       {%- endif -%}
-      <span class="details-accordion__heading">{{ s.heading | escape }}</span>
+      <span
+        class="details-accordion__heading {{ heading_class }}"
+        {%- if preset == 'custom' %}
+          style="
+            --custom-family: var(--font-{{ s.custom_font }}--family);
+            --custom-weight: var(--font-{{ s.custom_font }}--weight);
+            --custom-size: {{ s.custom_size | divided_by: 16.0 }}rem;
+            --custom-size-mobile: {{ s.custom_size_mobile | divided_by: 16.0 }}rem;
+            --custom-line-height: var(--line-height-{{ s.custom_line_height }});
+            --custom-letter-spacing: {{ s.custom_letter_spacing | divided_by: 100.0 }}em;
+            --custom-case: {{ s.custom_case }};
+          "
+        {%- endif -%}
+      >
+        {{- s.heading | escape -}}
+      </span>
     </span>
     <svg class="details-accordion__toggle" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true" focusable="false">
       <circle cx="12" cy="12" r="10.5"/>
@@ -58,7 +85,175 @@
       "type": "text",
       "id": "heading",
       "label": "t:settings.heading",
-      "default": "Descriptions"
+      "default": "DESCRIPTIONS"
+    },
+    {
+      "type": "header",
+      "content": "t:headers.typography"
+    },
+    {
+      "type": "select",
+      "id": "type_preset",
+      "label": "t:settings.type_preset",
+      "options": [
+        {
+          "value": "display_xl",
+          "label": "t:options.type_preset.display_xl"
+        },
+        {
+          "value": "display_l",
+          "label": "t:options.type_preset.display_l"
+        },
+        {
+          "value": "display_m",
+          "label": "t:options.type_preset.display_m"
+        },
+        {
+          "value": "display_s",
+          "label": "t:options.type_preset.display_s"
+        },
+        {
+          "value": "h1",
+          "label": "t:options.type_preset.h1"
+        },
+        {
+          "value": "h2",
+          "label": "t:options.type_preset.h2"
+        },
+        {
+          "value": "h3",
+          "label": "t:options.type_preset.h3"
+        },
+        {
+          "value": "h4",
+          "label": "t:options.type_preset.h4"
+        },
+        {
+          "value": "h5",
+          "label": "t:options.type_preset.h5"
+        },
+        {
+          "value": "h6",
+          "label": "t:options.type_preset.h6"
+        },
+        {
+          "value": "subheading",
+          "label": "t:options.type_preset.subheading"
+        },
+        {
+          "value": "custom",
+          "label": "t:options.type_preset.custom"
+        }
+      ],
+      "default": "custom"
+    },
+    {
+      "type": "select",
+      "id": "custom_font",
+      "label": "t:settings.font",
+      "options": [
+        {
+          "value": "body",
+          "label": "t:options.font_role.body"
+        },
+        {
+          "value": "heading",
+          "label": "t:options.font_role.heading"
+        },
+        {
+          "value": "accent",
+          "label": "t:options.font_role.accent"
+        }
+      ],
+      "default": "heading",
+      "visible_if": "{{ block.settings.type_preset == 'custom' }}"
+    },
+    {
+      "type": "range",
+      "id": "custom_size",
+      "label": "t:settings.font_size",
+      "min": 10,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 32,
+      "visible_if": "{{ block.settings.type_preset == 'custom' }}"
+    },
+    {
+      "type": "range",
+      "id": "custom_size_mobile",
+      "label": "t:settings.font_size_mobile",
+      "min": 10,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 22,
+      "visible_if": "{{ block.settings.type_preset == 'custom' }}"
+    },
+    {
+      "type": "select",
+      "id": "custom_line_height",
+      "label": "t:settings.line_height",
+      "options": [
+        {
+          "value": "tight",
+          "label": "t:options.line_height.tight"
+        },
+        {
+          "value": "snug",
+          "label": "t:options.line_height.snug"
+        },
+        {
+          "value": "normal",
+          "label": "t:options.line_height.normal"
+        },
+        {
+          "value": "relaxed",
+          "label": "t:options.line_height.relaxed"
+        }
+      ],
+      "default": "tight",
+      "visible_if": "{{ block.settings.type_preset == 'custom' }}"
+    },
+    {
+      "type": "range",
+      "id": "custom_letter_spacing",
+      "label": "t:settings.letter_spacing",
+      "min": -5,
+      "max": 20,
+      "step": 1,
+      "unit": "%",
+      "default": 1,
+      "visible_if": "{{ block.settings.type_preset == 'custom' }}"
+    },
+    {
+      "type": "select",
+      "id": "custom_case",
+      "label": "t:settings.case",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:options.case.none"
+        },
+        {
+          "value": "uppercase",
+          "label": "t:options.case.uppercase"
+        },
+        {
+          "value": "lowercase",
+          "label": "t:options.case.lowercase"
+        },
+        {
+          "value": "capitalize",
+          "label": "t:options.case.capitalize"
+        }
+      ],
+      "default": "none",
+      "visible_if": "{{ block.settings.type_preset == 'custom' }}"
+    },
+    {
+      "type": "header",
+      "content": "t:settings.icon"
     },
     {
       "type": "select",

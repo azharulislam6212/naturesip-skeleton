@@ -292,7 +292,7 @@
         "descriptions": {
           "type": "_details-accordion",
           "settings": {
-            "heading": "Descriptions",
+            "heading": "DESCRIPTIONS",
             "icon": "details-list",
             "open": false
           },
@@ -311,7 +311,7 @@
         "ingredients": {
           "type": "_details-accordion",
           "settings": {
-            "heading": "Ingredients",
+            "heading": "INGREDIENTS",
             "icon": "ingredients",
             "open": true
           },
@@ -319,48 +319,48 @@
             "ingredient_1": {
               "type": "_details-ingredient",
               "settings": {
-                "title": "Vitamin C",
-                "text": "Boosts immunity and enhances energy.",
+                "title": "VITAMIN C",
+                "text": "BOOSTS IMMUNITY AND ENHANCES ENERGY.",
                 "status": "included"
               }
             },
             "ingredient_2": {
               "type": "_details-ingredient",
               "settings": {
-                "title": "Filtered water",
-                "text": "The base for a clean, refreshing taste.",
+                "title": "FILTERED WATER",
+                "text": "THE BASE FOR A CLEAN, REFRESHING TASTE.",
                 "status": "included"
               }
             },
             "ingredient_3": {
               "type": "_details-ingredient",
               "settings": {
-                "title": "Live probiotic cultures",
-                "text": "Supports gut health with natural fermentation.",
+                "title": "LIVE PROBIOTIC CULTURES",
+                "text": "SUPPORTS GUT HEALTH WITH NATURAL FERMENTATION.",
                 "status": "included"
               }
             },
             "ingredient_4": {
               "type": "_details-ingredient",
               "settings": {
-                "title": "L-Carnitine",
-                "text": "Promotes energy production and fat metabolism.",
+                "title": "L-CARNITINE",
+                "text": "PROMOTES ENERGY PRODUCTION AND FAT METABOLISM.",
                 "status": "excluded"
               }
             },
             "ingredient_5": {
               "type": "_details-ingredient",
               "settings": {
-                "title": "B vitamins",
-                "text": "Supports energy metabolism and reduces fatigue.",
+                "title": "B VITAMINS",
+                "text": "SUPPORTS ENERGY METABOLISM AND REDUCES FATIGUE.",
                 "status": "excluded"
               }
             },
             "ingredient_6": {
               "type": "_details-ingredient",
               "settings": {
-                "title": "Berry flavor",
-                "text": "Natural essence for a bold, fruity kick.",
+                "title": "BERRY FLAVOR",
+                "text": "NATURAL ESSENCE FOR A BOLD, FRUITY KICK.",
                 "status": "included"
               }
             }
@@ -377,7 +377,7 @@
         "quality": {
           "type": "_details-accordion",
           "settings": {
-            "heading": "Quality & Care",
+            "heading": "QUALITY & CARE",
             "icon": "award",
             "open": false
           },
@@ -386,43 +386,43 @@
               "type": "_details-text",
               "settings": {
                 "source": "custom",
-                "text": "<p>At the heart of everything we create is a commitment to responsibility. From sourcing to production, we prioritize sustainable choices that respect the planet, ensuring every step reflects our dedication to a greener future.</p>"
+                "text": "<p>AT THE HEART OF EVERYTHING WE CREATE IS A COMMITMENT TO RESPONSIBILITY. FROM SOURCING TO PRODUCTION, WE PRIORITIZE SUSTAINABLE CHOICES THAT RESPECT THE PLANET, ENSURING EVERY STEP REFLECTS OUR DEDICATION TO A GREENER FUTURE.</p>"
               }
             },
             "feature_1": {
               "type": "_details-feature",
               "settings": {
-                "label": "Live probiotics"
+                "label": "LIVE PROBIOTICS"
               }
             },
             "feature_2": {
               "type": "_details-feature",
               "settings": {
-                "label": "No crash"
+                "label": "NO CRASH"
               }
             },
             "feature_3": {
               "type": "_details-feature",
               "settings": {
-                "label": "Awakens the mind"
+                "label": "AWAKENS THE MIND"
               }
             },
             "feature_4": {
               "type": "_details-feature",
               "settings": {
-                "label": "Sports recovery"
+                "label": "SPORTS RECOVERY"
               }
             },
             "feature_5": {
               "type": "_details-feature",
               "settings": {
-                "label": "Gluten free"
+                "label": "GLUTEN FREE"
               }
             },
             "feature_6": {
               "type": "_details-feature",
               "settings": {
-                "label": "Naturally fermented"
+                "label": "NATURALLY FERMENTED"
               }
             }
           },

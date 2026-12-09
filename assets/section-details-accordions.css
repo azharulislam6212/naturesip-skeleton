@@ -106,13 +106,9 @@
     object-fit: contain;
   }
 
+  /* Typography: the row's Heading typography setting (type preset or custom). */
   .details-accordion__heading {
-    font-family: var(--font-heading--family);
-    font-size: clamp(1.5rem, 1.15rem + 1.1vw, 2rem);
-    font-weight: 600;
-    line-height: 1.1;
-    letter-spacing: 0.01em;
-    text-transform: uppercase;
+    color: inherit;
   }
 
   .details-accordion__toggle {
@@ -171,9 +167,6 @@
     line-height: 1.7;
   }
 
-  .details-accordions--uppercase .details-accordion__content {
-    text-transform: uppercase;
-  }
 
   /* Ingredients: badge, name, line. Two per row. */
   .details-accordion__content > .details-ingredient {
@@ -207,6 +200,7 @@
 
   .details-ingredient__title {
     margin: 0;
+    color: inherit;
     font-family: var(--font-heading--family);
     font-size: 1.125rem;
     font-weight: 500;

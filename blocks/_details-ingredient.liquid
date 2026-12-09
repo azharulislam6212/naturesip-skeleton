@@ -22,7 +22,7 @@
       <span class="visually-hidden">: {% if included %}included{% else %}not included{% endif %}</span>
     </h3>
     {%- if s.text != blank -%}
-      <p class="details-ingredient__text">{{ s.text | escape }}</p>
+      <p class="details-ingredient__text">{{ s.text }}</p>
     {%- endif -%}
   </div>
 </div>
@@ -36,13 +36,13 @@
       "type": "text",
       "id": "title",
       "label": "t:settings.heading",
-      "default": "Vitamin C"
+      "default": "VITAMIN C"
     },
     {
-      "type": "text",
+      "type": "inline_richtext",
       "id": "text",
       "label": "t:settings.text",
-      "default": "Boosts immunity and enhances energy."
+      "default": "BOOSTS IMMUNITY AND ENHANCES ENERGY."
     },
     {
       "type": "select",

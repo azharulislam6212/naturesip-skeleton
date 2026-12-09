@@ -1,0 +1,79 @@
+{% doc %}
+  Product cards as a carousel or a grid, with the same markup and settings as
+  the Featured collection section (sections/featured-collection.liquid).
+  Placeholder cards are shown when there are no products and placeholders is true.
+
+  @param {object} settings - Section settings with layout, columns_*, limit and carousel_* settings.
+  @param {object[]} products - Products to show.
+  @param {string} section_id - The section id, for the product cards.
+  @param {boolean} [exclude_cart] - Skip products already in the cart.
+  @param {boolean} [placeholders] - Show placeholder cards when there are no products.
+
+  @example
+  {% render 'product-carousel', settings: section.settings, products: recommendations.products, section_id: section.id %}
+{% enddoc %}
+
+{%- liquid
+  assign s = settings
+  assign placeholder_names = 'product-1,product-2,product-3,product-4,product-5,product-6' | split: ','
+  assign column_style = '--columns-desktop: ' | append: s.columns_desktop | append: '; --columns-tablet: ' | append: s.columns_tablet | append: '; --columns-mobile: ' | append: s.columns_mobile | append: ';'
+  assign cart_product_ids = cart.items | map: 'product_id'
+
+  assign slide_count = 0
+  for product in products
+    if exclude_cart and cart_product_ids contains product.id
+      continue
+    endif
+    assign slide_count = slide_count | plus: 1
+    if slide_count >= s.limit
+      break
+    endif
+  endfor
+
+  assign use_placeholders = false
+  if slide_count == 0 and placeholders
+    assign use_placeholders = true
+    assign slide_count = placeholder_names.size | at_most: s.limit
+  endif
+-%}
+
+{%- capture items -%}
+  {%- assign shown = 0 -%}
+  {%- if use_placeholders -%}
+    {%- for placeholder in placeholder_names limit: s.limit -%}
+      <li{% if s.layout == 'carousel' or s.carousel_on_mobile %} class="slider__slide"{% endif %}>{% render 'product-card', section_id: section_id, placeholder: placeholder %}</li>
+    {%- endfor -%}
+  {%- else -%}
+    {%- for product in products -%}
+      {%- if exclude_cart and cart_product_ids contains product.id -%}{%- continue -%}{%- endif -%}
+      {%- if shown >= s.limit -%}{%- break -%}{%- endif -%}
+      {%- assign shown = shown | plus: 1 -%}
+      <li{% if s.layout == 'carousel' or s.carousel_on_mobile %} class="slider__slide"{% endif %}>{% render 'product-card', product: product, section_id: section_id %}</li>
+    {%- endfor -%}
+  {%- endif -%}
+{%- endcapture -%}
+
+{%- if slide_count > 0 -%}
+  {%- if s.layout == 'carousel' or s.carousel_on_mobile -%}
+    {%- assign mobile_only = false -%}
+    {%- if s.layout == 'grid' -%}{%- assign mobile_only = true -%}{%- endif -%}
+    <slider-component
+      class="featured-collection__slider product-grid--mobile-{{ s.columns_mobile }}"
+      style="{{ column_style }} --slide-width-mobile: {{ 100 | divided_by: s.columns_mobile | minus: 8 }}%;"
+      aria-roledescription="{{ 'accessibility.carousel' | t }}"
+      data-has-products
+      {% render 'carousel-attributes', settings: s, mobile_only: mobile_only %}
+    >
+      <div class="slider__viewport">
+        <ul class="slider__track" ref="track" role="list" {% render 'animation-attributes', animation: 'none', stagger: true %}>
+          {{ items }}
+        </ul>
+      </div>
+      {% render 'carousel-controls', settings: s, slides: slide_count %}
+    </slider-component>
+  {%- else -%}
+    <ul class="grid product-grid product-grid--mobile-{{ s.columns_mobile }}" role="list" style="{{ column_style }}" data-has-products {% render 'animation-attributes', stagger: true %}>
+      {{ items }}
+    </ul>
+  {%- endif -%}
+{%- endif -%}

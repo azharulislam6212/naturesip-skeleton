@@ -285,6 +285,53 @@
     opacity: 1;
   }
 
+  /* Section heading arrows (any section): the same brand arrows as the carousel. */
+  .section-heading__arrows {
+    --brand-peach: linear-gradient(#fac67a, #fe8a80);
+    --brand-ink: #010507;
+    gap: 0.625rem;
+  }
+
+  .section-heading__arrows .icon-button {
+    --icon-size: 1.5rem;
+    position: relative;
+    isolation: isolate;
+    width: 3rem;
+    height: 3rem;
+    border: 1px solid transparent;
+    border-radius: 0.75rem;
+    background:
+      linear-gradient(#fff, #fff) padding-box,
+      var(--brand-peach) border-box;
+    color: var(--brand-ink);
+    cursor: pointer;
+    transition: box-shadow var(--duration-base) var(--ease-out);
+  }
+
+  .section-heading__arrows .icon-button::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    z-index: -1;
+    border: 1px solid var(--brand-ink);
+    border-radius: inherit;
+    background: var(--brand-peach);
+    opacity: 0;
+    transition: opacity var(--duration-base) var(--ease-out);
+  }
+
+  .section-heading__arrows .icon-button:hover:not([disabled]) {
+    background:
+      linear-gradient(#fff, #fff) padding-box,
+      var(--brand-peach) border-box;
+    color: var(--brand-ink);
+    box-shadow: 2px 2px 0 var(--brand-ink);
+  }
+
+  .section-heading__arrows .icon-button:hover:not([disabled])::before {
+    opacity: 1;
+  }
+
   [data-arrow] {
     --arrow-reach: 32;
     --arrow-move: translate 0.32s cubic-bezier(0.22, 1, 0.36, 1), scale 0.32s cubic-bezier(0.22, 1, 0.36, 1);

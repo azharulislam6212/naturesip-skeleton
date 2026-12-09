@@ -1,34 +1,68 @@
+{{ 'section-featured-collection.css' | asset_url | stylesheet_tag }}
+
+{%- comment -%}
+  Product recommendations, laid out exactly like Featured collection.
+  Product page: recommendations for that product.
+  Cart page: recommendations for the first cart item, without products already
+  in the cart. Not shown while the cart is empty (also hidden live when the
+  last item is removed).
+{%- endcomment -%}
 {%- liquid
   assign s = section.settings
-  assign url = routes.product_recommendations_url | append: '?section_id=' | append: section.id | append: '&product_id=' | append: product.id | append: '&limit=' | append: s.limit | append: '&intent=' | append: s.intent
+  assign source_product_id = product.id
+  assign exclude_cart = false
+  if source_product_id == blank and cart.item_count > 0
+    assign source_product_id = cart.items.first.product_id
+    assign exclude_cart = true
+  endif
+  if recommendations.performed and template.name != 'product'
+    assign exclude_cart = true
+  endif
+  assign url = routes.product_recommendations_url | append: '?section_id=' | append: section.id | append: '&product_id=' | append: source_product_id | append: '&limit=' | append: s.limit | append: '&intent=' | append: s.intent
 -%}
 
-<section class="section section-surface color-{{ s.color_scheme.id }} spacing-style" style="{%- render 'spacing-style', settings: s -%}" {% render 'shape-attributes', settings: s %}>
+{%- if source_product_id != blank or recommendations.performed -%}
+<section
+  class="section section-surface featured-collection color-{{ s.color_scheme.id }} spacing-style"
+  style="{%- render 'spacing-style', settings: s -%}"
+  {% render 'shape-attributes', settings: s %}
+>
   {% render 'background', settings: s %}
-  <div class="layout-stack" style="--gap: var(--space-xl);">
+  {% content_for 'blocks' %}
+
+  <div class="featured-collection__content layout-stack" style="--gap: var(--space-xl);">
     {% content_for 'block', type: 'section-heading', id: 'heading' %}
     <product-recommendations data-url="{{ url }}">
       {%- if recommendations.performed and recommendations.products_count > 0 -%}
-        <ul
-          class="grid"
-          role="list"
-          data-has-products
-          {% render 'animation-attributes', animation: 'none', stagger: true %}
-          style="--columns-desktop: {{ s.columns_desktop }}; --columns-tablet: {{ s.columns_tablet }}; --columns-mobile: {{ s.columns_mobile }};"
-        >
-          {%- for recommendation in recommendations.products -%}
-            <li>{% render 'product-card', product: recommendation, section_id: section.id %}</li>
-          {%- endfor -%}
-        </ul>
+        {% render 'product-carousel', settings: s, products: recommendations.products, section_id: section.id, exclude_cart: exclude_cart %}
       {%- endif -%}
     </product-recommendations>
   </div>
 </section>
+{%- endif -%}
+
+{%- if template.name == 'cart' -%}
+  <script>
+    (() => {
+      const wrapper = document.getElementById('shopify-section-{{ section.id }}');
+      if (!wrapper) return;
+      document.addEventListener('cart:update', (event) => {
+        if (event.detail?.itemCount === 0) wrapper.setAttribute('hidden', '');
+      });
+    })();
+  </script>
+{%- endif -%}
 
 {% schema %}
 {
   "name": "t:sections.product_recommendations.name",
   "class": "section-wrapper",
+  "enabled_on": {
+    "templates": [
+      "product",
+      "cart"
+    ]
+  },
   "settings": [
     {
       "type": "select",
@@ -51,9 +85,36 @@
       "id": "limit",
       "label": "t:settings.product_limit",
       "min": 2,
-      "max": 10,
+      "max": 24,
       "step": 1,
-      "default": 4
+      "default": 8
+    },
+    {
+      "type": "header",
+      "content": "t:headers.layout"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "t:settings.layout",
+      "options": [
+        {
+          "value": "carousel",
+          "label": "t:options.list_layout.carousel"
+        },
+        {
+          "value": "grid",
+          "label": "t:options.list_layout.grid"
+        }
+      ],
+      "default": "carousel"
+    },
+    {
+      "type": "checkbox",
+      "id": "carousel_on_mobile",
+      "label": "t:carousel.on_mobile",
+      "default": false,
+      "visible_if": "{{ section.settings.layout == 'grid' }}"
     },
     {
       "type": "range",
@@ -62,7 +123,7 @@
       "min": 1,
       "max": 6,
       "step": 1,
-      "default": 4
+      "default": 3
     },
     {
       "type": "range",
@@ -87,7 +148,223 @@
           "label": "t:options.columns.two"
         }
       ],
-      "default": "2"
+      "default": "1"
+    },
+    {
+      "type": "header",
+      "content": "t:carousel.headers.carousel",
+      "visible_if": "{{ section.settings.layout == 'carousel' or section.settings.carousel_on_mobile }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "carousel_loop",
+      "label": "t:carousel.loop",
+      "default": false,
+      "visible_if": "{{ section.settings.layout == 'carousel' or section.settings.carousel_on_mobile }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "carousel_autoplay",
+      "label": "t:carousel.autoplay",
+      "default": true,
+      "visible_if": "{{ section.settings.layout == 'carousel' or section.settings.carousel_on_mobile }}"
+    },
+    {
+      "type": "range",
+      "id": "carousel_autoplay_delay",
+      "label": "t:carousel.autoplay_delay",
+      "min": 2,
+      "max": 15,
+      "step": 1,
+      "unit": "s",
+      "default": 5,
+      "visible_if": "{{ section.settings.carousel_autoplay and section.settings.layout == 'carousel' or section.settings.carousel_on_mobile }}"
+    },
+    {
+      "type": "header",
+      "content": "t:carousel.headers.navigation",
+      "visible_if": "{{ section.settings.layout == 'carousel' or section.settings.carousel_on_mobile }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "carousel_navigation",
+      "label": "t:carousel.navigation",
+      "default": true,
+      "visible_if": "{{ section.settings.layout == 'carousel' or section.settings.carousel_on_mobile }}"
+    },
+    {
+      "type": "select",
+      "id": "carousel_nav_icon",
+      "label": "t:carousel.nav_icon.label",
+      "options": [
+        {
+          "value": "curved",
+          "label": "t:carousel.nav_icon.curved"
+        },
+        {
+          "value": "arrow",
+          "label": "t:carousel.nav_icon.arrow"
+        },
+        {
+          "value": "chevron",
+          "label": "t:carousel.nav_icon.chevron"
+        },
+        {
+          "value": "arrow-large",
+          "label": "t:carousel.nav_icon.arrow_large"
+        },
+        {
+          "value": "chevron-large",
+          "label": "t:carousel.nav_icon.chevron_large"
+        },
+        {
+          "value": "none",
+          "label": "t:carousel.nav_icon.none"
+        }
+      ],
+      "default": "curved",
+      "visible_if": "{{ section.settings.carousel_navigation and section.settings.layout == 'carousel' or section.settings.carousel_on_mobile }}"
+    },
+    {
+      "type": "select",
+      "id": "carousel_nav_shape",
+      "label": "t:carousel.nav_shape.label",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:carousel.nav_shape.none"
+        },
+        {
+          "value": "circle",
+          "label": "t:carousel.nav_shape.circle"
+        },
+        {
+          "value": "square",
+          "label": "t:carousel.nav_shape.square"
+        }
+      ],
+      "default": "circle",
+      "visible_if": "{{ section.settings.carousel_controls_style != 'brand' and section.settings.carousel_navigation and section.settings.layout == 'carousel' or section.settings.carousel_on_mobile }}"
+    },
+    {
+      "type": "select",
+      "id": "carousel_nav_border_style",
+      "label": "t:carousel.nav_border_style.label",
+      "options": [
+        {
+          "value": "solid",
+          "label": "t:carousel.nav_border_style.solid"
+        },
+        {
+          "value": "dashed",
+          "label": "t:carousel.nav_border_style.dashed"
+        },
+        {
+          "value": "none",
+          "label": "t:carousel.nav_border_style.none"
+        }
+      ],
+      "default": "solid",
+      "visible_if": "{{ section.settings.carousel_controls_style != 'brand' and section.settings.carousel_navigation and section.settings.carousel_nav_shape != 'none' and section.settings.layout == 'carousel' or section.settings.carousel_on_mobile }}"
+    },
+    {
+      "type": "select",
+      "id": "carousel_controls_style",
+      "label": "t:carousel.controls_style.label",
+      "options": [
+        {
+          "value": "split",
+          "label": "t:carousel.controls_style.split"
+        },
+        {
+          "value": "ghost",
+          "label": "t:carousel.controls_style.ghost"
+        },
+        {
+          "value": "solid",
+          "label": "t:carousel.controls_style.solid"
+        },
+        {
+          "value": "brand",
+          "label": "t:carousel.controls_style.brand"
+        }
+      ],
+      "default": "brand",
+      "visible_if": "{{ section.settings.carousel_navigation and section.settings.layout == 'carousel' or section.settings.carousel_on_mobile }}"
+    },
+    {
+      "type": "header",
+      "content": "t:carousel.headers.pagination",
+      "visible_if": "{{ section.settings.layout == 'carousel' or section.settings.carousel_on_mobile }}"
+    },
+    {
+      "type": "select",
+      "id": "carousel_pagination",
+      "label": "t:carousel.pagination.label",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:carousel.pagination.none"
+        },
+        {
+          "value": "dots",
+          "label": "t:carousel.pagination.dots"
+        },
+        {
+          "value": "numbers",
+          "label": "t:carousel.pagination.numbers"
+        },
+        {
+          "value": "progress",
+          "label": "t:carousel.pagination.progress"
+        },
+        {
+          "value": "controls",
+          "label": "t:carousel.pagination.controls"
+        }
+      ],
+      "default": "none",
+      "visible_if": "{{ section.settings.layout == 'carousel' or section.settings.carousel_on_mobile }}"
+    },
+    {
+      "type": "select",
+      "id": "carousel_pagination_align",
+      "label": "t:carousel.pagination_align.label",
+      "options": [
+        {
+          "value": "start",
+          "label": "t:carousel.pagination_align.start"
+        },
+        {
+          "value": "center",
+          "label": "t:carousel.pagination_align.center"
+        },
+        {
+          "value": "end",
+          "label": "t:carousel.pagination_align.end"
+        }
+      ],
+      "default": "start",
+      "visible_if": "{{ section.settings.layout == 'carousel' or section.settings.carousel_on_mobile }}"
+    },
+    {
+      "type": "header",
+      "content": "t:carousel.headers.controls",
+      "visible_if": "{{ section.settings.layout == 'carousel' or section.settings.carousel_on_mobile }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "carousel_inherit_scheme",
+      "label": "t:carousel.inherit_scheme",
+      "default": true,
+      "visible_if": "{{ section.settings.layout == 'carousel' or section.settings.carousel_on_mobile }}"
+    },
+    {
+      "type": "color_scheme",
+      "id": "carousel_color_scheme",
+      "label": "t:settings.color_scheme",
+      "default": "scheme-1",
+      "visible_if": "{{ section.settings.carousel_inherit_scheme == false and section.settings.layout == 'carousel' or section.settings.carousel_on_mobile }}"
     },
     {
       "type": "header",
@@ -97,7 +374,7 @@
       "type": "color_scheme",
       "id": "color_scheme",
       "label": "t:settings.color_scheme",
-      "default": "scheme-1"
+      "default": "scheme-4"
     },
     {
       "type": "image_picker",
@@ -114,6 +391,74 @@
       "unit": "%",
       "default": 100,
       "visible_if": "{{ section.settings.background_image != blank }}"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_pattern",
+      "label": "t:settings.pattern_image",
+      "info": "t:settings.pattern_image_info"
+    },
+    {
+      "visible_if": "{{ section.settings.background_pattern != blank }}",
+      "type": "range",
+      "id": "background_pattern_size",
+      "label": "t:settings.pattern_size",
+      "min": 100,
+      "max": 2000,
+      "step": 20,
+      "unit": "px",
+      "default": 760
+    },
+    {
+      "visible_if": "{{ section.settings.background_pattern != blank }}",
+      "type": "select",
+      "id": "background_pattern_blend",
+      "label": "t:settings.pattern_blend",
+      "options": [
+        {
+          "value": "normal",
+          "label": "t:options.blend.normal"
+        },
+        {
+          "value": "multiply",
+          "label": "t:options.blend.multiply"
+        },
+        {
+          "value": "color-burn",
+          "label": "t:options.blend.color_burn"
+        },
+        {
+          "value": "luminosity",
+          "label": "t:options.blend.luminosity"
+        },
+        {
+          "value": "overlay",
+          "label": "t:options.blend.overlay"
+        },
+        {
+          "value": "soft-light",
+          "label": "t:options.blend.soft_light"
+        }
+      ],
+      "default": "color-burn"
+    },
+    {
+      "visible_if": "{{ section.settings.background_pattern != blank }}",
+      "type": "range",
+      "id": "background_pattern_opacity",
+      "label": "t:settings.pattern_opacity",
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 100
+    },
+    {
+      "visible_if": "{{ section.settings.background_pattern != blank }}",
+      "type": "checkbox",
+      "id": "background_pattern_fade",
+      "label": "t:settings.pattern_fade",
+      "default": true
     },
     {
       "type": "select",
@@ -161,7 +506,7 @@
           "label": "t:options.shape.scallop"
         }
       ],
-      "default": "none"
+      "default": "organic"
     },
     {
       "type": "select",
@@ -233,7 +578,7 @@
           "label": "t:options.shape_size.large"
         }
       ],
-      "default": "medium",
+      "default": "large",
       "visible_if": "{{ section.settings.shape_top != 'none' or section.settings.shape_bottom != 'none' }}"
     },
     {
@@ -259,7 +604,7 @@
           "label": "t:options.inner_waves.both"
         }
       ],
-      "default": "none"
+      "default": "both"
     },
     {
       "type": "header",
@@ -373,6 +718,11 @@
       "visible_if": "{{ section.settings.padding_device == 'mobile' }}"
     }
   ],
+  "blocks": [
+    {
+      "type": "_floating-image"
+    }
+  ],
   "presets": [
     {
       "name": "t:sections.product_recommendations.name",
@@ -382,7 +732,10 @@
           "type": "section-heading",
           "static": true,
           "settings": {
-            "alignment": "center"
+            "layout": "horizontal",
+            "alignment": "flex-start",
+            "action": "arrows",
+            "arrow_style": "curved"
           },
           "blocks": {
             "heading": {
@@ -393,8 +746,8 @@
                 "text_color": "gradient",
                 "stroke": true,
                 "shadow": true,
-                "alignment": "center",
-                "alignment_mobile": "center"
+                "alignment": "left",
+                "alignment_mobile": "left"
               }
             }
           },
@@ -402,6 +755,18 @@
             "heading"
           ]
         }
+      },
+      "settings": {
+        "carousel_controls_style": "brand",
+        "carousel_pagination": "none",
+        "carousel_pagination_align": "start",
+        "carousel_nav_icon": "curved",
+        "shape_top": "organic",
+        "shape_bottom": "none",
+        "inner_waves": "both",
+        "shape_size": "large",
+        "padding_top": 16,
+        "padding_top_mobile": 16
       }
     }
   ]

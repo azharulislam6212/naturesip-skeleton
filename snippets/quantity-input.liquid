@@ -101,6 +101,18 @@
     -moz-appearance: textfield;
   }
 
+  /* No square focus box on the number: the rounded selector shows the focus instead.
+     Same everywhere (product page, quick view, sticky bar, cart page, cart drawer). */
+  .quantity .quantity__input:is(:focus, :focus-visible) {
+    outline: none;
+    box-shadow: none;
+  }
+
+  .quantity:has(.quantity__input:focus-visible) {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
   .quantity__input::-webkit-inner-spin-button,
   .quantity__input::-webkit-outer-spin-button {
     -webkit-appearance: none;

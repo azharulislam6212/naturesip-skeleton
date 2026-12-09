@@ -736,10 +736,6 @@
     color: var(--cd-purple);
   }
 
-  .cart-drawer-item__controls .quantity__input:focus-visible {
-    outline-offset: -1px;
-  }
-
   .cart-drawer-item__remove {
     display: grid;
     flex: none;

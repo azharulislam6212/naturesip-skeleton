@@ -43,24 +43,6 @@
       limit: settings.cart_empty_limit,
       available_only: true
     %}
-  {%- else -%}
-  {%- comment -%} No collection chosen (or an empty one): placeholder cards keep the grid in place. {%- endcomment -%}
-  <div class="cart-empty__suggestions">
-    <p class="cart-empty__heading type-subheading">{{ 'cart.empty_suggestions' | t }}</p>
-    <ul class="cart-empty__grid" role="list">
-      {%- if suggestions.size > 0 -%}
-        {%- for product in suggestions limit: settings.cart_empty_limit -%}
-          <li>{% render 'product-card', product: product, section_id: context, sizes: '(min-width: 990px) 20vw, 50vw' %}</li>
-        {%- endfor -%}
-      {%- else -%}
-        {%- for i in (1..settings.cart_empty_limit) -%}
-          {%- assign placeholder_index = i | modulo: 6 | plus: 1 -%}
-          {%- assign placeholder_name = 'product-' | append: placeholder_index -%}
-          {%- assign placeholder_id = context | append: '-placeholder-' | append: i -%}
-          <li>{% render 'product-card', section_id: placeholder_id, placeholder: placeholder_name, sizes: '(min-width: 990px) 20vw, 50vw' %}</li>
-        {%- endfor -%}
-      {%- endif -%}
-    </ul>
-  </div>
   {%- endif -%}
+  {%- comment -%} Cart page: the products are in the "Empty cart collection" section (sections/cart-empty-collection.liquid). {%- endcomment -%}
 </div>

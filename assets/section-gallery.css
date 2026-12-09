@@ -41,30 +41,7 @@
     mask: var(--decor-mask) center / contain no-repeat;
   }
 
-  .gallery .section-heading__arrows {
-    gap: 0.5rem;
-  }
-
-  .gallery .section-heading__arrows .icon-button {
-    --icon-size: 1.5rem;
-    width: 3rem;
-    height: 3rem;
-    border: 1px solid transparent;
-    border-radius: 0.75rem;
-    background: linear-gradient(#fff, #fff) padding-box, var(--gallery-warm) border-box;
-    color: var(--gallery-ink);
-    transition: translate var(--duration-fast) var(--ease-out);
-  }
-
-  .gallery .section-heading__arrows .icon-button:last-child {
-    border-color: var(--gallery-ink);
-    background: var(--gallery-warm);
-  }
-
-  .gallery .section-heading__arrows .icon-button:hover:not([disabled]) {
-    color: var(--gallery-ink);
-    translate: 0 -2px;
-  }
+  /* Heading arrows use the shared brand arrows (component-carousel.css). */
 
   /* ---------- Carousel ---------- */
   .gallery__slider {

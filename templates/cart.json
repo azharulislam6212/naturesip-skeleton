@@ -85,10 +85,17 @@
                 "button_icon": "arrow",
                 "show_payment_icons": true
               }
+            },
+            "discount": {
+              "type": "_cart-discount",
+              "settings": {
+                "open": false
+              }
             }
           },
           "block_order": [
-            "shipping_estimator"
+            "shipping_estimator",
+            "discount"
           ]
         }
       },

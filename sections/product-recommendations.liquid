@@ -23,7 +23,7 @@
 
 {%- if source_product_id != blank or recommendations.performed -%}
 <section
-  class="section section-surface featured-collection color-{{ s.color_scheme.id }} spacing-style"
+  class="section section-surface featured-collection featured-collection--no-overlap color-{{ s.color_scheme.id }} spacing-style"
   style="{%- render 'spacing-style', settings: s -%}"
   {% render 'shape-attributes', settings: s %}
 >
@@ -44,10 +44,40 @@
 {%- if template.name == 'cart' -%}
   <script>
     (() => {
-      const wrapper = document.getElementById('shopify-section-{{ section.id }}');
+      // Cart page: follow the cart. Hidden while it is empty; otherwise
+      // re-rendered for the cart's current products (also when the first item
+      // is added from the empty cart), without the products already in it.
+      const sectionId = {{ section.id | json }};
+      const wrapper = document.getElementById(`shopify-section-${sectionId}`);
       if (!wrapper) return;
+      let timer = 0;
+      let request = null;
+      const refresh = async () => {
+        request?.abort();
+        request = new AbortController();
+        try {
+          const url = new URL(window.location.pathname, window.location.origin);
+          url.searchParams.set('section_id', sectionId);
+          const response = await fetch(url, { signal: request.signal });
+          if (!response.ok) return;
+          const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
+          const fresh = doc.getElementById(`shopify-section-${sectionId}`);
+          if (!fresh) return;
+          fresh.querySelectorAll('script').forEach((script) => script.remove());
+          wrapper.replaceChildren(...[...fresh.childNodes].map((node) => document.importNode(node, true)));
+          wrapper.toggleAttribute('hidden', !wrapper.querySelector('product-recommendations'));
+        } catch {
+          // Keep what is shown; the next cart change tries again.
+        }
+      };
       document.addEventListener('cart:update', (event) => {
-        if (event.detail?.itemCount === 0) wrapper.setAttribute('hidden', '');
+        clearTimeout(timer);
+        if (event.detail?.itemCount === 0) {
+          request?.abort();
+          wrapper.setAttribute('hidden', '');
+          return;
+        }
+        timer = setTimeout(refresh, 300);
       });
     })();
   </script>

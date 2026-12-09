@@ -135,6 +135,113 @@ class CartGiftWrap extends Component {
   }
 }
 
+/**
+ * Cart page discount code field (blocks/_cart-discount.liquid): applies and
+ * removes codes through the Cart API and re-renders the cart sections.
+ */
+class CartDiscount extends Component {
+  mount() {
+    this.listen(this, 'submit', (event) => {
+      event.preventDefault();
+      this.#apply();
+    });
+    this.listen(this, 'click', (event) => {
+      const remove = /** @type {Element} */ (event.target).closest('[data-discount-remove]');
+      if (remove) this.#remove(remove.getAttribute('data-discount-remove') ?? '');
+    });
+  }
+
+  get #codes() {
+    return (this.dataset.codes ?? '').split(',').map((code) => code.trim()).filter(Boolean);
+  }
+
+  /**
+   * @param {string} message
+   * @param {'error' | 'success' | ''} [tone]
+   */
+  #message(message, tone = '') {
+    const output = this.querySelector('[ref="message"]');
+    if (!output) return;
+    output.textContent = message;
+    output.setAttribute('data-tone', tone);
+  }
+
+  /** @returns {HTMLInputElement | null} */
+  get #input() {
+    return this.querySelector('[ref="input"]');
+  }
+
+  async #apply() {
+    const input = this.#input;
+    if (!input) return;
+    const code = input.value.trim();
+    input.removeAttribute('aria-invalid');
+    if (!code) {
+      input.setAttribute('aria-invalid', 'true');
+      this.#message(t('discountEmpty'), 'error');
+      input.focus();
+      return;
+    }
+    if (this.#codes.some((value) => value.toLowerCase() === code.toLowerCase())) {
+      this.#message(t('discountAlready', { code }), 'error');
+      return;
+    }
+    this.#message(t('discountApplying'));
+    const cart = await this.#update([...this.#codes, code]);
+    if (!cart) return;
+    // The block was re-rendered: work with the fresh field.
+    const field = this.#input;
+    const added = cart.discount_codes?.find((/** @type {any} */ item) => item.code.toLowerCase() === code.toLowerCase());
+    if (added?.applicable) {
+      this.#message(t('discountCodeApplied', { code }), 'success');
+      if (field) field.value = '';
+    } else {
+      this.#message(t('discountNotApplicable', { code }), 'error');
+      if (field) {
+        field.value = code;
+        field.setAttribute('aria-invalid', 'true');
+      }
+    }
+    field?.focus({ preventScroll: true });
+  }
+
+  /** @param {string} code */
+  async #remove(code) {
+    if (!code) return;
+    const cart = await this.#update(this.#codes.filter((value) => value.toLowerCase() !== code.toLowerCase()));
+    if (!cart) return;
+    this.#message(t('discountCodeRemoved', { code }), 'success');
+    this.#input?.focus({ preventScroll: true });
+  }
+
+  /**
+   * @param {string[]} codes
+   * @returns {Promise<any | null>}
+   */
+  async #update(codes) {
+    if (this.getAttribute('aria-busy') === 'true') return null;
+    this.setAttribute('aria-busy', 'true');
+    try {
+      const response = await fetch(`${window.Theme.routes.cartUpdate}.js`, jsonRequest({
+        discount: codes.join(','),
+        sections: cartSectionIds(),
+        sections_url: window.location.pathname,
+      }));
+      const cart = await response.json();
+      if (!response.ok || cart.status) throw new Error(cart.description || cart.message);
+      applySections(cart.sections);
+      this.dispatchEvent(new CartUpdateEvent({ cart, source: 'cart-discount', itemCount: cart.item_count }));
+      return cart;
+    } catch {
+      this.#message(t('discountError'), 'error');
+      announce(t('discountError'));
+      return null;
+    } finally {
+      this.removeAttribute('aria-busy');
+    }
+  }
+}
+
 const RATES_POLL_DELAY = 500;
 const RATES_POLL_TRIES = 20;
 
@@ -470,5 +577,6 @@ class ShippingEstimator extends Component {
 
 defineElement('cart-items', CartItems);
 defineElement('cart-note', CartNote);
+defineElement('cart-discount', CartDiscount);
 defineElement('cart-gift-wrap', CartGiftWrap);
 defineElement('shipping-estimator', ShippingEstimator);

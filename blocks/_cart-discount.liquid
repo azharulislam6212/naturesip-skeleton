@@ -1,0 +1,118 @@
+{% doc %}
+  Cart page discount code field: apply and remove codes without leaving the
+  page (<cart-discount> in assets/cart.js). Shows the codes in the cart and
+  marks any that don't apply. The cart drawer has its own (Discount tab).
+
+  @example
+  {% content_for 'block', type: '_cart-discount', id: 'discount' %}
+{% enddoc %}
+
+{%- liquid
+  assign s = block.settings
+  assign applied_codes = cart.discount_codes | map: 'code' | join: ','
+  assign field_id = 'CartDiscountCode-page-' | append: block.id
+  assign message_id = 'CartDiscountMessage-page-' | append: block.id
+  assign open = s.open
+  if cart.discount_codes.size > 0
+    assign open = true
+  endif
+-%}
+
+<div class="cart-summary__block spacing-style" style="{%- render 'spacing-style', settings: s -%}" {{ block.shopify_attributes }}>
+  <details class="accordion cart-page-discount"{% if open %} open{% endif %}>
+    <summary class="accordion__summary">
+      {{ 'cart.panels.discount_heading' | t }}
+      <span class="accordion__icon">{% render 'icon', name: 'plus' %}</span>
+    </summary>
+    <div class="accordion__content">
+      <cart-discount data-codes="{{ applied_codes | escape }}">
+        <form class="cart-page-discount__form" ref="form" novalidate>
+          <div class="cart-page-discount__field">
+            {%- render 'icon', name: 'tag' -%}
+            <label class="visually-hidden" for="{{ field_id }}">{{ 'cart.panels.discount_label' | t }}</label>
+            <input
+              class="input cart-page-discount__input"
+              id="{{ field_id }}"
+              type="text"
+              name="discount"
+              ref="input"
+              placeholder="{{ 'cart.panels.discount_placeholder' | t | escape }}"
+              autocomplete="off"
+              autocapitalize="characters"
+              spellcheck="false"
+              aria-describedby="{{ message_id }}"
+            >
+          </div>
+          {%- assign apply_label = 'cart.panels.apply' | t -%}
+          {% render 'button', label: apply_label, type: 'submit', size: 'small', icon: 'none' %}
+        </form>
+        <p class="cart-page-discount__message" id="{{ message_id }}" role="status" aria-live="polite" ref="message"></p>
+
+        {%- if cart.discount_codes.size > 0 -%}
+          <ul class="cart-page-discount__codes" role="list">
+            {%- for discount_code in cart.discount_codes -%}
+              <li class="cart-page-discount__code{% unless discount_code.applicable %} cart-page-discount__code--invalid{% endunless %}">
+                {%- render 'icon', name: 'tag' -%}
+                <span>{{ discount_code.code | escape }}</span>
+                {%- unless discount_code.applicable -%}
+                  <span class="cart-page-discount__invalid">{{ 'cart.panels.not_applicable' | t }}</span>
+                {%- endunless -%}
+                <button
+                  class="cart-page-discount__remove"
+                  type="button"
+                  data-discount-remove="{{ discount_code.code | escape }}"
+                  aria-label="{{ 'cart.panels.remove_code' | t: code: discount_code.code | escape }}"
+                >
+                  {%- render 'icon', name: 'close' -%}
+                </button>
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </cart-discount>
+    </div>
+  </details>
+</div>
+
+{% schema %}
+{
+  "name": "Discount code",
+  "tag": null,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "open",
+      "label": "t:settings.open_by_default",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "t:headers.padding"
+    },
+    {
+      "type": "select",
+      "id": "padding_device",
+      "label": "t:settings.device",
+      "options": [
+        { "value": "desktop", "label": "t:options.device.desktop" },
+        { "value": "mobile", "label": "t:options.device.mobile" }
+      ],
+      "default": "desktop"
+    },
+    { "type": "range", "id": "padding_top", "label": "t:settings.padding_top", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 0, "visible_if": "{{ block.settings.padding_device == 'desktop' }}" },
+    { "type": "range", "id": "padding_bottom", "label": "t:settings.padding_bottom", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 0, "visible_if": "{{ block.settings.padding_device == 'desktop' }}" },
+    { "type": "range", "id": "padding_left", "label": "t:settings.padding_left", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 0, "visible_if": "{{ block.settings.padding_device == 'desktop' }}" },
+    { "type": "range", "id": "padding_right", "label": "t:settings.padding_right", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 0, "visible_if": "{{ block.settings.padding_device == 'desktop' }}" },
+    { "type": "range", "id": "padding_top_mobile", "label": "t:settings.padding_top", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 0, "visible_if": "{{ block.settings.padding_device == 'mobile' }}" },
+    { "type": "range", "id": "padding_bottom_mobile", "label": "t:settings.padding_bottom", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 0, "visible_if": "{{ block.settings.padding_device == 'mobile' }}" },
+    { "type": "range", "id": "padding_left_mobile", "label": "t:settings.padding_left", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 0, "visible_if": "{{ block.settings.padding_device == 'mobile' }}" },
+    { "type": "range", "id": "padding_right_mobile", "label": "t:settings.padding_right", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 0, "visible_if": "{{ block.settings.padding_device == 'mobile' }}" }
+  ],
+  "presets": [
+    {
+      "name": "Discount code",
+      "category": "t:categories.blocks.cart"
+    }
+  ]
+}
+{% endschema %}

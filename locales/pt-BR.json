@@ -85,7 +85,8 @@
       "province_placeholder": "Selecione um estado",
       "country_required": "Escolha um país.",
       "province_required": "Escolha um estado.",
-      "zip_invalid": "Insira um CEP válido."
+      "zip_invalid": "Insira um CEP válido.",
+      "heading": "Calcular opções de frete"
     },
     "panels": {
       "shipping_tab": "Frete",
@@ -127,7 +128,16 @@
       "free_shipping": "Frete grátis",
       "unlocked": "liberado",
       "value_text": "{{ total }} de {{ goal }}"
-    }
+    },
+    "table": {
+      "products": "Produtos",
+      "action": "Ação",
+      "total_price": "Preço total"
+    },
+    "total": "Total",
+    "order_note": "Observação do pedido",
+    "note_placeholder": "Instruções (opcional)",
+    "proceed_to_checkout": "Ir para o checkout"
   },
   "collections": {
     "title": "Coleções",
@@ -361,7 +371,8 @@
       "subscribe": "Assinar",
       "unavailable": "Indisponível",
       "variant_selected": "{{ variant }} selecionado",
-      "view_details": "Ver todos os detalhes"
+      "view_details": "Ver todos os detalhes",
+      "already_in_cart": "Você já tem {{ quantity }} no carrinho."
     },
     "quantity": {
       "decrease": "Diminuir a quantidade de {{ product }}",

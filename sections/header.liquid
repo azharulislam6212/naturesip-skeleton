@@ -47,7 +47,7 @@
   {% endif %}
 >
   <header
-    class="header header--{{ s.layout }}{% if drawer_menu %} header--drawer{% endif %}{% if s.menu_divider %} header--divider{% endif %} page-width"
+    class="header header--{{ s.layout }} header--mobile-logo-{{ s.mobile_logo_position | default: 'center' }}{% if drawer_menu %} header--drawer{% endif %}{% if s.menu_divider %} header--divider{% endif %} page-width"
     style="--logo-width: {{ s.logo_width }}px; --logo-width-mobile: {{ s.logo_width_mobile }}px; --header-padding: {{ s.padding | divided_by: 16.0 }}rem;"
   >
     <header-drawer class="header__drawer{% unless drawer_menu %} hide-desktop{% endunless %}">
@@ -79,6 +79,14 @@
         </div>
       </dialog>
     </header-drawer>
+
+    {%- comment -%} Mobile, logo centered: search sits beside the menu button (the copy in .header__icons is hidden there). {%- endcomment -%}
+    {%- if s.show_search and s.mobile_logo_position != 'left' -%}
+      <a class="icon-button header__icon header__search header__search--mobile hide-desktop" href="{{ routes.search_url }}" data-dialog-open="SearchModal" aria-haspopup="dialog">
+        {%- render 'icon', name: 'search' -%}
+        <span class="visually-hidden">{{ 'header.search' | t }}</span>
+      </a>
+    {%- endif -%}
 
     {%- capture logo -%}
       <a class="header__logo" href="{{ routes.root_url }}">
@@ -363,6 +371,22 @@
       "step": 5,
       "unit": "px",
       "default": 110
+    },
+    {
+      "type": "select",
+      "id": "mobile_logo_position",
+      "label": "t:settings.mobile_logo_position",
+      "options": [
+        {
+          "value": "center",
+          "label": "t:options.mobile_logo_position.center"
+        },
+        {
+          "value": "left",
+          "label": "t:options.mobile_logo_position.left"
+        }
+      ],
+      "default": "center"
     },
     {
       "type": "link_list",

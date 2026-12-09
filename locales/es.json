@@ -85,7 +85,8 @@
       "province_placeholder": "Selecciona una provincia",
       "country_required": "Elige un país.",
       "province_required": "Elige una provincia.",
-      "zip_invalid": "Introduce un código postal válido."
+      "zip_invalid": "Introduce un código postal válido.",
+      "heading": "Calcular tarifas de envío"
     },
     "panels": {
       "shipping_tab": "Envío",
@@ -127,7 +128,16 @@
       "free_shipping": "Envío gratis",
       "unlocked": "desbloqueado",
       "value_text": "{{ total }} de {{ goal }}"
-    }
+    },
+    "table": {
+      "products": "Productos",
+      "action": "Acción",
+      "total_price": "Precio total"
+    },
+    "total": "Total",
+    "order_note": "Nota del pedido",
+    "note_placeholder": "Instrucciones (opcional)",
+    "proceed_to_checkout": "Continuar con el pago"
   },
   "collections": {
     "title": "Colecciones",
@@ -361,7 +371,8 @@
       "subscribe": "Suscribirse",
       "unavailable": "No disponible",
       "variant_selected": "{{ variant }} seleccionado",
-      "view_details": "Ver todos los detalles"
+      "view_details": "Ver todos los detalles",
+      "already_in_cart": "Ya tienes {{ quantity }} en tu carrito."
     },
     "quantity": {
       "decrease": "Reducir la cantidad de {{ product }}",

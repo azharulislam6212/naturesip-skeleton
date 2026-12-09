@@ -39,7 +39,11 @@ class QuickViewDialog extends DialogComponent {
 
     content.setAttribute('aria-busy', 'true');
     try {
-      const html = await fetchSection('quick-view', productUrl, { signal: this.#request.signal });
+      const html = await fetchSection('quick-view', productUrl, {
+        signal: this.#request.signal,
+        // Stock changes: always ask for the product as it is now.
+        useCache: false,
+      });
       const doc = new DOMParser().parseFromString(html, 'text/html');
       const view = doc.querySelector('[data-quick-view-content]');
       content.replaceChildren(...(view ? [document.importNode(view, true)] : []));

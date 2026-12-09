@@ -85,7 +85,8 @@
       "province_placeholder": "Bundesland/Region auswählen",
       "country_required": "Wähle ein Land aus.",
       "province_required": "Wähle ein Bundesland/eine Region aus.",
-      "zip_invalid": "Gib eine gültige Postleitzahl ein."
+      "zip_invalid": "Gib eine gültige Postleitzahl ein.",
+      "heading": "Versandkosten berechnen"
     },
     "panels": {
       "shipping_tab": "Versand",
@@ -127,7 +128,16 @@
       "free_shipping": "Kostenloser Versand",
       "unlocked": "freigeschaltet",
       "value_text": "{{ total }} von {{ goal }}"
-    }
+    },
+    "table": {
+      "products": "Produkte",
+      "action": "Aktion",
+      "total_price": "Gesamtpreis"
+    },
+    "total": "Gesamt",
+    "order_note": "Bestellnotiz",
+    "note_placeholder": "Hinweis (optional)",
+    "proceed_to_checkout": "Weiter zur Kasse"
   },
   "collections": {
     "title": "Kollektionen",
@@ -361,7 +371,8 @@
       "subscribe": "Abonnieren",
       "unavailable": "Nicht verfügbar",
       "variant_selected": "{{ variant }} ausgewählt",
-      "view_details": "Alle Details ansehen"
+      "view_details": "Alle Details ansehen",
+      "already_in_cart": "Du hast bereits {{ quantity }} im Warenkorb."
     },
     "quantity": {
       "decrease": "Menge für {{ product }} verringern",

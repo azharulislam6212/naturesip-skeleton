@@ -25,9 +25,33 @@
   </h1>
 
   {%- if cart.item_count > 0 -%}
-    <cart-items class="cart-items cart-main__items">
-      {% render 'cart-line-items', context: 'page' %}
-    </cart-items>
+    <div class="cart-table">
+      <div class="cart-table__head" aria-hidden="true">
+        <span class="cart-table__label cart-table__label--product">{{ 'cart.table.products' | t }}</span>
+        <span class="cart-table__label cart-table__label--action">{{ 'cart.table.action' | t }}</span>
+        <span class="cart-table__label cart-table__label--price">{{ 'cart.table.total_price' | t }}</span>
+        <span></span>
+      </div>
+
+      <cart-items class="cart-items cart-main__items">
+        {% render 'cart-line-items', context: 'page' %}
+      </cart-items>
+
+      {%- if s.show_continue_shopping -%}
+        <div class="cart-table__footer">
+          {%- liquid
+            assign continue_label = 'cart.continue_shopping' | t
+            assign continue_url = s.continue_shopping_link | default: routes.all_products_collection_url
+          -%}
+          {% render 'button',
+            label: continue_label,
+            url: continue_url,
+            icon: 'arrow-up-right',
+            variant: s.continue_shopping_style
+          %}
+        </div>
+      {%- endif -%}
+    </div>
   {%- else -%}
     <div class="cart-main__empty">
       {% render 'cart-empty', context: 'page' %}
@@ -105,6 +129,35 @@
       "id": "show_dividers",
       "label": "t:settings.show_dividers",
       "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_continue_shopping",
+      "label": "t:settings.show_continue_shopping",
+      "default": true
+    },
+    {
+      "type": "url",
+      "id": "continue_shopping_link",
+      "label": "t:settings.continue_shopping_link",
+      "visible_if": "{{ block.settings.show_continue_shopping }}"
+    },
+    {
+      "type": "select",
+      "id": "continue_shopping_style",
+      "label": "t:settings.button_style",
+      "options": [
+        {
+          "value": "primary",
+          "label": "t:options.button_style.primary"
+        },
+        {
+          "value": "secondary",
+          "label": "t:options.button_style.secondary"
+        }
+      ],
+      "default": "secondary",
+      "visible_if": "{{ block.settings.show_continue_shopping }}"
     },
     {
       "type": "header",

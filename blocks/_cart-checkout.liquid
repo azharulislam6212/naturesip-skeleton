@@ -7,11 +7,83 @@
   {% content_for 'block', type: '_cart-checkout', id: 'checkout' %}
 {% enddoc %}
 
-{%- assign s = block.settings -%}
+{%- liquid
+  assign s = block.settings
+  if settings.currency_code_enabled
+    assign money_format = shop.money_with_currency_format
+  else
+    assign money_format = shop.money_format
+  endif
+-%}
 
 <div class="cart-checkout spacing-style" style="{%- render 'spacing-style', settings: s -%}" {{ block.shopify_attributes }}>
-  {% render 'cart-totals', show_tax_note: s.show_tax_note %}
-  {% render 'cart-checkout', context: 'page', icon: s.button_icon, show_dynamic_checkout: s.show_dynamic_checkout %}
+  {%- comment -%}
+    Total. data-cart-total lets the shipping rate picker (assets/cart.js)
+    add the chosen rate as an estimate, in the shop's own money format.
+  {%- endcomment -%}
+  <div class="cart-summary-card__row cart-summary-card__row--rule cart-summary-card__row--total">
+    <span class="cart-summary-card__label">{{ 'cart.total' | t }}</span>
+    <span
+      class="cart-summary-card__value"
+      data-cart-total
+      data-cents="{{ cart.total_price }}"
+      data-money-format="{{ money_format | strip_html | escape }}"
+    >
+      {%- if settings.currency_code_enabled -%}
+        {{ cart.total_price | money_with_currency }}
+      {%- else -%}
+        {{ cart.total_price | money }}
+      {%- endif -%}
+    </span>
+  </div>
+
+  {%- if s.show_tax_note -%}
+    <p class="cart-summary__tax">
+      {%- if cart.duties_included and cart.taxes_included -%}
+        {{ 'cart.duties_and_taxes_included_shipping_at_checkout_html' | t: link: shop.shipping_policy.url }}
+      {%- elsif cart.taxes_included -%}
+        {{ 'cart.taxes_included_shipping_at_checkout_html' | t: link: shop.shipping_policy.url }}
+      {%- else -%}
+        {{ 'cart.taxes_and_shipping_at_checkout_html' | t: link: shop.shipping_policy.url }}
+      {%- endif -%}
+    </p>
+  {%- endif -%}
+
+  {%- if s.show_note -%}
+    <div class="cart-checkout__note">
+      <label class="cart-checkout__note-label" for="CartNote-page">{{ 'cart.order_note' | t }}</label>
+      <cart-note>
+        <textarea
+          class="cart-checkout__textarea"
+          id="CartNote-page"
+          name="note"
+          form="CartForm-page"
+          placeholder="{{ 'cart.note_placeholder' | t | escape }}"
+        >{{ cart.note }}</textarea>
+      </cart-note>
+    </div>
+  {%- endif -%}
+
+  <form class="cart-checkout__form" id="CartForm-page" action="{{ routes.cart_url }}" method="post" novalidate>
+    {%- liquid
+      assign checkout_label = 'cart.proceed_to_checkout' | t
+      assign checkout_icon = s.button_icon
+      if checkout_icon == 'arrow'
+        assign checkout_icon = 'arrow-up-right'
+      endif
+    -%}
+    {% render 'button',
+      label: checkout_label,
+      type: 'submit',
+      icon: checkout_icon,
+      variant: s.button_style,
+      attributes: 'name="checkout"'
+    %}
+  </form>
+
+  {%- if s.show_dynamic_checkout and additional_checkout_buttons -%}
+    <div class="cart-summary__dynamic">{{ content_for_additional_checkout_buttons }}</div>
+  {%- endif -%}
 
   {%- if s.show_payment_icons and shop.enabled_payment_types.size > 0 -%}
     <ul class="payment-icons__list cart-checkout__payment" role="list" aria-label="{{ 'footer.payment_methods' | t }}">
@@ -31,13 +103,35 @@
       "type": "checkbox",
       "id": "show_tax_note",
       "label": "t:settings.show_tax_note",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_note",
+      "label": "t:settings.show_order_note",
       "default": true
     },
     {
       "type": "checkbox",
       "id": "show_dynamic_checkout",
       "label": "t:settings.show_dynamic_checkout",
-      "default": true
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "label": "t:settings.button_style",
+      "options": [
+        {
+          "value": "primary",
+          "label": "t:options.button_style.primary"
+        },
+        {
+          "value": "secondary",
+          "label": "t:options.button_style.secondary"
+        }
+      ],
+      "default": "primary"
     },
     {
       "type": "select",
@@ -65,7 +159,7 @@
           "label": "t:options.icon.cart"
         }
       ],
-      "default": "lock"
+      "default": "arrow"
     },
     {
       "type": "checkbox",

@@ -6,7 +6,7 @@
 {% enddoc %}
 
 <div class="cart-summary__block spacing-style" style="{%- render 'spacing-style', settings: block.settings -%}" {{ block.shopify_attributes }}>
-  {% render 'cart-shipping-estimator', context: 'page', always: true %}
+  {% render 'cart-shipping-estimator', context: 'page', always: true, show_zip: block.settings.show_zip, button_style: block.settings.button_style %}
 </div>
 
 {% schema %}
@@ -14,6 +14,29 @@
   "name": "t:blocks.cart_shipping_estimator.name",
   "tag": null,
   "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_zip",
+      "label": "t:settings.show_postal_code",
+      "info": "t:settings.show_postal_code_info",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "label": "t:settings.button_style",
+      "options": [
+        {
+          "value": "primary",
+          "label": "t:options.button_style.primary"
+        },
+        {
+          "value": "secondary",
+          "label": "t:options.button_style.secondary"
+        }
+      ],
+      "default": "primary"
+    },
     {
       "type": "header",
       "content": "t:headers.padding"

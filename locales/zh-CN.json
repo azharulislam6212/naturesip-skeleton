@@ -85,7 +85,8 @@
       "province_placeholder": "选择省份",
       "country_required": "请选择国家/地区。",
       "province_required": "请选择省份。",
-      "zip_invalid": "请输入有效的邮政编码。"
+      "zip_invalid": "请输入有效的邮政编码。",
+      "heading": "估算运费"
     },
     "panels": {
       "shipping_tab": "配送",
@@ -127,7 +128,16 @@
       "free_shipping": "免运费",
       "unlocked": "已达成",
       "value_text": "{{ total }}/{{ goal }}"
-    }
+    },
+    "table": {
+      "products": "商品",
+      "action": "操作",
+      "total_price": "总价"
+    },
+    "total": "合计",
+    "order_note": "订单备注",
+    "note_placeholder": "备注说明（可选）",
+    "proceed_to_checkout": "前往结账"
   },
   "collections": {
     "title": "商品系列",
@@ -361,7 +371,8 @@
       "subscribe": "订阅",
       "unavailable": "不可购买",
       "variant_selected": "已选择 {{ variant }}",
-      "view_details": "查看完整详情"
+      "view_details": "查看完整详情",
+      "already_in_cart": "您的购物车中已有 {{ quantity }} 件。"
     },
     "quantity": {
       "decrease": "减少 {{ product }} 的数量",

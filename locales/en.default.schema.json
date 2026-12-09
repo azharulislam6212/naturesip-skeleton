@@ -817,6 +817,10 @@
       "logo_right": "Logo right, menu left",
       "logo_top": "Logo top, menu below"
     },
+    "mobile_logo_position": {
+      "center": "Center, search next to menu",
+      "left": "Left, search with the icons"
+    },
     "heading_action": {
       "arrows": "Slider arrows",
       "both": "Button and arrows",
@@ -1633,6 +1637,7 @@
     "link_color": "Link color",
     "logo_width": "Logo width",
     "logo_width_mobile": "Logo width on mobile",
+    "mobile_logo_position": "Logo position on mobile",
     "loop": "Loop",
     "low_stock_threshold": "Low stock threshold",
     "marquee_speed": "Loop duration",
@@ -1909,7 +1914,12 @@
     "per_view_mobile": "Products per view on mobile",
     "siblings_info": "Links products sold as separate colorways. Fill the theme.sibling_products (product list) or theme.siblings (collection) metafield; theme.sibling_color names each colorway.",
     "siblings_label_info": "Leave empty to use \"Color\".",
-    "card_style": "Card style"
+    "card_style": "Card style",
+    "show_continue_shopping": "Show continue shopping button",
+    "continue_shopping_link": "Continue shopping link",
+    "show_order_note": "Show order note",
+    "show_postal_code": "Show postal code field",
+    "show_postal_code_info": "Needed for shipping rates calculated by carrier or postal code."
   },
   "settings_schema": {
     "animations": {
@@ -2008,11 +2018,11 @@
       "shop_link": "\"Shop now\" link",
       "drawer": "Cart drawer",
       "upsell": "Show \"You may also like\" products",
-      "upsell_info": "Product recommendations from the Shopify Search & Discovery app for the newest items in the cart. Products already in the cart are skipped.",
+      "upsell_info": "Based on the newest item in the cart.",
       "discount_field": "Discount code field",
       "discount_field_info": "Cart drawer: a Discount tab where customers apply and remove codes.",
       "upsell_intent": "Recommended products",
-      "upsell_intent_info": "Set them per product in the Shopify Search & Discovery app > Product recommendations. Complementary: the ones you set come first, then related products fill in.",
+      "upsell_intent_info": "Set in the Search & Discovery app.",
       "upsell_intent_complementary": "Complementary products",
       "upsell_intent_related": "Related products",
       "discount_promo_code": "Promo code to offer",
@@ -2024,10 +2034,10 @@
       "shipping_estimator": "Shipping rate calculator",
       "gift_wrap": "Gift wrap",
       "gift_wrap_product": "Gift wrap product",
-      "gift_wrap_product_info": "A product for the wrapping (free or paid). Customers add it with one checkbox.",
+      "gift_wrap_product_info": "Added with one checkbox.",
       "empty": "Empty cart",
       "empty_collection": "Products to suggest",
-      "empty_collection_info": "Shown when the cart is empty. Sold out products are skipped. If the collection is empty, products from the whole store are shown.",
+      "empty_collection_info": "Shown when the cart is empty.",
       "empty_limit": "Products shown"
     },
     "collection_cards": {

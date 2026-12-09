@@ -94,7 +94,8 @@
       "province_placeholder": "Select a province",
       "country_required": "Choose a country.",
       "province_required": "Choose a province.",
-      "zip_invalid": "Enter a valid postal code."
+      "zip_invalid": "Enter a valid postal code.",
+      "heading": "Estimate shipping rates"
     },
     "panels": {
       "shipping_tab": "Shipping",
@@ -136,7 +137,16 @@
       "free_shipping": "Free Shipping",
       "unlocked": "unlocked",
       "value_text": "{{ total }} of {{ goal }}"
-    }
+    },
+    "table": {
+      "products": "Products",
+      "action": "Action",
+      "total_price": "Total price"
+    },
+    "total": "Total",
+    "order_note": "Order note",
+    "note_placeholder": "Instruction (optional)",
+    "proceed_to_checkout": "Proceed to checkout"
   },
   "collections": {
     "title": "Collections",
@@ -370,7 +380,8 @@
       "subscribe": "Subscribe",
       "unavailable": "Unavailable",
       "variant_selected": "{{ variant }} selected",
-      "view_details": "View full details"
+      "view_details": "View full details",
+      "already_in_cart": "You already have {{ quantity }} in your cart."
     },
     "quantity": {
       "decrease": "Decrease quantity for {{ product }}",

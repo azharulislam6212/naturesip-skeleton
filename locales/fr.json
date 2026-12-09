@@ -85,7 +85,8 @@
       "province_placeholder": "Sélectionnez une région",
       "country_required": "Choisissez un pays.",
       "province_required": "Choisissez une région.",
-      "zip_invalid": "Saisissez un code postal valide."
+      "zip_invalid": "Saisissez un code postal valide.",
+      "heading": "Estimer les frais d’expédition"
     },
     "panels": {
       "shipping_tab": "Livraison",
@@ -127,7 +128,16 @@
       "free_shipping": "Livraison gratuite",
       "unlocked": "débloqué",
       "value_text": "{{ total }} sur {{ goal }}"
-    }
+    },
+    "table": {
+      "products": "Produits",
+      "action": "Action",
+      "total_price": "Prix total"
+    },
+    "total": "Total",
+    "order_note": "Note de commande",
+    "note_placeholder": "Instructions (facultatif)",
+    "proceed_to_checkout": "Passer au paiement"
   },
   "collections": {
     "title": "Collections",
@@ -361,7 +371,8 @@
       "subscribe": "S’abonner",
       "unavailable": "Indisponible",
       "variant_selected": "{{ variant }} sélectionné",
-      "view_details": "Voir tous les détails"
+      "view_details": "Voir tous les détails",
+      "already_in_cart": "Vous en avez déjà {{ quantity }} dans votre panier."
     },
     "quantity": {
       "decrease": "Réduire la quantité de {{ product }}",

@@ -85,7 +85,8 @@
       "province_placeholder": "選擇州/省",
       "country_required": "請選擇國家/地區。",
       "province_required": "請選擇州/省。",
-      "zip_invalid": "請輸入有效的郵遞區號。"
+      "zip_invalid": "請輸入有效的郵遞區號。",
+      "heading": "估算運費"
     },
     "panels": {
       "shipping_tab": "運送",
@@ -127,7 +128,16 @@
       "free_shipping": "免運費",
       "unlocked": "已達成",
       "value_text": "{{ total }}/{{ goal }}"
-    }
+    },
+    "table": {
+      "products": "商品",
+      "action": "操作",
+      "total_price": "總價"
+    },
+    "total": "總計",
+    "order_note": "訂單備註",
+    "note_placeholder": "備註說明（選填）",
+    "proceed_to_checkout": "前往結帳"
   },
   "collections": {
     "title": "商品系列",
@@ -361,7 +371,8 @@
       "subscribe": "訂閱",
       "unavailable": "無法購買",
       "variant_selected": "已選擇 {{ variant }}",
-      "view_details": "查看完整詳細資訊"
+      "view_details": "查看完整詳細資訊",
+      "already_in_cart": "您的購物車中已有 {{ quantity }} 件。"
     },
     "quantity": {
       "decrease": "減少 {{ product }} 的數量",

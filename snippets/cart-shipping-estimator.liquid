@@ -4,14 +4,88 @@
   Cart API (assets/cart.js <shipping-estimator>). Regions follow the chosen
   country (<address-form>).
 
+  On the cart page ('page') it is laid out as in the design: a "Shipping"
+  list of rates to choose from (the chosen rate is added to the Total as an
+  estimate), then the "Estimate shipping rates" box. Rates for the shopper's
+  country are fetched when the page opens.
+
   @param {string} context - 'page' or 'drawer', for unique ids.
   @param {boolean} [always] - Show even when the theme setting is off (cart page block).
+  @param {boolean} [show_zip] - Cart page: show the postal code field.
+  @param {string} [button_style] - Cart page: Calculate button style, 'primary' (default) or 'secondary'.
 
   @example
   {% render 'cart-shipping-estimator', context: 'drawer' %}
 {% enddoc %}
 
-{%- if always or settings.cart_shipping_estimator -%}
+{%- if context == 'page' and always -%}
+  {%- assign default_country = localization.country.name | default: shop.address.country -%}
+  <shipping-estimator class="cart-shipping" data-rate-picker data-auto-estimate data-morph-skip>
+    <p class="cart-shipping__title">{{ 'cart.panels.shipping_tab' | t }}</p>
+    <div class="cart-estimator__results cart-shipping__rates" ref="results" role="status" aria-live="polite">
+      <p class="cart-shipping__hint">{{ 'cart.panels.shipping_text' | t }}</p>
+    </div>
+
+    <form class="cart-shipping__box" ref="form" novalidate>
+      <p class="cart-shipping__heading">{{ 'cart.estimator.heading' | t }}</p>
+      <address-form class="cart-shipping__fields">
+        <div class="field">
+          <label class="visually-hidden" for="EstimateCountry-{{ context }}">{{ 'customer.addresses.country' | t }}</label>
+          <select
+            class="cart-shipping__select"
+            id="EstimateCountry-{{ context }}"
+            name="country"
+            autocomplete="country"
+            required
+            aria-describedby="EstimateCountry-{{ context }}-error"
+            data-address-country
+            data-default="{{ default_country | escape }}"
+          >
+            {{ all_country_option_tags }}
+          </select>
+          <p class="field__error" id="EstimateCountry-{{ context }}-error" data-error-for="country" hidden></p>
+        </div>
+        <div class="field" ref="provinceWrapper" hidden>
+          <label class="visually-hidden" for="EstimateProvince-{{ context }}">{{ 'customer.addresses.province' | t }}</label>
+          <select
+            class="cart-shipping__select"
+            id="EstimateProvince-{{ context }}"
+            name="province"
+            autocomplete="address-level1"
+            aria-describedby="EstimateProvince-{{ context }}-error"
+            data-address-province
+            data-placeholder="{{ 'cart.estimator.province_placeholder' | t | escape }}"
+          ></select>
+          <p class="field__error" id="EstimateProvince-{{ context }}-error" data-error-for="province" hidden></p>
+        </div>
+        {%- if show_zip -%}
+          <div class="field">
+            <label class="visually-hidden" for="EstimateZip-{{ context }}">{{ 'customer.addresses.zip' | t }}</label>
+            <input
+              class="cart-shipping__input"
+              id="EstimateZip-{{ context }}"
+              type="text"
+              name="zip"
+              autocomplete="postal-code"
+              autocapitalize="characters"
+              maxlength="12"
+              placeholder="{{ 'customer.addresses.zip' | t | escape }}"
+              aria-describedby="EstimateZip-{{ context }}-error"
+            >
+            <p class="field__error" id="EstimateZip-{{ context }}-error" data-error-for="zip" hidden></p>
+          </div>
+        {%- endif -%}
+      </address-form>
+      {%- assign submit_label = 'cart.shipping_estimate_submit' | t -%}
+      {% render 'button',
+        label: submit_label,
+        type: 'submit',
+        icon: 'arrow-up-right',
+        variant: button_style
+      %}
+    </form>
+  </shipping-estimator>
+{%- elsif always or settings.cart_shipping_estimator -%}
   {%- assign default_country = localization.country.name | default: shop.address.country -%}
   <details class="accordion cart-estimator">
     <summary class="accordion__summary">

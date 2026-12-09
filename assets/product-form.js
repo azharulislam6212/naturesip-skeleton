@@ -85,7 +85,12 @@ class ProductForm extends Component {
         const message = result.description || result.message || t('cartError');
         this.#setError(message);
         this.dispatchEvent(new CartErrorEvent({ message, source: 'product-form' }));
-        if (isDrawer) await this.#resync(variantId, inCartBefore);
+        if (isDrawer) {
+          // Stock in a cart is not reserved, so a variant can look available
+          // while this shopper already holds the last ones: say so.
+          const quantity = await this.#resync(variantId, inCartBefore);
+          if (quantity) this.#setError(`${message} ${t('alreadyInCart', { quantity })}`);
+        }
         return;
       }
 
@@ -114,15 +119,17 @@ class ProductForm extends Component {
    * and the error stays on the form.
    * @param {number} variantId
    * @param {number | null} inCartBefore Quantity of the variant in the cart before the add, if known
+   * @returns {Promise<number | null>} The variant's quantity in the cart now
    */
   async #resync(variantId, inCartBefore) {
     const cart = await refreshCart();
-    if (!cart) return;
+    if (!cart) return null;
     const quantity = this.#quantityIn(cart, variantId);
     this.#updateInCart({ variant_id: variantId, quantity });
-    if (inCartBefore === null || quantity === inCartBefore) return;
+    if (inCartBefore === null || quantity === inCartBefore) return quantity;
     const source = this.closest('[data-quick-view]') ? 'quick-add' : 'product-form';
     this.dispatchEvent(new CartUpdateEvent({ cart, source, itemCount: cart.item_count }));
+    return quantity;
   }
 
   /**

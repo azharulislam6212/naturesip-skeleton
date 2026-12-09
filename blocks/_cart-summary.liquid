@@ -19,8 +19,36 @@
   aria-label="{{ 'cart.summary' | t }}"
   {{ block.shopify_attributes }}
 >
-  <div class="cart-summary">
+  {%- comment -%} Card 1: subtotal and the optional blocks (shipping rates, estimator…). {%- endcomment -%}
+  <div class="cart-summary cart-summary-card">
+    <div class="cart-summary-card__row cart-summary-card__row--rule">
+      <span class="cart-summary-card__label">{{ 'cart.subtotal' | t }}</span>
+      <span class="cart-summary-card__value">
+        {%- if settings.currency_code_enabled -%}
+          {{ cart.items_subtotal_price | money_with_currency }}
+        {%- else -%}
+          {{ cart.items_subtotal_price | money }}
+        {%- endif -%}
+      </span>
+    </div>
+
+    {%- if cart.cart_level_discount_applications.size > 0 -%}
+      <ul class="cart-summary__discounts" role="list">
+        {%- for discount in cart.cart_level_discount_applications -%}
+          <li>
+            {%- render 'icon', name: 'tag' -%}
+            {{ discount.title | escape }}
+            <span>&minus;{{ discount.total_allocated_amount | money }}</span>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+
     {% content_for 'blocks' %}
+  </div>
+
+  {%- comment -%} Card 2: total, order note, checkout. Static, so the cart can always be checked out. {%- endcomment -%}
+  <div class="cart-summary-card">
     {% content_for 'block', type: '_cart-checkout', id: 'checkout' %}
   </div>
 </aside>

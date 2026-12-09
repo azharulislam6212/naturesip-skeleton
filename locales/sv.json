@@ -85,7 +85,8 @@
       "province_placeholder": "Välj en region",
       "country_required": "Välj ett land.",
       "province_required": "Välj en region.",
-      "zip_invalid": "Ange ett giltigt postnummer."
+      "zip_invalid": "Ange ett giltigt postnummer.",
+      "heading": "Beräkna fraktkostnader"
     },
     "panels": {
       "shipping_tab": "Frakt",
@@ -127,7 +128,16 @@
       "free_shipping": "Fri frakt",
       "unlocked": "upplåst",
       "value_text": "{{ total }} av {{ goal }}"
-    }
+    },
+    "table": {
+      "products": "Produkter",
+      "action": "Åtgärd",
+      "total_price": "Totalpris"
+    },
+    "total": "Totalt",
+    "order_note": "Beställningskommentar",
+    "note_placeholder": "Instruktioner (valfritt)",
+    "proceed_to_checkout": "Gå till kassan"
   },
   "collections": {
     "title": "Kollektioner",
@@ -361,7 +371,8 @@
       "subscribe": "Prenumerera",
       "unavailable": "Inte tillgänglig",
       "variant_selected": "{{ variant }} har valts",
-      "view_details": "Visa alla detaljer"
+      "view_details": "Visa alla detaljer",
+      "already_in_cart": "Du har redan {{ quantity }} i varukorgen."
     },
     "quantity": {
       "decrease": "Minska antal för {{ product }}",

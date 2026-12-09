@@ -85,7 +85,8 @@
       "province_placeholder": "Selecteer een provincie",
       "country_required": "Kies een land.",
       "province_required": "Kies een provincie.",
-      "zip_invalid": "Voer een geldige postcode in."
+      "zip_invalid": "Voer een geldige postcode in.",
+      "heading": "Verzendkosten berekenen"
     },
     "panels": {
       "shipping_tab": "Verzending",
@@ -127,7 +128,16 @@
       "free_shipping": "Gratis verzending",
       "unlocked": "ontgrendeld",
       "value_text": "{{ total }} van {{ goal }}"
-    }
+    },
+    "table": {
+      "products": "Producten",
+      "action": "Actie",
+      "total_price": "Totaalprijs"
+    },
+    "total": "Totaal",
+    "order_note": "Opmerking bij bestelling",
+    "note_placeholder": "Instructies (optioneel)",
+    "proceed_to_checkout": "Doorgaan naar afrekenen"
   },
   "collections": {
     "title": "Collecties",
@@ -361,7 +371,8 @@
       "subscribe": "Abonneren",
       "unavailable": "Niet beschikbaar",
       "variant_selected": "{{ variant }} geselecteerd",
-      "view_details": "Alle details bekijken"
+      "view_details": "Alle details bekijken",
+      "already_in_cart": "Je hebt er al {{ quantity }} in je winkelwagen."
     },
     "quantity": {
       "decrease": "Aantal verlagen voor {{ product }}",

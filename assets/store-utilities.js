@@ -28,7 +28,7 @@ class PickupAvailability extends Component {
     }
     const url = `${window.Theme.routes.root.replace(/\/$/, '')}/variants/${variantId}/`;
     try {
-      const html = await fetchSection('pickup-availability', url);
+      const html = await fetchSection('pickup-availability', url, { useCache: false });
       const doc = new DOMParser().parseFromString(html, 'text/html');
       const content = doc.querySelector('[data-pickup-content]');
       this.replaceChildren(...(content ? [document.importNode(content, true)] : []));

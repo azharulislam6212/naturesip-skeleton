@@ -48,53 +48,55 @@
           "type": "_cart-items",
           "static": true,
           "settings": {
-            "show_title": false
+            "show_title": false,
+            "show_dividers": true,
+            "show_continue_shopping": true
           }
         },
         "summary": {
           "type": "_cart-summary",
           "static": true,
-          "settings": {},
+          "settings": {
+            "show_card": false,
+            "gap": 0,
+            "padding_top": 0,
+            "padding_bottom": 0,
+            "padding_left": 0,
+            "padding_right": 0,
+            "padding_top_mobile": 0,
+            "padding_bottom_mobile": 0,
+            "padding_left_mobile": 0,
+            "padding_right_mobile": 0
+          },
           "blocks": {
-            "heading": {
-              "type": "heading",
-              "settings": {
-                "heading": "Order summary",
-                "type_preset": "h4"
-              }
-            },
-            "free_shipping": {
-              "type": "_cart-free-shipping",
-              "settings": {}
-            },
-            "gift_wrap": {
-              "type": "_cart-gift-wrap",
-              "settings": {}
-            },
             "shipping_estimator": {
               "type": "_cart-shipping-estimator",
-              "settings": {}
-            },
-            "note": {
-              "type": "_cart-note",
-              "settings": {}
+              "settings": {
+                "show_zip": true
+              }
             },
             "checkout": {
               "type": "_cart-checkout",
               "static": true,
-              "settings": {}
+              "settings": {
+                "show_tax_note": false,
+                "show_note": true,
+                "show_dynamic_checkout": false,
+                "button_icon": "arrow",
+                "show_payment_icons": true
+              }
             }
           },
           "block_order": [
-            "heading",
-            "free_shipping",
-            "gift_wrap",
-            "shipping_estimator",
-            "note"
+            "shipping_estimator"
           ]
         }
       },
-      "settings": {}
+      "settings": {
+        "summary_width": 376,
+        "gap": 72,
+        "gap_mobile": 24
+      }
     },
     "recommendations": {
       "type": "featured-collection",

@@ -150,12 +150,46 @@
   .header__heading { grid-area: logo; margin: 0; font-size: 1.5rem; line-height: 1; }
 
   .header__menu { grid-area: menu; justify-self: stretch; min-width: 0; }
-  .header__icons { grid-area: icons; display: flex; flex: none; align-items: center; justify-content: flex-end; gap: var(--space-xs); }
+  /* Spacing comes from margins on the visible icons, not from `gap`: an
+     invisible element added at runtime (next to the account icon) took a gap
+     of its own and doubled the space before the account icon. */
+  .header { --header-icon-gap: 0.5rem; }
+  .header__icons { grid-area: icons; display: flex; flex: none; align-items: center; justify-content: flex-end; gap: 0; }
   .header__icons > * { flex: none; }
+  .header__icons > :is(.header__localization, .header__icon, .header__account) ~ :is(.header__icon, .header__account) {
+    margin-inline-start: var(--header-icon-gap);
+  }
 
   @media (max-width: 989px) {
     .header__heading {
       justify-self: center;
+    }
+  }
+
+  /* ---------- Mobile logo position (Header > Logo position on mobile) ---------- */
+  @media (max-width: 749px) {
+    .header__drawer {
+      justify-self: start;
+    }
+
+    /* Center: search moves next to the menu button, same gap as the icons. */
+    .header__search--mobile {
+      grid-area: drawer;
+      justify-self: start;
+      margin-inline-start: calc(2.5rem + var(--header-icon-gap));
+    }
+
+    .header--mobile-logo-center .header__icons .header__search {
+      display: none;
+    }
+
+    /* Left: logo beside the menu button, search stays with the icons. */
+    .header--mobile-logo-left {
+      grid-template-columns: auto 1fr auto;
+    }
+
+    .header--mobile-logo-left .header__heading {
+      justify-self: start;
     }
   }
 

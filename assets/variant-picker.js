@@ -44,6 +44,8 @@ class VariantPicker extends Component {
     try {
       const html = await fetchSection(section.dataset.renderId ?? sectionId, url.toString(), {
         signal: this.#request.signal,
+        // Availability changes as stock sells: never show a saved copy.
+        useCache: false,
       });
       const doc = parseHTML(html);
       const fresh = doc.querySelector('[data-product-section]');

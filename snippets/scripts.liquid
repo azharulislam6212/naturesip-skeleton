@@ -105,6 +105,7 @@
       itemRemoved: {{ 'cart.item_removed' | t | json }},
       noteSaved: {{ 'cart.note_saved' | t | json }},
       cartError: {{ 'cart.error' | t | json }},
+      alreadyInCart: {{ 'products.product.already_in_cart' | t: quantity: '[quantity]' | json }},
       discountApplied: {{ 'cart.discount_applied' | t: code: '[code]' | json }},
       discountRemoved: {{ 'cart.discount_removed' | t: code: '[code]' | json }},
       discountError: {{ 'cart.discount_error' | t | json }},

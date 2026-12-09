@@ -140,10 +140,61 @@ const RATES_POLL_TRIES = 20;
 
 const ESTIMATE_FIELDS = ['country', 'province', 'zip'];
 
+/**
+ * Format cents with a Shopify money format ("${{amount}}", "Tk {{amount}}",
+ * "{{amount_with_comma_separator}} €"…), so estimates read exactly like the
+ * prices Liquid rendered.
+ * @param {number} cents
+ * @param {string} format
+ */
+function formatMoney(cents, format) {
+  const placeholder = /\{\{\s*(\w+)\s*\}\}/;
+  const match = format.match(placeholder);
+  if (!match) return (cents / 100).toFixed(2);
+  /** @param {number} precision @param {string} [thousands] @param {string} [decimal] */
+  const amount = (precision, thousands = ',', decimal = '.') => {
+    const [whole, fraction] = (cents / 100).toFixed(precision).split('.');
+    const grouped = whole.replace(/\B(?=(\d{3})+(?!\d))/g, thousands);
+    return fraction ? `${grouped}${decimal}${fraction}` : grouped;
+  };
+  /** @type {Record<string, () => string>} */
+  const styles = {
+    amount: () => amount(2),
+    amount_no_decimals: () => amount(0),
+    amount_with_comma_separator: () => amount(2, '.', ','),
+    amount_no_decimals_with_comma_separator: () => amount(0, '.', ','),
+    amount_with_apostrophe_separator: () => amount(2, "'", '.'),
+    amount_no_decimals_with_space_separator: () => amount(0, ' ', '.'),
+    amount_with_space_separator: () => amount(2, ' ', ','),
+    amount_with_period_and_space_separator: () => amount(2, ' ', '.'),
+  };
+  return format.replace(placeholder, (styles[match[1]] ?? styles.amount)());
+}
+
+let rateGroupCount = 0;
+
 class ShippingEstimator extends Component {
+  /** @type {Node[]} What the results area showed before any estimate. */
+  #hint = [];
+
+  get #isPicker() {
+    return this.hasAttribute('data-rate-picker');
+  }
+
   mount() {
-    const { form } = this.refs;
+    const { form, results } = this.refs;
     if (!form) return;
+    if (results) this.#hint = [...results.childNodes].map((node) => node.cloneNode(true));
+
+    if (this.#isPicker) {
+      // Choosing a rate adds it to the Total; a re-rendered cart keeps it.
+      this.listen(this, 'change', (event) => {
+        const target = /** @type {HTMLInputElement} */ (event.target);
+        if (target.name === 'shipping_rate') this.#applyRate();
+      });
+      this.listen(document, CartUpdateEvent.eventName, () => this.#applyRate());
+    }
+    if (this.hasAttribute('data-auto-estimate')) this.#autoEstimate();
     this.listen(form, 'submit', (event) => {
       event.preventDefault();
       if (this.getAttribute('aria-busy') === 'true') return;
@@ -157,9 +208,42 @@ class ShippingEstimator extends Component {
       this.#clearField(name);
       if (name === 'country') {
         this.#clearField('province');
-        this.refs.results?.replaceChildren();
+        this.#resetResults();
       }
     });
+  }
+
+  /** Back to the hint (picker) or empty, and the Total without shipping. */
+  #resetResults() {
+    const { results } = this.refs;
+    if (!results) return;
+    if (this.#isPicker) {
+      results.replaceChildren(...this.#hint.map((node) => node.cloneNode(true)));
+      this.#applyRate();
+    } else {
+      results.replaceChildren();
+    }
+  }
+
+  /** Rates for the shopper's own country as the page opens, when no region is needed first. */
+  async #autoEstimate() {
+    await customElements.whenDefined('address-form');
+    await new Promise((resolve) => requestAnimationFrame(() => resolve(undefined)));
+    const country = this.#field('country');
+    const province = this.#field('province');
+    if (!country?.value) return;
+    if (province && !province.disabled && province.required && !province.value) return;
+    this.#estimate(new FormData(/** @type {HTMLFormElement} */ (this.refs.form)), true);
+  }
+
+  /** Show the Total plus the chosen rate (or the plain Total when none is chosen). */
+  #applyRate() {
+    const section = this.closest('[data-cart-section]') ?? document;
+    const total = /** @type {HTMLElement | null} */ (section.querySelector('[data-cart-total]'));
+    if (!total?.dataset.moneyFormat) return;
+    const chosen = /** @type {HTMLInputElement | null} */ (this.querySelector('input[name="shipping_rate"]:checked'));
+    const cents = Number(total.dataset.cents) + (chosen ? Number(chosen.value) : 0);
+    total.textContent = formatMoney(cents, total.dataset.moneyFormat);
   }
 
   /** @param {string} name */
@@ -218,14 +302,17 @@ class ShippingEstimator extends Component {
     }
     if (invalid.length) {
       this.#field(invalid[0])?.focus();
-      this.refs.results?.replaceChildren();
+      this.#resetResults();
       return false;
     }
     return true;
   }
 
-  /** @param {FormData} data */
-  async #estimate(data) {
+  /**
+   * @param {FormData} data
+   * @param {boolean} [silent] Page-load estimate: on failure keep the hint, show no error.
+   */
+  async #estimate(data, silent = false) {
     const params = new URLSearchParams();
     for (const key of ['country', 'province', 'zip']) {
       params.set(`shipping_address[${key}]`, String(data.get(key) ?? ''));
@@ -234,16 +321,18 @@ class ShippingEstimator extends Component {
     this.setAttribute('aria-busy', 'true');
     const cartUrl = window.Theme.routes.cart;
     try {
+      /** @param {any} errors */
+      const fail = (errors) => (silent ? this.#resetResults() : this.#showErrors(errors));
       const prepare = await fetch(`${cartUrl}/prepare_shipping_rates.json?${params}`, { method: 'POST' });
       if (!prepare.ok) {
-        this.#showErrors(await prepare.json());
+        fail(await prepare.json().catch(() => ({})));
         return;
       }
       for (let attempt = 0; attempt < RATES_POLL_TRIES; attempt += 1) {
         const response = await fetch(`${cartUrl}/async_shipping_rates.json?${params}`);
         const result = await response.json();
         if (!response.ok) {
-          this.#showErrors(result);
+          fail(result);
           return;
         }
         if (result?.shipping_rates) {
@@ -252,9 +341,10 @@ class ShippingEstimator extends Component {
         }
         await new Promise((resolve) => setTimeout(resolve, RATES_POLL_DELAY));
       }
-      this.#showErrors({});
+      fail({});
     } catch {
-      this.#showErrors({});
+      if (silent) this.#resetResults();
+      else this.#showErrors({});
     } finally {
       this.removeAttribute('aria-busy');
     }
@@ -263,6 +353,10 @@ class ShippingEstimator extends Component {
   /** @param {{ name: string, price: string, currency: string }[]} rates */
   #showRates(rates) {
     const { results } = this.refs;
+    if (this.#isPicker) {
+      this.#showRatePicker(rates);
+      return;
+    }
     if (!rates.length) {
       results.replaceChildren(Object.assign(document.createElement('p'), { textContent: t('shippingRatesNone') }));
       return;
@@ -285,6 +379,53 @@ class ShippingEstimator extends Component {
   }
 
   /**
+   * Cart page: the rates as radio options; the cheapest starts chosen and is
+   * added to the Total as an estimate. The final rate is picked at checkout.
+   * @param {{ name: string, price: string, currency: string }[]} rates
+   */
+  #showRatePicker(rates) {
+    const { results } = this.refs;
+    if (!rates.length) {
+      results.replaceChildren(Object.assign(document.createElement('p'), { className: 'cart-shipping__hint', textContent: t('shippingRatesNone') }));
+      this.#applyRate();
+      return;
+    }
+    const format = /** @type {HTMLElement | null} */ (document.querySelector('[data-cart-total]'))?.dataset.moneyFormat;
+    const priced = rates.map((rate) => ({ name: rate.name, cents: Math.round(Number(rate.price) * 100), currency: rate.currency }));
+    const cheapest = priced.reduce((best, rate, index) => (rate.cents < priced[best].cents ? index : best), 0);
+    const group = `ShippingRate-${(rateGroupCount += 1)}`;
+
+    const list = document.createElement('ul');
+    list.className = 'cart-shipping__list';
+    list.setAttribute('role', 'list');
+    priced.forEach((rate, index) => {
+      const item = document.createElement('li');
+      const label = document.createElement('label');
+      label.className = 'cart-shipping__option';
+      const input = Object.assign(document.createElement('input'), {
+        type: 'radio',
+        name: 'shipping_rate',
+        className: 'cart-shipping__radio',
+        value: String(rate.cents),
+        checked: index === cheapest,
+        id: `${group}-${index}`,
+      });
+      const price = format
+        ? formatMoney(rate.cents, format)
+        : new Intl.NumberFormat(document.documentElement.lang || undefined, { style: 'currency', currency: rate.currency }).format(rate.cents / 100);
+      label.append(
+        input,
+        Object.assign(document.createElement('span'), { className: 'cart-shipping__name', textContent: rate.name }),
+        Object.assign(document.createElement('span'), { className: 'cart-shipping__price', textContent: price })
+      );
+      item.append(label);
+      list.append(item);
+    });
+    results.replaceChildren(list);
+    this.#applyRate();
+  }
+
+  /**
    * Shopify's errors, per field (e.g. { zip: ['is not valid for Bangladesh'] }).
    * Each goes under its field when the form has a place for it, labelled with
    * the field's own label; the rest are listed in the results.
@@ -300,13 +441,21 @@ class ShippingEstimator extends Component {
       if (!messages.length) continue;
       const field = this.#field(name);
       const label = (field?.labels?.[0]?.textContent ?? name).trim();
-      const text = messages.map((message) => `${label} ${message}`).join('. ');
+      // Shopify sends either a fragment ("is not valid for Albania") or a whole
+      // sentence that already names the field ("Country/region not supported").
+      // Only a fragment gets the field name in front, so nothing reads twice.
+      const sentences = messages.map((message) => {
+        const text = message.trim();
+        const named = text.toLowerCase().startsWith(label.toLowerCase());
+        return !named && /^\p{Ll}/u.test(text) ? `${label} ${text}` : text;
+      });
+      const text = [...new Set(sentences)].join('. ');
       if (this.#setFieldError(name, text)) first ??= name;
       else general.push(text);
     }
 
     if (first && !general.length) {
-      this.refs.results.replaceChildren();
+      this.#resetResults();
       this.#field(first)?.focus();
       return;
     }

@@ -85,7 +85,8 @@
       "province_placeholder": "Seleziona una provincia",
       "country_required": "Scegli un paese.",
       "province_required": "Scegli una provincia.",
-      "zip_invalid": "Inserisci un CAP valido."
+      "zip_invalid": "Inserisci un CAP valido.",
+      "heading": "Stima le tariffe di spedizione"
     },
     "panels": {
       "shipping_tab": "Spedizione",
@@ -127,7 +128,16 @@
       "free_shipping": "Spedizione gratuita",
       "unlocked": "sbloccato",
       "value_text": "{{ total }} di {{ goal }}"
-    }
+    },
+    "table": {
+      "products": "Prodotti",
+      "action": "Azione",
+      "total_price": "Prezzo totale"
+    },
+    "total": "Totale",
+    "order_note": "Nota dell’ordine",
+    "note_placeholder": "Istruzioni (facoltative)",
+    "proceed_to_checkout": "Procedi al pagamento"
   },
   "collections": {
     "title": "Collezioni",
@@ -361,7 +371,8 @@
       "subscribe": "Abbonati",
       "unavailable": "Non disponibile",
       "variant_selected": "{{ variant }} selezionato",
-      "view_details": "Vedi tutti i dettagli"
+      "view_details": "Vedi tutti i dettagli",
+      "already_in_cart": "Ne hai già {{ quantity }} nel carrello."
     },
     "quantity": {
       "decrease": "Diminuisci la quantità di {{ product }}",

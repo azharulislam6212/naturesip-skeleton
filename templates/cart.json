@@ -213,17 +213,15 @@
         "background_pattern_blend": "color-burn",
         "background_pattern_opacity": 100,
         "background_pattern_fade": true,
-        "shape_top": "organic",
-        "shape_bottom": "none",
-        "shape_size": "large",
-        "inner_waves": "both",
         "section_width": "inherit",
         "section_custom_width": 1280,
         "padding_device": "desktop",
         "padding_top": 16,
         "padding_bottom": 80,
         "padding_top_mobile": 16,
-        "padding_bottom_mobile": 48
+        "padding_bottom_mobile": 48,
+        "shape_top": "ribbon",
+        "shape_size": "medium"
       }
     },
     "empty_collection": {
@@ -334,17 +332,15 @@
         "background_pattern_blend": "color-burn",
         "background_pattern_opacity": 100,
         "background_pattern_fade": true,
-        "shape_top": "organic",
-        "shape_bottom": "none",
-        "shape_size": "large",
-        "inner_waves": "both",
         "section_width": "inherit",
         "section_custom_width": 1280,
         "padding_device": "desktop",
         "padding_top": 16,
         "padding_bottom": 80,
         "padding_top_mobile": 16,
-        "padding_bottom_mobile": 48
+        "padding_bottom_mobile": 48,
+        "shape_top": "ribbon",
+        "shape_size": "medium"
       }
     }
   },

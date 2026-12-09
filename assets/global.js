@@ -27,7 +27,8 @@ const REGISTRY = {
   'facets-form': { module: '@theme/facets', load: 'interaction' },
   'price-range': { module: '@theme/facets', load: 'interaction' },
   'pagination-component': { module: '@theme/pagination', load: 'eager' },
-  'product-recommendations': { module: '@theme/product-recommendations', load: 'visible' },
+  // Eager: the section stays hidden until its products load, so it can't wait to be seen.
+  'product-recommendations': { module: '@theme/product-recommendations', load: 'eager' },
   'quick-view-button': { module: '@theme/quick-view', load: 'interaction' },
   'quick-view-dialog': { module: '@theme/quick-view', load: 'interaction' },
   'localization-form': { module: '@theme/store-utilities', load: 'interaction' },

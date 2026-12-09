@@ -37,6 +37,18 @@
     outline-offset: 2px;
   }
 
+  /* Quantity: no square box on the number; the rounded selector shows the
+     focus instead (same as everywhere else, snippets/quantity-input.liquid). */
+  .cart-drawer .quantity__input:is(:focus, :focus-visible) {
+    outline: none;
+    box-shadow: none;
+  }
+
+  .cart-drawer .quantity:has(.quantity__input:focus-visible) {
+    outline: var(--cd-focus);
+    outline-offset: 2px;
+  }
+
   .cart-drawer__inner {
     display: flex;
     flex-direction: column;

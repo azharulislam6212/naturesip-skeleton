@@ -1723,6 +1723,57 @@
     }
   }
 
+  /* Quick view placeholder while the product loads (assets/quick-view.js):
+     same layout and about the same height as the real content. */
+  .quick-view__skeleton-media,
+  .quick-view__skeleton-line {
+    border-radius: var(--radius-input, 0.75rem);
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgb(255 255 255 / 0.55) 50%,
+        transparent 100%
+      )
+      0 0 / 200% 100% no-repeat,
+      color-mix(in srgb, currentColor 8%, transparent);
+    animation: quick-view-shimmer 1.2s linear infinite;
+  }
+
+  .quick-view__skeleton-media {
+    aspect-ratio: 1;
+  }
+
+  .quick-view__skeleton-line {
+    display: block;
+    width: var(--w, 100%);
+    height: var(--h, 1rem);
+  }
+
+  .quick-view__skeleton .quick-view__info {
+    padding-block-start: var(--space-xl);
+  }
+
+  .quick-view__error {
+    padding: var(--space-xl);
+    text-align: center;
+  }
+
+  @keyframes quick-view-shimmer {
+    from {
+      background-position: 150% 0, 0 0;
+    }
+    to {
+      background-position: -50% 0, 0 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .quick-view__skeleton-media,
+    .quick-view__skeleton-line {
+      animation: none;
+    }
+  }
+
   /* Quick view: every slide is square, so slides never stretch to the tallest
      one and the thumbnails sit right under the image. */
   .quick-view__layout .media-gallery__track {

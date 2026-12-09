@@ -11,13 +11,6 @@
     justify-content: center;
   }
 
-  /* Cart page and product recommendations: the top shape starts below the
-     section above instead of being pulled up over it, so it never covers
-     content (e.g. the empty cart's login link). */
-  .featured-collection--no-overlap[data-shape-top] {
-    margin-block-start: 0;
-  }
-
   .featured-collection .slider__track {
     padding-block: var(--space-3xs) var(--space-sm);
   }

@@ -5,7 +5,8 @@
   assign s = section.settings
   assign menu = s.menu
   assign cart_opener = ''
-  if settings.cart_type == 'drawer'
+  # On the cart page the cart is already in view: the icon stays a plain link.
+  if settings.cart_type == 'drawer' and template.name != 'cart'
     assign cart_opener = 'data-dialog-open="CartDrawer" aria-haspopup="dialog"'
   endif
 

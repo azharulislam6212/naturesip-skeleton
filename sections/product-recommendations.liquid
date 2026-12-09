@@ -1,4 +1,4 @@
-{{ 'section-featured-collection.css' | asset_url | stylesheet_tag }}
+{{ 'section-product-recommendations.css' | asset_url | stylesheet_tag }}
 
 {%- comment -%}
   Product recommendations, laid out exactly like Featured collection.
@@ -21,16 +21,33 @@
   assign url = routes.product_recommendations_url | append: '?section_id=' | append: section.id | append: '&product_id=' | append: source_product_id | append: '&limit=' | append: s.limit | append: '&intent=' | append: s.intent
 -%}
 
-{%- if source_product_id != blank or recommendations.performed -%}
+{%- liquid
+  # First page render: products come later (assets/product-recommendations.js),
+  # so the section stays hidden until they have loaded and never shows an
+  # empty heading. A request that comes back empty renders nothing at all.
+  assign pending = false
+  assign show = false
+  if recommendations.performed
+    if recommendations.products_count > 0 or request.design_mode
+      assign show = true
+    endif
+  elsif source_product_id != blank
+    assign pending = true
+    assign show = true
+  endif
+-%}
+
+{%- if show -%}
 <section
-  class="section section-surface featured-collection featured-collection--no-overlap color-{{ s.color_scheme.id }} spacing-style"
+  class="section section-surface product-recommendations{% if template.name == 'cart' %} product-recommendations--overlap{% endif %} color-{{ s.color_scheme.id }} spacing-style"
+  {%- if pending and request.design_mode == false %} data-pending{% endif %}
   style="{%- render 'spacing-style', settings: s -%}"
   {% render 'shape-attributes', settings: s %}
 >
   {% render 'background', settings: s %}
   {% content_for 'blocks' %}
 
-  <div class="featured-collection__content layout-stack" style="--gap: var(--space-xl);">
+  <div class="product-recommendations__content layout-stack" style="--gap: var(--space-xl);">
     {% content_for 'block', type: 'section-heading', id: 'heading' %}
     <product-recommendations data-url="{{ url }}">
       {%- if recommendations.performed and recommendations.products_count > 0 -%}
@@ -153,7 +170,7 @@
       "min": 1,
       "max": 6,
       "step": 1,
-      "default": 3
+      "default": 4
     },
     {
       "type": "range",
@@ -162,7 +179,7 @@
       "min": 1,
       "max": 4,
       "step": 1,
-      "default": 2
+      "default": 3
     },
     {
       "type": "select",
@@ -491,6 +508,10 @@
       "default": true
     },
     {
+      "type": "header",
+      "content": "t:sections.all.section_width.header"
+    },
+    {
       "type": "select",
       "id": "shape_top",
       "label": "t:settings.shape_top",
@@ -498,6 +519,10 @@
         {
           "value": "none",
           "label": "t:options.shape.none"
+        },
+        {
+          "value": "ribbon",
+          "label": "Ribbon (peach line)"
         },
         {
           "value": "organic",
@@ -536,7 +561,7 @@
           "label": "t:options.shape.scallop"
         }
       ],
-      "default": "organic"
+      "default": "ribbon"
     },
     {
       "type": "select",
@@ -610,35 +635,6 @@
       ],
       "default": "large",
       "visible_if": "{{ section.settings.shape_top != 'none' or section.settings.shape_bottom != 'none' }}"
-    },
-    {
-      "type": "select",
-      "id": "inner_waves",
-      "label": "t:settings.inner_waves",
-      "info": "t:settings.inner_waves_info",
-      "options": [
-        {
-          "value": "none",
-          "label": "t:options.inner_waves.none"
-        },
-        {
-          "value": "top",
-          "label": "t:options.inner_waves.top"
-        },
-        {
-          "value": "bottom",
-          "label": "t:options.inner_waves.bottom"
-        },
-        {
-          "value": "both",
-          "label": "t:options.inner_waves.both"
-        }
-      ],
-      "default": "both"
-    },
-    {
-      "type": "header",
-      "content": "t:sections.all.section_width.header"
     },
     {
       "type": "select",
@@ -791,12 +787,12 @@
         "carousel_pagination": "none",
         "carousel_pagination_align": "start",
         "carousel_nav_icon": "curved",
-        "shape_top": "organic",
-        "shape_bottom": "none",
-        "inner_waves": "both",
-        "shape_size": "large",
         "padding_top": 16,
-        "padding_top_mobile": 16
+        "padding_top_mobile": 16,
+        "shape_top": "ribbon",
+        "columns_desktop": 4,
+        "columns_tablet": 3,
+        "columns_mobile": "1"
       }
     }
   ]

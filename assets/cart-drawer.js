@@ -25,6 +25,8 @@ class CartDrawer extends DialogComponent {
   mount() {
     super.mount();
     this.listen(document, CartUpdateEvent.eventName, (event) => {
+      // Not on the cart page: the cart there updates in place instead.
+      if (document.body.classList.contains('template-cart')) return;
       if (event.detail.source === 'product-form' || event.detail.source === 'quick-add') this.open();
     });
 

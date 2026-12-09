@@ -1,4 +1,4 @@
-{{ 'section-featured-collection.css' | asset_url | stylesheet_tag }}
+{{ 'section-empty-cart-collection.css' | asset_url | stylesheet_tag }}
 
 {%- comment -%}
   Cart page only: products to show while the cart is empty, laid out exactly
@@ -17,14 +17,14 @@
 -%}
 
 <section
-  class="section section-surface featured-collection featured-collection--no-overlap color-{{ s.color_scheme.id }} spacing-style"
+  class="section section-surface empty-cart-collection{% if template.name == 'cart' %} empty-cart-collection--overlap{% endif %} color-{{ s.color_scheme.id }} spacing-style"
   style="{%- render 'spacing-style', settings: s -%}"
   {% render 'shape-attributes', settings: s %}
 >
   {% render 'background', settings: s %}
   {% content_for 'blocks' %}
 
-  <div class="featured-collection__content layout-stack" style="--gap: var(--space-xl);">
+  <div class="empty-cart-collection__content layout-stack" style="--gap: var(--space-xl);">
     {% content_for 'block', type: 'section-heading', id: 'heading' %}
     {% render 'product-carousel', settings: s, products: products, section_id: section.id, placeholders: true %}
   </div>
@@ -440,6 +440,10 @@
       "default": true
     },
     {
+      "type": "header",
+      "content": "t:sections.all.section_width.header"
+    },
+    {
       "type": "select",
       "id": "shape_top",
       "label": "t:settings.shape_top",
@@ -447,6 +451,10 @@
         {
           "value": "none",
           "label": "t:options.shape.none"
+        },
+        {
+          "value": "ribbon",
+          "label": "Ribbon (peach line)"
         },
         {
           "value": "organic",
@@ -485,7 +493,7 @@
           "label": "t:options.shape.scallop"
         }
       ],
-      "default": "organic"
+      "default": "ribbon"
     },
     {
       "type": "select",
@@ -559,35 +567,6 @@
       ],
       "default": "large",
       "visible_if": "{{ section.settings.shape_top != 'none' or section.settings.shape_bottom != 'none' }}"
-    },
-    {
-      "type": "select",
-      "id": "inner_waves",
-      "label": "t:settings.inner_waves",
-      "info": "t:settings.inner_waves_info",
-      "options": [
-        {
-          "value": "none",
-          "label": "t:options.inner_waves.none"
-        },
-        {
-          "value": "top",
-          "label": "t:options.inner_waves.top"
-        },
-        {
-          "value": "bottom",
-          "label": "t:options.inner_waves.bottom"
-        },
-        {
-          "value": "both",
-          "label": "t:options.inner_waves.both"
-        }
-      ],
-      "default": "both"
-    },
-    {
-      "type": "header",
-      "content": "t:sections.all.section_width.header"
     },
     {
       "type": "select",
@@ -740,12 +719,9 @@
         "carousel_pagination": "none",
         "carousel_pagination_align": "start",
         "carousel_nav_icon": "curved",
-        "shape_top": "organic",
-        "shape_bottom": "none",
-        "inner_waves": "both",
-        "shape_size": "large",
         "padding_top": 16,
-        "padding_top_mobile": 16
+        "padding_top_mobile": 16,
+        "shape_top": "ribbon"
       }
     }
   ]

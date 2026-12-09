@@ -1,0 +1,49 @@
+/* Section: Empty cart collection (sections/cart-empty-collection.liquid).
+   Own design (Others-Product): a soft peach-pink background under the
+   uploadable pattern. The wavy top edge with the peach line is the theme's
+   "Ribbon" top shape (assets/base.css, Section surfaces & shapes). On the
+   cart page it sits right on the cart section, with no gap, and the cart
+   section gets room for it so nothing is covered. */
+@layer sections {
+  .empty-cart-collection__content {
+    position: relative;
+    z-index: 1;
+  }
+
+  .empty-cart-collection .slider__track {
+    padding-block: var(--space-3xs) var(--space-sm);
+  }
+
+  /* Background from the design, unless Background gradient is set. */
+  .empty-cart-collection .section-surface__background:not([style*='background:']) {
+    background:
+      linear-gradient(200deg, #ffcde4 0%, rgb(255 205 228 / 0) 70%),
+      linear-gradient(to top, #fef9f8 0%, #ffdbce 47.5%, #fef8f7 100%);
+  }
+
+  /* ---------- Cart page: join the cart section ---------- */
+  .shopify-section:has(> .empty-cart-collection--overlap[data-shape-top]) {
+    margin-block-start: 0;
+  }
+
+  /* The cart section makes room for the shape even when another (hidden)
+     section sits between them. */
+  .shopify-section:has(~ .shopify-section:not([hidden]) > .empty-cart-collection--overlap[data-shape-top]) > .section[data-cart-section] {
+    --next-shape-height: clamp(2.5rem, 6vw, 5rem);
+    padding-block-end: calc(var(--padding-bottom-mobile, 0px) + var(--next-shape-height));
+  }
+
+  .shopify-section:has(~ .shopify-section:not([hidden]) > .empty-cart-collection--overlap[data-shape-size='small']) > .section[data-cart-section] {
+    --next-shape-height: clamp(1.5rem, 3.5vw, 3rem);
+  }
+
+  .shopify-section:has(~ .shopify-section:not([hidden]) > .empty-cart-collection--overlap[data-shape-size='large']) > .section[data-cart-section] {
+    --next-shape-height: clamp(3.5rem, 9vw, 8rem);
+  }
+
+  @media (min-width: 750px) {
+    .shopify-section:has(~ .shopify-section:not([hidden]) > .empty-cart-collection--overlap[data-shape-top]) > .section[data-cart-section] {
+      padding-block-end: calc(var(--padding-bottom, 0px) + var(--next-shape-height));
+    }
+  }
+}

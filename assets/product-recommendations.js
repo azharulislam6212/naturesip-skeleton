@@ -11,8 +11,18 @@ class ProductRecommendations extends Component {
       if (!entries.some((entry) => entry.isIntersecting)) return;
       this.#observer?.disconnect();
       this.#load();
-    }, { rootMargin: '0px 0px 400px 0px' });
-    this.#observer.observe(this);
+    }, { rootMargin: '0px 0px 600px 0px' });
+    // While the section is hidden (data-pending) it has no size: watch its
+    // place in the page (the section wrapper) instead.
+    this.#observer.observe(this.#section?.hasAttribute('data-pending') ? this.#wrapper ?? this : this);
+  }
+
+  get #section() {
+    return /** @type {HTMLElement | null} */ (this.closest('.section'));
+  }
+
+  get #wrapper() {
+    return /** @type {HTMLElement | null} */ (this.closest('[data-recommendations-wrapper]') ?? this.closest('.shopify-section'));
   }
 
   unmount() {
@@ -29,6 +39,7 @@ class ProductRecommendations extends Component {
       if (fresh?.querySelector('[data-has-products]') || (isDesignMode() && fresh?.children.length)) {
         this.replaceChildren(...[...fresh.childNodes].map((node) => document.importNode(node, true)));
         this.dispatchEvent(new ContentUpdateEvent({ root: this }));
+        this.#reveal();
       } else {
         this.#hide();
       }
@@ -38,7 +49,22 @@ class ProductRecommendations extends Component {
   }
 
   #hide() {
-    (this.closest('[data-recommendations-wrapper]') ?? this.closest('.shopify-section'))?.setAttribute('hidden', '');
+    this.#wrapper?.setAttribute('hidden', '');
+  }
+
+  /** Show the section once its products are in, with a soft fade up. */
+  #reveal() {
+    const section = this.#section;
+    if (!section?.hasAttribute('data-pending')) return;
+    section.removeAttribute('data-pending');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    section.animate(
+      [
+        { opacity: 0, translate: '0 1.5rem' },
+        { opacity: 1, translate: '0 0' },
+      ],
+      { duration: 500, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+    );
   }
 }
 

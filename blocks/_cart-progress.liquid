@@ -1,0 +1,66 @@
+{% doc %}
+  Cart page reward progress: the same bar as the cart drawer (free shipping,
+  then the optional discount milestone), shown above the cart items. Uses the
+  settings in Theme settings > Cart. The chevron collapses it; the state is
+  shared with the drawer (<cart-progress> in assets/cart.js).
+
+  @example
+  {% content_for 'block', type: '_cart-progress', id: 'progress' %}
+{% enddoc %}
+
+{%- if settings.cart_free_shipping and cart.item_count > 0 -%}
+  {{ 'component-cart-drawer.css' | asset_url | stylesheet_tag }}
+  <cart-progress
+    class="cart-page-progress spacing-style"
+    style="{%- render 'spacing-style', settings: block.settings -%}"
+    {{ block.shopify_attributes }}
+  >
+    {% render 'cart-drawer-progress',
+      section_id: block.id,
+      discount_threshold: settings.cart_discount_threshold,
+      discount_label: settings.cart_discount_label,
+      shop_url: settings.cart_shop_link
+    %}
+  </cart-progress>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Reward progress",
+  "tag": null,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Free shipping and discount milestones come from Theme settings > Cart."
+    },
+    {
+      "type": "header",
+      "content": "t:headers.padding"
+    },
+    {
+      "type": "select",
+      "id": "padding_device",
+      "label": "t:settings.device",
+      "options": [
+        {
+          "value": "desktop",
+          "label": "t:options.device.desktop"
+        },
+        {
+          "value": "mobile",
+          "label": "t:options.device.mobile"
+        }
+      ],
+      "default": "desktop"
+    },
+    { "type": "range", "id": "padding_top", "label": "t:settings.padding_top", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 0, "visible_if": "{{ block.settings.padding_device == 'desktop' }}" },
+    { "type": "range", "id": "padding_bottom", "label": "t:settings.padding_bottom", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 24, "visible_if": "{{ block.settings.padding_device == 'desktop' }}" },
+    { "type": "range", "id": "padding_left", "label": "t:settings.padding_left", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 0, "visible_if": "{{ block.settings.padding_device == 'desktop' }}" },
+    { "type": "range", "id": "padding_right", "label": "t:settings.padding_right", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 0, "visible_if": "{{ block.settings.padding_device == 'desktop' }}" },
+    { "type": "range", "id": "padding_top_mobile", "label": "t:settings.padding_top", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 0, "visible_if": "{{ block.settings.padding_device == 'mobile' }}" },
+    { "type": "range", "id": "padding_bottom_mobile", "label": "t:settings.padding_bottom", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 20, "visible_if": "{{ block.settings.padding_device == 'mobile' }}" },
+    { "type": "range", "id": "padding_left_mobile", "label": "t:settings.padding_left", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 0, "visible_if": "{{ block.settings.padding_device == 'mobile' }}" },
+    { "type": "range", "id": "padding_right_mobile", "label": "t:settings.padding_right", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 0, "visible_if": "{{ block.settings.padding_device == 'mobile' }}" }
+  ]
+}
+{% endschema %}

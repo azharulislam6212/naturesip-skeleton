@@ -1,5 +1,5 @@
 import { Component, defineElement } from '@theme/component';
-import { CartErrorEvent, CartUpdateEvent } from '@theme/events';
+import { CartErrorEvent, CartUpdateEvent, ContentUpdateEvent } from '@theme/events';
 import { applySections, cartSectionIds, refreshCart } from '@theme/section-renderer';
 import { announce, debounce, jsonRequest, t } from '@theme/utilities';
 
@@ -575,7 +575,52 @@ class ShippingEstimator extends Component {
   }
 }
 
+/**
+ * Cart page reward progress (blocks/_cart-progress.liquid): the chevron
+ * collapses the bar. The state is shared with the cart drawer's bar and kept
+ * when the cart re-renders.
+ */
+const PROGRESS_KEY = 'cart-drawer:progress-collapsed';
+
+class CartProgress extends Component {
+  mount() {
+    this.#apply(this.#stored());
+    this.listen(this, 'click', (event) => {
+      const toggle = /** @type {Element} */ (event.target).closest('[data-cart-progress-toggle]');
+      if (!toggle) return;
+      const collapsed = toggle.getAttribute('aria-expanded') === 'true';
+      try {
+        if (collapsed) sessionStorage.setItem(PROGRESS_KEY, '1');
+        else sessionStorage.removeItem(PROGRESS_KEY);
+      } catch {
+        // Storage can be blocked; the state then lasts until the next re-render.
+      }
+      this.#apply(collapsed);
+    });
+    this.listen(document, ContentUpdateEvent.eventName, (event) => {
+      if (event.target instanceof Node && event.target.contains(this)) this.#apply(this.#stored());
+    });
+  }
+
+  #stored() {
+    try {
+      return sessionStorage.getItem(PROGRESS_KEY) === '1';
+    } catch {
+      return this.querySelector('[data-cart-progress-toggle]')?.getAttribute('aria-expanded') === 'false';
+    }
+  }
+
+  /** @param {boolean} collapsed */
+  #apply(collapsed) {
+    const toggle = this.querySelector('[data-cart-progress-toggle]');
+    if (!toggle) return;
+    toggle.setAttribute('aria-expanded', String(!collapsed));
+    this.querySelector('#' + CSS.escape(toggle.getAttribute('aria-controls') ?? ''))?.toggleAttribute('hidden', collapsed);
+  }
+}
+
 defineElement('cart-items', CartItems);
+defineElement('cart-progress', CartProgress);
 defineElement('cart-note', CartNote);
 defineElement('cart-discount', CartDiscount);
 defineElement('cart-gift-wrap', CartGiftWrap);

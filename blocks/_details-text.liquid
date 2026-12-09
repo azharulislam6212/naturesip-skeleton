@@ -1,0 +1,57 @@
+{% doc %}
+  Text inside a Details accordions row: the product description or your own
+  text.
+
+  @example
+  {% content_for 'block', type: '_details-text', id: 'text' %}
+{% enddoc %}
+
+{%- liquid
+  assign s = block.settings
+  assign content = s.text
+  if s.source == 'description'
+    assign content = closest.product.description | default: product.description
+  endif
+-%}
+
+{%- if content != blank -%}
+  <div class="details-accordion__text rte" {{ block.shopify_attributes }}>{{ content }}</div>
+{%- elsif request.design_mode -%}
+  <div class="details-accordion__text rte" {{ block.shopify_attributes }}><p>The product description shows here.</p></div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Text",
+  "tag": null,
+  "settings": [
+    {
+      "type": "select",
+      "id": "source",
+      "label": "Content",
+      "options": [
+        {
+          "value": "description",
+          "label": "Product description"
+        },
+        {
+          "value": "custom",
+          "label": "Custom text"
+        }
+      ],
+      "default": "description"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:settings.text",
+      "visible_if": "{{ block.settings.source == 'custom' }}"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Text"
+    }
+  ]
+}
+{% endschema %}

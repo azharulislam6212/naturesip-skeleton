@@ -203,11 +203,12 @@
     color: var(--cd-purple);
   }
 
-  /* Theme brand arrows (component-carousel.css), sized for the drawer. */
+  /* Theme brand arrows with the curved icons, like the section heading arrows
+     on the cart page (component-carousel.css), a little smaller for the drawer. */
   .cart-carousel__arrows .carousel-arrow {
-    --arrow-size: 2.25rem;
-    --icon-size: 1.125rem;
-    border-radius: 0.625rem;
+    --arrow-size: 2.5rem;
+    --icon-size: 1.25rem;
+    border-radius: 0.75rem;
   }
 
   .cart-carousel__arrows .carousel-arrow[disabled] {

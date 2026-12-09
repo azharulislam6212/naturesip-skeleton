@@ -1,0 +1,46 @@
+{% doc %}
+  Feature inside a Details accordions row: a small image over a label. Three
+  per row on wider screens, two on mobile.
+
+  @example
+  {% content_for 'block', type: '_details-feature', id: 'feature' %}
+{% enddoc %}
+
+{%- assign s = block.settings -%}
+
+<div class="details-feature" {{ block.shopify_attributes }}>
+  <div class="details-feature__media">
+    {%- if s.image != blank -%}
+      {{ s.image | image_url: width: 192 | image_tag: alt: '', width: 64, height: 64, loading: 'lazy', class: 'details-feature__image' }}
+    {%- else -%}
+      {{ 'image' | placeholder_svg_tag: 'details-feature__image details-feature__image--placeholder' }}
+    {%- endif -%}
+  </div>
+  <p class="details-feature__label">{{ s.label | escape }}</p>
+</div>
+
+{% schema %}
+{
+  "name": "Feature",
+  "tag": null,
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:settings.image",
+      "info": "Square, about 128 × 128 px."
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "t:settings.text",
+      "default": "Live probiotics"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Feature"
+    }
+  ]
+}
+{% endschema %}

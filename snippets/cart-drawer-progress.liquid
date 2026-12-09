@@ -82,16 +82,23 @@
         {%- render 'icon', name: 'chevron-up-circle' -%}
       </button>
       <p class="cart-progress__text">
+        {%- comment -%} Messages: Theme settings > Cart, or the translated defaults. {%- endcomment -%}
         {%- if shipping_goal > 0 and shipping_reached == false -%}
-          {{ 'cart.progress.offer_html' | t: amount: shipping_money }}
-          <a class="cart-progress__link" href="{{ shop_url }}">{{ 'cart.progress.shop_now' | t }}</a>
+          {%- assign fallback = 'cart.progress.offer_html' | t: amount: shipping_money -%}
+          {% render 'cart-progress-text', custom: settings.cart_text_offer, fallback: fallback, amount: shipping_money, reward: reward_name %}
+          {%- assign shop_label = settings.cart_text_shop_now | strip -%}
+          {%- if shop_label == blank -%}{%- assign shop_label = 'cart.progress.shop_now' | t -%}{%- endif -%}
+          <a class="cart-progress__link" href="{{ shop_url }}">{{ shop_label | escape }}</a>
         {%- elsif reward_goal > 0 and reward_reached == false -%}
           {%- assign reward_remaining = reward_goal | minus: total | money -%}
-          {{ 'cart.progress.reward_remaining_html' | t: amount: reward_remaining, reward: reward_name }}
+          {%- assign fallback = 'cart.progress.reward_remaining_html' | t: amount: reward_remaining, reward: reward_name -%}
+          {% render 'cart-progress-text', custom: settings.cart_text_reward_remaining, fallback: fallback, amount: reward_remaining, reward: reward_name %}
         {%- elsif reward_goal > 0 -%}
-          {{ 'cart.progress.all_unlocked_html' | t: reward: reward_name }}
+          {%- assign fallback = 'cart.progress.all_unlocked_html' | t: reward: reward_name -%}
+          {% render 'cart-progress-text', custom: settings.cart_text_all_unlocked, fallback: fallback, reward: reward_name %}
         {%- else -%}
-          {{ 'cart.free_shipping_unlocked' | t }}
+          {%- assign fallback = 'cart.free_shipping_unlocked' | t -%}
+          {% render 'cart-progress-text', custom: settings.cart_text_shipping_unlocked, fallback: fallback %}
         {%- endif -%}
       </p>
     </div>

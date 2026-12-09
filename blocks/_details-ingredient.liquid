@@ -1,0 +1,70 @@
+{% doc %}
+  Ingredient inside a Details accordions row: a badge (check = in it,
+  cross = not in it), a name and a short line. Two per row on wider screens.
+
+  @example
+  {% content_for 'block', type: '_details-ingredient', id: 'ingredient' %}
+{% enddoc %}
+
+{%- assign s = block.settings -%}
+{%- assign included = true -%}
+{%- if s.status == 'excluded' -%}{%- assign included = false -%}{%- endif -%}
+
+<div class="details-ingredient{% unless included %} details-ingredient--excluded{% endunless %}" {{ block.shopify_attributes }}>
+  {%- if included -%}
+    {% render 'icon', name: 'badge-check', class: 'details-ingredient__badge' %}
+  {%- else -%}
+    {% render 'icon', name: 'badge-x', class: 'details-ingredient__badge' %}
+  {%- endif -%}
+  <div class="details-ingredient__body">
+    <h3 class="details-ingredient__title">
+      {{- s.title | escape -}}
+      <span class="visually-hidden">: {% if included %}included{% else %}not included{% endif %}</span>
+    </h3>
+    {%- if s.text != blank -%}
+      <p class="details-ingredient__text">{{ s.text | escape }}</p>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Ingredient",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:settings.heading",
+      "default": "Vitamin C"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "t:settings.text",
+      "default": "Boosts immunity and enhances energy."
+    },
+    {
+      "type": "select",
+      "id": "status",
+      "label": "Badge",
+      "options": [
+        {
+          "value": "included",
+          "label": "Check (included)"
+        },
+        {
+          "value": "excluded",
+          "label": "Cross (not included)"
+        }
+      ],
+      "default": "included"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Ingredient"
+    }
+  ]
+}
+{% endschema %}

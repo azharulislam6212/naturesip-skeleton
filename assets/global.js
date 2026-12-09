@@ -17,6 +17,7 @@ const REGISTRY = {
   'shipping-estimator': { module: '@theme/cart', load: 'visible' },
   'cart-note': { module: '@theme/cart', load: 'interaction' },
   'cart-discount': { module: '@theme/cart', load: 'visible' },
+  'cart-progress': { module: '@theme/cart', load: 'eager' },
   'product-form': { module: '@theme/product-form', load: 'interaction' },
   'notify-form': { module: '@theme/back-in-stock', load: 'interaction' },
   'variant-picker': { module: '@theme/variant-picker', load: 'interaction' },

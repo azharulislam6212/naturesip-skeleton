@@ -52,6 +52,30 @@
   }
 
   /* ---------- Discount code (blocks/_cart-discount.liquid) ---------- */
+  /* Reward progress above the cart items (blocks/_cart-progress.liquid): the
+     cart drawer's bar (component-cart-drawer.css), with the drawer's colours. */
+  .cart-page-progress {
+    --cd-ink: #010507;
+    --cd-surface: #fff;
+    --cd-purple: #67196f;
+    --cd-peach-gradient: linear-gradient(180deg, #fac67a 0%, #fe8a80 100%);
+    --cd-pink-gradient: linear-gradient(270deg, #da498d 0%, #f22887 100%);
+    --cd-soft-shadow: 0 0 20px rgb(0 0 0 / 0.04);
+    --cd-focus: 2px solid var(--cd-ink);
+    --cd-marker: 1.875rem;
+    display: block;
+    color: var(--cd-ink);
+  }
+
+  .cart-page-progress .cart-progress {
+    margin-block-end: 0;
+  }
+
+  .cart-page-progress :focus-visible {
+    outline: var(--cd-focus);
+    outline-offset: 2px;
+  }
+
   .cart-page-discount {
     border-block-start: 1px solid var(--color-border);
   }

@@ -1,0 +1,23 @@
+{% doc %}
+  A free shipping bar message: the text from Theme settings > Cart when one is
+  set, otherwise the default translated text. In the custom text, [amount] is
+  replaced with the money amount and [reward] with the discount milestone
+  label. Custom text is an inline rich text setting (bold, italic, links).
+
+  @param {string} custom - The theme setting, e.g. settings.cart_text_offer.
+  @param {string} fallback - Default text (already translated, may contain HTML).
+  @param {string} [amount] - Formatted money amount for [amount].
+  @param {string} [reward] - Discount milestone label for [reward] (already escaped).
+
+  @example
+  {% render 'cart-progress-text', custom: settings.cart_text_offer, fallback: offer, amount: shipping_money %}
+{% enddoc %}
+
+{%- liquid
+  assign text = custom | strip
+  if text == blank
+    echo fallback
+  else
+    echo text | replace: '[amount]', amount | replace: '[reward]', reward
+  endif
+-%}

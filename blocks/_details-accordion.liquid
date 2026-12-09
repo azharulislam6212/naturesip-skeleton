@@ -1,0 +1,190 @@
+{% doc %}
+  One row of the Details accordions section: an icon and heading that opens
+  to text, ingredient and feature blocks. With "Open one at a time" (section
+  setting) the rows share a name, so opening one closes the others.
+
+  @example
+  {% content_for 'block', type: '_details-accordion', id: 'row' %}
+{% enddoc %}
+
+{%- assign s = block.settings -%}
+
+<details
+  class="details-accordion"
+  {% if s.open %}open{% endif %}
+  {% if section.settings.one_at_a_time %}name="DetailsAccordions-{{ section.id }}"{% endif %}
+  {{ block.shopify_attributes }}
+>
+  <summary class="details-accordion__summary">
+    <span class="details-accordion__title">
+      {%- if s.icon_image != blank -%}
+        {{ s.icon_image | image_url: width: 108 | image_tag: class: 'details-accordion__icon', alt: '', width: 36, height: 36, loading: 'lazy' }}
+      {%- elsif s.icon != 'none' -%}
+        {% render 'icon', name: s.icon, class: 'details-accordion__icon' %}
+      {%- endif -%}
+      <span class="details-accordion__heading">{{ s.heading | escape }}</span>
+    </span>
+    <svg class="details-accordion__toggle" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true" focusable="false">
+      <circle cx="12" cy="12" r="10.5"/>
+      <path d="M7.5 12h9"/>
+      <path class="details-accordion__toggle-bar" d="M12 7.5v9"/>
+    </svg>
+  </summary>
+  <div class="details-accordion__content">
+    {% content_for 'blocks' %}
+  </div>
+</details>
+
+{% schema %}
+{
+  "name": "Accordion row",
+  "tag": null,
+  "blocks": [
+    {
+      "type": "_details-text"
+    },
+    {
+      "type": "_details-ingredient"
+    },
+    {
+      "type": "_details-feature"
+    },
+    {
+      "type": "@app"
+    }
+  ],
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:settings.heading",
+      "default": "Descriptions"
+    },
+    {
+      "type": "select",
+      "id": "icon",
+      "label": "t:settings.icon",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:options.icon.none"
+        },
+        {
+          "value": "details-list",
+          "label": "Details list"
+        },
+        {
+          "value": "ingredients",
+          "label": "Ingredients basket"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "leaf",
+          "label": "t:options.icon.leaf"
+        },
+        {
+          "value": "bolt",
+          "label": "t:options.icon.bolt"
+        },
+        {
+          "value": "drop",
+          "label": "t:options.icon.drop"
+        },
+        {
+          "value": "heart",
+          "label": "t:options.icon.heart"
+        },
+        {
+          "value": "shield",
+          "label": "t:options.icon.shield"
+        },
+        {
+          "value": "sparkle",
+          "label": "t:options.icon.sparkle"
+        },
+        {
+          "value": "sun",
+          "label": "t:options.icon.sun"
+        },
+        {
+          "value": "ban",
+          "label": "t:options.icon.ban"
+        },
+        {
+          "value": "truck",
+          "label": "t:options.icon.truck"
+        },
+        {
+          "value": "return",
+          "label": "t:options.icon.return"
+        },
+        {
+          "value": "lock",
+          "label": "t:options.icon.lock"
+        },
+        {
+          "value": "gift",
+          "label": "t:options.icon.gift"
+        },
+        {
+          "value": "star",
+          "label": "t:options.icon.star"
+        },
+        {
+          "value": "check",
+          "label": "t:options.icon.check"
+        },
+        {
+          "value": "chat",
+          "label": "t:options.icon.chat"
+        },
+        {
+          "value": "mail",
+          "label": "t:options.icon.mail"
+        },
+        {
+          "value": "phone",
+          "label": "t:options.icon.phone"
+        },
+        {
+          "value": "pin",
+          "label": "t:options.icon.pin"
+        },
+        {
+          "value": "globe",
+          "label": "t:options.icon.globe"
+        },
+        {
+          "value": "calendar",
+          "label": "t:options.icon.calendar"
+        },
+        {
+          "value": "plane",
+          "label": "t:options.icon.plane"
+        }
+      ],
+      "default": "details-list"
+    },
+    {
+      "type": "image_picker",
+      "id": "icon_image",
+      "label": "Custom icon",
+      "info": "Replaces the icon. Square, about 72 × 72 px."
+    },
+    {
+      "type": "checkbox",
+      "id": "open",
+      "label": "Open by default",
+      "default": false
+    }
+  ],
+  "presets": [
+    {
+      "name": "Accordion row"
+    }
+  ]
+}
+{% endschema %}

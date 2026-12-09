@@ -24,6 +24,8 @@
     {%- endif -%}
   </h1>
 
+  {% content_for 'block', type: '_cart-progress', id: 'progress' %}
+
   {%- if cart.item_count > 0 -%}
     <div class="cart-table">
       <div class="cart-table__head" aria-hidden="true">

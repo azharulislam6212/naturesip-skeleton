@@ -3572,6 +3572,53 @@
         "visible_if": "{{ settings.cart_free_shipping }}"
       },
       {
+        "type": "paragraph",
+        "content": "t:settings_schema.cart.messages_info",
+        "visible_if": "{{ settings.cart_free_shipping }}"
+      },
+      {
+        "type": "inline_richtext",
+        "id": "cart_text_offer",
+        "label": "t:settings_schema.cart.text_offer",
+        "visible_if": "{{ settings.cart_free_shipping }}",
+        "default": "Free shipping on orders over [amount]!"
+      },
+      {
+        "type": "text",
+        "id": "cart_text_shop_now",
+        "label": "t:settings_schema.cart.text_shop_now",
+        "visible_if": "{{ settings.cart_free_shipping }}",
+        "default": "Shop now!"
+      },
+      {
+        "type": "inline_richtext",
+        "id": "cart_text_reward_remaining",
+        "label": "t:settings_schema.cart.text_reward_remaining",
+        "visible_if": "{{ settings.cart_free_shipping }}",
+        "default": "Free shipping unlocked! Spend <strong>[amount]</strong> more for [reward]."
+      },
+      {
+        "type": "inline_richtext",
+        "id": "cart_text_all_unlocked",
+        "label": "t:settings_schema.cart.text_all_unlocked",
+        "visible_if": "{{ settings.cart_free_shipping }}",
+        "default": "You've unlocked free shipping and [reward]!"
+      },
+      {
+        "type": "inline_richtext",
+        "id": "cart_text_shipping_unlocked",
+        "label": "t:settings_schema.cart.text_shipping_unlocked",
+        "visible_if": "{{ settings.cart_free_shipping }}",
+        "default": "You've unlocked free shipping!"
+      },
+      {
+        "type": "inline_richtext",
+        "id": "cart_text_shipping_remaining",
+        "label": "t:settings_schema.cart.text_shipping_remaining",
+        "visible_if": "{{ settings.cart_free_shipping }}",
+        "default": "Spend <strong>[amount]</strong> more for free shipping"
+      },
+      {
         "type": "header",
         "content": "t:settings_schema.cart.drawer"
       },
@@ -3602,8 +3649,14 @@
         "label": "t:settings_schema.cart.upsell_intent",
         "info": "t:settings_schema.cart.upsell_intent_info",
         "options": [
-          { "value": "complementary", "label": "t:settings_schema.cart.upsell_intent_complementary" },
-          { "value": "related", "label": "t:settings_schema.cart.upsell_intent_related" }
+          {
+            "value": "complementary",
+            "label": "t:settings_schema.cart.upsell_intent_complementary"
+          },
+          {
+            "value": "related",
+            "label": "t:settings_schema.cart.upsell_intent_related"
+          }
         ],
         "default": "complementary",
         "visible_if": "{{ settings.cart_type == 'drawer' and settings.cart_upsell }}"

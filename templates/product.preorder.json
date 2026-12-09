@@ -285,11 +285,170 @@
         "color_scheme": "scheme-4",
         "shape_bottom": "wave"
       }
+    },
+    "details": {
+      "type": "details-accordions",
+      "blocks": {
+        "descriptions": {
+          "type": "_details-accordion",
+          "settings": {
+            "heading": "Descriptions",
+            "icon": "details-list",
+            "open": false
+          },
+          "blocks": {
+            "text": {
+              "type": "_details-text",
+              "settings": {
+                "source": "description"
+              }
+            }
+          },
+          "block_order": [
+            "text"
+          ]
+        },
+        "ingredients": {
+          "type": "_details-accordion",
+          "settings": {
+            "heading": "Ingredients",
+            "icon": "ingredients",
+            "open": true
+          },
+          "blocks": {
+            "ingredient_1": {
+              "type": "_details-ingredient",
+              "settings": {
+                "title": "Vitamin C",
+                "text": "Boosts immunity and enhances energy.",
+                "status": "included"
+              }
+            },
+            "ingredient_2": {
+              "type": "_details-ingredient",
+              "settings": {
+                "title": "Filtered water",
+                "text": "The base for a clean, refreshing taste.",
+                "status": "included"
+              }
+            },
+            "ingredient_3": {
+              "type": "_details-ingredient",
+              "settings": {
+                "title": "Live probiotic cultures",
+                "text": "Supports gut health with natural fermentation.",
+                "status": "included"
+              }
+            },
+            "ingredient_4": {
+              "type": "_details-ingredient",
+              "settings": {
+                "title": "L-Carnitine",
+                "text": "Promotes energy production and fat metabolism.",
+                "status": "excluded"
+              }
+            },
+            "ingredient_5": {
+              "type": "_details-ingredient",
+              "settings": {
+                "title": "B vitamins",
+                "text": "Supports energy metabolism and reduces fatigue.",
+                "status": "excluded"
+              }
+            },
+            "ingredient_6": {
+              "type": "_details-ingredient",
+              "settings": {
+                "title": "Berry flavor",
+                "text": "Natural essence for a bold, fruity kick.",
+                "status": "included"
+              }
+            }
+          },
+          "block_order": [
+            "ingredient_1",
+            "ingredient_2",
+            "ingredient_3",
+            "ingredient_4",
+            "ingredient_5",
+            "ingredient_6"
+          ]
+        },
+        "quality": {
+          "type": "_details-accordion",
+          "settings": {
+            "heading": "Quality & Care",
+            "icon": "award",
+            "open": false
+          },
+          "blocks": {
+            "text": {
+              "type": "_details-text",
+              "settings": {
+                "source": "custom",
+                "text": "<p>At the heart of everything we create is a commitment to responsibility. From sourcing to production, we prioritize sustainable choices that respect the planet, ensuring every step reflects our dedication to a greener future.</p>"
+              }
+            },
+            "feature_1": {
+              "type": "_details-feature",
+              "settings": {
+                "label": "Live probiotics"
+              }
+            },
+            "feature_2": {
+              "type": "_details-feature",
+              "settings": {
+                "label": "No crash"
+              }
+            },
+            "feature_3": {
+              "type": "_details-feature",
+              "settings": {
+                "label": "Awakens the mind"
+              }
+            },
+            "feature_4": {
+              "type": "_details-feature",
+              "settings": {
+                "label": "Sports recovery"
+              }
+            },
+            "feature_5": {
+              "type": "_details-feature",
+              "settings": {
+                "label": "Gluten free"
+              }
+            },
+            "feature_6": {
+              "type": "_details-feature",
+              "settings": {
+                "label": "Naturally fermented"
+              }
+            }
+          },
+          "block_order": [
+            "text",
+            "feature_1",
+            "feature_2",
+            "feature_3",
+            "feature_4",
+            "feature_5",
+            "feature_6"
+          ]
+        }
+      },
+      "block_order": [
+        "descriptions",
+        "ingredients",
+        "quality"
+      ],
+      "settings": {}
     }
   },
   "order": [
     "banner",
     "main",
+    "details",
     "recommendations"
   ]
 }

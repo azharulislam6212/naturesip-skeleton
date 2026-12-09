@@ -6,6 +6,10 @@ const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
 const DRAG_THRESHOLD = 5;
 const SWIPE_RATIO = 0.15;
 const FLICK_SPEED = 0.4;
+/** Main image slide duration (ms), like Swiper's speed. */
+const SLIDE_SPEED = 400;
+/** Pause before the first slide to the variant image, so the first image is seen. */
+const START_DELAY = 300;
 
 class MediaGallery extends Component {
   /** @type {IntersectionObserver | null} */
@@ -16,7 +20,7 @@ class MediaGallery extends Component {
   /** True while select() scrolls the track, so passing slides are not marked current. */
   #scrolling = false;
 
-  #scrollTimer = 0;
+  #startTimer = 0;
 
   /** Jump the thumbnail strip instead of gliding (first paint). */
   #instant = false;
@@ -40,7 +44,14 @@ class MediaGallery extends Component {
       const { variant, sectionId } = event.detail;
       if (sectionId !== this.dataset.sectionId || !variant?.featured_media) return;
       const mediaId = String(variant.featured_media.id);
-      if (this.hasAttribute('data-filter')) this.#filter(mediaId);
+      if (this.hasAttribute('data-filter')) {
+        // Hiding another variant's images shifts the slides: keep the image
+        // in view where it is, so the slide to the new one starts from it.
+        const track = this.refs.track;
+        const shown = this.slides.find((slide) => slide.dataset.mediaId === this.#currentId);
+        this.#filter(mediaId);
+        if (shown && !shown.hidden) this.#jump(track, shown.offsetLeft - track.offsetLeft);
+      }
       if (this.#isGrid()) this.#markFeatured(mediaId);
       this.select(mediaId);
     });
@@ -52,21 +63,30 @@ class MediaGallery extends Component {
     }, { root: track, threshold: 0.6 });
     for (const slide of track.children) this.#observer.observe(slide);
 
+    // Page opened on a variant whose image is not the first (e.g. the 2nd
+    // thumbnail is active): show the first image, then slide to that one,
+    // the same way a slide change does, instead of opening straight on it.
     const current = thumbnails.find((thumbnail) => thumbnail.getAttribute('aria-current') === 'true');
+    const first = this.slides[0]?.dataset.mediaId;
     this.#instant = true;
-    if (current && current !== thumbnails[0]) {
-      this.select(current.dataset.mediaId, 'instant');
-    } else {
-      this.#markCurrent(/** @type {HTMLElement | undefined} */ (track.children[0])?.dataset.mediaId);
-    }
+    this.#markCurrent(first);
     this.#instant = false;
+    const target = current?.dataset.mediaId;
+    if (target && target !== first) {
+      if (track.scrollWidth > track.clientWidth + 1) {
+        this.#startTimer = window.setTimeout(() => this.select(target), START_DELAY);
+      } else {
+        this.#markCurrent(target);
+      }
+    }
 
     if (this.hasAttribute('data-filter')) this.#updateTotal();
   }
 
   unmount() {
     this.#observer?.disconnect();
-    clearTimeout(this.#scrollTimer);
+    clearTimeout(this.#startTimer);
+    if (this.refs.track) cancelAnimationFrame(this.#glides.get(this.refs.track) ?? 0);
   }
 
   /** @returns {HTMLElement[]} */
@@ -79,47 +99,33 @@ class MediaGallery extends Component {
    * @param {ScrollBehavior} [behavior]
    */
   select(mediaId, behavior = 'smooth') {
+    // A click or variant change before the opening slide wins over it.
+    clearTimeout(this.#startTimer);
     const track = this.refs.track;
     const slide = this.slides.find((item) => item.dataset.mediaId === mediaId);
     if (!slide) return;
 
     const scrollsSideways = track.scrollWidth > track.clientWidth + 1;
     if (scrollsSideways) {
-      this.#holdObserver(track);
-      track.scrollTo({ left: slide.offsetLeft - track.offsetLeft, behavior });
+      // Swiper-like: the track slides to the slide with an eased animation
+      // (scroll snap paused meanwhile, so it can't jump), and the slides it
+      // passes are not marked current on the way.
+      const left = slide.offsetLeft - track.offsetLeft;
+      this.#scrolling = true;
+      const done = () => {
+        this.#scrolling = false;
+      };
+      if (behavior === 'instant' || this.#instant) {
+        this.#jump(track, left);
+        requestAnimationFrame(done);
+      } else {
+        this.#glide(track, 'left', left, { pauseSnap: true, duration: SLIDE_SPEED, done });
+      }
     } else if (this.#isGrid()) {
       const box = slide.getBoundingClientRect();
       if (box.top < 0 || box.bottom > window.innerHeight) slide.scrollIntoView({ block: 'nearest', behavior });
     }
     this.#markCurrent(mediaId);
-  }
-
-  /**
-   * Jumping several slides (thumbnail click, variant change) scrolls past the
-   * slides in between; without this each of them would briefly become current
-   * and drag the thumbnail strip back and forth. When the scroll settles, the
-   * slide actually in view is marked, in case a swipe interrupted it.
-   * @param {HTMLElement} track
-   */
-  #holdObserver(track) {
-    this.#scrolling = true;
-    clearTimeout(this.#scrollTimer);
-    const release = (/** @type {Event | undefined} */ event) => {
-      if (!this.#scrolling) return;
-      this.#scrolling = false;
-      clearTimeout(this.#scrollTimer);
-      track.removeEventListener('scrollend', release);
-      // Timer fallback (no scrollend support): just hand back to the observer.
-      if (!event) return;
-      const left = track.scrollLeft;
-      let nearest = this.slides[0];
-      for (const slide of this.slides) {
-        if (Math.abs(slide.offsetLeft - track.offsetLeft - left) < Math.abs((nearest?.offsetLeft ?? 0) - track.offsetLeft - left)) nearest = slide;
-      }
-      this.#markCurrent(nearest?.dataset.mediaId);
-    };
-    track.addEventListener('scrollend', release, { once: true });
-    this.#scrollTimer = setTimeout(() => release(), 1200);
   }
 
   /** @param {number} direction - -1 previous, 1 next. */
@@ -219,23 +225,30 @@ class MediaGallery extends Component {
    * @param {HTMLElement} scroller
    * @param {'left' | 'top'} axis
    * @param {number} target
+   * @param {{ pauseSnap?: boolean, duration?: number, done?: () => void }} [options]
    */
-  #glide(scroller, axis, target) {
+  #glide(scroller, axis, target, { pauseSnap = false, duration = 300, done = () => {} } = {}) {
     const key = axis === 'left' ? 'scrollLeft' : 'scrollTop';
     const max = axis === 'left' ? scroller.scrollWidth - scroller.clientWidth : scroller.scrollHeight - scroller.clientHeight;
     const to = Math.min(Math.max(target, 0), max);
     const from = scroller[key];
     cancelAnimationFrame(this.#glides.get(scroller) ?? 0);
-    if (Math.abs(to - from) < 1) return;
-
-    if (this.#instant || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      scroller[key] = to;
+    if (Math.abs(to - from) < 1) {
+      done();
       return;
     }
 
-    const duration = 300;
+    if (this.#instant || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (axis === 'left') this.#jump(scroller, to);
+      else scroller[key] = to;
+      done();
+      return;
+    }
+
     const startTime = performance.now();
     scroller.style.scrollBehavior = 'auto';
+    // Mandatory scroll snap would pull every frame back to a snap point.
+    if (pauseSnap) scroller.style.scrollSnapType = 'none';
     const frame = (/** @type {number} */ now) => {
       const progress = Math.min((now - startTime) / duration, 1);
       const eased = 1 - Math.pow(1 - progress, 3);
@@ -244,9 +257,26 @@ class MediaGallery extends Component {
         this.#glides.set(scroller, requestAnimationFrame(frame));
       } else {
         scroller.style.scrollBehavior = '';
+        if (pauseSnap) scroller.style.scrollSnapType = '';
+        done();
       }
     };
     this.#glides.set(scroller, requestAnimationFrame(frame));
+  }
+
+  /**
+   * Move a scroller to a position at once, without smooth scrolling or a
+   * scroll snap pulling it elsewhere.
+   * @param {HTMLElement} scroller
+   * @param {number} left
+   */
+  #jump(scroller, left) {
+    cancelAnimationFrame(this.#glides.get(scroller) ?? 0);
+    scroller.style.scrollBehavior = 'auto';
+    scroller.style.scrollSnapType = 'none';
+    scroller.scrollLeft = left;
+    scroller.style.scrollBehavior = '';
+    scroller.style.scrollSnapType = '';
   }
 
   /**

@@ -196,6 +196,15 @@
     overflow: hidden;
   }
 
+  /* Desktop: keep the scrollbar's space when a drawer, modal or menu locks
+     the page scroll. Without it the scrollbar disappeared and the header
+     (and everything else) jumped sideways by its width, then back. */
+  @media (min-width: 750px) {
+    html {
+      scrollbar-gutter: stable;
+    }
+  }
+
   html,
   body {
     overflow-x: clip;

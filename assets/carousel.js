@@ -100,7 +100,18 @@ export class SliderComponent extends Component {
   /** @param {number} index */
   #snap(index) {
     const item = this.#items[index];
-    return item ? Math.min(this.#edge(item), this.#max) : 0;
+    if (!item) return 0;
+    let x = this.#edge(item);
+    // Centred slides (like Swiper's centeredSlides with bounds): a middle
+    // slide sits in the centre with the same cut-off on both sides; the first
+    // and last stay against the start and end.
+    if (this.#centered) x -= (this.#viewport - item.offsetWidth) / 2;
+    return Math.max(0, Math.min(x, this.#max));
+  }
+
+  /** Mobile, edge-to-edge sliders (.slider--bleed-mobile) centre their slides. */
+  get #centered() {
+    return this.classList.contains('slider--bleed-mobile') && matchMedia('(max-width: 749px)').matches;
   }
 
   get currentIndex() {

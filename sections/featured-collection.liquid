@@ -22,7 +22,7 @@
       {%- assign mobile_only = false -%}
       {%- if s.layout == 'grid' -%}{%- assign mobile_only = true -%}{%- endif -%}
       <slider-component
-        class="featured-collection__slider product-grid--mobile-{{ s.columns_mobile }}"
+        class="featured-collection__slider slider--bleed-mobile product-grid--mobile-{{ s.columns_mobile }}"
         style="{{ column_style }} --slide-width-mobile: {{ 100 | divided_by: s.columns_mobile | minus: 8 }}%;"
         aria-roledescription="{{ 'accessibility.carousel' | t }}"
         {% render 'carousel-attributes', settings: s, mobile_only: mobile_only %}

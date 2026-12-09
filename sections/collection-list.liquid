@@ -22,7 +22,7 @@
     {%- capture blocks -%}{% content_for 'blocks' %}{%- endcapture -%}
     {%- if carousel -%}
       <slider-component
-        class="collection-list__items collection-list__items--carousel"
+        class="collection-list__items collection-list__items--carousel slider--bleed-mobile"
         aria-roledescription="{{ 'accessibility.carousel' | t }}"
         {% render 'carousel-attributes', settings: s, mobile_only: mobile_only %}
       >

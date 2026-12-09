@@ -69,7 +69,7 @@
           "name": "t:blocks.mega_menu.name",
           "settings": {
             "menu_item": "Cross border",
-            "panel_columns": 3,
+            "panel_columns": 4,
             "gap": 32,
             "auto_links": true,
             "columns": 3
@@ -104,12 +104,23 @@
                 "show_count": true
               },
               "blocks": {}
+            },
+            "mega_collection_K4pX7q": {
+              "type": "_mega-collection",
+              "name": "t:blocks.mega_collection.name",
+              "settings": {
+                "collection": "",
+                "title": "",
+                "show_count": true
+              },
+              "blocks": {}
             }
           },
           "block_order": [
             "mega_collection_WVNHJD",
             "mega_collection_AjgTEA",
-            "mega_collection_RQF3mH"
+            "mega_collection_RQF3mH",
+            "mega_collection_K4pX7q"
           ]
         }
       },

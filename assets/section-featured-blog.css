@@ -49,6 +49,19 @@
     padding: 0 0 0.5rem;
   }
 
+  /* Mobile: edge to edge, like the other carousels (component-carousel.css,
+     .slider--bleed-mobile). The page margin becomes padding on the track. */
+  @media (max-width: 749px) {
+    .featured-blog__slider .slider__viewport {
+      margin-inline: calc(var(--page-margin) * -1);
+      padding-inline: 0;
+    }
+
+    .featured-blog__track {
+      padding-inline: var(--page-margin);
+    }
+  }
+
   .featured-blog__grid {
     position: relative;
     z-index: 1;

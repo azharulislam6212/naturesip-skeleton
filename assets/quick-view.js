@@ -91,7 +91,8 @@ class QuickViewDialog extends DialogComponent {
       });
       const doc = new DOMParser().parseFromString(html, 'text/html');
       const view = doc.querySelector('[data-quick-view-content]');
-      this.#swap(view ? [document.importNode(view, true)] : [], { keepScroll: !first });
+      if (!view) throw new Error('Quick view content missing');
+      this.#swap([document.importNode(view, true)], { keepScroll: !first });
       this.dispatchEvent(new ContentUpdateEvent({ root: content }));
       /** @type {HTMLElement | null} */ (content.querySelector('h2, [tabindex="-1"]'))?.focus({ preventScroll: true });
     } catch (error) {

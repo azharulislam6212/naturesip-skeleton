@@ -297,6 +297,9 @@
     "image_with_text_media": {
       "name": "Image"
     },
+    "list_item": {
+      "name": "List item"
+    },
     "floating_image": {
       "name": "Floating image"
     },
@@ -621,6 +624,8 @@
     "comparison_row": "Clean label ingredients",
     "contact_heading": "Get in touch",
     "contact_text": "<p>We usually reply within one business day.</p>",
+    "list_item_text": "Describe this benefit in one short sentence.",
+    "list_item_title": "Benefit",
     "expandable_card_text": "<p>Describe this benefit in a sentence or two.</p>",
     "expandable_card_title": "Benefit:",
     "expandable_text_heading": "Benefits of our drinks",
@@ -880,6 +885,7 @@
       "sun": "Sun",
       "truck": "Truck",
       "bottles": "Bottles",
+      "badge_check": "Badge check",
       "sprout": "Sprout",
       "gut": "Gut",
       "drinks": "Drinks"
@@ -948,6 +954,10 @@
       "both": "Add to cart and quick view",
       "none": "None",
       "quick_view": "Quick view"
+    },
+    "image_shape": {
+      "none": "None",
+      "wave": "Wave"
     },
     "ratio": {
       "landscape": "Landscape",
@@ -1909,6 +1919,8 @@
     "card_color": "Card color",
     "card_color_info": "Leave empty to use each card's color scheme.",
     "card_color_scheme": "Card color scheme",
+    "image_shape": "Image shape",
+    "title_color": "Title color",
     "card_background_inactive": "Inactive card background",
     "framed_slideshow": "Framed",
     "framed_slideshow_info": "Inset with rounded corners, an outline and a shadow.",

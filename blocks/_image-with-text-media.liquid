@@ -47,7 +47,12 @@
   {%- endif -%}
 {%- endcapture -%}
 
-<div class="image-with-text__media spacing-style" style="{%- render 'spacing-style', settings: s -%}" {{ block.shopify_attributes }}>
+<div class="image-with-text__media{% if s.shape != blank and s.shape != 'none' %} image-with-text__media--{{ s.shape }}{% endif %} spacing-style" style="{%- render 'spacing-style', settings: s -%}{% if s.shape == 'wave' %} --wave-clip: url(#WaveClip-{{ block.id }});{% endif %}" {{ block.shopify_attributes }}>
+  {%- if s.shape == 'wave' -%}
+    <svg class="image-with-text__clip" width="0" height="0" aria-hidden="true" focusable="false">
+      <clipPath id="WaveClip-{{ block.id }}" clipPathUnits="objectBoundingBox"><path d="M0 0.1001V0.4302V0.7149L0 0.7936C0 0.9043 0.1058 0.9902 0.2261 0.9771C0.242 0.9754 0.258 0.9754 0.2739 0.9771L0.4513 0.9965C0.4836 1 0.5164 1 0.5487 0.9965L0.7261 0.9771C0.742 0.9754 0.758 0.9754 0.7739 0.9771C0.8942 0.9902 1 0.9043 1 0.7936V0.7149V0.5669V0.1001L1 0.0942C1 0.0438 0.9485 0.0066 0.8948 0.0183C0.8818 0.0211 0.8682 0.0211 0.8552 0.0183L0.8125 0.009C0.7714 0 0.7286 0 0.6875 0.009C0.6464 0.0179 0.6036 0.0179 0.5625 0.009C0.5214 0 0.4786 0 0.4375 0.009C0.3964 0.0179 0.3536 0.0179 0.3125 0.009C0.2714 0 0.2286 0 0.1875 0.009L0.1448 0.0183C0.1318 0.0211 0.1182 0.0211 0.1052 0.0183C0.0515 0.0066 0 0.0438 0 0.0942L0 0.1001Z"/></clipPath>
+    </svg>
+  {%- endif -%}
   {%- if sequence_source != blank -%}
     <image-sequence
       class="image-sequence media"
@@ -134,7 +139,24 @@
       "max": 60,
       "step": 2,
       "unit": "px",
-      "default": 24
+      "default": 24,
+      "visible_if": "{{ block.settings.shape == 'none' }}"
+    },
+    {
+      "type": "select",
+      "id": "shape",
+      "label": "t:settings.image_shape",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:options.image_shape.none"
+        },
+        {
+          "value": "wave",
+          "label": "t:options.image_shape.wave"
+        }
+      ],
+      "default": "none"
     },
     {
       "type": "checkbox",

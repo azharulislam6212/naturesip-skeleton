@@ -1198,10 +1198,10 @@
               "type": "text",
               "settings": {
                 "text": "<p>If you have any questions or need further clarification on anything, please don't hesitate to ask.</p>",
-                "type_preset": "default",
+                "type_preset": "custom",
                 "custom_font": "body",
-                "custom_size": 24,
-                "custom_size_mobile": 20,
+                "custom_size": 16,
+                "custom_size_mobile": 14,
                 "custom_line_height": "normal",
                 "custom_letter_spacing": 0,
                 "custom_case": "uppercase",
@@ -1560,7 +1560,12 @@
                 "custom_case": "uppercase",
                 "alignment": "left",
                 "alignment_mobile": "center",
-                "max_width_preset": "large"
+                "max_width_preset": "large",
+                "type_preset": "custom",
+                "custom_font": "body",
+                "custom_size": 16,
+                "custom_size_mobile": 14,
+                "custom_line_height": "normal"
               }
             }
           },
@@ -1601,7 +1606,12 @@
                 "text": "<p>Offers a vibrant, tangy taste that combines the essence of fresh oranges, lemons, and limes, delivering a refreshing burst with every sip.</p>",
                 "custom_case": "uppercase",
                 "animation": "none",
-                "text_animation": "none"
+                "text_animation": "none",
+                "type_preset": "custom",
+                "custom_font": "body",
+                "custom_size": 16,
+                "custom_size_mobile": 14,
+                "custom_line_height": "normal"
               }
             },
             "icon": {
@@ -1653,7 +1663,12 @@
                 "text": "<p>Infused with energizing ingredients, it provides a quick natural lift to help you stay active and focused throughout the day.</p>",
                 "custom_case": "uppercase",
                 "animation": "none",
-                "text_animation": "none"
+                "text_animation": "none",
+                "type_preset": "custom",
+                "custom_font": "body",
+                "custom_size": 16,
+                "custom_size_mobile": 14,
+                "custom_line_height": "normal"
               }
             },
             "icon": {
@@ -1705,7 +1720,12 @@
                 "text": "<p>Packed with vitamin C, it supports immune health while giving you a bright, refreshing citrus kick.</p>",
                 "custom_case": "uppercase",
                 "animation": "none",
-                "text_animation": "none"
+                "text_animation": "none",
+                "type_preset": "custom",
+                "custom_font": "body",
+                "custom_size": 16,
+                "custom_size_mobile": 14,
+                "custom_line_height": "normal"
               }
             },
             "icon": {
@@ -1757,7 +1777,12 @@
                 "text": "<p>A guilt-free option that helps fuel your energy without weighing you down with needless sugars or calories.</p>",
                 "custom_case": "uppercase",
                 "animation": "none",
-                "text_animation": "none"
+                "text_animation": "none",
+                "type_preset": "custom",
+                "custom_font": "body",
+                "custom_size": 16,
+                "custom_size_mobile": 14,
+                "custom_line_height": "normal"
               }
             },
             "icon": {
@@ -1809,7 +1834,12 @@
                 "text": "<p>Crisp citrus, perfect for refreshing after a workout or on a hot day.</p>",
                 "custom_case": "uppercase",
                 "animation": "none",
-                "text_animation": "none"
+                "text_animation": "none",
+                "type_preset": "custom",
+                "custom_font": "body",
+                "custom_size": 16,
+                "custom_size_mobile": 14,
+                "custom_line_height": "normal"
               }
             },
             "icon": {
@@ -1838,6 +1868,132 @@
         "card_5"
       ],
       "settings": {
+        "background_gradient": "linear-gradient(270deg, #FEF3EF 0%, #FEF5F2 57.32%, #FDF7F6 100%)"
+      }
+    },
+    "image_with_text": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Energize your day",
+            "tag": "h2",
+            "type_preset": "display_m",
+            "text_color": "gradient",
+            "stroke": true,
+            "shadow": true,
+            "alignment": "left",
+            "alignment_mobile": "left",
+            "padding_device": "desktop",
+            "padding_top": 0,
+            "padding_bottom": 28,
+            "padding_left": 0,
+            "padding_right": 0,
+            "padding_top_mobile": 0,
+            "padding_bottom_mobile": 16,
+            "padding_left_mobile": 0,
+            "padding_right_mobile": 0,
+            "gradient": "linear-gradient(180deg, rgba(250, 198, 122, 1), rgba(254, 138, 128, 1) 100%)",
+            "stroke_color": "#010507",
+            "shadow_color": "#010507"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Fuel your day with Citrus Burst! A refreshing blend of zesty citrus flavors that delivers a natural energy boost, packed with antioxidants</p><p>Stay refreshed and revitalized! Citrus Burst offers a delicious, invigorating way to power through your day with clean, natural ingredients.</p>",
+            "custom_case": "uppercase",
+            "alignment": "left",
+            "alignment_mobile": "left",
+            "padding_device": "desktop",
+            "padding_top": 0,
+            "padding_bottom": 28,
+            "padding_left": 0,
+            "padding_right": 0,
+            "padding_top_mobile": 0,
+            "padding_bottom_mobile": 16,
+            "padding_left_mobile": 0,
+            "padding_right_mobile": 0,
+            "type_preset": "custom",
+            "custom_font": "body",
+            "custom_size": 16,
+            "custom_size_mobile": 14,
+            "custom_line_height": "normal"
+          }
+        },
+        "item_1": {
+          "type": "_list-item",
+          "settings": {
+            "title": "Natural energy boost",
+            "text": "Packed with zesty citrus flavors, it revitalizes your body and mind without artificial stimulants."
+          }
+        },
+        "item_2": {
+          "type": "_list-item",
+          "settings": {
+            "title": "Rich in antioxidants",
+            "text": "Loaded with vitamin C and other nutrients to support immunity and overall well being."
+          }
+        },
+        "item_3": {
+          "type": "_list-item",
+          "settings": {
+            "title": "Hydrating & refreshing",
+            "text": "A perfect balance of hydration and flavor to keep you feeling refreshed throughout the day."
+          }
+        },
+        "button": {
+          "type": "button",
+          "settings": {
+            "label": "Shop now",
+            "style": "primary",
+            "icon": "bag",
+            "padding_device": "desktop",
+            "padding_top": 20,
+            "padding_bottom": 0,
+            "padding_left": 0,
+            "padding_right": 0,
+            "padding_top_mobile": 12,
+            "padding_bottom_mobile": 0,
+            "padding_left_mobile": 0,
+            "padding_right_mobile": 0
+          }
+        },
+        "media": {
+          "type": "_image-with-text-media",
+          "static": true,
+          "settings": {
+            "ratio": "square",
+            "shape": "wave",
+            "scroll_animation": "zoom",
+            "strength": 100
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "text",
+        "item_1",
+        "item_2",
+        "item_3",
+        "button"
+      ],
+      "settings": {
+        "media_position": "right",
+        "media_width": 37,
+        "media_first_mobile": false,
+        "gap": 84,
+        "gap_mobile": 32,
+        "content_alignment": "left",
+        "vertical_alignment": "center",
+        "content_gap": 20,
+        "content_gap_mobile": 16,
+        "color_scheme": "scheme-1",
+        "padding_top": 120,
+        "padding_bottom": 120,
+        "padding_top_mobile": 64,
+        "padding_bottom_mobile": 64,
         "background_gradient": "linear-gradient(270deg, #FEF3EF 0%, #FEF5F2 57.32%, #FDF7F6 100%)"
       }
     },
@@ -1969,6 +2125,7 @@
     "comparison",
     "faq_accordions",
     "expandable_text",
+    "image_with_text",
     "recommendations"
   ]
 }

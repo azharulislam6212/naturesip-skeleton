@@ -1,0 +1,344 @@
+{% doc %}
+  List row of the Image with text section: an icon, a coloured title and
+  a line of text after a dash.
+
+  @example
+  {% content_for 'block', type: '_list-item', id: 'item' %}
+{% enddoc %}
+
+{%- assign s = block.settings -%}
+
+<div
+  class="list-item spacing-style"
+  style="{%- render 'spacing-style', settings: s -%} --list-icon-color: {{ s.icon_color }}; --list-title-color: {{ s.title_color }};"
+  {% render 'animation-attributes', animation: s.animation, delay: s.animation_delay %}
+  {{ block.shopify_attributes }}
+>
+  {%- if s.icon != 'none' -%}
+    <span class="list-item__icon">{% render 'icon', name: s.icon %}</span>
+  {%- endif -%}
+  <p class="list-item__text">
+    {%- if s.title != blank -%}
+      <span class="list-item__title">{{ s.title | escape }}</span>
+      {%- if s.text != blank %} &ndash; {% endif -%}
+    {%- endif -%}
+    {{ s.text }}
+  </p>
+</div>
+
+{% schema %}
+{
+  "name": "t:blocks.list_item.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "select",
+      "id": "icon",
+      "label": "t:settings.icon",
+      "options": [
+        {
+          "value": "badge-check",
+          "label": "t:options.icon.badge_check"
+        },
+        {
+          "value": "none",
+          "label": "t:options.icon.none"
+        },
+        {
+          "value": "leaf",
+          "label": "t:options.icon.leaf"
+        },
+        {
+          "value": "bolt",
+          "label": "t:options.icon.bolt"
+        },
+        {
+          "value": "drop",
+          "label": "t:options.icon.drop"
+        },
+        {
+          "value": "heart",
+          "label": "t:options.icon.heart"
+        },
+        {
+          "value": "shield",
+          "label": "t:options.icon.shield"
+        },
+        {
+          "value": "sparkle",
+          "label": "t:options.icon.sparkle"
+        },
+        {
+          "value": "sun",
+          "label": "t:options.icon.sun"
+        },
+        {
+          "value": "ban",
+          "label": "t:options.icon.ban"
+        },
+        {
+          "value": "truck",
+          "label": "t:options.icon.truck"
+        },
+        {
+          "value": "return",
+          "label": "t:options.icon.return"
+        },
+        {
+          "value": "lock",
+          "label": "t:options.icon.lock"
+        },
+        {
+          "value": "gift",
+          "label": "t:options.icon.gift"
+        },
+        {
+          "value": "star",
+          "label": "t:options.icon.star"
+        },
+        {
+          "value": "check",
+          "label": "t:options.icon.check"
+        },
+        {
+          "value": "chat",
+          "label": "t:options.icon.chat"
+        },
+        {
+          "value": "mail",
+          "label": "t:options.icon.mail"
+        },
+        {
+          "value": "phone",
+          "label": "t:options.icon.phone"
+        },
+        {
+          "value": "pin",
+          "label": "t:options.icon.pin"
+        },
+        {
+          "value": "globe",
+          "label": "t:options.icon.globe"
+        },
+        {
+          "value": "calendar",
+          "label": "t:options.icon.calendar"
+        },
+        {
+          "value": "plane",
+          "label": "t:options.icon.plane"
+        }
+      ],
+      "default": "badge-check"
+    },
+    {
+      "type": "color",
+      "id": "icon_color",
+      "label": "t:settings.icon_color",
+      "default": "#67196f"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:settings.title",
+      "default": "t:defaults.list_item_title"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "t:settings.title_color",
+      "default": "#67196f"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "text",
+      "label": "t:settings.text",
+      "default": "t:defaults.list_item_text"
+    },
+    {
+      "type": "header",
+      "content": "t:headers.padding"
+    },
+    {
+      "type": "select",
+      "id": "padding_device",
+      "label": "t:settings.device",
+      "options": [
+        {
+          "value": "desktop",
+          "label": "t:options.device.desktop"
+        },
+        {
+          "value": "mobile",
+          "label": "t:options.device.mobile"
+        }
+      ],
+      "default": "desktop"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:settings.padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 0,
+      "visible_if": "{{ block.settings.padding_device == 'desktop' }}"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:settings.padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 0,
+      "visible_if": "{{ block.settings.padding_device == 'desktop' }}"
+    },
+    {
+      "type": "range",
+      "id": "padding_left",
+      "label": "t:settings.padding_left",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 0,
+      "visible_if": "{{ block.settings.padding_device == 'desktop' }}"
+    },
+    {
+      "type": "range",
+      "id": "padding_right",
+      "label": "t:settings.padding_right",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 0,
+      "visible_if": "{{ block.settings.padding_device == 'desktop' }}"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "t:settings.padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 0,
+      "visible_if": "{{ block.settings.padding_device == 'mobile' }}"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "t:settings.padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 0,
+      "visible_if": "{{ block.settings.padding_device == 'mobile' }}"
+    },
+    {
+      "type": "range",
+      "id": "padding_left_mobile",
+      "label": "t:settings.padding_left",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 0,
+      "visible_if": "{{ block.settings.padding_device == 'mobile' }}"
+    },
+    {
+      "type": "range",
+      "id": "padding_right_mobile",
+      "label": "t:settings.padding_right",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 0,
+      "visible_if": "{{ block.settings.padding_device == 'mobile' }}"
+    },
+    {
+      "type": "header",
+      "content": "t:headers.animation"
+    },
+    {
+      "type": "select",
+      "id": "animation",
+      "label": "t:settings.animation",
+      "options": [
+        {
+          "value": "theme",
+          "label": "t:options.animation.theme"
+        },
+        {
+          "value": "none",
+          "label": "t:options.animation.none"
+        },
+        {
+          "value": "fade",
+          "label": "t:options.animation.fade"
+        },
+        {
+          "value": "rise",
+          "label": "t:options.animation.rise"
+        },
+        {
+          "value": "zoom",
+          "label": "t:options.animation.zoom"
+        },
+        {
+          "value": "slide-start",
+          "label": "t:options.animation.slide_start"
+        },
+        {
+          "value": "slide-end",
+          "label": "t:options.animation.slide_end"
+        },
+        {
+          "value": "fade-up",
+          "label": "t:options.animation.fade_up"
+        },
+        {
+          "value": "blur",
+          "label": "t:options.animation.blur"
+        },
+        {
+          "value": "clip-up",
+          "label": "t:options.animation.clip_up"
+        },
+        {
+          "value": "flip-up",
+          "label": "t:options.animation.flip_up"
+        },
+        {
+          "value": "reveal",
+          "label": "t:options.animation.reveal"
+        }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "range",
+      "id": "animation_delay",
+      "label": "t:settings.animation_delay",
+      "min": 0,
+      "max": 1000,
+      "step": 50,
+      "unit": "ms",
+      "default": 0,
+      "visible_if": "{{ block.settings.animation != 'none' }}"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.list_item.name"
+    }
+  ]
+}
+{% endschema %}

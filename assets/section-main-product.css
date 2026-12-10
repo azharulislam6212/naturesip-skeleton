@@ -100,8 +100,13 @@
     border: 0;
   }
 
-  .quick-view__layout .media-gallery__item .media {
+  .quick-view__layout .media-gallery__track {
     border: 1px solid var(--color-border);
+  }
+
+  .quick-view__layout .media-gallery__item .media {
+    border: 0;
+    border-radius: 0;
   }
 
   @media (min-width: 990px) {
@@ -1701,6 +1706,11 @@
   /* ---------- Quick view ---------- */
   .quick-view {
     width: min(56rem, calc(100vw - 2rem));
+    scrollbar-width: none;
+  }
+
+  .quick-view::-webkit-scrollbar {
+    display: none;
   }
 
   .quick-view__layout {

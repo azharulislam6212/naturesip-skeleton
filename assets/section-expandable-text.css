@@ -45,7 +45,10 @@
 
   .expandable-card .icon-block {
     margin-block-start: auto;
-    padding-block-start: var(--space-lg);
+  }
+
+  .expandable-card__inner > :has(+ .icon-block) {
+    margin-block-end: var(--space-lg);
   }
 
   .expandable-card .icon-block svg.icon {

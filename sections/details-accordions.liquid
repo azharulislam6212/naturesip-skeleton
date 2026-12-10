@@ -83,20 +83,10 @@
       "default": "scheme-4"
     },
     {
-      "type": "image_picker",
-      "id": "background_image",
-      "label": "t:settings.background_image"
-    },
-    {
-      "type": "range",
-      "id": "background_image_opacity",
-      "label": "t:settings.background_image_opacity",
-      "min": 10,
-      "max": 100,
-      "step": 5,
-      "unit": "%",
-      "default": 100,
-      "visible_if": "{{ section.settings.background_image != blank }}"
+      "type": "color_background",
+      "id": "background_gradient",
+      "label": "t:settings.background_color",
+      "info": "t:settings.background_gradient_info"
     },
     {
       "type": "image_picker",

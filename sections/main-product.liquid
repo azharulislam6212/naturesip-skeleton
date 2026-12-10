@@ -149,25 +149,9 @@
       "default": "scheme-1"
     },
     {
-      "type": "image_picker",
-      "id": "background_image",
-      "label": "t:settings.background_image"
-    },
-    {
-      "type": "range",
-      "id": "background_image_opacity",
-      "label": "t:settings.background_image_opacity",
-      "min": 10,
-      "max": 100,
-      "step": 5,
-      "unit": "%",
-      "default": 100,
-      "visible_if": "{{ section.settings.background_image != blank }}"
-    },
-    {
       "type": "color_background",
       "id": "background_gradient",
-      "label": "t:settings.background_gradient",
+      "label": "t:settings.background_color",
       "info": "t:settings.background_gradient_info",
       "default": "linear-gradient(180deg, rgba(255, 244, 240, 0) 0%, rgba(255, 229, 220, 1) 20%, rgba(255, 250, 240, 1) 80%, rgba(255, 244, 240, 0) 100%)"
     },

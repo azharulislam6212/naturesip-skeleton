@@ -1,0 +1,105 @@
+{% doc %}
+  One card of the Expandable text section, holding heading, divider, text
+  and icon blocks. Wider and white while active.
+
+  @example
+  {% content_for 'block', type: '_expandable-card', id: 'card' %}
+{% enddoc %}
+
+{%- liquid
+  assign index = 0
+  for b in section.blocks
+    if b.id == block.id
+      assign index = forloop.index0
+      break
+    endif
+  endfor
+-%}
+
+<li
+  class="expandable-card slider__slide color-{{ section.settings.card_color_scheme.id }}{% if index == 0 %} is-active{% endif %}"
+  style="--i: {{ index }};"
+  tabindex="0"
+  {% render 'animation-attributes', animation: 'rise' %}
+  {{ block.shopify_attributes }}
+>
+  <div class="expandable-card__inner">
+    {% content_for 'blocks' %}
+  </div>
+</li>
+
+{% schema %}
+{
+  "name": "t:blocks.expandable_card.name",
+  "tag": null,
+  "blocks": [
+    {
+      "type": "heading"
+    },
+    {
+      "type": "divider"
+    },
+    {
+      "type": "text"
+    },
+    {
+      "type": "icon"
+    }
+  ],
+  "settings": [],
+  "presets": [
+    {
+      "name": "t:blocks.expandable_card.name",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "t:defaults.expandable_card_title",
+            "tag": "h3",
+            "type_preset": "custom",
+            "custom_font": "heading",
+            "custom_size": 22,
+            "custom_size_mobile": 20,
+            "custom_line_height": "tight",
+            "custom_case": "none",
+            "text_color": "gradient",
+            "gradient": "linear-gradient(270deg, rgba(100, 13, 95, 1), rgba(103, 25, 111, 1) 54%, rgba(105, 36, 124, 1) 100%)",
+            "animation": "none",
+            "text_animation": "none"
+          }
+        },
+        "divider": {
+          "type": "divider",
+          "settings": {
+            "color": "linear-gradient(90deg, rgba(250, 198, 122, 1), rgba(254, 138, 128, 1) 100%)"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "t:defaults.expandable_card_text",
+            "custom_case": "uppercase",
+            "animation": "none",
+            "text_animation": "none"
+          }
+        },
+        "icon": {
+          "type": "icon",
+          "settings": {
+            "icon": "leaf",
+            "size_preset": "custom",
+            "size": 120,
+            "animation": "none"
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "divider",
+        "text",
+        "icon"
+      ]
+    }
+  ]
+}
+{% endschema %}

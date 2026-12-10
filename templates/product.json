@@ -694,7 +694,6 @@
         "gap": 80,
         "gap_mobile": 32,
         "color_scheme": "",
-        "background_image_opacity": 100,
         "background_gradient": "linear-gradient(180deg, rgba(255, 244, 240, 0) 0%, rgba(255, 229, 220, 1) 20%, rgba(255, 250, 240, 1) 80%, rgba(255, 244, 240, 0) 100%)",
         "show_waves": true,
         "wave_position": 34,
@@ -908,7 +907,6 @@
         "max_width": 1092,
         "gap": 24,
         "color_scheme": "scheme-6",
-        "background_image_opacity": 100,
         "background_pattern_size": 760,
         "background_pattern_blend": "color-burn",
         "background_pattern_opacity": 100,
@@ -923,126 +921,6 @@
         "padding_bottom": 120,
         "padding_top_mobile": 64,
         "padding_bottom_mobile": 64
-      }
-    },
-    "recommendations": {
-      "type": "product-recommendations",
-      "blocks": {
-        "heading": {
-          "type": "section-heading",
-          "static": true,
-          "settings": {
-            "layout": "vertical",
-            "alignment": "center",
-            "vertical_alignment": "flex-end",
-            "max_width_preset": "none",
-            "max_width": 900,
-            "gap": 12,
-            "gap_mobile": 10,
-            "action": "arrows",
-            "button_label": "View all",
-            "button_link": "",
-            "button_style": "secondary",
-            "arrow_style": "curved",
-            "padding_device": "desktop",
-            "padding_top": 0,
-            "padding_bottom": 0,
-            "padding_left": 0,
-            "padding_right": 0,
-            "padding_top_mobile": 0,
-            "padding_bottom_mobile": 0,
-            "padding_left_mobile": 0,
-            "padding_right_mobile": 0,
-            "stagger_children": true
-          },
-          "blocks": {
-            "heading": {
-              "type": "heading",
-              "settings": {
-                "heading": "You may also like",
-                "tag": "h2",
-                "type_preset": "display_m",
-                "custom_font": "body",
-                "custom_size": 24,
-                "custom_size_mobile": 20,
-                "custom_line_height": "normal",
-                "custom_letter_spacing": 0,
-                "custom_case": "none",
-                "text_color": "gradient",
-                "custom_color": "#1a1020",
-                "gradient": "",
-                "highlight_style": "gradient",
-                "highlight_gradient": "",
-                "stroke": true,
-                "stroke_width": 1.5,
-                "stroke_color": "#1a1020",
-                "shadow": true,
-                "shadow_offset": 3,
-                "shadow_color": "#1a1020",
-                "alignment": "center",
-                "alignment_mobile": "center",
-                "max_width_preset": "none",
-                "max_width": 600,
-                "width": "fit",
-                "custom_width": 100,
-                "custom_width_mobile": 100,
-                "padding_device": "desktop",
-                "padding_top": 0,
-                "padding_bottom": 0,
-                "padding_left": 0,
-                "padding_right": 0,
-                "padding_top_mobile": 0,
-                "padding_bottom_mobile": 0,
-                "padding_left_mobile": 0,
-                "padding_right_mobile": 0,
-                "animation": "theme",
-                "text_animation": "theme",
-                "animation_delay": 0
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "heading"
-          ]
-        }
-      },
-      "settings": {
-        "intent": "related",
-        "limit": 8,
-        "layout": "carousel",
-        "carousel_on_mobile": false,
-        "columns_desktop": 4,
-        "columns_tablet": 3,
-        "columns_mobile": "1",
-        "carousel_loop": false,
-        "carousel_autoplay": true,
-        "carousel_autoplay_delay": 5,
-        "carousel_navigation": true,
-        "carousel_nav_icon": "curved",
-        "carousel_nav_shape": "circle",
-        "carousel_nav_border_style": "solid",
-        "carousel_controls_style": "brand",
-        "carousel_pagination": "none",
-        "carousel_pagination_align": "start",
-        "carousel_inherit_scheme": true,
-        "carousel_color_scheme": "",
-        "color_scheme": "scheme-4",
-        "background_image_opacity": 100,
-        "background_pattern_size": 760,
-        "background_pattern_blend": "color-burn",
-        "background_pattern_opacity": 100,
-        "background_pattern_fade": true,
-        "shape_top": "ribbon",
-        "shape_bottom": "wave",
-        "shape_size": "large",
-        "section_width": "inherit",
-        "section_custom_width": 1280,
-        "padding_device": "desktop",
-        "padding_top": 80,
-        "padding_bottom": 80,
-        "padding_top_mobile": 48,
-        "padding_bottom_mobile": 48
       }
     },
     "comparison": {
@@ -1227,7 +1105,6 @@
       },
       "settings": {
         "color_scheme": "scheme-1",
-        "background_image_opacity": 100,
         "shape_top": "none",
         "shape_bottom": "none",
         "shape_size": "medium",
@@ -1237,6 +1114,850 @@
         "padding_top": 80,
         "padding_bottom": 80,
         "padding_top_mobile": 48,
+        "padding_bottom_mobile": 48,
+        "background_gradient": "linear-gradient(270deg, #FEF3EF 0%, #FEF5F2 57.32%, #FDF7F6 100%)"
+      }
+    },
+    "faq_accordions": {
+      "type": "faq-accordions",
+      "blocks": {
+        "heading": {
+          "type": "section-heading",
+          "static": true,
+          "settings": {
+            "layout": "vertical",
+            "alignment": "flex-start",
+            "vertical_alignment": "flex-end",
+            "max_width_preset": "none",
+            "max_width": 900,
+            "gap": 24,
+            "gap_mobile": 10,
+            "action": "arrows",
+            "button_label": "View all",
+            "button_link": "",
+            "button_style": "secondary",
+            "arrow_style": "curved",
+            "padding_device": "desktop",
+            "padding_top": 0,
+            "padding_bottom": 0,
+            "padding_left": 0,
+            "padding_right": 0,
+            "padding_top_mobile": 0,
+            "padding_bottom_mobile": 0,
+            "padding_left_mobile": 0,
+            "padding_right_mobile": 0,
+            "stagger_children": true
+          },
+          "blocks": {
+            "heading": {
+              "type": "heading",
+              "settings": {
+                "heading": "Frequently asked questions",
+                "tag": "h2",
+                "type_preset": "display_m",
+                "custom_font": "body",
+                "custom_size": 24,
+                "custom_size_mobile": 20,
+                "custom_line_height": "normal",
+                "custom_letter_spacing": 0,
+                "custom_case": "none",
+                "text_color": "gradient",
+                "custom_color": "#1a1020",
+                "gradient": "linear-gradient(180deg, rgba(250, 198, 122, 1), rgba(254, 138, 128, 1) 100%)",
+                "highlight_style": "gradient",
+                "highlight_gradient": "",
+                "stroke": true,
+                "stroke_width": 1.5,
+                "stroke_color": "#1a1020",
+                "shadow": true,
+                "shadow_offset": 3,
+                "shadow_color": "#1a1020",
+                "alignment": "left",
+                "alignment_mobile": "left",
+                "max_width_preset": "none",
+                "max_width": 600,
+                "width": "fit",
+                "custom_width": 100,
+                "custom_width_mobile": 100,
+                "padding_device": "desktop",
+                "padding_top": 0,
+                "padding_bottom": 0,
+                "padding_left": 0,
+                "padding_right": 0,
+                "padding_top_mobile": 0,
+                "padding_bottom_mobile": 0,
+                "padding_left_mobile": 0,
+                "padding_right_mobile": 0,
+                "animation": "theme",
+                "text_animation": "theme",
+                "animation_delay": 0
+              },
+              "blocks": {}
+            },
+            "text": {
+              "type": "text",
+              "settings": {
+                "text": "<p>If you have any questions or need further clarification on anything, please don't hesitate to ask.</p>",
+                "type_preset": "default",
+                "custom_font": "body",
+                "custom_size": 24,
+                "custom_size_mobile": 20,
+                "custom_line_height": "normal",
+                "custom_letter_spacing": 0,
+                "custom_case": "uppercase",
+                "text_color": "scheme",
+                "custom_color": "#1a1020",
+                "gradient": "",
+                "highlight_style": "gradient",
+                "highlight_gradient": "",
+                "alignment": "left",
+                "alignment_mobile": "left",
+                "max_width_preset": "large",
+                "max_width": 600,
+                "width": "fit",
+                "custom_width": 100,
+                "custom_width_mobile": 100,
+                "padding_device": "desktop",
+                "padding_top": 0,
+                "padding_bottom": 0,
+                "padding_left": 0,
+                "padding_right": 0,
+                "padding_top_mobile": 0,
+                "padding_bottom_mobile": 0,
+                "padding_left_mobile": 0,
+                "padding_right_mobile": 0,
+                "animation": "theme",
+                "text_animation": "none",
+                "animation_delay": 0
+              },
+              "blocks": {}
+            },
+            "button": {
+              "type": "button",
+              "settings": {
+                "label": "Contact us",
+                "link": "",
+                "open_in_new_tab": false,
+                "style": "primary",
+                "link_color": "#1a1020",
+                "custom_background": "#e74e75",
+                "custom_gradient": "",
+                "custom_label": "#1a1020",
+                "custom_border": "#1a1020",
+                "custom_background_hover": "#69247c",
+                "custom_gradient_hover": "",
+                "custom_label_hover": "#ffffff",
+                "size": "medium",
+                "icon": "diagonal",
+                "alignment": "inherit",
+                "alignment_mobile": "inherit",
+                "width": "fit",
+                "custom_width": 100,
+                "custom_width_mobile": 100,
+                "padding_device": "desktop",
+                "padding_top": 0,
+                "padding_bottom": 0,
+                "padding_left": 0,
+                "padding_right": 0,
+                "padding_top_mobile": 0,
+                "padding_bottom_mobile": 0,
+                "padding_left_mobile": 0,
+                "padding_right_mobile": 0,
+                "animation": "theme",
+                "animation_delay": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "heading",
+            "text",
+            "button"
+          ]
+        },
+        "accordion": {
+          "type": "accordion",
+          "static": true,
+          "settings": {
+            "heading": "",
+            "heading_size": "h4",
+            "width": "fill",
+            "custom_width": 100,
+            "custom_width_mobile": 100,
+            "padding_device": "desktop",
+            "padding_top": 0,
+            "padding_bottom": 0,
+            "padding_left": 0,
+            "padding_right": 0,
+            "padding_top_mobile": 0,
+            "padding_bottom_mobile": 0,
+            "padding_left_mobile": 0,
+            "padding_right_mobile": 0,
+            "animation": "theme",
+            "animation_delay": 0
+          },
+          "blocks": {
+            "row_1": {
+              "type": "_accordion-row",
+              "settings": {
+                "heading": "How long does shipping take for online orders?",
+                "icon": "none",
+                "page": "",
+                "open": false
+              },
+              "blocks": {
+                "text": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Shipping times vary based on your location and the shipping method selected. Typically, standard shipping takes 5-7 business days, while expedited options can deliver in 2-3 days.</p>",
+                    "type_preset": "default",
+                    "custom_font": "body",
+                    "custom_size": 24,
+                    "custom_size_mobile": 20,
+                    "custom_line_height": "normal",
+                    "custom_letter_spacing": 0,
+                    "custom_case": "none",
+                    "text_color": "scheme",
+                    "custom_color": "#1a1020",
+                    "gradient": "",
+                    "highlight_style": "gradient",
+                    "highlight_gradient": "",
+                    "alignment": "left",
+                    "alignment_mobile": "left",
+                    "max_width_preset": "none",
+                    "max_width": 600,
+                    "width": "fit",
+                    "custom_width": 100,
+                    "custom_width_mobile": 100,
+                    "padding_device": "desktop",
+                    "padding_top": 0,
+                    "padding_bottom": 0,
+                    "padding_left": 0,
+                    "padding_right": 0,
+                    "padding_top_mobile": 0,
+                    "padding_bottom_mobile": 0,
+                    "padding_left_mobile": 0,
+                    "padding_right_mobile": 0,
+                    "animation": "theme",
+                    "text_animation": "none",
+                    "animation_delay": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text"
+              ]
+            },
+            "row_2": {
+              "type": "_accordion-row",
+              "settings": {
+                "heading": "What ingredients are in your drinks?",
+                "icon": "none",
+                "page": "",
+                "open": true
+              },
+              "blocks": {
+                "text": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Every drink is made with real fruit juice, natural flavors and plant-based sweeteners. Full ingredient lists are on each product page.</p>",
+                    "type_preset": "default",
+                    "custom_font": "body",
+                    "custom_size": 24,
+                    "custom_size_mobile": 20,
+                    "custom_line_height": "normal",
+                    "custom_letter_spacing": 0,
+                    "custom_case": "none",
+                    "text_color": "scheme",
+                    "custom_color": "#1a1020",
+                    "gradient": "",
+                    "highlight_style": "gradient",
+                    "highlight_gradient": "",
+                    "alignment": "left",
+                    "alignment_mobile": "left",
+                    "max_width_preset": "none",
+                    "max_width": 600,
+                    "width": "fit",
+                    "custom_width": 100,
+                    "custom_width_mobile": 100,
+                    "padding_device": "desktop",
+                    "padding_top": 0,
+                    "padding_bottom": 0,
+                    "padding_left": 0,
+                    "padding_right": 0,
+                    "padding_top_mobile": 0,
+                    "padding_bottom_mobile": 0,
+                    "padding_left_mobile": 0,
+                    "padding_right_mobile": 0,
+                    "animation": "theme",
+                    "text_animation": "none",
+                    "animation_delay": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text"
+              ]
+            },
+            "row_3": {
+              "type": "_accordion-row",
+              "settings": {
+                "heading": "Do your drinks contain added sugar?",
+                "icon": "none",
+                "page": "",
+                "open": false
+              },
+              "blocks": {
+                "text": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>No. We sweeten with fruit and natural plant extracts, so every can stays low in sugar without artificial sweeteners.</p>",
+                    "type_preset": "default",
+                    "custom_font": "body",
+                    "custom_size": 24,
+                    "custom_size_mobile": 20,
+                    "custom_line_height": "normal",
+                    "custom_letter_spacing": 0,
+                    "custom_case": "none",
+                    "text_color": "scheme",
+                    "custom_color": "#1a1020",
+                    "gradient": "",
+                    "highlight_style": "gradient",
+                    "highlight_gradient": "",
+                    "alignment": "left",
+                    "alignment_mobile": "left",
+                    "max_width_preset": "none",
+                    "max_width": 600,
+                    "width": "fit",
+                    "custom_width": 100,
+                    "custom_width_mobile": 100,
+                    "padding_device": "desktop",
+                    "padding_top": 0,
+                    "padding_bottom": 0,
+                    "padding_left": 0,
+                    "padding_right": 0,
+                    "padding_top_mobile": 0,
+                    "padding_bottom_mobile": 0,
+                    "padding_left_mobile": 0,
+                    "padding_right_mobile": 0,
+                    "animation": "theme",
+                    "text_animation": "none",
+                    "animation_delay": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text"
+              ]
+            },
+            "row_4": {
+              "type": "_accordion-row",
+              "settings": {
+                "heading": "Can I return or exchange my order?",
+                "icon": "none",
+                "page": "",
+                "open": false
+              },
+              "blocks": {
+                "text": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Unopened products can be returned within 30 days of delivery. Contact us with your order number and we will take care of the rest.</p>",
+                    "type_preset": "default",
+                    "custom_font": "body",
+                    "custom_size": 24,
+                    "custom_size_mobile": 20,
+                    "custom_line_height": "normal",
+                    "custom_letter_spacing": 0,
+                    "custom_case": "none",
+                    "text_color": "scheme",
+                    "custom_color": "#1a1020",
+                    "gradient": "",
+                    "highlight_style": "gradient",
+                    "highlight_gradient": "",
+                    "alignment": "left",
+                    "alignment_mobile": "left",
+                    "max_width_preset": "none",
+                    "max_width": 600,
+                    "width": "fit",
+                    "custom_width": 100,
+                    "custom_width_mobile": 100,
+                    "padding_device": "desktop",
+                    "padding_top": 0,
+                    "padding_bottom": 0,
+                    "padding_left": 0,
+                    "padding_right": 0,
+                    "padding_top_mobile": 0,
+                    "padding_bottom_mobile": 0,
+                    "padding_left_mobile": 0,
+                    "padding_right_mobile": 0,
+                    "animation": "theme",
+                    "text_animation": "none",
+                    "animation_delay": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text"
+              ]
+            }
+          },
+          "block_order": [
+            "row_1",
+            "row_2",
+            "row_3",
+            "row_4"
+          ]
+        }
+      },
+      "settings": {
+        "color_scheme": "scheme-4",
+        "shape_top": "none",
+        "shape_bottom": "none",
+        "shape_size": "medium",
+        "section_width": "inherit",
+        "section_custom_width": 1280,
+        "padding_device": "desktop",
+        "padding_top": 120,
+        "padding_bottom": 120,
+        "padding_top_mobile": 64,
+        "padding_bottom_mobile": 64,
+        "background_gradient": "linear-gradient(90deg, #FFE7E1 0%, #FCECE8 50%, #FFF4F1 100%)"
+      }
+    },
+    "expandable_text": {
+      "type": "expandable-text",
+      "blocks": {
+        "heading": {
+          "type": "section-heading",
+          "static": true,
+          "settings": {
+            "alignment": "center",
+            "gap": 32
+          },
+          "blocks": {
+            "heading": {
+              "type": "heading",
+              "settings": {
+                "heading": "Benefit of this drinks",
+                "type_preset": "display_m",
+                "text_color": "gradient",
+                "gradient": "linear-gradient(180deg, rgba(250, 198, 122, 1), rgba(254, 138, 128, 1) 100%)",
+                "stroke": true,
+                "shadow": true,
+                "alignment": "center",
+                "alignment_mobile": "center"
+              }
+            },
+            "text": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Fuel your day the natural way with NatureSip energy drinks. Packed with plant-based ingredients, refreshing flavors, and a clean energy boost, NatureSip helps you stay focused and energized without the crash.</p>",
+                "custom_case": "uppercase",
+                "alignment": "left",
+                "alignment_mobile": "center",
+                "max_width_preset": "large"
+              }
+            }
+          },
+          "block_order": [
+            "heading",
+            "text"
+          ]
+        },
+        "card_1": {
+          "type": "_expandable-card",
+          "blocks": {
+            "heading": {
+              "type": "heading",
+              "settings": {
+                "heading": "Natural Citrus Flavor:",
+                "tag": "h3",
+                "type_preset": "custom",
+                "custom_font": "heading",
+                "custom_size": 22,
+                "custom_size_mobile": 20,
+                "custom_line_height": "tight",
+                "custom_case": "none",
+                "text_color": "gradient",
+                "gradient": "linear-gradient(270deg, rgba(100, 13, 95, 1), rgba(103, 25, 111, 1) 54%, rgba(105, 36, 124, 1) 100%)",
+                "animation": "none",
+                "text_animation": "none"
+              }
+            },
+            "divider": {
+              "type": "divider",
+              "settings": {
+                "color": "linear-gradient(90deg, rgba(250, 198, 122, 1), rgba(254, 138, 128, 1) 100%)"
+              }
+            },
+            "text": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Offers a vibrant, tangy taste that combines the essence of fresh oranges, lemons, and limes, delivering a refreshing burst with every sip.</p>",
+                "custom_case": "uppercase",
+                "animation": "none",
+                "text_animation": "none"
+              }
+            },
+            "icon": {
+              "type": "icon",
+              "settings": {
+                "icon": "leaf",
+                "size_preset": "custom",
+                "size": 120,
+                "animation": "none"
+              }
+            }
+          },
+          "block_order": [
+            "heading",
+            "divider",
+            "text",
+            "icon"
+          ]
+        },
+        "card_2": {
+          "type": "_expandable-card",
+          "blocks": {
+            "heading": {
+              "type": "heading",
+              "settings": {
+                "heading": "High Energy Boost:",
+                "tag": "h3",
+                "type_preset": "custom",
+                "custom_font": "heading",
+                "custom_size": 22,
+                "custom_size_mobile": 20,
+                "custom_line_height": "tight",
+                "custom_case": "none",
+                "text_color": "gradient",
+                "gradient": "linear-gradient(270deg, rgba(100, 13, 95, 1), rgba(103, 25, 111, 1) 54%, rgba(105, 36, 124, 1) 100%)",
+                "animation": "none",
+                "text_animation": "none"
+              }
+            },
+            "divider": {
+              "type": "divider",
+              "settings": {
+                "color": "linear-gradient(90deg, rgba(250, 198, 122, 1), rgba(254, 138, 128, 1) 100%)"
+              }
+            },
+            "text": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Infused with energizing ingredients, it provides a quick natural lift to help you stay active and focused throughout the day.</p>",
+                "custom_case": "uppercase",
+                "animation": "none",
+                "text_animation": "none"
+              }
+            },
+            "icon": {
+              "type": "icon",
+              "settings": {
+                "icon": "bolt",
+                "size_preset": "custom",
+                "size": 120,
+                "animation": "none"
+              }
+            }
+          },
+          "block_order": [
+            "heading",
+            "divider",
+            "text",
+            "icon"
+          ]
+        },
+        "card_3": {
+          "type": "_expandable-card",
+          "blocks": {
+            "heading": {
+              "type": "heading",
+              "settings": {
+                "heading": "Rich with Vitamin C:",
+                "tag": "h3",
+                "type_preset": "custom",
+                "custom_font": "heading",
+                "custom_size": 22,
+                "custom_size_mobile": 20,
+                "custom_line_height": "tight",
+                "custom_case": "none",
+                "text_color": "gradient",
+                "gradient": "linear-gradient(270deg, rgba(100, 13, 95, 1), rgba(103, 25, 111, 1) 54%, rgba(105, 36, 124, 1) 100%)",
+                "animation": "none",
+                "text_animation": "none"
+              }
+            },
+            "divider": {
+              "type": "divider",
+              "settings": {
+                "color": "linear-gradient(90deg, rgba(250, 198, 122, 1), rgba(254, 138, 128, 1) 100%)"
+              }
+            },
+            "text": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Packed with vitamin C, it supports immune health while giving you a bright, refreshing citrus kick.</p>",
+                "custom_case": "uppercase",
+                "animation": "none",
+                "text_animation": "none"
+              }
+            },
+            "icon": {
+              "type": "icon",
+              "settings": {
+                "icon": "sun",
+                "size_preset": "custom",
+                "size": 120,
+                "animation": "none"
+              }
+            }
+          },
+          "block_order": [
+            "heading",
+            "divider",
+            "text",
+            "icon"
+          ]
+        },
+        "card_4": {
+          "type": "_expandable-card",
+          "blocks": {
+            "heading": {
+              "type": "heading",
+              "settings": {
+                "heading": "Low Calorie:",
+                "tag": "h3",
+                "type_preset": "custom",
+                "custom_font": "heading",
+                "custom_size": 22,
+                "custom_size_mobile": 20,
+                "custom_line_height": "tight",
+                "custom_case": "none",
+                "text_color": "gradient",
+                "gradient": "linear-gradient(270deg, rgba(100, 13, 95, 1), rgba(103, 25, 111, 1) 54%, rgba(105, 36, 124, 1) 100%)",
+                "animation": "none",
+                "text_animation": "none"
+              }
+            },
+            "divider": {
+              "type": "divider",
+              "settings": {
+                "color": "linear-gradient(90deg, rgba(250, 198, 122, 1), rgba(254, 138, 128, 1) 100%)"
+              }
+            },
+            "text": {
+              "type": "text",
+              "settings": {
+                "text": "<p>A guilt-free option that helps fuel your energy without weighing you down with needless sugars or calories.</p>",
+                "custom_case": "uppercase",
+                "animation": "none",
+                "text_animation": "none"
+              }
+            },
+            "icon": {
+              "type": "icon",
+              "settings": {
+                "icon": "heart",
+                "size_preset": "custom",
+                "size": 120,
+                "animation": "none"
+              }
+            }
+          },
+          "block_order": [
+            "heading",
+            "divider",
+            "text",
+            "icon"
+          ]
+        },
+        "card_5": {
+          "type": "_expandable-card",
+          "blocks": {
+            "heading": {
+              "type": "heading",
+              "settings": {
+                "heading": "Refreshing Formula:",
+                "tag": "h3",
+                "type_preset": "custom",
+                "custom_font": "heading",
+                "custom_size": 22,
+                "custom_size_mobile": 20,
+                "custom_line_height": "tight",
+                "custom_case": "none",
+                "text_color": "gradient",
+                "gradient": "linear-gradient(270deg, rgba(100, 13, 95, 1), rgba(103, 25, 111, 1) 54%, rgba(105, 36, 124, 1) 100%)",
+                "animation": "none",
+                "text_animation": "none"
+              }
+            },
+            "divider": {
+              "type": "divider",
+              "settings": {
+                "color": "linear-gradient(90deg, rgba(250, 198, 122, 1), rgba(254, 138, 128, 1) 100%)"
+              }
+            },
+            "text": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Crisp citrus, perfect for refreshing after a workout or on a hot day.</p>",
+                "custom_case": "uppercase",
+                "animation": "none",
+                "text_animation": "none"
+              }
+            },
+            "icon": {
+              "type": "icon",
+              "settings": {
+                "icon": "drop",
+                "size_preset": "custom",
+                "size": 120,
+                "animation": "none"
+              }
+            }
+          },
+          "block_order": [
+            "heading",
+            "divider",
+            "text",
+            "icon"
+          ]
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2",
+        "card_3",
+        "card_4",
+        "card_5"
+      ],
+      "settings": {
+        "background_gradient": "linear-gradient(270deg, #FEF3EF 0%, #FEF5F2 57.32%, #FDF7F6 100%)"
+      }
+    },
+    "recommendations": {
+      "type": "product-recommendations",
+      "blocks": {
+        "heading": {
+          "type": "section-heading",
+          "static": true,
+          "settings": {
+            "layout": "vertical",
+            "alignment": "center",
+            "vertical_alignment": "flex-end",
+            "max_width_preset": "none",
+            "max_width": 900,
+            "gap": 12,
+            "gap_mobile": 10,
+            "action": "arrows",
+            "button_label": "View all",
+            "button_link": "",
+            "button_style": "secondary",
+            "arrow_style": "curved",
+            "padding_device": "desktop",
+            "padding_top": 0,
+            "padding_bottom": 0,
+            "padding_left": 0,
+            "padding_right": 0,
+            "padding_top_mobile": 0,
+            "padding_bottom_mobile": 0,
+            "padding_left_mobile": 0,
+            "padding_right_mobile": 0,
+            "stagger_children": true
+          },
+          "blocks": {
+            "heading": {
+              "type": "heading",
+              "settings": {
+                "heading": "You may also like",
+                "tag": "h2",
+                "type_preset": "display_m",
+                "custom_font": "body",
+                "custom_size": 24,
+                "custom_size_mobile": 20,
+                "custom_line_height": "normal",
+                "custom_letter_spacing": 0,
+                "custom_case": "none",
+                "text_color": "gradient",
+                "custom_color": "#1a1020",
+                "gradient": "",
+                "highlight_style": "gradient",
+                "highlight_gradient": "",
+                "stroke": true,
+                "stroke_width": 1.5,
+                "stroke_color": "#1a1020",
+                "shadow": true,
+                "shadow_offset": 3,
+                "shadow_color": "#1a1020",
+                "alignment": "center",
+                "alignment_mobile": "center",
+                "max_width_preset": "none",
+                "max_width": 600,
+                "width": "fit",
+                "custom_width": 100,
+                "custom_width_mobile": 100,
+                "padding_device": "desktop",
+                "padding_top": 0,
+                "padding_bottom": 0,
+                "padding_left": 0,
+                "padding_right": 0,
+                "padding_top_mobile": 0,
+                "padding_bottom_mobile": 0,
+                "padding_left_mobile": 0,
+                "padding_right_mobile": 0,
+                "animation": "theme",
+                "text_animation": "theme",
+                "animation_delay": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "heading"
+          ]
+        }
+      },
+      "settings": {
+        "intent": "related",
+        "limit": 8,
+        "layout": "carousel",
+        "carousel_on_mobile": false,
+        "columns_desktop": 4,
+        "columns_tablet": 3,
+        "columns_mobile": "1",
+        "carousel_loop": false,
+        "carousel_autoplay": true,
+        "carousel_autoplay_delay": 5,
+        "carousel_navigation": true,
+        "carousel_nav_icon": "curved",
+        "carousel_nav_shape": "circle",
+        "carousel_nav_border_style": "solid",
+        "carousel_controls_style": "brand",
+        "carousel_pagination": "none",
+        "carousel_pagination_align": "start",
+        "carousel_inherit_scheme": true,
+        "carousel_color_scheme": "",
+        "color_scheme": "scheme-4",
+        "background_image_opacity": 100,
+        "background_pattern_size": 760,
+        "background_pattern_blend": "color-burn",
+        "background_pattern_opacity": 100,
+        "background_pattern_fade": true,
+        "shape_top": "ribbon",
+        "shape_bottom": "wave",
+        "shape_size": "large",
+        "section_width": "inherit",
+        "section_custom_width": 1280,
+        "padding_device": "desktop",
+        "padding_top": 16,
+        "padding_bottom": 80,
+        "padding_top_mobile": 8,
         "padding_bottom_mobile": 48
       }
     }
@@ -1246,6 +1967,8 @@
     "main",
     "details",
     "comparison",
+    "faq_accordions",
+    "expandable_text",
     "recommendations"
   ]
 }

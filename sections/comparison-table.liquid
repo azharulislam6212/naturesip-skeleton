@@ -36,20 +36,11 @@
       "default": "scheme-1"
     },
     {
-      "type": "image_picker",
-      "id": "background_image",
-      "label": "t:settings.background_image"
-    },
-    {
-      "type": "range",
-      "id": "background_image_opacity",
-      "label": "t:settings.background_image_opacity",
-      "min": 10,
-      "max": 100,
-      "step": 5,
-      "unit": "%",
-      "default": 100,
-      "visible_if": "{{ section.settings.background_image != blank }}"
+      "type": "color_background",
+      "id": "background_gradient",
+      "label": "t:settings.background_color",
+      "default": "linear-gradient(270deg, #FEF3EF 0%, #FEF5F2 57.32%, #FDF7F6 100%)",
+      "info": "t:settings.background_gradient_info"
     },
     {
       "type": "select",

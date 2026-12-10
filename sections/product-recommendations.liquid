@@ -28,7 +28,7 @@
   assign pending = false
   assign show = false
   if recommendations.performed
-    if recommendations.products_count > 0 or request.design_mode
+    if recommendations.products_count > 0
       assign show = true
     endif
   elsif source_product_id != blank
@@ -40,7 +40,7 @@
 {%- if show -%}
 <section
   class="section section-surface product-recommendations{% if template.name == 'cart' %} product-recommendations--overlap{% endif %} color-{{ s.color_scheme.id }} spacing-style"
-  {%- if pending and request.design_mode == false %} data-pending{% endif %}
+  {%- if pending %} data-pending{% endif %}
   style="{%- render 'spacing-style', settings: s -%}"
   {% render 'shape-attributes', settings: s %}
 >

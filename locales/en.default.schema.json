@@ -15,6 +15,9 @@
     "accordion_row": {
       "name": "Accordion row"
     },
+    "expandable_card": {
+      "name": "Expandable card"
+    },
     "announcement": {
       "name": "Announcement"
     },
@@ -618,7 +621,14 @@
     "comparison_row": "Clean label ingredients",
     "contact_heading": "Get in touch",
     "contact_text": "<p>We usually reply within one business day.</p>",
+    "expandable_card_text": "<p>Describe this benefit in a sentence or two.</p>",
+    "expandable_card_title": "Benefit:",
+    "expandable_text_heading": "Benefits of our drinks",
+    "expandable_text_text": "<p>Fuel your day the natural way with plant-based ingredients, refreshing flavors and a clean energy boost.</p>",
     "faq_heading": "Questions? <em>Answers.</em>",
+    "faq_section_button": "Contact us",
+    "faq_section_heading": "Frequently asked questions",
+    "faq_section_text": "<p>If you have any questions or need further clarification on anything, please don't hesitate to ask.</p>",
     "preorder_label": "Pre-order",
     "feature_text": "<p>Describe the benefit in one short sentence.</p>",
     "feature_title": "Feature",
@@ -655,6 +665,7 @@
     "story_card_text": "<p>Made with only the finest natural ingredients for a clean, health conscious energy boost.</p>"
   },
   "headers": {
+    "cards": "Cards",
     "social": "Social",
     "actions": "Actions",
     "animation": "Animation",
@@ -1213,6 +1224,12 @@
     "custom_liquid": {
       "name": "Custom liquid"
     },
+    "expandable_text": {
+      "name": "Expandable text"
+    },
+    "faq_accordions": {
+      "name": "FAQ accordions"
+    },
     "feature_highlights": {
       "name": "Featured highlights"
     },
@@ -1552,6 +1569,7 @@
     "rotation": "Rotation",
     "autoplay": "Autoplay",
     "background": "Background",
+    "background_color": "Background color",
     "background_gradient": "Background gradient",
     "background_gradient_info": "Leave empty to use the color scheme background.",
     "background_gradient_hover": "Background gradient hover",
@@ -1890,6 +1908,8 @@
     "sticky_heading_info": "Desktop only. The cards scroll up past the heading.",
     "card_color": "Card color",
     "card_color_info": "Leave empty to use each card's color scheme.",
+    "card_color_scheme": "Card color scheme",
+    "card_background_inactive": "Inactive card background",
     "framed_slideshow": "Framed",
     "framed_slideshow_info": "Inset with rounded corners, an outline and a shadow.",
     "frame_inset": "Space around",
@@ -2349,7 +2369,8 @@
       "carousel": "Carousel",
       "navigation": "Navigation",
       "pagination": "Pagination",
-      "controls": "Controls"
+      "controls": "Controls",
+      "mobile": "Mobile carousel"
     },
     "on_mobile": "Carousel on mobile",
     "loop": "Infinite loop",

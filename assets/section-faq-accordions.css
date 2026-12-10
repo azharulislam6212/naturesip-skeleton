@@ -1,0 +1,29 @@
+@layer sections {
+  .faq-accordions__grid {
+    display: grid;
+    gap: var(--space-xl);
+    align-items: start;
+  }
+
+  .faq-accordions__intro .button {
+    margin-block-start: 0.5rem;
+  }
+
+  .faq-accordions__list {
+    display: grid;
+    gap: var(--space-md);
+  }
+
+  @media (min-width: 990px) {
+    .faq-accordions__grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 40.25rem);
+      gap: var(--space-2xl);
+    }
+
+    .faq-accordions__intro {
+      position: sticky;
+      top: calc(var(--header-height, 0px) + 2rem);
+      padding-block-start: 0.8125rem;
+    }
+  }
+}

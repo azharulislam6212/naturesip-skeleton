@@ -6,9 +6,10 @@
 {% enddoc %}
 
 <div class="divider-block spacing-style size-style" style="{%- render 'spacing-style', settings: block.settings -%} {% render 'size-style', settings: block.settings, default: 'fill' %}" {{ block.shopify_attributes }}>
+  {%- assign color = block.settings.color -%}
   <hr
-    class="divider"
-    style="--divider-thickness: {{ block.settings.thickness }}px; --divider-style: {{ block.settings.line_style }}; --divider-width: {{ block.settings.line_width }}%;"
+    class="divider{% if color contains 'gradient' %} divider--gradient{% endif %}"
+    style="--divider-thickness: {{ block.settings.thickness }}px; --divider-style: {{ block.settings.line_style }}; --divider-width: {{ block.settings.line_width }}%;{% if color != blank %} --divider-color: {{ color }};{% endif %}"
   >
 </div>
 
@@ -17,7 +18,12 @@
   .divider {
     width: var(--divider-width, 100%);
     border: 0;
-    border-block-start: var(--divider-thickness, 1px) var(--divider-style, solid) var(--color-border);
+    border-block-start: var(--divider-thickness, 1px) var(--divider-style, solid) var(--divider-color, var(--color-border));
+  }
+
+  .divider--gradient {
+    border-block-start-color: transparent;
+    border-image: var(--divider-color) 1;
   }
 }
 {% endstylesheet %}
@@ -66,6 +72,11 @@
       "step": 5,
       "unit": "%",
       "default": 100
+    },
+    {
+      "type": "color_background",
+      "id": "color",
+      "label": "t:settings.line_color"
     },
     {
       "type": "header",

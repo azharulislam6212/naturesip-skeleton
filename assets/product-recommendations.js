@@ -1,6 +1,5 @@
 import { Component, defineElement } from '@theme/component';
 import { ContentUpdateEvent } from '@theme/events';
-import { isDesignMode } from '@theme/utilities';
 
 class ProductRecommendations extends Component {
   /** @type {IntersectionObserver | null} */
@@ -36,7 +35,7 @@ class ProductRecommendations extends Component {
       const response = await fetch(url);
       const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
       const fresh = this.id ? doc.getElementById(this.id) : doc.querySelector('product-recommendations');
-      if (fresh?.querySelector('[data-has-products]') || (isDesignMode() && fresh?.children.length)) {
+      if (fresh?.querySelector('[data-has-products]')) {
         this.replaceChildren(...[...fresh.childNodes].map((node) => document.importNode(node, true)));
         this.dispatchEvent(new ContentUpdateEvent({ root: this }));
         this.#reveal();

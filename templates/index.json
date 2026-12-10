@@ -3159,7 +3159,6 @@
       },
       "settings": {
         "color_scheme": "scheme-1",
-        "background_image_opacity": 100,
         "shape_top": "none",
         "shape_bottom": "none",
         "shape_size": "medium",
@@ -3169,7 +3168,8 @@
         "padding_top": 80,
         "padding_bottom": 80,
         "padding_top_mobile": 48,
-        "padding_bottom_mobile": 48
+        "padding_bottom_mobile": 48,
+        "background_gradient": "linear-gradient(270deg, #FEF3EF 0%, #FEF5F2 57.32%, #FDF7F6 100%)"
       }
     },
     "featured-collection": {

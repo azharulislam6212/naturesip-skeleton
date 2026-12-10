@@ -455,6 +455,9 @@
       "yes": "Sim",
       "no": "Não",
       "feature": "Característica"
+    },
+    "reviews": {
+      "empty": "Adicione o bloco da sua app de avaliações a esta secção."
     }
   },
   "templates": {

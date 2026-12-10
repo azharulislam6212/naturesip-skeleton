@@ -455,6 +455,9 @@
       "yes": "Ja",
       "no": "Nej",
       "feature": "Egenskap"
+    },
+    "reviews": {
+      "empty": "Lägg till blocket från din recensionsapp i den här sektionen."
     }
   },
   "templates": {

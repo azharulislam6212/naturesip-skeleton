@@ -1118,6 +1118,28 @@
         "background_gradient": "linear-gradient(270deg, #FEF3EF 0%, #FEF5F2 57.32%, #FDF7F6 100%)"
       }
     },
+    "reviews": {
+      "type": "reviews",
+      "settings": {
+        "gap": 32,
+        "color_scheme": "scheme-1",
+        "background_gradient": "linear-gradient(306deg, #FFCDE4 0%, #FFF6EB 49%, #FFD5E8 100%)",
+        "background_pattern_size": 300,
+        "background_pattern_blend": "screen",
+        "background_pattern_opacity": 100,
+        "background_pattern_fade": false,
+        "shape_top": "none",
+        "shape_bottom": "none",
+        "shape_size": "large",
+        "section_width": "inherit",
+        "section_custom_width": 1280,
+        "padding_device": "desktop",
+        "padding_top": 120,
+        "padding_bottom": 120,
+        "padding_top_mobile": 64,
+        "padding_bottom_mobile": 64
+      }
+    },
     "faq_accordions": {
       "type": "faq-accordions",
       "blocks": {
@@ -2123,6 +2145,7 @@
     "main",
     "details",
     "comparison",
+    "reviews",
     "faq_accordions",
     "expandable_text",
     "image_with_text",

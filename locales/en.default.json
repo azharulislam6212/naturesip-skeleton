@@ -460,6 +460,9 @@
     "featured_collection": {
       "view_all": "View all"
     },
+    "reviews": {
+      "empty": "Add your reviews app block to this section."
+    },
     "comparison": {
       "yes": "Yes",
       "no": "No",

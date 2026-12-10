@@ -455,6 +455,9 @@
       "yes": "是",
       "no": "否",
       "feature": "特点"
+    },
+    "reviews": {
+      "empty": "将评论应用区块添加到此分区。"
     }
   },
   "templates": {

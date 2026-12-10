@@ -455,6 +455,9 @@
       "yes": "Oui",
       "no": "Non",
       "feature": "Caractéristique"
+    },
+    "reviews": {
+      "empty": "Ajoutez le bloc de votre application d’avis à cette section."
     }
   },
   "templates": {

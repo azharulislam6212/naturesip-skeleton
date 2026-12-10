@@ -1,0 +1,23 @@
+@layer sections {
+  .reviews .section-surface__background:not([style*='background:']) {
+    background: linear-gradient(306deg, #FFCDE4 0%, #FFF6EB 49%, #FFD5E8 100%);
+  }
+
+  .reviews__content {
+    display: grid;
+    gap: var(--reviews-gap, 2rem);
+  }
+
+  .reviews__content > * {
+    min-width: 0;
+  }
+
+  .reviews__empty {
+    margin: 0;
+    padding: 4rem 1.5rem;
+    border: 1px dashed #fe8a80;
+    border-radius: 0.75rem;
+    background: rgb(255 255 255 / 0.6);
+    text-align: center;
+  }
+}

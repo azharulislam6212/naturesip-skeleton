@@ -455,6 +455,9 @@
       "yes": "Ja",
       "no": "Nee",
       "feature": "Kenmerk"
+    },
+    "reviews": {
+      "empty": "Voeg het blok van je review-app toe aan deze sectie."
     }
   },
   "templates": {

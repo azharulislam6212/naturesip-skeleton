@@ -1237,6 +1237,9 @@
     "expandable_text": {
       "name": "Expandable text"
     },
+    "reviews": {
+      "name": "Reviews"
+    },
     "faq_accordions": {
       "name": "FAQ accordions"
     },

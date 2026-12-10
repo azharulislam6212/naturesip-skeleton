@@ -455,6 +455,9 @@
       "yes": "Ja",
       "no": "Nein",
       "feature": "Merkmal"
+    },
+    "reviews": {
+      "empty": "Füge den Block deiner Bewertungs-App zu diesem Abschnitt hinzu."
     }
   },
   "templates": {

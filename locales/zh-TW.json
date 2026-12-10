@@ -455,6 +455,9 @@
       "yes": "是",
       "no": "否",
       "feature": "特色"
+    },
+    "reviews": {
+      "empty": "將評論應用程式區塊新增至此區段。"
     }
   },
   "templates": {

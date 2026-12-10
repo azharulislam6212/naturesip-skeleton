@@ -1198,7 +1198,7 @@
     outline-offset: calc(3px + var(--button-shadow-offset));
   }
 
-  .button:is([disabled], [aria-disabled='true']) {
+  :is(.button, .link):is([disabled], [aria-disabled='true']) {
     opacity: 0.55;
     cursor: not-allowed;
   }

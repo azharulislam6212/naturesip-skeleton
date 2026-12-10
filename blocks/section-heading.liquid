@@ -77,7 +77,7 @@
   {%- if show_button or show_arrows -%}
     <div class="section-heading__actions" {% render 'animation-attributes' %}>
       {%- if show_button -%}
-        {% render 'button', label: s.button_label, url: s.button_link, variant: s.button_style %}
+        {% render 'button', label: s.button_label, url: s.button_link, link_button: true, variant: s.button_style %}
       {%- endif -%}
       {%- if show_arrows -%}
         <div class="section-heading__arrows section-heading__arrows--{{ s.arrow_style }}" data-slider-controls>

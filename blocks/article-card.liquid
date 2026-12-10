@@ -93,7 +93,7 @@
 
   {%- if article != blank and s.button_label != blank -%}
     <div class="article-tile__action">
-      {% render 'button', label: s.button_label, url: url, icon: 'diagonal', size: 'small' %}
+      {% render 'button', label: s.button_label, url: url, link_button: true, icon: 'diagonal', size: 'small' %}
     </div>
   {%- endif -%}
 </article>

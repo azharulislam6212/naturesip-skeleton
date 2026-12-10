@@ -27,7 +27,7 @@
         <p class="mega-menu__promo-text">{{ p.text }}</p>
       {%- endif -%}
       {%- if p.link_label != blank -%}
-        {% render 'button', label: p.link_label, url: url, size: 'small', icon: 'arrow', class: 'mega-menu__promo-button' %}
+        {% render 'button', label: p.link_label, url: url, link_button: true, size: 'small', icon: 'arrow', class: 'mega-menu__promo-button' %}
       {%- endif -%}
     </div>
   {%- endif -%}

@@ -61,7 +61,7 @@
     {%- if s.view_all and s.collection != blank -%}
       <div class="featured-collection__footer">
         {%- assign view_all_label = 'sections.featured_collection.view_all' | t -%}
-        {% render 'button', label: view_all_label, url: s.collection.url, variant: s.view_all_style, icon: 'arrow' %}
+        {% render 'button', label: view_all_label, url: s.collection.url, link_button: true, variant: s.view_all_style, icon: 'arrow' %}
       </div>
     {%- endif -%}
   </div>

@@ -5,6 +5,7 @@
 
   @param {string} label - Visible text.
   @param {string} [url] - Link target; omit for a <button>.
+  @param {boolean} [link_button] - A link button: shown disabled while `url` is empty.
   @param {string} [variant] - 'primary' (default), 'secondary' or 'link'.
   @param {string} [size] - 'small', 'medium' (default) or 'large'.
   @param {string} [icon] - Icon name shown after the label ('none' for no icon).
@@ -67,6 +68,18 @@
   >
     {{- inner -}}
     {%- if new_tab %}<span class="visually-hidden">{{ 'accessibility.new_window' | t }}</span>{% endif -%}
+  </a>
+{%- elsif link_button -%}
+  <a
+    class="{{ classes }}"
+    role="link"
+    aria-disabled="true"
+    {% if style != blank %}
+      style="{{ style }}"
+    {% endif %}
+    {{ attributes }}
+  >
+    {{- inner -}}
   </a>
 {%- else -%}
   <button
